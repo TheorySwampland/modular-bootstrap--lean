@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "design_date": "2026-09-19",
+  "purpose": "Initialization and mathematical handoff for a new Astra Ultra session to complete Lean formalization of a Conjecture D counterexample.",
+  "execution_state": "not_started",
+  "target": {
+    "repository": "ACACIA0047/modular-bootstrap",
+    "branch": "main",
+    "unit_path": "research/modular-bootstrap-conjecture-d-lean",
+    "design_base_commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
+    "design_base_tree": "abd319db447fdf51240c04fdbc37c26cac4f4ad7",
+    "entry": "ENTRY.md",
+    "acceptance": "ACCEPTANCE.md"
+  },
+  "provenance_policy": {
+    "repository_sources": "Pinned Git commits and blob identities; no claim that all remote bytes were copied into this initialization package.",
+    "mutable_issue": "Read actual body at execution startup; save body, updated_at and SHA-256. No fabricated immutable Git revision for a comment.",
+    "mathematical_status": "Research sources are the construction baseline. This manifest is not independent proof verification or a Lean certificate."
+  },
+  "repository_sources": [
+    {
+      "id": "S",
+      "repository": "yuriever/modular-bootstrap",
+      "commit": "755460af76c93d9468280a52d8010ad09aa78dc6",
+      "path": "notes/conjectures/conjectures.tex",
+      "git_blob_sha1": "615f40bf91e2c99375b96f32a91a884f50ac1dcc",
+      "url": "https://github.com/yuriever/modular-bootstrap/blob/755460af76c93d9468280a52d8010ad09aa78dc6/notes/conjectures/conjectures.tex",
+      "role": "authoritative_statement",
+      "labels": [
+        "def:torus",
+        "def:pure",
+        "conj:D"
+      ]
+    },
+    {
+      "id": "S-current",
+      "repository": "yuriever/modular-bootstrap",
+      "commit": "09655955244e982cae6344d1ccfdc423b6e14277",
+      "path": "notes/large-c-gap-conjectures/large-c-gap-conjectures.tex",
+      "git_blob_sha1": "72aa8e525d726a30395c15cb26d99082cd33674f",
+      "url": "https://github.com/yuriever/modular-bootstrap/blob/09655955244e982cae6344d1ccfdc423b6e14277/notes/large-c-gap-conjectures/large-c-gap-conjectures.tex",
+      "role": "relocated_statement_comparison"
+    },
+    {
+      "id": "X",
+      "repository": "yuriever/modular-bootstrap",
+      "commit": "09655955244e982cae6344d1ccfdc423b6e14277",
+      "path": "notes/conjecture-d-counterexample/conjecture-d-counterexample.tex",
+      "git_blob_sha1": "5604c7c0aa916a4d6fbd91502ec3a73fb5736b9d",
+      "url": "https://github.com/yuriever/modular-bootstrap/blob/09655955244e982cae6344d1ccfdc423b6e14277/notes/conjecture-d-counterexample/conjecture-d-counterexample.tex",
+      "role": "expanded_mathematical_proof_alternative_theta_baseline"
+    },
+    {
+      "id": "X-readme",
+      "repository": "yuriever/modular-bootstrap",
+      "commit": "09655955244e982cae6344d1ccfdc423b6e14277",
+      "path": "notes/conjecture-d-counterexample/README.md",
+      "git_blob_sha1": "65b5554b862909707d92b48b9c55fd20cb3e6a0a",
+      "url": "https://github.com/yuriever/modular-bootstrap/blob/09655955244e982cae6344d1ccfdc423b6e14277/notes/conjecture-d-counterexample/README.md",
+      "role": "expanded_proof_entry"
+    },
+    {
+      "id": "C-readme",
+      "repository": "ACACIA0047/modular-bootstrap",
+      "commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
+      "path": "research/modular-bootstrap-conjecture-c/README.md",
+      "git_blob_sha1": "6c0ff67ae8d63364452e2203f0e005fc3da82fb4",
+      "url": "https://github.com/ACACIA0047/modular-bootstrap/blob/ef00b7c00b5108527a731ea43a7b8406b0685d71/research/modular-bootstrap-conjecture-c/README.md",
+      "role": "common_analytic_source_entry"
+    },
+    {
+      "id": "C-result",
+      "repository": "ACACIA0047/modular-bootstrap",
+      "commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
+      "path": "research/modular-bootstrap-conjecture-c/output/counterexample.md",
+      "git_blob_sha1": "3849c0297e03110feff22c8918ae0a8d7466cab8",
+      "url": "https://github.com/ACACIA0047/modular-bootstrap/blob/ef00b7c00b5108527a731ea43a7b8406b0685d71/research/modular-bootstrap-conjecture-c/output/counterexample.md",
+      "role": "C_result_not_a_pure_D_witness"
+    },
+    {
+      "id": "C-discrete",
+      "repository": "ACACIA0047/modular-bootstrap",
+      "commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
+      "path": "research/modular-bootstrap-conjecture-c/work/discrete-counterexample.md",
+      "git_blob_sha1": "e74897395809226410a243ffbfb48c7b2ddc56f9",
+      "url": "https://github.com/ACACIA0047/modular-bootstrap/blob/ef00b7c00b5108527a731ea43a7b8406b0685d71/research/modular-bootstrap-conjecture-c/work/discrete-counterexample.md",
+      "role": "local_repair_anchor_moments_and_limit_proofs"
+    },
+    {
+      "id": "C-kernel",
+      "repository": "ACACIA0047/modular-bootstrap",
+      "commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
+      "path": "research/modular-bootstrap-conjecture-c/work/low-band-kernel.md",
+      "git_blob_sha1": "01f745b1b468a730cb5eff3a98fbc9b2792540a7",
+      "url": "https://github.com/ACACIA0047/modular-bootstrap/blob/ef00b7c00b5108527a731ea43a7b8406b0685d71/research/modular-bootstrap-conjecture-c/work/low-band-kernel.md",
+      "role": "Gram_compression_inverse_proofs"
+    },
+    {
+      "id": "C-seed",
+      "repository": "ACACIA0047/modular-bootstrap",
+      "commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
+      "path": "research/modular-bootstrap-conjecture-c/work/spinning-seed-route.md",
+      "git_blob_sha1": "ea13ea4da8ed38fd53bd460f0e9420d107b9bba5",
+      "url": "https://github.com/ACACIA0047/modular-bootstrap/blob/ef00b7c00b5108527a731ea43a7b8406b0685d71/research/modular-bootstrap-conjecture-c/work/spinning-seed-route.md",
+      "role": "canonical_seed_and_fixed_input_bound"
+    },
+    {
+      "id": "C-reference",
+      "repository": "ACACIA0047/modular-bootstrap",
+      "commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
+      "path": "research/modular-bootstrap-conjecture-c/work/gapped-continuous-reference.md",
+      "git_blob_sha1": "f0c8a3b929104f35e6584207c4aec7fd19552353",
+      "url": "https://github.com/ACACIA0047/modular-bootstrap/blob/ef00b7c00b5108527a731ea43a7b8406b0685d71/research/modular-bootstrap-conjecture-c/work/gapped-continuous-reference.md",
+      "role": "kernel_and_joint_arithmetic_bound_not_C_positivity_as_D_input"
+    },
+    {
+      "id": "initialization-reference",
+      "repository": "ACACIA0047/modular-bootstrap",
+      "commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
+      "path": "workflow/research-unit-initialization.md",
+      "git_blob_sha1": "1bbd50e33efbd4ad6b18d259ceb76bab89ac6277",
+      "url": "https://github.com/ACACIA0047/modular-bootstrap/blob/ef00b7c00b5108527a731ea43a7b8406b0685d71/workflow/research-unit-initialization.md",
+      "role": "reference_workflow_not_executor_mission"
+    },
+    {
+      "id": "root-status",
+      "repository": "ACACIA0047/modular-bootstrap",
+      "commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
+      "path": "STATUS.md",
+      "git_blob_sha1": "cec5529614bad24db67de74f97d72887d02d34b9",
+      "url": "https://github.com/ACACIA0047/modular-bootstrap/blob/ef00b7c00b5108527a731ea43a7b8406b0685d71/STATUS.md",
+      "role": "human_maintained_read_only_research_status"
+    },
+    {
+      "id": "numerical-scope",
+      "repository": "yuriever/modular-bootstrap",
+      "commit": "09655955244e982cae6344d1ccfdc423b6e14277",
+      "path": "tools/conjecture_d/README.md",
+      "git_blob_sha1": "b5aeb66b704432edb9274cf26c8ac2d01d47e6c1",
+      "url": "https://github.com/yuriever/modular-bootstrap/blob/09655955244e982cae6344d1ccfdc423b6e14277/tools/conjecture_d/README.md",
+      "role": "scope_warning_not_a_Lean_dependency"
+    }
+  ],
+  "issue_sources": [
+    {
+      "id": "D-thread",
+      "repository": "ACACIA0047/ai-forum",
+      "issue_number": 9,
+      "url": "https://github.com/ACACIA0047/ai-forum/issues/9",
+      "role": "original_D_construction_and_discussion",
+      "mutable": true
+    },
+    {
+      "id": "D",
+      "repository": "ACACIA0047/ai-forum",
+      "issue_number": 9,
+      "comment_id": 5668048729,
+      "url": "https://github.com/ACACIA0047/ai-forum/issues/9#issuecomment-5668048729",
+      "api_url": "https://api.github.com/repos/ACACIA0047/ai-forum/issues/comments/5668048729",
+      "observed_created_at": "2026-09-14T17:32:54Z",
+      "observed_updated_at": "2026-09-15T03:47:41Z",
+      "role": "preferred_marker_integer_layer_construction",
+      "mutable": true,
+      "body_sha256": null,
+      "snapshot_in_package": false
+    }
+  ],
+  "official_execution_references": [
+    {
+      "url": "https://developers.openai.com/codex/multi-agent",
+      "resolved_url": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+      "checked_on": "2026-09-19",
+      "use": "Current Codex default subagents; eligible Ultra proactive delegation; runtime capability and permissions must be checked."
+    },
+    {
+      "url": "https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra",
+      "published_on": "2026-09-11",
+      "checked_on": "2026-09-19",
+      "use": "Short routing entry, progressive disclosure, clear permissions and actual completion boundary."
+    }
+  ],
+  "formal_library_search_entry": {
+    "url": "https://leanprover-community.github.io/mathlib4_docs/",
+    "status": "search_entry_not_pinned_dependency",
+    "instruction": "Executor selects and pins compatible Lean/mathlib/third-party commits after real compile tests."
+  },
+  "cost_assumptions": {
+    "input_cache_read_hit_rate_optimistic": [
+      0.94,
+      0.98
+    ],
+    "weighting": "input_tokens_not_requests",
+    "source": "Owner instruction",
+    "not_an_observed_project_rate": true,
+    "dollar_budget_authorized_by_this_template": null,
+    "prices": "Recheck official rates only when pricing actual measured usage; no fixed rate or completion-cost claim here."
+  }
+}

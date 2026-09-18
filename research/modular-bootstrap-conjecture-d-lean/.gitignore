@@ -1,0 +1,11 @@
+# Local formalization/runtime artifacts; source and dependency locks stay tracked.
+.lake/
+**/.lake/
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.aux/
+**/.aux/
+work/tmp/

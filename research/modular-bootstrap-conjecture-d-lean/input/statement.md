@@ -109,5 +109,3 @@ g-(1/12+\varepsilon)c
 \]
 
 Archimedean growth supplies n meeting both n≥n₀ and c≥C for every requested C. This is the short final step; the fully admissible family is its essential input.
-
-The public delivery should expose the complete family theorem and the theorem refuting the source's D, with their actual types and semantic definitions in [the Owner packet](../OWNER-REVIEW.md). A result using external computational inputs is classified separately under [acceptance](../ACCEPTANCE.md); it does not change the mathematical statement above.

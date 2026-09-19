@@ -1,12 +1,10 @@
-# Engineering notes for the executor
+# Formalization reference
 
-The [entry](ENTRY.md) fixes the task; [acceptance](ACCEPTANCE.md) fixes what counts as delivery. Everything below is implementation guidance. Choose representations, proof routes, collaborators, sequencing and integration autonomously.
+Optional engineering guidance for the [task](ENTRY.md).
 
-## Search before building
+## Library candidate
 
-Before investing in substantial infrastructure, search existing Lean libraries and formalization projects. Inspect the exact declaration, domain, normalization, version, licence and transitive assumptions, then test its import in the chosen environment. Keep a brief record of the selected dependency or the specific missing interface; there is no requirement for an exhaustive search report.
-
-These candidates were source-inspected, **not yet compiled or transitively audited** for this project:
+These candidates were source-inspected, **not yet compiled or transitively audited** for this project. They do not prescribe the final toolchain.
 
 | Candidate | Pinned source and actual interface | Scope limit |
 |---|---|---|
@@ -14,24 +12,26 @@ These candidates were source-inspected, **not yet compiled or transitively audit
 | Lax–Milgram | [same commit, LaxMilgram.lean](https://github.com/leanprover-community/mathlib4/blob/dec5b2b780537b6eaf7f5e5f000c12f7387fb24d/Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean#L105-L114): `IsCoercive.continuousLinearEquivOfBilin` | Real Hilbert-space interface; compare its adaptation cost with the complex Neumann route |
 | Brouwer | [harfe/fixed-point-theorems-lean4 `770940d`](https://github.com/harfe/fixed-point-theorems-lean4/blob/770940ddf9878cf61952ed53d910b92bca841838/FixedPointTheorems/brouwer.lean#L17-L36): `brouwer_fixed_point` for continuous self-maps of nonempty compact convex subsets of finite-dimensional real normed spaces | Supplies the fixed-point step, not the prescribed-count quadrature theorem |
 
-Other useful search areas are complex Gamma/Beta identities, geometric series in Banach algebras, weighted L² density, measure transforms, variation bounds, and compact convexity. Existing directory names or a natural-language theorem are not formal dependencies. Pin the versions actually imported; the candidates above do not prescribe the final toolchain.
+Other useful search areas are complex Gamma/Beta identities, geometric series in Banach algebras, weighted L² density, measure transforms, variation bounds, and compact convexity. Compare domain, normalization, version, licence, and assumptions when evaluating an interface.
 
-## Representation choices that can save work
+## Representation
 
-A small public semantic API should make Owner's review independent of proof internals. Internally, repeated unit-node blocks can avoid repeated global deduplication; finite fibres and absolute summability provide the final bridge. Integer layers with two slots per row remove an infinite minimum-front scheduler. Noncomputable choice is sufficient for endpoints and node tuples.
+The [gap and multiplicity representations](input/statement.md#gap-and-multiplicity-representations) support repeated unit-node blocks internally, avoiding repeated global deduplication. The [integer-layer construction](input/construction.md#c9-finite-slots-invariants-and-telescoping) uses finite slots rather than an infinite minimum-front scheduler.
 
-Keep physical kernels separate from holomorphic continuations, and numerators separate from ordinary measures. The typed conventions and nonnegative-real-axis agreement are detailed in [foundation.md](input/foundation.md). A general finite-measure inverse, an optimal bound, a full distributional inversion theory, or a particular finite-dimensional design proof is unnecessary if a smaller actual result closes the target.
-
-Test promising alternatives against the available APIs, then use the less costly route. There is no obligation to implement both Neumann and Lax–Milgram, both quadrature proofs, or both density arguments. Large analytic dependencies should be confronted early, but no fixed milestone sequence or signature-stability gate is imposed.
-
-## Autonomous collaboration and reproducibility
-
-Use the available multiagent runtime where it helps; divide work and handle shared edits as appropriate. Integrate and verify all delegated work. Independent semantic review is useful precisely because a valid proof can prove an incorrectly defined proposition. Team size and coordination format are not prescribed.
-
-Follow the root guide: elan-managed toolchains and, where useful, Lake overrides for shared large dependencies. Lock the source identities underlying those overrides so a fresh environment can reproduce the build. Deliver ordinary commits to main after safe integration; intermediate branches/worktrees are allowed. Keep only enough state for another executor to resume without reconstructing the chat.
+Use the [typed analytic conventions](input/foundation.md) when selecting interfaces. A general finite-measure inverse, an optimal bound, or a full distributional inversion theory may cost more than the sufficient special case. Investigating the largest analytic dependencies early can expose that tradeoff.
 
 ## Calculation
 
-Use the [calculation policy](input/computation.md) to compare a kernel-replayed certificate with a narrowly stated external input. No CAS search algorithm needs to be reimplemented merely to check its output.
+The [acceptance contract](ACCEPTANCE.md#trust-classification) defines the permitted trust classifications. The following comparisons concern implementation cost within that contract.
 
-Keep context reusable, build incrementally, and retrieve source material as needed.
+| Calculation | Suggested route | Consequence of an external input |
+|---|---|---|
+| Threshold bookkeeping, vacuum factorization, integer parameter and telescoping identities | Direct `ring`/`norm_num`-style proofs or compact exact certificates | Little likely saving; adds a fact to trust |
+| Finite character sums, a matrix or polynomial identity discovered by CAS | Exact certificate checking coefficients, bounds, and domains | May avoid a specialized checker, but correctness of the stated input remains external |
+| An explicitly bounded finite computation with rational enclosures | Certified rational arithmetic and an error-bound theorem | The input covers only its stated finite domain; samples do not establish an unbounded family |
+| A symbolic Gaussian/Gamma or integral-transform formula | Reuse a formal theorem, or separate algebra from analytic domain and convergence lemmas | Unproved branch, convergence, and normalization claims remain externally trusted |
+| Canonical continuation, Gram positivity, uniform inverse bounds, unit-node existence, all-spin convergence | Prove or reuse the mathematical theorem | These are core analytic/existence claims, not finite calculations |
+
+For example, a CAS can supply polynomials qᵢ with `p = ∑ᵢ qᵢ fᵢ`. Lean checks the finite identity and derives the consequence from established fᵢ=0, without formalizing the search algorithm. A rational positive-semidefinite certificate likewise needs the hypotheses connecting it to the desired claim; it cannot certify an unrelated infinite-dimensional Gram operator.
+
+For parameter-dependent special-function identities, separate symbolic algebra from integrability, analytic continuation, branch choices, exchange of limits, and uniformity. Numerical checks at sampled parameters do not establish those universal claims. Compare certificate generation, checking, integration, and reproducibility costs with the residual trust review of an external input.

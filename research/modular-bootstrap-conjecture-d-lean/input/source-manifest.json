@@ -2,7 +2,6 @@
   "schema_version": 2,
   "prepared_on": "2026-09-19",
   "purpose": "Mathematical sources and execution references for Lean formalization of a Conjecture D counterexample.",
-  "execution_state": "not_started",
   "target": {
     "repository": "ACACIA0047/modular-bootstrap",
     "branch": "main",
@@ -167,8 +166,7 @@
   ],
   "formal_library_search_entry": {
     "url": "https://leanprover-community.github.io/mathlib4_docs/",
-    "status": "search_entry_not_pinned_dependency",
-    "instruction": "Executor selects and pins compatible Lean/mathlib/third-party commits after real compile tests."
+    "status": "search_entry_not_pinned_dependency"
   },
   "formal_library_candidates": [
     {
@@ -201,11 +199,5 @@
       "status": "source_inspected_not_compiled_or_transitively_audited",
       "checked_on": "2026-09-19"
     }
-  ],
-  "trust_policy": {
-    "primary": "kernel_complete",
-    "alternative": "relative_complete",
-    "adopted_computational_inputs": [],
-    "definition": "See ACCEPTANCE.md and input/computation.md; relative implications are not unconditional counterexamples."
-  }
+  ]
 }

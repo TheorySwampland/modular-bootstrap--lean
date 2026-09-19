@@ -1,6 +1,6 @@
 # Counterexample construction: mathematical handoff
 
-The default is the [frozen marker-and-integer-layer proof](snapshot/issue-9-comment-5668048729.md). The [foundation note](foundation.md) supplies the analytic route and typed notation; the [source map](source-map.md) locates detailed English proofs. This note is mathematical reference material, not a fixed work schedule or a claim that the lemmas are already formalized.
+The default is the [frozen marker-and-integer-layer proof](snapshot/issue-9-comment-5668048729.md). The [foundation note](foundation.md) supplies the analytic route and typed notation; the [source map](source-map.md) locates detailed English proofs.
 
 ## C1. Exact local repair
 
@@ -109,7 +109,7 @@ D=\{z:\|z-a_*\|_*\le r/N\},\quad 1/2<r<\beta,\quad
 
 inside that interior. For each z, minimize log∫exp(θ·v)−θ·z. Interior margins imply coercivity; the covariance Hessian is strictly positive. The unique minimizer depends continuously on z and supplies a strictly positive density with moments z. Its midpoint quantiles give a continuous approximate moment map Q_N with ‖Q_N(z)−z‖_*≤1/(2N). Brouwer applied to z↦a*+z−Q_N(z) gives exact moments.
 
-This route replaces a design theorem with continuous minimizers, exponential densities and quantiles; it is not automatically cheaper. Search actual Lean support before choosing. The source-inspected Brouwer candidate supplies only its fixed-point step. No need to implement both routes or to develop node-selection continuity outside a proof that genuinely uses it. The construction itself needs only classical choice of a qualifying tuple.
+This route replaces a design theorem with continuous minimizers, exponential densities and quantiles. The [Brouwer candidate](../FORMALIZATION.md#library-candidate) supplies only its fixed-point step. The construction itself needs only classical choice of a qualifying tuple; node-selection continuity is not required.
 
 ## C5. Marker reference and vacuum estimates
 
@@ -282,4 +282,4 @@ After layer m all energies below m+1 are permanently atomic. Layer-m nodes satis
 
 Eta nonvanishing and its S/T transformation convert the reduced limit to the original character partition function. Every node satisfies E≥b and E≥|J|; its h,hbar are therefore at least a/2>0. The vacuum remains unique, thresholds remain zero, and regrouping coincident coordinates gives positive integer multiplicities.
 
-The marker (b,0) remains, so Δ₁=a+b=(M+1)n. The final inequality in [statement.md](statement.md) and unbounded c_n refute the original uniform D. The actual instance must connect every analytic, moment, recurrence and convergence result to this one spectrum and function. The Owner review packet exposes its meaning and trust boundary; the proof implementation and mechanical checks belong to the executor.
+The marker (b,0) remains, so Δ₁=a+b=(M+1)n. The final inequality in [statement.md](statement.md) and unbounded c_n refute the original uniform D. The actual instance must connect every analytic, moment, recurrence and convergence result to this one spectrum and function.

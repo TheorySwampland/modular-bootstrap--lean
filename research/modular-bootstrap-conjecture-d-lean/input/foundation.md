@@ -1,6 +1,6 @@
 # Analytic foundations: mathematical handoff
 
-This is reference material for the executor, not a prescribed module layout. The [source map](source-map.md) locates the frozen default proof D, the English expanded manuscript X, and common C foundations. The task includes formalizing or formally reusing the actual analytic results below; they are not new axioms supplied by this document.
+The [source map](source-map.md) locates the frozen default proof D, the English expanded manuscript X, and common C foundations. The analytic results below support the [counterexample construction](construction.md).
 
 ## F0. Physical objects and ordinary measures
 
@@ -12,6 +12,8 @@ w_0(e)=e,\quad w_j(e)=\sqrt{e^2-j^2}\ (j\ne0),\qquad
 \]
 
 A numerator q represents the ordinary density measure q dω, not q de. The scalar origin is absent from dω and its threshold atom is tracked separately. Nonzero-spin edges have integrable singularities but no reference-measure atom.
+
+Use almost-everywhere equalities for densities and actual measure equalities for atoms.
 
 Write μ[u]=u dω only when ordinary L¹ integrability has been proved. A vector in the scalar L²(de/e) space is not automatically in L¹(de/e). Compact seeds are finite signed measures; the full spectrum generally has infinite total mass, though every thermal tilt is finite.
 
@@ -43,7 +45,7 @@ P_{E,J}(\tau;s)=\sum_{\Gamma_\infty\backslash\Gamma}
 (\Im\gamma\tau)^s e^{-2\pi E\Im\gamma\tau+2\pi iJ\Re\gamma\tau}.
 \]
 
-The needed result is the regular continuation at s=1/2, smooth modularity, and the complete ordinary Fourier–Laplace output. D uses the fixed-point seed result of Keller–Maloney. X, `app:poincare-continuation`, gives an outgoing-resolvent proof. Search for formal results before building this infrastructure; a literature citation alone is not a Lean dependency.
+The needed result is the regular continuation at s=1/2, smooth modularity, and the complete ordinary Fourier–Laplace output. D uses the fixed-point seed result of Keller–Maloney. X, `app:poincare-continuation`, gives an outgoing-resolvent proof.
 
 At fixed J,
 

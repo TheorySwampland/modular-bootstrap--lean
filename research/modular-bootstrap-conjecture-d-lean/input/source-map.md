@@ -4,13 +4,13 @@
 
 **S — original statement.** [conjectures.tex at `755460af76c93d9468280a52d8010ad09aa78dc6`](https://github.com/yuriever/modular-bootstrap/blob/755460af76c93d9468280a52d8010ad09aa78dc6/notes/conjectures/conjectures.tex), labels `def:torus`, `def:pure`, `conj:D`. Its relocated source is pinned in the manifest as S-current. The original statement, not a construction-specific restriction, determines the public class.
 
-**D — default construction.** The [original Chinese comment body](snapshot/issue-9-comment-5668048729.md) is frozen verbatim with [capture metadata](snapshot/issue-9-comment-5668048729.json). It is comment `5668048729` in [issue #9](https://github.com/ACACIA0047/ai-forum/issues/9#issuecomment-5668048729), updated `2026-09-15T03:47:41Z`, captured on `2026-09-19`. The body is UTF-8, 49,441 bytes, without an added terminal newline. Its SHA-256 is `d523f55ec22202311f238c86ac9c283a98deb80ea2dbc62c08fe016797f6f283`. This snapshot, rather than a future edit of the live comment, fixes the source baseline. The English notes explain it without replacing or modifying the original. Later useful source changes may be adopted explicitly with their identity and mathematical differences recorded.
+**D — default construction.** The [original Chinese comment](snapshot/issue-9-comment-5668048729.md) from [issue #9](https://github.com/ACACIA0047/ai-forum/issues/9#issuecomment-5668048729) is frozen verbatim with [capture metadata](snapshot/issue-9-comment-5668048729.json). Its exact identity and hash are recorded in the [manifest](source-manifest.json). This snapshot fixes the source baseline; record the identity and mathematical differences of any later source changes adopted.
 
 **X — English expansion.** Use the original [standalone TeX at `09655955244e982cae6344d1ccfdc423b6e14277`](https://github.com/yuriever/modular-bootstrap/blob/09655955244e982cae6344d1ccfdc423b6e14277/notes/conjecture-d-counterexample/conjecture-d-counterexample.tex), blob `5604c7c0aa916a4d6fbd91502ec3a73fb5736b9d`. Its detailed analytic and quantile proofs are reference material. It uses a theta baseline and a different schedule; it is not identical to D.
 
 **C — common foundations.** The [C-unit entry](../../modular-bootstrap-conjecture-c/README.md) and [result](../../modular-bootstrap-conjecture-c/output/counterexample.md) locate the shared work. Exact sources at `ef00b7c00b5108527a731ea43a7b8406b0685d71` are listed in the [manifest](source-manifest.json). Research completion and internal review labels are not Lean certificates.
 
-The manifest records the pinned Git sources and the frozen comment's identity. To verify the comment's local integrity, run `uv run python scripts/check-source.py` from the unit root; this checks provenance, not mathematics or Lean compilation.
+To verify the comment's local integrity, run `uv run python script/check-source.py` from the unit root. The check compares the snapshot with its recorded metadata; it does not verify mathematics or compile Lean.
 
 ## Proof cross-reference
 
@@ -41,10 +41,8 @@ X uses F_MWK+6Θ and removes the closed low band 0<E≤b. Surviving lattice atom
 
 The source repository's [numerical implementation README](https://github.com/yuriever/modular-bootstrap/blob/09655955244e982cae6344d1ccfdc423b6e14277/tools/conjecture_d/README.md) distinguishes further adopted and historical spectra. Their fixed parameter presets, partial level computations and synthetic replay tests are not Lean evidence for this marker family.
 
-## Type and normalization reminders
+## Notation reference
 
-Physical Q_phys/R_phys and holomorphic Q_hol/response functions are named separately in [foundation.md](foundation.md). Agreement of the rank branch is asserted on nonnegative real parameters, never globally on complex square roots. Likewise ψ_num is a numerator, Ψ_B its ordinary measure, and θ_B=Ψ_B−μ[v_B] a signed measure.
-
-Use almost-everywhere equalities for densities and actual measure equalities for atoms. Default variation losses are degree 6 for the initial reserve and degree 12 for the tail; X's earlier powers cannot be imported without their stronger estimate. Distinguish regularization s, integer scale s, denominator ℓ and energy layer m in actual Lean names.
+[foundation.md](foundation.md) defines the kernel and measure types. [construction.md](construction.md) specifies the approximation and variation bounds for the default route.
 
 Record mathematical clarifications in implementation notes or formal definitions; keep the source snapshot unchanged.

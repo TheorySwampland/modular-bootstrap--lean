@@ -10,6 +10,11 @@ import ConjectureD.Analytic.Kloosterman
 import ConjectureD.Analytic.KernelAnalytic
 import ConjectureD.Analytic.PhysicalBound
 import ConjectureD.Analytic.Poincare
+import ConjectureD.Analytic.PoincareAnalytic
+import ConjectureD.Analytic.SpectralScattering
+import ConjectureD.Analytic.Vacuum
+import ConjectureD.Analytic.MomentCancellation
+import ConjectureD.Analytic.LaplaceWeight
 import ConjectureD.NodeSpectrum
 import ConjectureD.Convergence
 import ConjectureD.Layer
@@ -24,3 +29,4 @@ import ConjectureD.Quadrature.MomentFunctional
 import ConjectureD.Quadrature.MomentMatching
 import ConjectureD.Quadrature.Quantile
 import ConjectureD.Quadrature.UnitNodes
+import ConjectureD.Quadrature.PolynomialBound

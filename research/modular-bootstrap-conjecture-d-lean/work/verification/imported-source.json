@@ -54239,6 +54239,478 @@
     "status": "passed"
   },
   {
+    "module": "ConjectureD.Analytic.PoincareAnalytic",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/PoincareAnalytic.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/PoincareAnalytic.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.Complex.ExponentialBounds",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/Complex/ExponentialBounds.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/Complex/ExponentialBounds.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/Complex/ExponentialBounds.lean",
+    "locked_git_blob_sha1": "747071091440887040140f84067ad4afd2f4cc4b",
+    "actual_git_blob_sha1": "747071091440887040140f84067ad4afd2f4cc4b",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.NumberTheory.Harmonic.Defs",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/NumberTheory/Harmonic/Defs.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/NumberTheory/Harmonic/Defs.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/NumberTheory/Harmonic/Defs.lean",
+    "locked_git_blob_sha1": "f35a54ee302524950c409089e31ba0d14bfecbb3",
+    "actual_git_blob_sha1": "f35a54ee302524950c409089e31ba0d14bfecbb3",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.NumberTheory.Harmonic.EulerMascheroni",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/NumberTheory/Harmonic/EulerMascheroni.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/NumberTheory/Harmonic/EulerMascheroni.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/NumberTheory/Harmonic/EulerMascheroni.lean",
+    "locked_git_blob_sha1": "697935c25a2317dcbe16616ee8159d3a476d6fe9",
+    "actual_git_blob_sha1": "697935c25a2317dcbe16616ee8159d3a476d6fe9",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.NumberTheory.Harmonic.GammaDeriv",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/NumberTheory/Harmonic/GammaDeriv.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/NumberTheory/Harmonic/GammaDeriv.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/NumberTheory/Harmonic/GammaDeriv.lean",
+    "locked_git_blob_sha1": "7e0a7df535eb6acffadb8c4d1e127aff39d36168",
+    "actual_git_blob_sha1": "7e0a7df535eb6acffadb8c4d1e127aff39d36168",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.Calculus.Deriv.Star",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Star.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/Calculus/Deriv/Star.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/Calculus/Deriv/Star.lean",
+    "locked_git_blob_sha1": "1d0a0f93e6b79676cd2266916715ca8a6f6c54b9",
+    "actual_git_blob_sha1": "1d0a0f93e6b79676cd2266916715ca8a6f6c54b9",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Card",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Algebra/Module/Card.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Algebra/Module/Card.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Algebra/Module/Card.lean",
+    "locked_git_blob_sha1": "eb19d06d6c17993e29a8e597355e0b43e92493e4",
+    "actual_git_blob_sha1": "eb19d06d6c17993e29a8e597355e0b43e92493e4",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.SetTheory.Cardinal.CountableCover",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/SetTheory/Cardinal/CountableCover.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/SetTheory/Cardinal/CountableCover.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/SetTheory/Cardinal/CountableCover.lean",
+    "locked_git_blob_sha1": "ab5f222f9449d25c0551370ae113f41b682602ee",
+    "actual_git_blob_sha1": "ab5f222f9449d25c0551370ae113f41b682602ee",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Topology.Algebra.Module.Cardinality",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/Cardinality.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Topology/Algebra/Module/Cardinality.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Topology/Algebra/Module/Cardinality.lean",
+    "locked_git_blob_sha1": "0282bf8bb79efdccd7f2712cf0e69b5d65ec49e4",
+    "actual_git_blob_sha1": "0282bf8bb79efdccd7f2712cf0e69b5d65ec49e4",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.Normed.Module.Connected",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Connected.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/Normed/Module/Connected.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/Normed/Module/Connected.lean",
+    "locked_git_blob_sha1": "be023593ffc517a932a8b8af3c1cbdb4465b1346",
+    "actual_git_blob_sha1": "be023593ffc517a932a8b8af3c1cbdb4465b1346",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.NumberTheory.Harmonic.ZetaAsymp",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/NumberTheory/Harmonic/ZetaAsymp.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean",
+    "locked_git_blob_sha1": "7ff24a8a04888a98f63f34e0acca92e27e8843b4",
+    "actual_git_blob_sha1": "7ff24a8a04888a98f63f34e0acca92e27e8843b4",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.NumberTheory.DirichletCharacter.GaussSum",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/NumberTheory/DirichletCharacter/GaussSum.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/NumberTheory/DirichletCharacter/GaussSum.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/NumberTheory/DirichletCharacter/GaussSum.lean",
+    "locked_git_blob_sha1": "5e74d1a99a83d78184065aa64a00177751c69a6f",
+    "actual_git_blob_sha1": "5e74d1a99a83d78184065aa64a00177751c69a6f",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.Fourier.ZMod",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/Fourier/ZMod.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/Fourier/ZMod.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/Fourier/ZMod.lean",
+    "locked_git_blob_sha1": "101a428d82866a93cba10e85c589fe38864a212e",
+    "actual_git_blob_sha1": "101a428d82866a93cba10e85c589fe38864a212e",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.NumberTheory.LSeries.ZMod",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/NumberTheory/LSeries/ZMod.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/NumberTheory/LSeries/ZMod.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/NumberTheory/LSeries/ZMod.lean",
+    "locked_git_blob_sha1": "877b3290807830b2260b8959a1fbfd32a04f196b",
+    "actual_git_blob_sha1": "877b3290807830b2260b8959a1fbfd32a04f196b",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.NumberTheory.EulerProduct.Basic",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/NumberTheory/EulerProduct/Basic.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/NumberTheory/EulerProduct/Basic.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/NumberTheory/EulerProduct/Basic.lean",
+    "locked_git_blob_sha1": "3c85fa476bd30c5abeb14648fd26786a25fc5bb5",
+    "actual_git_blob_sha1": "3c85fa476bd30c5abeb14648fd26786a25fc5bb5",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.NumberTheory.EulerProduct.ExpLog",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/NumberTheory/EulerProduct/ExpLog.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/NumberTheory/EulerProduct/ExpLog.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/NumberTheory/EulerProduct/ExpLog.lean",
+    "locked_git_blob_sha1": "1b4c7927bf8b3cea1e9df19a5df590a3eaea36fa",
+    "actual_git_blob_sha1": "1b4c7927bf8b3cea1e9df19a5df590a3eaea36fa",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.NumberTheory.EulerProduct.DirichletLSeries",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/NumberTheory/EulerProduct/DirichletLSeries.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean",
+    "locked_git_blob_sha1": "ca6aec6b78d565a5239855953de9829f1aacd6d4",
+    "actual_git_blob_sha1": "ca6aec6b78d565a5239855953de9829f1aacd6d4",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.NumberTheory.LSeries.DirichletContinuation",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/NumberTheory/LSeries/DirichletContinuation.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/NumberTheory/LSeries/DirichletContinuation.lean",
+    "locked_git_blob_sha1": "89c72580697983d86706cff17ccbea2cee6475a3",
+    "actual_git_blob_sha1": "89c72580697983d86706cff17ccbea2cee6475a3",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.NumberTheory.LSeries.Nonvanishing",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/NumberTheory/LSeries/Nonvanishing.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/NumberTheory/LSeries/Nonvanishing.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/NumberTheory/LSeries/Nonvanishing.lean",
+    "locked_git_blob_sha1": "789e0aae6e9378c8f5c8a7a07a905830e20b5433",
+    "actual_git_blob_sha1": "789e0aae6e9378c8f5c8a7a07a905830e20b5433",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.SpectralScattering",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/SpectralScattering.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/SpectralScattering.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Order.Monotone.Union",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Order/Monotone/Union.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Order/Monotone/Union.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Order/Monotone/Union.lean",
+    "locked_git_blob_sha1": "414f60d62fea3fafc797c875480e972f821b8a47",
+    "actual_git_blob_sha1": "414f60d62fea3fafc797c875480e972f821b8a47",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Order.Monotone.Odd",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Order/Monotone/Odd.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Order/Monotone/Odd.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Order/Monotone/Odd.lean",
+    "locked_git_blob_sha1": "57229e6df2f3460fe6bc1e7f11961eab96891571",
+    "actual_git_blob_sha1": "57229e6df2f3460fe6bc1e7f11961eab96891571",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/DerivHyp.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/SpecialFunctions/Trigonometric/DerivHyp.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/SpecialFunctions/Trigonometric/DerivHyp.lean",
+    "locked_git_blob_sha1": "a7be82e78f2955a37b311a7467222ba429be75b5",
+    "actual_git_blob_sha1": "a7be82e78f2955a37b311a7467222ba429be75b5",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.SinhLower",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/SinhLower.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/SinhLower.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.VacuumFactor",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/VacuumFactor.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/VacuumFactor.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.Real.Pi.Bounds",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/Real/Pi/Bounds.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/Real/Pi/Bounds.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/Real/Pi/Bounds.lean",
+    "locked_git_blob_sha1": "86147be4daf2ed3b598f0aed9ff73822336f0e2a",
+    "actual_git_blob_sha1": "86147be4daf2ed3b598f0aed9ff73822336f0e2a",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.SpinRadical",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/SpinRadical.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/SpinRadical.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.Vacuum",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/Vacuum.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/Vacuum.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.MomentIntegral",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/MomentIntegral.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/MomentIntegral.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Defs",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Defs.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/VectorMeasure/Defs.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/VectorMeasure/Defs.lean",
+    "locked_git_blob_sha1": "6a1e66ea3e80eb91862e3ca7f2ea8d3aab018b71",
+    "actual_git_blob_sha1": "6a1e66ea3e80eb91862e3ca7f2ea8d3aab018b71",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Basic",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Basic.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/VectorMeasure/Basic.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/VectorMeasure/Basic.lean",
+    "locked_git_blob_sha1": "5550c98cde2070a8825dfc4d48cc41cebd2b815a",
+    "actual_git_blob_sha1": "5550c98cde2070a8825dfc4d48cc41cebd2b815a",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Operations",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/VectorMeasure/Operations.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/VectorMeasure/Operations.lean",
+    "locked_git_blob_sha1": "7552b4b019c573d02b4aede0a3abe8f2e1f7fbc6",
+    "actual_git_blob_sha1": "7552b4b019c573d02b4aede0a3abe8f2e1f7fbc6",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Relations",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Relations.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/VectorMeasure/Relations.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/VectorMeasure/Relations.lean",
+    "locked_git_blob_sha1": "e363a4a64b4bcfa011b2c40502c0351d6e5a6142",
+    "actual_git_blob_sha1": "e363a4a64b4bcfa011b2c40502c0351d6e5a6142",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Measure.PreVariation",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/PreVariation.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/Measure/PreVariation.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/Measure/PreVariation.lean",
+    "locked_git_blob_sha1": "f850a858bd40c3b7c73c17995acb523c35eafa48",
+    "actual_git_blob_sha1": "f850a858bd40c3b7c73c17995acb523c35eafa48",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Variation.Defs",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Variation/Defs.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/VectorMeasure/Variation/Defs.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/VectorMeasure/Variation/Defs.lean",
+    "locked_git_blob_sha1": "d016a7295db87b0639fcaeb18c331a48e3c3eb25",
+    "actual_git_blob_sha1": "d016a7295db87b0639fcaeb18c331a48e3c3eb25",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Variation.Basic",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Variation/Basic.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/VectorMeasure/Variation/Basic.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/VectorMeasure/Variation/Basic.lean",
+    "locked_git_blob_sha1": "c7836aa16693a37e7f996edaede97ec168ebeb2e",
+    "actual_git_blob_sha1": "c7836aa16693a37e7f996edaede97ec168ebeb2e",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Integral",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Integral.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/VectorMeasure/Integral.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/VectorMeasure/Integral.lean",
+    "locked_git_blob_sha1": "e4cd6d51dc28138c2a2aa05ca63204735a9a5c22",
+    "actual_git_blob_sha1": "e4cd6d51dc28138c2a2aa05ca63204735a9a5c22",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Order",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Order.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/VectorMeasure/Order.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/VectorMeasure/Order.lean",
+    "locked_git_blob_sha1": "602ee5467d07171d5b737c437b08ba4cb775ce70",
+    "actual_git_blob_sha1": "602ee5467d07171d5b737c437b08ba4cb775ce70",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Hahn",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Hahn.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Hahn.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/VectorMeasure/Decomposition/Hahn.lean",
+    "locked_git_blob_sha1": "927d111e53492a40ba554a23b656cc771ec2228b",
+    "actual_git_blob_sha1": "927d111e53492a40ba554a23b656cc771ec2228b",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.lean",
+    "locked_git_blob_sha1": "4625d244f80003ca2470bf1a082946de985ff170",
+    "actual_git_blob_sha1": "4625d244f80003ca2470bf1a082946de985ff170",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Variation.SignedMeasure",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Variation/SignedMeasure.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/VectorMeasure/Variation/SignedMeasure.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/VectorMeasure/Variation/SignedMeasure.lean",
+    "locked_git_blob_sha1": "c357f2aac23cde6d308750489533e5331f6fd46f",
+    "actual_git_blob_sha1": "c357f2aac23cde6d308750489533e5331f6fd46f",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.SignedMomentIntegral",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/SignedMomentIntegral.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/SignedMomentIntegral.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.MomentCancellation",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/MomentCancellation.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/MomentCancellation.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ReferenceEdge",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ReferenceEdge.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ReferenceEdge.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ReferenceMeasure",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ReferenceMeasure.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ReferenceMeasure.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.LaplaceDensity",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/LaplaceDensity.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LaplaceDensity.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.LaplaceTest",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/LaplaceTest.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LaplaceTest.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.LaplaceWeight",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/LaplaceWeight.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LaplaceWeight.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
     "module": "ConjectureD.NodeSpectrum",
     "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/NodeSpectrum.olean",
     "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/NodeSpectrum.lean",
@@ -54546,6 +55018,82 @@
     "module": "ConjectureD.Quadrature.UnitNodes",
     "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/UnitNodes.olean",
     "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/UnitNodes.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Algebra.Polynomial.Sequence",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/Sequence.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Algebra/Polynomial/Sequence.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Algebra/Polynomial/Sequence.lean",
+    "locked_git_blob_sha1": "63718f3e1e4bb02bbcab89408f0c7d760f5e81b2",
+    "actual_git_blob_sha1": "63718f3e1e4bb02bbcab89408f0c7d760f5e81b2",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.RingTheory.Polynomial.Chebyshev",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/RingTheory/Polynomial/Chebyshev.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/RingTheory/Polynomial/Chebyshev.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/RingTheory/Polynomial/Chebyshev.lean",
+    "locked_git_blob_sha1": "e51d5a2321ab17ff93507d577a4688980e17edad",
+    "actual_git_blob_sha1": "e51d5a2321ab17ff93507d577a4688980e17edad",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.lean",
+    "locked_git_blob_sha1": "e02d1282447af38e43f5d9e73e8ffff219e0125f",
+    "actual_git_blob_sha1": "e02d1282447af38e43f5d9e73e8ffff219e0125f",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.Lagrange",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/LinearAlgebra/Lagrange.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/LinearAlgebra/Lagrange.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/LinearAlgebra/Lagrange.lean",
+    "locked_git_blob_sha1": "1ce7a74eea2aa244e90b856c63ff1976d2943728",
+    "actual_git_blob_sha1": "1ce7a74eea2aa244e90b856c63ff1976d2943728",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Extremal",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Extremal.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Extremal.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Extremal.lean",
+    "locked_git_blob_sha1": "2eb9c7be31f2c96f41bc6a7e97e29256d9b76163",
+    "actual_git_blob_sha1": "2eb9c7be31f2c96f41bc6a7e97e29256d9b76163",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Quadrature.MarkovBound",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/MarkovBound.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/MarkovBound.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Quadrature.PolynomialMass",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/PolynomialMass.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/PolynomialMass.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Quadrature.PolynomialBound",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/PolynomialBound.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/PolynomialBound.lean",
     "kind": "project",
     "status": "passed"
   },

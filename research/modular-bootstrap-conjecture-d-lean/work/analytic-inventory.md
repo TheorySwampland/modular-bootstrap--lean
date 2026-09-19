@@ -1,5 +1,7 @@
 # Analytic inventory
 
+The current cycle adds [complex Poincaré analysis](poincare-analytic.md), [scattering arithmetic and a concrete spectral route](spectral-route.md), [vacuum leading bounds](vacuum.md), [signed holomorphic cancellation](moment-cancellation.md), and [actual weighted Laplace-test density](laplace-test.md). The search record below is historical; these newer notes and [STATE.md](STATE.md) govern current scope.
+
 The later [kernel-analytic note](kernel-analytic.md) records the proved normal convergence, joint complex differentiability, and separate entire dependence of the actual higher kernel. [physical-bound.md](physical-bound.md) records its `64π² sqrt(eE)` and `32π² eE` bounds. [poincare.md](poincare.md) records the actual convergent cusp-quotient series, full modularity for real `s>1`, and energy-subtraction convergence for real `s>0`. These additions close the corresponding elementary/convergent-region obligations below; canonical continuation of the full seeds, the central continued arithmetic term and spatial positivity remain unproved.
 
 This inventory records the analytic search and checked interfaces on 2026-09-19. The counterexample remains incomplete: none of the reusable interfaces below supplies the canonical continued point seed or the spatial positivity theorem required by F1 and F4.
@@ -83,14 +85,10 @@ The Kloosterman source build completed with exit `0` (3330 jobs). A subsequent `
 
 ## Remaining proof route
 
-F1 must define the primitive lower-row coset sum in its convergent region, prove its continuation at `s = 1/2`, derive the Fourier–Laplace output with the threshold atom, and prove the compact-parameter estimates. Pointwise absolute convergence of the actual product-minus-one higher kernel is proved. Local normal convergence remains to be packaged, and its continued zero-order Kloosterman-zeta term cannot be defined by an unproved convergence claim or the default value of `tsum`.
+The actual quotient, energy-subtracted series, joint compact normal convergence, and entire higher kernel are now proved. Canonical continuation is still required for the zero-energy base seeds, followed by the complete Fourier–Laplace identity and separately continued central/threshold terms. [spectral-route.md](spectral-route.md) gives the concrete construction order and distinguishes a checked external resolvent candidate from the missing automorphic continuation.
 
-F2 needs the weak all-spin arithmetic estimate and Selberg's finite divisor identity. The order of the fixed-height convergence argument and cusp reduction must follow the handoff to avoid circular thermal-convergence reasoning.
+F2 still needs the weak joint continued-zeta bound and Selberg finite divisor identity. The higher-kernel physical bounds and denominator-one vacuum factorization are proved; those do not supply the continued central term or full vacuum remainder.
 
-F4 is the largest missing interface. A matching pretrace theorem or the specialized spectral/resolvent development must establish spatial positivity for the continued kernel with exactly the same regularization parameter and constants. Bounded-operator spectral lemmas, eta modularity, and positivity of individual elementary kernels do not prove this result. The modular Laplacian's spectral resolution, cusp and residual control, and dominated passage to `s = 1/2` remain genuine mathematics.
+F4 remains the largest missing component: a matching spectral/pretrace theorem must establish positivity of the actual continued spatial kernel. F5 now has real reference measures, regularized weighted finiteness, actual point-seed finite-difference identities, and controlled one-row Laplace density. The continued pairing, horizontal integration of positivity, finite-spin assembly, and quadratic-form continuity remain.
 
-F5 can reuse the checked polynomial and Lp-density theorems after proving finiteness and regularity of the weighted scalar measure and the multiplication/change-of-variable identifications. The finite Laplace-difference identity still needs proof before density can transfer positivity.
-
-F6 should use the complex Neumann route unless the real Lax–Milgram adaptation proves complex linearity explicitly. First prove quantitative propagation and coercivity on the actual low-band operator. F7 and F8 then require ordinary L1 smoothing and the typed anchor; Hilbert membership alone does not provide the mass functional or an ordinary finite signed measure.
-
-The recommended next analytic work is to finish the entire kernel's power-series and local-convergence lemmas in parallel with the specialized modular spectral development. Avoid a generic assumption record for F1/F4: such a record would leave the primary completion target unchanged and incomplete.
+F6–F8 require quantitative propagation, coercivity on the actual low-band operator, its inverse, ordinary L1 smoothing, and the typed threshold anchor. Generic inverse results and the new cancellation estimates do not establish those hypotheses. The current construction-specific obligations are listed in [STATE.md](STATE.md).

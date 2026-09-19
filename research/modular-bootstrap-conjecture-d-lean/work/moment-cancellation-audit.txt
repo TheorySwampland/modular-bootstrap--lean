@@ -1,0 +1,66 @@
+@ConjectureD.Analytic.norm_signedIntegral_le_of_holomorphic_real_moments : ∀ {ν : MeasureTheory.SignedMeasure.{0} ℝ}
+  {F : ℂ → ℂ} {c R A d : ℝ} {k : ℕ},
+  LT.lt.{0} 0 R →
+    LE.le.{0} 0 A →
+      LE.le.{0} 0 d →
+        LT.lt.{0} (HDiv.hDiv.{0, 0, 0} d (HMul.hMul.{0, 0, 0} 2 R)) 1 →
+          DiffContOnCl.{0, 0, 0} ℂ F (Metric.ball.{0} (↑c) R) →
+            (∀ (z : ℂ), Membership.mem.{0, 0} (Metric.sphere.{0} (↑c) R) z → LE.le.{0} (Norm.norm.{0} (F z)) A) →
+              (∀ᵐ (x : ℝ) ∂MeasureTheory.SignedMeasure.totalVariation.{0} ν,
+                  Membership.mem.{0, 0}
+                    (Set.Icc.{0} (HSub.hSub.{0, 0, 0} c (HDiv.hDiv.{0, 0, 0} d 2))
+                      (HAdd.hAdd.{0, 0, 0} c (HDiv.hDiv.{0, 0, 0} d 2)))
+                    x) →
+                (∀ (j : ℕ), LE.le.{0} j k → Eq.{1} (∫ᵛ (x : ℝ), HPow.hPow.{0, 0, 0} x j ∂<•ν) 0) →
+                  LE.le.{0} (Norm.norm.{0} (∫ᵛ (x : ℝ), F ↑x ∂<•ν))
+                    (HDiv.hDiv.{0, 0, 0}
+                      (HMul.hMul.{0, 0, 0}
+                        (HMul.hMul.{0, 0, 0}
+                          (MeasureTheory.Measure.real.{0} (MeasureTheory.SignedMeasure.totalVariation.{0} ν)
+                            Set.univ.{0})
+                          A)
+                        (HPow.hPow.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} d (HMul.hMul.{0, 0, 0} 2 R))
+                          (HAdd.hAdd.{0, 0, 0} k 1)))
+                      (HSub.hSub.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} d (HMul.hMul.{0, 0, 0} 2 R))))
+@ConjectureD.Analytic.norm_integral_sub_le_of_holomorphic_real_moments : ∀ {μ η : MeasureTheory.Measure.{0} ℝ}
+  [MeasureTheory.IsFiniteMeasure.{0} μ] [MeasureTheory.IsFiniteMeasure.{0} η] {F : ℂ → ℂ} {c R A d : ℝ} {k : ℕ},
+  LT.lt.{0} 0 R →
+    LE.le.{0} 0 A →
+      LE.le.{0} 0 d →
+        LT.lt.{0} (HDiv.hDiv.{0, 0, 0} d (HMul.hMul.{0, 0, 0} 2 R)) 1 →
+          DiffContOnCl.{0, 0, 0} ℂ F (Metric.ball.{0} (↑c) R) →
+            (∀ (z : ℂ), Membership.mem.{0, 0} (Metric.sphere.{0} (↑c) R) z → LE.le.{0} (Norm.norm.{0} (F z)) A) →
+              (∀ᵐ (x : ℝ) ∂μ,
+                  Membership.mem.{0, 0}
+                    (Set.Icc.{0} (HSub.hSub.{0, 0, 0} c (HDiv.hDiv.{0, 0, 0} d 2))
+                      (HAdd.hAdd.{0, 0, 0} c (HDiv.hDiv.{0, 0, 0} d 2)))
+                    x) →
+                (∀ᵐ (x : ℝ) ∂η,
+                    Membership.mem.{0, 0}
+                      (Set.Icc.{0} (HSub.hSub.{0, 0, 0} c (HDiv.hDiv.{0, 0, 0} d 2))
+                        (HAdd.hAdd.{0, 0, 0} c (HDiv.hDiv.{0, 0, 0} d 2)))
+                      x) →
+                  (∀ (j : ℕ),
+                      LE.le.{0} j k →
+                        Eq.{1} (∫ (x : ℝ), HPow.hPow.{0, 0, 0} x j ∂μ) (∫ (x : ℝ), HPow.hPow.{0, 0, 0} x j ∂η)) →
+                    LE.le.{0} (Norm.norm.{0} (HSub.hSub.{0, 0, 0} (∫ (x : ℝ), F ↑x ∂μ) (∫ (x : ℝ), F ↑x ∂η)))
+                      (HDiv.hDiv.{0, 0, 0}
+                        (HMul.hMul.{0, 0, 0}
+                          (HMul.hMul.{0, 0, 0}
+                            (HAdd.hAdd.{0, 0, 0} (MeasureTheory.Measure.real.{0} μ Set.univ.{0})
+                              (MeasureTheory.Measure.real.{0} η Set.univ.{0}))
+                            A)
+                          (HPow.hPow.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} d (HMul.hMul.{0, 0, 0} 2 R))
+                            (HAdd.hAdd.{0, 0, 0} k 1)))
+                        (HSub.hSub.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} d (HMul.hMul.{0, 0, 0} 2 R))))
+'ConjectureD.Analytic.norm_taylor_remainder_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.norm_integral_sub_le_of_holomorphic_real_moments' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'ConjectureD.Analytic.norm_signedIntegral_le_of_holomorphic_real_moments' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'ConjectureD.Analytic.signedIntegral_eq_jordan' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.signedIntegral_complex_pow_eq_of_real' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

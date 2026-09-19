@@ -22,6 +22,6 @@ test_successful_report_read_does_not_cache_later_shard_corruption (test_verifica
 test_unanchored_legacy_read_does_not_require_canonical_reencoding (test_verification_artifact.ArtifactTest.test_unanchored_legacy_read_does_not_require_canonical_reencoding) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.024s
+Ran 20 tests in 0.022s
 
 OK

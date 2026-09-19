@@ -125,3 +125,32 @@ The mathematical source for this batch is frozen and the authoritative audit has
 * [Rectangular trace bounds and the uniform/L² bridge](rectangle-trace.md), together with [actual weak-Hessian smooth approximation](local-weak-hessian-approximation.md), give an interior continuous representative for every actual modular Laplacian-domain vector, with no additional regularity premise. Smoothness, seam regularity and graph-norm point evaluation remain separate.
 
 Root completed the clean audit and final documentation for commit/push. During that audit, scratch under `/tmp` develops actual scalar coercivity/Riesz and physical pencil inverses, the constant-response weak equation, Schur gluing and smooth-source Green identification. The validated scalar/Schur snapshot is preserved in `.lake/scalar-gluing-next/README.md`. All such scratch is outside the frozen delivered manifest and needs later promotion and audit before integrated claims.
+
+## Scalar inverse and constrained threshold delivery — 8f86588
+
+The current complete report covers the integrated batch below. Promotion reused preserved source hashes, independent reviews and focused changed-endpoint checks; the fresh clean build, complete export, transitive-axiom inspection, source checks and lossless artifact readback all passed.
+
+* The actual scalar quarter-energy bound, Riesz response, physical pencil inverse and local operator-norm analyticity are promoted in `CuspScalarPencilRegular`'s seven-module closure. The literal constant response now equals that inverse on the modular constant for `Re κ > 0`.
+* The actual Schur inverse, with all scalar premises discharged, is promoted through `CuspSchurOperator`: full weak equation, actual Laplacian-domain membership and both inverse identities off the nonnegative real axis. The scalar Green response for arbitrary compact-collar L² sources and its literal AE representative are promoted through `CuspGreenScalarResponse`, with genuine source isometry and ordinary source pairing.
+* The [actual constrained gap](cusp-mean-zero-gap.md) now proves `M ≤ (5/2)E` without a remaining premise. Exact variable-fiber Fubini, actual modular measure transport and projected-core density discharge the geometric bound. The actual quarter pencil is a unit, its response is positive, and its shifted form has coercivity constant `3/28`.
+* `CuspSchurThreshold` proves unconditional scalar analyticity, nonvanishing and reciprocal analyticity at κ=0, plus nearby physical denominator nonvanishing. Its actual W response is physical for `Re κ > 0`; no W-valued threshold continuation is claimed.
+* `public_contract` completed a small reader refactor: one validated index snapshot and canonical digest are reused inside a report read. Both checksum anchors, legacy failure behavior and the fresh complete final artifact check remain. All 20 artifact regressions and independent review pass; no persistent cache or schema change is introduced.
+
+Root owns the coherent commit/push. The audit and focused final source comparison are complete. All 44 new modules are reached by three new leaf imports, for 585 local modules. Prior evidence and all frozen inputs remain preserved. Local preparation is retained under `.lake/scalar-gluing-next/`; promoted source is authoritative. Further compact-source, local-profile and graph-norm work is confined to scratch files outside the audited source closure.
+
+## Threshold promotion preparation
+
+The current full report covers the clean pushed baseline `8f86588`, not the promotion underway. The previous goal turn made verified progress: 44 modules were integrated, all 22 implemented gates passed, and the batch was committed and pushed. The actual family target remains open.
+
+The two immutable local preservation packages, `.lake/threshold-next/` and `.lake/threshold-positive-next/`, hold 41 validated scratch source modules and their exact targeted evidence. Promotion reuses those proof bodies, independent reviews and full endpoint audits; import/namespace changes receive focused checks. The complete integrated audit will still be required before its delivery is reported as verified.
+
+* Root owns `ModularQuarterGap`, the actual local constant response, and the four local Schur modules. They provide the full constant-orthogonal quarter bound, local operator-norm threshold analyticity and exact physical identification.
+* `positive_density` owns the nine projected-response, full-resolvent, nearby Schur and threshold-positivity modules. The actual finite-height threshold response plus `4 P P_const P` is positive; spatial kernel identification is separate.
+* `kernel_analytic` owns the eight actual compact-source coefficient and finite-height Green output modules. `physical_bound` owns the five continuous constant-profile and ordinary scalar-pairing continuation modules.
+* `quantile` owns four genuine interior graph-norm evaluation modules. `analytic_inventory` owns six actual cutoff form/domain/commutator modules. `moment_geometry` owns the ordinary mean-zero form and analytic closed-subspace identity. `low_band_operator` owns the compact integer Fourier-mode core.
+
+Root owns final import coverage, scope documentation, full audit and coherent commit/push. The pinned libraries, frozen input, public contract and acceptance standard remain unchanged. No full declaration-shard scan or repeated component export is needed for routine recovery. Next mathematical work targets actual analytic local gradient/cutoff fields and their graph regularity, then the matching spatial kernel and nonzero-spin continuation.
+
+## Baseline verification at 8f86588
+
+The preceding completed baseline exports **10,772 declarations** from all 440 project proof modules, the root, five Brouwer modules and 139 elliptic modules (585 local modules). All 22 implemented gates pass, with only `propext`, `Classical.choice` and `Quot.sound`, no unsafe/partial declaration, no excluded project source and no source drift. All 371 command logs and the complete 251-shard declaration export pass the verifier's lossless readback. The 20 artifact and 13 vendor-integrity regressions pass. One focused post-audit comparison confirms all 612 source hashes still match; the successful complete artifact readback is reused without a duplicate full scan. The actual endpoint gate is `not_run`, so exit `2` and status `incomplete` remain required and do not satisfy final acceptance.

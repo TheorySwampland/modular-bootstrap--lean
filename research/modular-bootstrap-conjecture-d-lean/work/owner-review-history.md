@@ -42,3 +42,16 @@ The current batch constructs [actual compact scalar profiles](cusp-profile-core.
 
 [The rectangle continuity bridge](rectangle-trace.md) and [actual weak-Hessian approximation](local-weak-hessian-approximation.md) now prove an interior local continuous representative for every actual Laplacian-domain vector. Its endpoint requires only that actual vector and an interior point. Higher smoothness, seam regularity and quantitative graph-norm evaluation remain separate. All 62 new proof modules are included in the expanded clean audit, which passed all implemented gates and identifies their exact delivered source manifest.
 
+## Scalar inverse and constrained threshold delivery — 8f86588
+
+The current batch proves the actual scalar cusp inverse and its physical Green representative, the full modular Schur inverse off the nonnegative real axis, and an explicit constrained quarter-threshold exclusion. The [scalar pencil](cusp-scalar-pencil.md) acts on the actual completed scalar form space. The [Green response for arbitrary compact-collar L² sources](cusp-green-scalar-response.md) has the literal AE representative and ordinary convergent source pairing; it does not assume rough sources are smooth.
+
+The [geometric cusp estimate](cusp-mean-zero-gap.md) proves `M ≤ (5/2)E` on the actual completed zero-average space. This gives an unconditional unit at spectral parameter `1/4` and a positive actual quarter response. The [Schur denominator](cusp-schur.md) consequently has an analytic, nonzero scalar continuation at κ=0, with analytic reciprocal. Physical scalar form membership remains restricted to `Re κ > 0`; no unweighted full-resolvent continuation at κ=0 is asserted.
+
+The actual [three-part form decomposition](cusp-form-decomposition.md), [selfadjoint modular Laplacian](modular-laplacian.md), and [local continuous representative](local-weak-hessian-approximation.md) are earlier proved inputs. The [historical review](owner-review-history.md) preserves the complete prior scope record, including quadrature, scalar-spin continuation, arithmetic, kernel estimates, and construction reductions. Their unresolved hypotheses have not been adopted as axioms.
+
+All 44 new proof modules are integrated. Component builds, independent reviews and the fresh complete clean audit passed. The report identifies their exact tested source manifest. The actual counterexample and unconditional negation of D remain absent.
+
+## Verification at 8f86588
+
+The preceding completed baseline audit exports **10,772 declarations** from all 440 project proof modules, the root, five Brouwer modules and 139 elliptic modules (585 local modules). All 22 implemented gates pass, with only the three standard logical axioms, no unsafe/partial declaration, no excluded proof source and no source drift. All 33 artifact/vendor-integrity regressions pass; all 371 command logs and the complete 251-shard declaration export pass the verifier's full readback check. A focused post-audit comparison confirms all 612 source hashes still match. The actual construction endpoint gate is `not_run`, so the full audit correctly exits `2` and the delivery remains incomplete.

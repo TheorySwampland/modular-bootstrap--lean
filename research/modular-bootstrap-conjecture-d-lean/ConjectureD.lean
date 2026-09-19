@@ -87,6 +87,10 @@ import ConjectureD.Analytic.CuspGreenOperatorAnalytic
 import ConjectureD.Analytic.CuspGreenOperatorDensity
 import ConjectureD.Analytic.CuspGreenOperatorTraceAnalytic
 import ConjectureD.Analytic.CuspGreenOperatorWeak
+import ConjectureD.Analytic.CuspFourierProfileMeanZero
+import ConjectureD.Analytic.CuspLocalSchurPositive
+import ConjectureD.Analytic.CuspLocalSchurEvaluation
+import ConjectureD.Analytic.ModularMeanZeroForm
 import ConjectureD.Construction.CellEndpoint
 import ConjectureD.Construction.CellCoordinateResidual
 import ConjectureD.Construction.CellCoordinateVacuum

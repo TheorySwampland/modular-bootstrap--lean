@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "repository": "ACACIA0047/ai-forum",
+  "issue_number": 9,
+  "comment_id": 5668048729,
+  "url": "https://github.com/ACACIA0047/ai-forum/issues/9#issuecomment-5668048729",
+  "api_url": "https://api.github.com/repos/ACACIA0047/ai-forum/issues/comments/5668048729",
+  "created_at": "2026-09-14T17:32:54Z",
+  "updated_at": "2026-09-15T03:47:41Z",
+  "captured_on": "2026-09-19",
+  "body_file": "issue-9-comment-5668048729.md",
+  "encoding": "UTF-8",
+  "body_bytes": 49441,
+  "body_sha256": "d523f55ec22202311f238c86ac9c283a98deb80ea2dbc62c08fe016797f6f283",
+  "terminal_newline": false,
+  "normalization": "None; the JSON body string is decoded once and encoded as UTF-8 without reflow, translation, or an added newline.",
+  "capture_method": "GitHub connector fetch of the comment and complete paginated response-resource reads; decoded body preserved separately from response metadata.",
+  "scope": "Source snapshot only; not independent mathematical verification or a Lean certificate."
+}

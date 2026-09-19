@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "design_date": "2026-09-19",
   "purpose": "Initialization and mathematical handoff for a new Astra Ultra session to complete Lean formalization of a Conjecture D counterexample.",
   "execution_state": "not_started",
@@ -7,14 +7,15 @@
     "repository": "ACACIA0047/modular-bootstrap",
     "branch": "main",
     "unit_path": "research/modular-bootstrap-conjecture-d-lean",
-    "design_base_commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
-    "design_base_tree": "abd319db447fdf51240c04fdbc37c26cac4f4ad7",
+    "design_base_commit": "774ead1027cfbf780b8b85275ae4c09ab82f0123",
+    "design_base_tree": "923e2a333c22e52b7b5862331197159277fc35b1",
     "entry": "ENTRY.md",
-    "acceptance": "ACCEPTANCE.md"
+    "acceptance": "ACCEPTANCE.md",
+    "owner_review": "OWNER-REVIEW.md"
   },
   "provenance_policy": {
-    "repository_sources": "Pinned Git commits and blob identities; no claim that all remote bytes were copied into this initialization package.",
-    "mutable_issue": "Read actual body at execution startup; save body, updated_at and SHA-256. No fabricated immutable Git revision for a comment.",
+    "repository_sources": "Thirteen existing Git source entries retained unchanged; pinned originals remain remote rather than copying entire repositories.",
+    "mutable_issue": "Default comment body frozen locally with original metadata and SHA-256. A later live edit is not silently substituted for this design baseline.",
     "mathematical_status": "Research sources are the construction baseline. This manifest is not independent proof verification or a Lean certificate."
   },
   "repository_sources": [
@@ -161,8 +162,14 @@
       "observed_updated_at": "2026-09-15T03:47:41Z",
       "role": "preferred_marker_integer_layer_construction",
       "mutable": true,
-      "body_sha256": null,
-      "snapshot_in_package": false
+      "body_sha256": "d523f55ec22202311f238c86ac9c283a98deb80ea2dbc62c08fe016797f6f283",
+      "snapshot_in_package": true,
+      "snapshot_path": "input/snapshot/issue-9-comment-5668048729.md",
+      "metadata_path": "input/snapshot/issue-9-comment-5668048729.json",
+      "captured_on": "2026-09-19",
+      "body_bytes": 49441,
+      "encoding": "UTF-8",
+      "terminal_newline": false
     }
   ],
   "official_execution_references": [
@@ -170,13 +177,12 @@
       "url": "https://developers.openai.com/codex/multi-agent",
       "resolved_url": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
       "checked_on": "2026-09-19",
-      "use": "Current Codex default subagents; eligible Ultra proactive delegation; runtime capability and permissions must be checked."
+      "use": "Runtime subagent reference; no fixed team size or delegated-work protocol."
     },
     {
-      "url": "https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra",
-      "published_on": "2026-09-11",
+      "url": "https://lean-lang.org/doc/reference/latest/Axioms/",
       "checked_on": "2026-09-19",
-      "use": "Short routing entry, progressive disclosure, clear permissions and actual completion boundary."
+      "use": "Transitive axiom inspection; full endpoint types and semantic definitions must also be reviewed."
     }
   ],
   "formal_library_search_entry": {
@@ -194,5 +200,55 @@
     "not_an_observed_project_rate": true,
     "dollar_budget_authorized_by_this_template": null,
     "prices": "Recheck official rates only when pricing actual measured usage; no fixed rate or completion-cost claim here."
+  },
+  "roles": {
+    "design_reviewer": "Astra Max",
+    "designer": "Astra Pro",
+    "executor": "Astra Ultra"
+  },
+  "review_source": {
+    "repository": "ACACIA0047/research-task",
+    "commit": "ed88939cb5845b878e79a738c57d1524655a7815",
+    "path": "output/conjecture-d-lean-design-review.md",
+    "git_blob_sha1": "2725171d250c76841dbac36586f3d6be451f58e2",
+    "url": "https://github.com/ACACIA0047/research-task/blob/ed88939cb5845b878e79a738c57d1524655a7815/output/conjecture-d-lean-design-review.md"
+  },
+  "formal_library_candidates": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "dec5b2b780537b6eaf7f5e5f000c12f7387fb24d",
+      "path": "Mathlib/NumberTheory/ModularForms/DedekindEta.lean",
+      "git_blob_sha1": "4cb0e86d19eef7144be5340c46d69de4dccc8cd2",
+      "declaration": "eta_ne_zero",
+      "scope": "Nonvanishing on the upper half-plane; not all transformation identities.",
+      "status": "source_inspected_not_compiled_or_transitively_audited",
+      "checked_on": "2026-09-19"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "dec5b2b780537b6eaf7f5e5f000c12f7387fb24d",
+      "path": "Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean",
+      "git_blob_sha1": "0e205e31afdde4e23cd7f99b9dd44da3d553e95d",
+      "declaration": "IsCoercive.continuousLinearEquivOfBilin",
+      "scope": "Coercive bounded bilinear forms on real Hilbert spaces.",
+      "status": "source_inspected_not_compiled_or_transitively_audited",
+      "checked_on": "2026-09-19"
+    },
+    {
+      "repository": "harfe/fixed-point-theorems-lean4",
+      "commit": "770940ddf9878cf61952ed53d910b92bca841838",
+      "path": "FixedPointTheorems/brouwer.lean",
+      "git_blob_sha1": "7384d5b7fcbe476d461e02544a964d249a477eb9",
+      "declaration": "brouwer_fixed_point",
+      "scope": "Continuous self-maps of nonempty compact convex subsets of finite-dimensional real normed spaces; not quadrature itself.",
+      "status": "source_inspected_not_compiled_or_transitively_audited",
+      "checked_on": "2026-09-19"
+    }
+  ],
+  "trust_policy": {
+    "primary": "kernel_complete",
+    "alternative": "relative_complete",
+    "adopted_computational_inputs": [],
+    "definition": "See ACCEPTANCE.md and input/computation.md; relative implications are not unconditional counterexamples."
   }
 }

@@ -1,19 +1,9 @@
-# 执行状态
+# Execution state
 
-阶段：初始化设计完成；Lean 执行尚未开始。
+Status: initialization revised; Lean formalization not started.
 
-## 当前材料
+The design-reviewer → designer → executor boundary is retained. The package now has an English entry and handoff notes, a compact Owner review template, an explicit computational-input comparison, and a frozen original Chinese comment with metadata and SHA-256. Source integrity checks are design checks, not Lean acceptance results.
 
-已提供任务入口、完整题面合同、默认构造与解析基础交接、三套来源的标签对应、协作与工程设计、验收合同和版本清单。来源读取基准见 ../input/source-manifest.json。
+No toolchain has been selected for the formalization, no Lean declarations have been implemented by this initialization, and no Lean build or transitive axiom audit has run. The candidate library files were source-inspected only.
 
-本单元尚未选择/安装正式Lean工具链，未创建已实现的Lean定理，未运行Lean构建或公理审计。数学稿的研究完成状态不等于这里已经存在Lean产物。
-
-## 新 session 的首次动作
-
-按 ../ENTRY.md 接手，先确认本文件是否已被后续执行更新。核对工作树与远端；取得实际使用源文和可编辑issue评论快照；建立锁定Lean工程和忠实题面；并行定位关键基础库、完成独立类型核对及第一个可编译数学模块。不要重新生成另一份仅用于规划的初始化包。
-
-## 执行者维护的字段
-
-实际开始后，用事实更新以下信息，不预先填写成功：当前commit与分支；工具链/依赖版本；已检查声明及文件；采用的构造/求积/解析路线；真实构建命令与结果；关键共享接口和owner；首个未闭合依赖；下一条可执行任务。
-
-计费数据只有工具实际暴露时才记录；否则写未知。阶段性假设接口与已实例化模块分开统计。保留紧凑交接，不累积完整失败轨迹。
+Start or resume through `../ENTRY.md`. The executor chooses the actual implementation route and maintains here only the current revision/toolchain, strongest checked result, essential design decisions, remaining obligation and next useful action. Existing execution work, if present on a later revision, takes precedence over this initialization status.

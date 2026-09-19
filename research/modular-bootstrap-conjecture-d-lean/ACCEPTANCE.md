@@ -1,46 +1,48 @@
-# 完整形式化的验收合同
+# Acceptance contract
 
-本合同针对执行 session 的最终交付；当前初始化包本身没有 Lean 证书。执行者可改进工程组织和证明路线，但不得通过修改验收意义来宣布完成。根 STATUS.md 的研究评价不由本单元改动。
+The mathematical target is [the original statement](input/statement.md). Acceptance separates what Owner must interpret from what the executor must verify mechanically. This initialization has no Lean build or certificate.
 
-## A. 语义验收
+## 1. The Owner-facing deliverable
 
-由未参与核心定义改写的审查者，直接比较固定原题与完整 Lean theorem types、实际定义和实例化链。记录以下对应关系的文件/声明位置：
+Populate [OWNER-REVIEW.md](OWNER-REVIEW.md) as the sole review entry. It must expose:
 
-* 每手征c、a=(c−1)/12、character公式、唯一unit vacuum；h,h̄与E,J的变换；J∈ℤ、E允许实数；原pure类包含阈值等号。
-* 正整数重数与互异权重对；允许施工时重复单位节点，但最终的有限fibres、reindex和式等式已证明。
-* 每个有限能量下局部有限；每个y>0的实际热可和性；每个τ∈ℍ的S、T不变性；finite-c逐态h,h̄≥(c−1)/24。
-* 最低点的下界和达到性，或忠实的等价gap定义；不得任意赋值一个gap字段。
-* 固定κ或ε，中心荷无界；最终量词否定原文的统一ε–C命题。没有只展示一个有限c或随c消失的margin。
-* modular limit与unit-node spectrum是同一个Z；eta变换桥接完成。不存在一个函数证明模性、另一个函数证明正性却缺少相等性。
+* The public mathematical claim and its **actual complete Lean type**, including explicit, implicit, section, and typeclass parameters.
+* The project-defined semantic definitions needed to understand that type: charges, characters or the equivalent partition formula, spectrum membership, gap, and Conjecture D. Collect their readable definitions in a small public API or a generated declaration view. Expand custom semantic aliases until the boundary is standard pinned library concepts; no unexplained `Admissible`, `GoodSpectrum`, or hidden proposition fields.
+* A short original-statement-to-Lean-definition table, linked to the exact declarations, and one concise trust section listing every external input or stating none.
+* An automated verification summary for the same source revision and theorem names, with reproducible commands and links to machine-readable results.
 
-允许用原文给出的统一表述作为最终目标，省去全谱类sup/limsup库，但必须说明并证明实际Lean表述与该表述的对应。不能只给名字相同而定义更弱的 `ConjectureD`。
+Owner checks the meaning of these definitions, quantifiers, and trust exceptions. Owner is not asked to inspect proof bodies, repeat library searches, or approve intermediate stages. Tool checks establish derivability and build integrity; they do not establish that an arbitrary Lean definition faithfully expresses the intended mathematics. A semantic review remains explicit rather than being advertised as automated.
 
-## B. 内核与依赖验收
+## 2. Mathematical fidelity
 
-最终存在定理与 `not_conjectureD` 的传递依赖只允许所选Lean/mathlib正常经典逻辑基础，例如 `propext`、`Classical.choice`、`Quot.sound`。打印和记录实际axiom闭包，核对任何其他项。不得含 `sorryAx`、未证明数学 `axiom`、admitted lemma、外部计算真值公理或native evaluation引入的额外信任。
+The public contract must retain the unique prescribed vacuum, positive integer degeneracies, integer spin, local finiteness, all-temperature convergence, full upper-half-plane S/T invariance, and `h, hbar ≥ (c−1)/24` at each finite charge and every spin. Repeated unit nodes are allowed internally, with a proved bridge to distinct weight pairs and their finite positive integer multiplicities. The constructed spectral sum and modular-function limit must be proved equal.
 
-对所有作为已完成成果交付的proof-bearing文件和最终依赖进行检查；文本搜索是辅助，不替代解析后的声明与依赖审计。第三方库中的声明同样检查，不因仓库有README、论文或CI徽章就直接认可。
+A gap representation must include its lower-bound and attainment meaning, not an arbitrary numeric field. The fixed positive margin must work at arbitrarily large charges. It is sufficient to refute the source's equivalent uniform epsilon–C statement, with an explicit bridge from the original statement; the exact marker sequence is not mandatory. The public class must not exclude a state merely because this particular construction does not use it.
 
-必须同时检查最终定理的类型：带假设 `CanonicalCompletion → Gram → Inverse → ... → ¬D` 可能打印出正常逻辑公理，但仍不是本任务完成。实际构造所用的analytic、inverse、quadrature、summability、positivity都必须在实例化链中闭合。typeclass、section variable、notation、局部instance不能藏入这些前提。
+## 3. Automated evidence owned by the executor
 
-主成果不使用 `native_decide` 或同类依赖原生编译/执行正确性的shortcut作核心认证。有限代数证书优先用内核可重放证明；若以后Owner明确批准另一信任模型，应作为独立目标与报告，不能混称此合同已满足。
+Provide one documented local verification entry point, with machine-readable output, that performs or invokes the following checks on the delivered source and locked dependencies:
 
-## C. 可重现验收
+* Build the real endpoint and public-contract modules. Check the concrete family, its admissibility and gap, and the theorem refuting D are connected to the declared public definitions; exporting unused helper theorems is insufficient.
+* Export the actual declaration types and project semantic-definition list from the built environment, including full parameters and declaration identities. Check the Owner packet refers to those outputs rather than a handwritten weaker substitute.
+* Inspect the transitive axiom/dependency closure of every claimed endpoint, including imported libraries. Report standard logical axioms, all additional axioms, and unresolved assumptions. Reject `sorryAx` and any unlisted trust input. Text search is supplementary; it cannot replace an environment/dependency check.
+* Rebuild in a clean local environment, or provide equivalent clean-build evidence, with pinned Lean, mathlib, third-party sources, and any Lake overrides. Matched caches may be reused; uncommitted sources or stale project artifacts may not establish success.
+* Verify frozen-input and computational-evidence hashes. Record commands, exit statuses, theorem names, toolchain/dependency identities, and the tested commit or a precise content manifest. A missing check is `not_run` or `failed`, never an inferred pass.
 
-锁定并记录实际Lean版本、mathlib和外部库的commit、依赖锁、所用证明源码。运行本地完整默认build，确保最终端点真的被构建。提供有效的重现命令、退出状态与日志；在干净隔离环境或等价的干净本地重建中，确认结果不依赖未提交文件、旧olean或修改过的全局工具链。
+The implementation of this checker is the executor's choice. Lean already exposes transitive axiom inspection via `#print axioms`; checking the full type is additionally necessary because a theorem `H → conclusion` can have no extra axioms while still assuming H. Machine results should summarize evidence without claiming automatic semantic equivalence or independent proof of external assumptions.
 
-不要求盲目反复从零重编译所有第三方库：可以使用版本匹配的发布缓存，但必须能追溯对应源码和版本。若因环境边界无法完成干净重建，如实标明该验收尚未完成，不能填写成功。
+## 4. Trust classification
 
-不得用GitHub Actions计算或验收。不得把TeX编译、有限CAS检查、既有Python测试或局部数值残差当作Lean构建或全谱认证。
+**`kernel_complete` — primary completion.** The actual counterexample and negation of D are unconditional with respect to new mathematical inputs. Only the standard logical foundations of the selected Lean/library environment are used (normally `propext`, `Classical.choice`, and `Quot.sound`). There is no `sorryAx`, custom mathematical axiom, undeclared evaluator trust, or unresolved canonical/positivity/inverse/quadrature/convergence hypothesis. Certificate-producing external calculations are compatible with this class when Lean verifies the certificate.
 
-## D. 最终目录与报告
+**`relative_complete` — a distinct claim.** A complete derivation may be supplied relative to a small, explicitly enumerated set of computational inputs under [input/computation.md](input/computation.md). Export their exact types, evidence and reproduction instructions, and show the endpoint's actual dependence on them. This certifies the implication, not those inputs. It is not labelled an unconditional counterexample or completion of the primary target. The final Owner packet makes the remaining trust choice visible without requiring intermediate approvals.
 
-交付至少包括：实际Lean工程及锁定依赖；题面/来源到Lean的映射；最终定理和family构造位置；公理与语义审计；可运行构建命令及结果；本任务提交SHA。文件名可调整，但README和work/STATE.md必须能定位这些产物。
+**`incomplete` / `not_started`.** Use these when necessary proofs, integrations, builds or audits are absent. Do not classify a scaffold as `relative_complete` by putting the entire analytic construction into an assumption record. Native execution or any nonstandard trusted mechanism must be disclosed; it cannot appear in the primary certificate under the guise of a kernel-replayed calculation.
 
-没有要求：数值化M、最优κ、最低可用中心荷、枚举指数数量节点、复现adopted numerics、CFT/OPE存在性、把所有源文附录各写一遍、形式化原构造每一项不用于结论的强化性质。
+No computational axioms are selected by the designer in this package. The comparison policy permits a useful alternative without silently weakening the objective.
 
-## E. 未完成时的准确交接
+## 5. Repository delivery
 
-若遇到真实资源、环境或证明阻塞，先继续可执行的修复与不依赖该阻塞的有价值模块。需要结束当前运行时报告：实际通过的声明；尚未实例化的完整类型；最小未闭合推论及证据；已试出的有效修复/剩余路线；可重现命令和当前commit；下一步可执行工作。
+Deliver the Lean sources, locked dependencies, public review packet, verification entry point and results, and an accurate resumable state. Use local computation, not GitHub Actions. Integrate safely to `main`; preserve unrelated work.
 
-不能用“代码写完”“条件定理通过”“原文说自包含”替代完成。也不因底层分析很大或问题曾长期开放而自行改题或放弃。最终是否完成由A–D的实际证据决定。
+There is no requirement to compute a decimal M, optimize the gap, enumerate enormous node arrays, reproduce unrelated numerical spectra, or formalize OPE/higher-genus data. An incomplete delivery identifies the strongest checked result and the precise first unclosed obligation. Design-only validation is never reported as Lean execution.

@@ -56884,6 +56884,349 @@
     "status": "passed"
   },
   {
+    "module": "ConjectureD.Analytic.CuspConstantResponseBasic",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspConstantResponseBasic.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspConstantResponseBasic.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspConstantResponsePairing",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspConstantResponsePairing.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspConstantResponsePairing.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspConstantResponsePhysical",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspConstantResponsePhysical.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspConstantResponsePhysical.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspConstantResponseAnalytic",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspConstantResponseAnalytic.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspConstantResponseAnalytic.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspLogCoordinateEnergy",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspLogCoordinateEnergy.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspLogCoordinateEnergy.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspLogCoordinateEnergyCore",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspLogCoordinateEnergyCore.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspLogCoordinateEnergyCore.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspConstantResponseEnergy",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspConstantResponseEnergy.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspConstantResponseEnergy.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ModularPeriodizationUpper",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ModularPeriodizationUpper.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularPeriodizationUpper.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileSeed",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileSeed.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileSeed.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ModularParabolicTranslation",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ModularParabolicTranslation.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularParabolicTranslation.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspOrbitHeight",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspOrbitHeight.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspOrbitHeight.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileCore",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileCore.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileCore.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspScalarFormBasic",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspScalarFormBasic.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspScalarFormBasic.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspConstantResponseMass",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspConstantResponseMass.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspConstantResponseMass.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileApproximationCutoff",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileApproximationCutoff.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileApproximationCutoff.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileApproximationBoundary",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileApproximationBoundary.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileApproximationBoundary.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileApproximationEstimate",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileApproximationEstimate.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileApproximationEstimate.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileApproximationIntegral",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileApproximationIntegral.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileApproximationIntegral.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileApproximation",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileApproximation.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileApproximation.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileNormIntegral",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileNormIntegral.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileNormIntegral.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileNorm",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileNorm.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileNorm.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileNormDifference",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileNormDifference.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileNormDifference.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileFormCauchy",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileFormCauchy.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileFormCauchy.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileFormLimit",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileFormLimit.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileFormLimit.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileFormMeasure",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileFormMeasure.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileFormMeasure.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileFormNorm",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileFormNorm.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileFormNorm.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspScalarFormTrace",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspScalarFormTrace.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspScalarFormTrace.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileForm",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileForm.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileForm.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspConstantResponseForm",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspConstantResponseForm.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspConstantResponseForm.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspConstantResponseFormPairing",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspConstantResponseFormPairing.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspConstantResponseFormPairing.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileLaplacianPairing",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileLaplacianPairing.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileLaplacianPairing.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileLaplacianIBP",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileLaplacianIBP.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileLaplacianIBP.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileLaplacianSource",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileLaplacianSource.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileLaplacianSource.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspAverageDerivative",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspAverageDerivative.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspAverageDerivative.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileGradientPairing",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileGradientPairing.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileGradientPairing.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspProfileLaplacian",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspProfileLaplacian.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspProfileLaplacian.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspScalarOrthogonal",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspScalarOrthogonal.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspScalarOrthogonal.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspScalarFormProjection",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspScalarFormProjection.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspScalarFormProjection.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspScalarFormLiftPairing",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspScalarFormLiftPairing.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspScalarFormLiftPairing.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspScalarForm",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspScalarForm.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspScalarForm.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspTraceFree",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspTraceFree.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspTraceFree.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspAverageScalarNorm",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspAverageScalarNorm.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspAverageScalarNorm.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspScalarFormLiftCore",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspScalarFormLiftCore.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspScalarFormLiftCore.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspScalarFormLift",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspScalarFormLift.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspScalarFormLift.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspFormDecomposition",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspFormDecomposition.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspFormDecomposition.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspLogCoordinateBasic",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspLogCoordinateBasic.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspLogCoordinateBasic.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspLogCoordinateDeriv",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspLogCoordinateDeriv.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspLogCoordinateDeriv.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspLogCoordinateLp",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspLogCoordinateLp.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspLogCoordinateLp.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspLogCoordinate",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspLogCoordinate.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspLogCoordinate.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
     "module": "ConjectureD.Analytic.WeakLaplacianMollifier",
     "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/WeakLaplacianMollifier.olean",
     "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/WeakLaplacianMollifier.lean",
@@ -58113,6 +58456,97 @@
     "module": "ConjectureD.Analytic.ModularEllipticHessian",
     "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ModularEllipticHessian.olean",
     "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticHessian.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ModularEllipticContinuousInput",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ModularEllipticContinuousInput.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticContinuousInput.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.LocalWeakHessianApproximationCoordinate",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/LocalWeakHessianApproximationCoordinate.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LocalWeakHessianApproximationCoordinate.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ModularEllipticContinuousGeometry",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ModularEllipticContinuousGeometry.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticContinuousGeometry.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.LocalWeakHessianApproximationBase",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/LocalWeakHessianApproximationBase.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LocalWeakHessianApproximationBase.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.LocalWeakHessianApproximationLp",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/LocalWeakHessianApproximationLp.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LocalWeakHessianApproximationLp.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.LocalWeakHessianApproximationComplex",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/LocalWeakHessianApproximationComplex.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LocalWeakHessianApproximationComplex.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.RectangleTrace",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/RectangleTrace.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/RectangleTrace.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.RectangleTraceUniform",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/RectangleTraceUniform.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/RectangleTraceUniform.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.RectangleTraceLp",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/RectangleTraceLp.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/RectangleTraceLp.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.RectangleTraceLimit",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/RectangleTraceLimit.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/RectangleTraceLimit.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.RectangleTraceApproximation",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/RectangleTraceApproximation.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/RectangleTraceApproximation.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.LocalWeakHessianApproximation",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/LocalWeakHessianApproximation.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LocalWeakHessianApproximation.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ModularEllipticContinuous",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ModularEllipticContinuous.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticContinuous.lean",
     "kind": "project",
     "status": "passed"
   },

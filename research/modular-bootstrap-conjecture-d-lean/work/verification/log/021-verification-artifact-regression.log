@@ -16,6 +16,6 @@ test_oversized_declaration_stays_complete_and_gzip_is_deterministic (test_verifi
 test_reordered_or_duplicated_shard_is_rejected (test_verification_artifact.ArtifactTest.test_reordered_or_duplicated_shard_is_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 0.016s
+Ran 14 tests in 0.017s
 
 OK

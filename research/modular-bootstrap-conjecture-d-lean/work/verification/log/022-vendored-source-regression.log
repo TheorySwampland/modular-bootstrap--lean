@@ -15,6 +15,6 @@ test_symlinked_source_escape_is_rejected (test_vendor_verification.VendorVerific
 test_wrong_source_map_pin_or_repository_is_rejected (test_vendor_verification.VendorVerificationTest.test_wrong_source_map_pin_or_repository_is_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 4.920s
+Ran 13 tests in 5.436s
 
 OK

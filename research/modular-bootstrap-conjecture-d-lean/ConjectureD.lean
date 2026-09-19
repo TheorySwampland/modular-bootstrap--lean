@@ -70,10 +70,14 @@ import ConjectureD.Analytic.CuspMeanZeroKernel
 import ConjectureD.Analytic.CuspMeanZeroCoercive
 import ConjectureD.Analytic.CuspMeanZeroMeromorphic
 import ConjectureD.Analytic.CuspAverageTraceZero
+import ConjectureD.Analytic.CuspConstantResponseFormPairing
+import ConjectureD.Analytic.CuspFormDecomposition
+import ConjectureD.Analytic.CuspLogCoordinate
 import ConjectureD.Analytic.CompactFormSpectralCusp
 import ConjectureD.Analytic.ModularEllipticMollifier
 import ConjectureD.Analytic.ModularEllipticWeakPoisson
 import ConjectureD.Analytic.ModularEllipticHessian
+import ConjectureD.Analytic.ModularEllipticContinuous
 import ConjectureD.Analytic.EisensteinThresholdEquation
 import ConjectureD.Analytic.EisensteinThresholdSmooth
 import ConjectureD.Analytic.CuspGreenOperatorAnalytic

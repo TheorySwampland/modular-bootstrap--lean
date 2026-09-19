@@ -1,0 +1,196 @@
+import ConjectureD.Analytic.ModularEllipticContinuous
+
+set_option pp.all true
+set_option pp.universes true
+
+#check @ConjectureD.Analytic.LocalWeakHessian.smoothApproxScale
+#print axioms ConjectureD.Analytic.LocalWeakHessian.smoothApproxScale
+
+#check @ConjectureD.Analytic.LocalWeakHessian.smoothApproxScale_pos
+#print axioms ConjectureD.Analytic.LocalWeakHessian.smoothApproxScale_pos
+
+#check @ConjectureD.Analytic.LocalWeakHessian.smoothApproxScale_lt_one
+#print axioms ConjectureD.Analytic.LocalWeakHessian.smoothApproxScale_lt_one
+
+#check @ConjectureD.Analytic.LocalWeakHessian.smoothApproxScale_tendsto
+#print axioms ConjectureD.Analytic.LocalWeakHessian.smoothApproxScale_tendsto
+
+#check @ConjectureD.Analytic.LocalWeakHessian.smoothApprox
+#print axioms ConjectureD.Analytic.LocalWeakHessian.smoothApprox
+
+#check @ConjectureD.Analytic.LocalWeakHessian.smoothApprox_contDiff
+#print axioms ConjectureD.Analytic.LocalWeakHessian.smoothApprox_contDiff
+
+#check @ConjectureD.Analytic.LocalWeakHessian.smoothApprox_eq_unitConvexApproxSequence
+#print axioms ConjectureD.Analytic.LocalWeakHessian.smoothApprox_eq_unitConvexApproxSequence
+
+#check @ConjectureD.Analytic.LocalWeakHessian.smoothApprox_fderiv_basis
+#print axioms ConjectureD.Analytic.LocalWeakHessian.smoothApprox_fderiv_basis
+
+#check @ConjectureD.Analytic.LocalWeakHessian.smoothApprox_second_fderiv_basis
+#print axioms ConjectureD.Analytic.LocalWeakHessian.smoothApprox_second_fderiv_basis
+
+#check @ConjectureD.Analytic.LocalWeakHessian.smoothApprox_memLp
+#print axioms ConjectureD.Analytic.LocalWeakHessian.smoothApprox_memLp
+
+#check @ConjectureD.Analytic.LocalWeakHessian.one_sub_mul_smoothApprox_memLp
+#print axioms ConjectureD.Analytic.LocalWeakHessian.one_sub_mul_smoothApprox_memLp
+
+#check @ConjectureD.Analytic.LocalWeakHessian.one_sub_sq_mul_smoothApprox_memLp
+#print axioms ConjectureD.Analytic.LocalWeakHessian.one_sub_sq_mul_smoothApprox_memLp
+
+#check @ConjectureD.Analytic.LocalWeakHessian.tendsto_eLpNorm_smoothApprox_sub
+#print axioms ConjectureD.Analytic.LocalWeakHessian.tendsto_eLpNorm_smoothApprox_sub
+
+#check @ConjectureD.Analytic.LocalWeakHessian.tendsto_eLpNorm_one_sub_mul_smoothApprox_sub
+#print axioms ConjectureD.Analytic.LocalWeakHessian.tendsto_eLpNorm_one_sub_mul_smoothApprox_sub
+
+#check @ConjectureD.Analytic.LocalWeakHessian.tendsto_eLpNorm_one_sub_sq_mul_smoothApprox_sub
+#print axioms ConjectureD.Analytic.LocalWeakHessian.tendsto_eLpNorm_one_sub_sq_mul_smoothApprox_sub
+
+#check @ConjectureD.Analytic.LocalWeakHessian.pairToVec
+#print axioms ConjectureD.Analytic.LocalWeakHessian.pairToVec
+
+#check @ConjectureD.Analytic.LocalWeakHessian.pairToVec_apply
+#print axioms ConjectureD.Analytic.LocalWeakHessian.pairToVec_apply
+
+#check @ConjectureD.Analytic.LocalWeakHessian.pairToVec_symm_apply
+#print axioms ConjectureD.Analytic.LocalWeakHessian.pairToVec_symm_apply
+
+#check @ConjectureD.Analytic.LocalWeakHessian.pairToVec_measurePreserving
+#print axioms ConjectureD.Analytic.LocalWeakHessian.pairToVec_measurePreserving
+
+#check @ConjectureD.Analytic.LocalWeakHessian.pairToVec_measurePreserving_restrict_preimage
+#print axioms ConjectureD.Analytic.LocalWeakHessian.pairToVec_measurePreserving_restrict_preimage
+
+#check @ConjectureD.Analytic.LocalWeakHessian.eLpNorm_comp_pairToVec
+#print axioms ConjectureD.Analytic.LocalWeakHessian.eLpNorm_comp_pairToVec
+
+#check @ConjectureD.Analytic.LocalWeakHessian.memLp_comp_pairToVec_iff
+#print axioms ConjectureD.Analytic.LocalWeakHessian.memLp_comp_pairToVec_iff
+
+#check @ConjectureD.Analytic.LocalWeakHessian.pairToVec_basis
+#print axioms ConjectureD.Analytic.LocalWeakHessian.pairToVec_basis
+
+#check @ConjectureD.Analytic.LocalWeakHessian.fderiv_comp_pairToVec_basis
+#print axioms ConjectureD.Analytic.LocalWeakHessian.fderiv_comp_pairToVec_basis
+
+#check @ConjectureD.Analytic.LocalWeakHessian.second_fderiv_comp_pairToVec
+#print axioms ConjectureD.Analytic.LocalWeakHessian.second_fderiv_comp_pairToVec
+
+#check @ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox
+#print axioms ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox
+
+#check @ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_re
+#print axioms ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_re
+
+#check @ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_im
+#print axioms ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_im
+
+#check @ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_contDiff
+#print axioms ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_contDiff
+
+#check @ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_memLp
+#print axioms ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_memLp
+
+#check @ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_fderiv_basis
+#print axioms ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_fderiv_basis
+
+#check @ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_second_fderiv_basis
+#print axioms ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_second_fderiv_basis
+
+#check @ConjectureD.Analytic.LocalWeakHessian.tendsto_eLpNorm_complexSmoothApprox_sub
+#print axioms ConjectureD.Analytic.LocalWeakHessian.tendsto_eLpNorm_complexSmoothApprox_sub
+
+#check @ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_fderiv_memLp
+#print axioms ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_fderiv_memLp
+
+#check @ConjectureD.Analytic.LocalWeakHessian.tendsto_eLpNorm_complexSmoothApprox_fderiv_sub
+#print axioms ConjectureD.Analytic.LocalWeakHessian.tendsto_eLpNorm_complexSmoothApprox_fderiv_sub
+
+#check @ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_second_fderiv_memLp
+#print axioms ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_second_fderiv_memLp
+
+#check @ConjectureD.Analytic.LocalWeakHessian.tendsto_eLpNorm_complexSmoothApprox_second_fderiv_sub
+#print axioms ConjectureD.Analytic.LocalWeakHessian.tendsto_eLpNorm_complexSmoothApprox_second_fderiv_sub
+
+#check @ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_four_convergence
+#print axioms ConjectureD.Analytic.LocalWeakHessian.complexSmoothApprox_four_convergence
+
+#check @ConjectureD.Analytic.LocalWeakHessian.combinedValue
+#print axioms ConjectureD.Analytic.LocalWeakHessian.combinedValue
+
+#check @ConjectureD.Analytic.LocalWeakHessian.combinedGradient
+#print axioms ConjectureD.Analytic.LocalWeakHessian.combinedGradient
+
+#check @ConjectureD.Analytic.LocalWeakHessian.combinedMixedHessian
+#print axioms ConjectureD.Analytic.LocalWeakHessian.combinedMixedHessian
+
+#check @ConjectureD.Analytic.LocalWeakHessian.combinedValue_re
+#print axioms ConjectureD.Analytic.LocalWeakHessian.combinedValue_re
+
+#check @ConjectureD.Analytic.LocalWeakHessian.combinedValue_im
+#print axioms ConjectureD.Analytic.LocalWeakHessian.combinedValue_im
+
+#check @ConjectureD.Analytic.LocalWeakHessian.combinedGradient_re
+#print axioms ConjectureD.Analytic.LocalWeakHessian.combinedGradient_re
+
+#check @ConjectureD.Analytic.LocalWeakHessian.combinedGradient_im
+#print axioms ConjectureD.Analytic.LocalWeakHessian.combinedGradient_im
+
+#check @ConjectureD.Analytic.LocalWeakHessian.combinedMixedHessian_re
+#print axioms ConjectureD.Analytic.LocalWeakHessian.combinedMixedHessian_re
+
+#check @ConjectureD.Analytic.LocalWeakHessian.combinedMixedHessian_im
+#print axioms ConjectureD.Analytic.LocalWeakHessian.combinedMixedHessian_im
+
+#check @ConjectureD.Analytic.LocalWeakHessian.combinedValue_memLp
+#print axioms ConjectureD.Analytic.LocalWeakHessian.combinedValue_memLp
+
+#check @ConjectureD.Analytic.LocalWeakHessian.combinedGradient_memLp
+#print axioms ConjectureD.Analytic.LocalWeakHessian.combinedGradient_memLp
+
+#check @ConjectureD.Analytic.LocalWeakHessian.combinedMixedHessian_memLp
+#print axioms ConjectureD.Analytic.LocalWeakHessian.combinedMixedHessian_memLp
+
+#check @ConjectureD.Analytic.LocalWeakHessian.tendsto_eLpNorm_pair_restrict
+#print axioms ConjectureD.Analytic.LocalWeakHessian.tendsto_eLpNorm_pair_restrict
+
+#check @ConjectureD.Analytic.LocalWeakHessian.exists_smooth_pair_four_convergence
+#print axioms ConjectureD.Analytic.LocalWeakHessian.exists_smooth_pair_four_convergence
+
+#check @ConjectureD.Analytic.LocalWeakHessian.exists_continuousOn_pair_of_weakHessian
+#print axioms ConjectureD.Analytic.LocalWeakHessian.exists_continuousOn_pair_of_weakHessian
+
+#check @ConjectureD.Analytic.ModularGradient.laplacian_exists_centered_hessian_data
+#print axioms ConjectureD.Analytic.ModularGradient.laplacian_exists_centered_hessian_data
+
+#check @ConjectureD.Analytic.ModularGradient.ellipticPairChart
+#print axioms ConjectureD.Analytic.ModularGradient.ellipticPairChart
+
+#check @ConjectureD.Analytic.ModularGradient.ellipticPairChart_apply
+#print axioms ConjectureD.Analytic.ModularGradient.ellipticPairChart_apply
+
+#check @ConjectureD.Analytic.ModularGradient.ellipticPairChart_zero
+#print axioms ConjectureD.Analytic.ModularGradient.ellipticPairChart_zero
+
+#check @ConjectureD.Analytic.ModularGradient.ellipticPairChart_measurePreserving
+#print axioms ConjectureD.Analytic.ModularGradient.ellipticPairChart_measurePreserving
+
+#check @ConjectureD.Analytic.ModularGradient.ellipticPairChart_measurePreserving_restrict_image
+#print axioms ConjectureD.Analytic.ModularGradient.ellipticPairChart_measurePreserving_restrict_image
+
+#check @ConjectureD.Analytic.ModularGradient.ellipticInnerRadius
+#print axioms ConjectureD.Analytic.ModularGradient.ellipticInnerRadius
+
+#check @ConjectureD.Analytic.ModularGradient.ellipticInnerRadius_pos
+#print axioms ConjectureD.Analytic.ModularGradient.ellipticInnerRadius_pos
+
+#check @ConjectureD.Analytic.ModularGradient.ellipticInnerRadius_closedBall_subset
+#print axioms ConjectureD.Analytic.ModularGradient.ellipticInnerRadius_closedBall_subset
+
+#check @ConjectureD.Analytic.ModularGradient.ellipticInnerRadius_rectangle_subset
+#print axioms ConjectureD.Analytic.ModularGradient.ellipticInnerRadius_rectangle_subset
+
+#check @ConjectureD.Analytic.ModularGradient.laplacian_exists_local_continuousRepresentative
+#print axioms ConjectureD.Analytic.ModularGradient.laplacian_exists_local_continuousRepresentative

@@ -1,6 +1,6 @@
 # Acceptance contract
 
-The mathematical target is [the original statement](input/statement.md). Acceptance separates what Owner must interpret from what the executor must verify mechanically. This initialization has no Lean build or certificate.
+The mathematical target is [the original statement](input/statement.md). Acceptance separates what Owner must interpret from what the executor must verify mechanically.
 
 ## 1. The Owner-facing deliverable
 

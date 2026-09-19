@@ -26,9 +26,7 @@ Test promising alternatives against the available APIs, then use the less costly
 
 ## Autonomous collaboration and reproducibility
 
-Use the available multiagent runtime where it helps; divide work and handle shared edits as appropriate. The executor remains responsible for the final integrated claim and evidence. Independent semantic review is useful precisely because a valid proof can prove an incorrectly defined proposition. Team size and coordination format are not prescribed.
-
-[Official subagent documentation](https://developers.openai.com/codex/multi-agent) describes the current Codex workflow; actual model and delegation availability are runtime properties, not settings enacted by this document.
+Use the available multiagent runtime where it helps; divide work and handle shared edits as appropriate. Integrate and verify all delegated work. Independent semantic review is useful precisely because a valid proof can prove an incorrectly defined proposition. Team size and coordination format are not prescribed.
 
 Follow the root guide: elan-managed toolchains and, where useful, Lake overrides for shared large dependencies. Lock the source identities underlying those overrides so a fresh environment can reproduce the build. Deliver ordinary commits to main after safe integration; intermediate branches/worktrees are allowed. Keep only enough state for another executor to resume without reconstructing the chat.
 

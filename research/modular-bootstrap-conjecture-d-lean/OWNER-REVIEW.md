@@ -1,6 +1,6 @@
 # Owner review: Conjecture D formalization
 
-**Current status: `not_started`.** This file is a delivery template, not an acceptance result. No Lean theorem, compiled declaration export, or verification run has been supplied by this initialization.
+**Current status: `not_started`.** Populate this delivery template with the implemented definitions and verification results.
 
 Owner's final review is confined to the mathematical meaning and trust scope presented here. The executor supplies the definitions and machine evidence; Owner need not navigate implementation proofs.
 

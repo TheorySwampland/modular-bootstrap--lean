@@ -21,5 +21,3 @@ Read [ENTRY.md](ENTRY.md), then follow the [current execution state](work/STATE.
 | [input/computation.md](input/computation.md) | Calculation certificates versus explicit external inputs |
 | [input/source-manifest.json](input/source-manifest.json) | Source identities, snapshot integrity, and candidate-library scope |
 | [work/STATE.md](work/STATE.md) | Actual execution state and next resumable work |
-
-Use English for task instructions and documentation. Preserve the Chinese source snapshot verbatim and use the English manuscript at its pinned source.

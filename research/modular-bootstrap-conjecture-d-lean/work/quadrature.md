@@ -2,7 +2,7 @@
 
 ## Status
 
-The prescribed-count existence theorem C4 remains incomplete. The checked midpoint estimates below establish the numerical estimate in step 3 of the English expansion's quantile proof. They do not assume, construct, or imply the continuous family of positive densities required by that proof.
+The prescribed-count existence theorem C4 is now complete in [UnitNodes.lean](../ConjectureD/Quadrature/UnitNodes.lean); see [the integrated proof and source-correspondence note](unit-node.md). This note retains the midpoint, variation and library-search details from its initial component development. The complete proof additionally constructs the positive density family and its continuous quantiles.
 
 The derivative-integral to partition-variation bridge is now proved for differentiable functions with integrable derivative norm, including every real polynomial on a compact interval. Generic supporting-functional lemmas also isolate the interior and perturbation steps, without asserting that the actual moment curve satisfies their hypotheses.
 
@@ -34,11 +34,11 @@ Searches of the pinned mathlib analysis, topology, and measure-theory sources an
 
 The exact reused library declarations include `BoundedVariationOn.dist_le`, `eVariationOn.Icc_add_Icc`, `eVariationOn.sum'`, `eVariationOn.comp_le_of_monotoneOn`, `intervalIntegral.norm_integral_le_of_norm_le_const`, and `intervalIntegral.sum_integral_adjacent_intervals`.
 
-The interval specialization of Kane's theorem would still require its prescribed-count design argument. The quantile route still requires an interior ball of normalized moments, a continuous choice of positive densities realizing those moments, continuous inverse distribution functions, and Brouwer. The midpoint component is complete independently of which density construction is ultimately used.
+The implementation adopted the quantile route. Actual moment geometry, positive density realization, a continuous family, and continuous inverse distributions are now proved. The density family uses a polynomial Gram inverse and a finite partition of unity, as described in [density-family.md](density-family.md), instead of exponential-family minimization. The midpoint estimate is unchanged.
 
 The pinned mathlib supports the convex interior step through `geometric_hahn_banach_of_nonempty_interior_point` in `Mathlib.Analysis.LocallyConvex.Separation`, and finite-dimensional full-span verification through `interior_convexHull_nonempty_iff_affineSpan_eq_top` in `Mathlib.Analysis.Normed.Affine.AddTorsorBases`. The latter does not by itself prove full affine span for a moment curve.
 
-The initial scratch compatibility build of the manifest's Brouwer candidate, `harfe/fixed-point-theorems-lean4` at `770940ddf9878cf61952ed53d910b92bca841838`, failed after switching only the scratch toolchain and dependency configuration from 4.32 to the pinned 4.34 environment. A subsequent [two-file compatibility port](brouwer-port.md) now builds the actual theorem and its complete five-file source closure from fresh external build artifacts, with only standard logical axioms. The note records the exact exported type, source and patch hashes, license, build log, and reproduction command. The theorem quantifies over continuous self-maps of nonempty compact convex subsets of a finite-dimensional real normed space and supplies the fixed-point step; applying it to quadrature remains necessary.
+The initial scratch compatibility build of the manifest's Brouwer candidate, `harfe/fixed-point-theorems-lean4` at `770940ddf9878cf61952ed53d910b92bca841838`, failed after switching only the scratch toolchain and dependency configuration from 4.32 to the pinned 4.34 environment. A subsequent [two-file compatibility port](brouwer-port.md) builds the actual theorem and its complete five-file source closure from fresh external build artifacts, with only standard logical axioms. The note records the exact exported type, source and patch hashes, license, build log, and reproduction command. The theorem quantifies over continuous self-maps of nonempty compact convex subsets of a finite-dimensional real normed space. Its actual application to the constructed quadrature map is now part of the C4 proof.
 
 ## Verification
 
@@ -46,4 +46,4 @@ From the unit root, `lake build ConjectureD.Quadrature.Midpoint ConjectureD.Quad
 
 ## Remaining obligation
 
-The numerical estimate alone does not provide any unit nodes with exact moments. C4 needs an actual density family or the specialized Kane construction, its continuity and margin estimates, and the fixed-point conclusion with exactly the given positive integer node count. The moment curve's full affine span and the strict supporting-functional margins must still be proved from the polynomial functional and reserve hypotheses.
+All abstract C4 dependencies are now proved and connected by `exists_unit_nodes_of_variation_reserve`, including actual moment-body interior, the reserve margin, positive density realization, family continuity, quantiles, and exact `Fin N` matching. The remaining construction task is to prove the required integer mass and variation reserve for each actual signed reference/tail cell, then use this existence theorem in the modular layer recursion.

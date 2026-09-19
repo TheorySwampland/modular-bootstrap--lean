@@ -54511,6 +54511,45 @@
     "status": "passed"
   },
   {
+    "module": "Mathlib.Analysis.Calculus.BumpFunction.Normed",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/Calculus/BumpFunction/Normed.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/Calculus/BumpFunction/Normed.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/Calculus/BumpFunction/Normed.lean",
+    "locked_git_blob_sha1": "9f23d19dd1b85285b198375cbad423413b41d72c",
+    "actual_git_blob_sha1": "9f23d19dd1b85285b198375cbad423413b41d72c",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Quadrature.AtomApproximation",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/AtomApproximation.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/AtomApproximation.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Quadrature.PositiveDensity",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/PositiveDensity.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/PositiveDensity.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Quadrature.DensityFamily",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/DensityFamily.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/DensityFamily.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Quadrature.UnitNodes",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/UnitNodes.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/UnitNodes.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
     "module": "ConjectureD",
     "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD.olean",
     "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD.lean",

@@ -1,5 +1,7 @@
 # Analytic inventory
 
+The later [kernel-analytic note](kernel-analytic.md) records the proved normal convergence, joint complex differentiability, and separate entire dependence of the actual higher kernel. [physical-bound.md](physical-bound.md) records its `64π² sqrt(eE)` and `32π² eE` bounds. [poincare.md](poincare.md) records the actual convergent cusp-quotient series, full modularity for real `s>1`, and energy-subtraction convergence for real `s>0`. These additions close the corresponding elementary/convergent-region obligations below; canonical continuation of the full seeds, the central continued arithmetic term and spatial positivity remain unproved.
+
 This inventory records the analytic search and checked interfaces on 2026-09-19. The counterexample remains incomplete: none of the reusable interfaces below supplies the canonical continued point seed or the spatial positivity theorem required by F1 and F4.
 
 ## Source identity

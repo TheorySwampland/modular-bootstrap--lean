@@ -23,3 +23,4 @@ import ConjectureD.Quadrature.MomentCompact
 import ConjectureD.Quadrature.MomentFunctional
 import ConjectureD.Quadrature.MomentMatching
 import ConjectureD.Quadrature.Quantile
+import ConjectureD.Quadrature.UnitNodes

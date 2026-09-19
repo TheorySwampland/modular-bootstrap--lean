@@ -4,7 +4,7 @@
 
 The convex geometry in step 1 of source X's prescribed-count proof is now formalized for the actual curve `v(x) = (x, …, x^k)` on every real interval with `a < b`. The polynomial functional is an actual real linear map on real polynomials; its positivity and variation hypotheses apply only through degree `k`. No representing positive measure is assumed.
 
-The continuous family of exactly `N` interval nodes remains an explicit unresolved input to the final matching wrapper. These results therefore advance C4 but do not establish C4 or the concrete counterexample.
+The matching wrapper in this component keeps the continuous family of exactly `N` interval nodes explicit. The integrated [UnitNodes.lean](../ConjectureD/Quadrature/UnitNodes.lean) now constructs that family through positive density realization and actual quantiles, discharging the remaining abstract C4 input. The concrete modular counterexample remains incomplete.
 
 ## Source
 

@@ -11,4 +11,4 @@ git clone --no-checkout https://github.com/harfe/fixed-point-theorems-lean4.git 
 uv run python script/verify.py --module ConjectureD
 ```
 
-The proof's project application is [Quadrature/FixedPoint.lean](../../ConjectureD/Quadrature/FixedPoint.lean). It proves that a continuous map uniformly close enough to the identity on a closed ball hits the ball's centre. The actual quadrature map remains to be constructed.
+The basic project application is [Quadrature/FixedPoint.lean](../../ConjectureD/Quadrature/FixedPoint.lean): a continuous map uniformly close enough to the identity on a closed ball hits the ball's centre. The complete prescribed-count application in [Quadrature/UnitNodes.lean](../../ConjectureD/Quadrature/UnitNodes.lean) constructs the actual continuous quantile map on its compact convex variation domain and obtains exactly the required number of unit nodes.

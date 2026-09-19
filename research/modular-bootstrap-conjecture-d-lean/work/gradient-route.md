@@ -25,9 +25,9 @@ The core consists of full smooth finite-energy automorphic functions. Interior t
 
 [ModularGradientDistribution](gradient-distribution.md) proves that every closed-gradient vector has locally Lebesgue-integrable coordinate representatives and Euclidean weak derivatives equal to its frame components divided by height. This is the concrete input for local regularity and compactness.
 
-The reverse inclusion in `ker closedGradient = constants` still needs a weak-gradient constancy theorem on the connected interior. The [smooth core's kernel equality](modular-gradient-kernel.md) does not establish the closure result. Local compactness needs a genuine compact Sobolev embedding, via a suitable existing library or a proved mollifier/grid approximation. Compactness across the identified fundamental-domain edges needs actual seam charts; measure-zero boundaries alone do not supply it.
+[Weak-gradient constancy](weak-gradient-constant.md) now proves `ker closedGradient = constants` on the connected interior. The [actual Laplacian application](modular-laplacian-pde.md) identifies its one-dimensional zero eigenspace and range closure, and proves the local weak PDE on the full operator domain. [Genuine smooth Euclidean Rellich compactness](local-sobolev-compact.md) is now proved from constructed compact mollifier operators and uniform error estimates. Applying it to the completed modular graph domain still needs cutoff and graph-core transfers. Compactness across the identified fundamental-domain edges needs actual seam charts; measure-zero boundaries alone do not supply it.
 
-Subsequent obligations remain the nonzero-mode cusp tail estimate, trace and Green identities, rank-one gluing, continuation through the continuous spectrum, threshold exclusion and spectral/pretrace normalization. The actual shifted inverse at spectral parameter `−1` is not that continuation.
+The [nonzero-mode cusp tail estimate](cusp-horizontal-poincare.md) is now proved for the actual smooth core; its extension to the completed domain remains. Subsequent obligations are trace and Green identities, rank-one gluing, continuation through the continuous spectrum, threshold exclusion and spectral/pretrace normalization. The actual shifted inverse at spectral parameter `−1` is not that continuation.
 
 ## Verification
 

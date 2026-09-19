@@ -38,7 +38,7 @@ Interior tests witness ambient density. The gradient itself is defined on the fu
 * `laplacian_resolvent` and `resolvent_laplacian`: both actual inverse identities for `A+I` and the constructed weak resolvent.
 * `laplacian_modularConstant`, `laplacian_integral`, and `laplacian_meanZeroProjection`: constants have value zero, every operator value has ordinary integral zero, and removing the average leaves its value unchanged.
 
-`laplacian_kernel` identifies the kernel with that of the closed gradient, and constants are included in it. The reverse inclusion for the closed gradient remains unproved. The separate smooth-core kernel equality does not imply this closure assertion.
+`laplacian_kernel` identifies the kernel with that of the closed gradient, and constants are included in it. The [new weak-gradient constancy proof](weak-gradient-constant.md) now proves the reverse inclusion for the closed gradient. [The local PDE and kernel application](modular-laplacian-pde.md) identifies the actual one-dimensional Laplacian kernel, its range closure, compact-test differential expression and full-domain distributional equation.
 
 ## Verification
 

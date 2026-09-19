@@ -39,11 +39,12 @@ Its intermediate endpoints are:
 - `value_mem_constantSpace_of_coreGradient_eq_zero`: the resulting actual
   modular `L²` vector belongs to the span of `modularConstant`.
 
-This is a statement about `gradient`, before graph closure. It does **not**
-establish `closedGradient.ker = modularConstantSpace`. Graph closure alone
-does not justify the reverse inclusion. The existing
-`constantSpace_le_closedGradient_kernel` remains the proved closed-operator
-direction.
+This is a statement about `gradient`, before graph closure. Graph closure
+alone does not justify the reverse inclusion for the closed operator. That
+additional result is now separately proved as
+`ModularGradient.closedGradient_kernel_eq_constantSpace` in
+`ModularGradientKernelClosed.lean`, using the genuine weak-constancy theorem
+documented in [the weak-gradient note](weak-gradient-constant.md).
 
 ## Actual weak interface
 
@@ -68,11 +69,12 @@ the region, its two identities are exactly
 The module separately proves integrability of every displayed product. Thus
 these are ordinary integrals with actual analytic content, rather than
 consequences of totalized divergent integrals. If `closedGradient u = 0`,
-both weak derivatives are zero almost everywhere. The missing assertion is
-that a locally integrable complex function on this connected open subset of
-the real plane with those two zero weak derivatives is almost everywhere a
-single constant. The coordinate measure equivalence then transfers that
-conclusion to the actual modular constant channel.
+both weak derivatives are zero almost everywhere. `WeakGradientConstant.lean`
+now proves that a locally integrable complex function on a connected open
+subset of the real plane with those two zero weak derivatives is almost
+everywhere a single constant. `ModularGradientKernelClosed.lean` transfers
+that conclusion through the actual coordinate measure equivalence to the
+modular constant channel.
 
 ## Pinned API inventory
 
@@ -163,17 +165,17 @@ At inspected commit `4c1b3077d3782b24065184df4ba59501b2e56fc7`, its transitive
 source import closure contains 25 modules and 13,817 lines and uses Lean
 `4.29.0-rc6`. This is a possible reference, not a checked drop-in dependency.
 
-## Remaining proof route
+## Completed proof route
 
-A route using only pinned Mathlib is to localize the representative with a
-cutoff on a larger compact neighborhood, convolve with shrinking normalized
-bumps, and use the actual weak identities to prove zero derivatives on a
-smaller ball. The classical theorem makes each convolution constant there.
+The new proof uses only pinned Mathlib: localize the representative by the
+indicator of a larger closed ball, convolve with shrinking normalized bumps,
+and use the actual weak identities to prove zero derivatives on a smaller
+ball. The classical theorem makes each convolution constant there.
 Almost-everywhere convolution convergence then makes the original function
 almost everywhere constant on that ball. Overlap positivity and connectedness
-glue these local constants. This needs explicit support control, integrability,
-and local-to-global almost-everywhere bookkeeping; none is replaced here by an
-assumed uniqueness theorem.
+glue these local constants; second countability supplies the countable cover
+needed for the almost-everywhere conclusion. All support and integrability
+steps are explicit in the new `WeakGradientConstant*` modules.
 
 The two new modules were checked with `lake env lean` individually and
 `lake build ConjectureD.Analytic.ModularGradientKernelGeometry

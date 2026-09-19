@@ -1,0 +1,14 @@
+ M research/modular-bootstrap-conjecture-d-lean/lakefile.toml
+ M research/modular-bootstrap-conjecture-d-lean/work/STATE.md
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/
+?? research/modular-bootstrap-conjecture-d-lean/script/audit.lean
+?? research/modular-bootstrap-conjecture-d-lean/script/verify.py
+?? research/modular-bootstrap-conjecture-d-lean/work/analytic-inspection.lean
+?? research/modular-bootstrap-conjecture-d-lean/work/analytic-inspection.log
+?? research/modular-bootstrap-conjecture-d-lean/work/analytic-inventory.md
+?? research/modular-bootstrap-conjecture-d-lean/work/quadrature.md
+?? research/modular-bootstrap-conjecture-d-lean/work/regrouping.md
+?? research/modular-bootstrap-conjecture-d-lean/work/verification/
+
+--- stderr ---

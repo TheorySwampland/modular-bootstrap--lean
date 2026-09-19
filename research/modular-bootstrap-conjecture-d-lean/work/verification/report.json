@@ -1,0 +1,1206 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-09-19T02:48:28.137505+00:00",
+  "status": "incomplete",
+  "unit_root": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+  "standard_axiom_allowlist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "additional_axiom_allowlist": [],
+  "checks": {
+    "frozen_comment": {
+      "status": "passed"
+    },
+    "repository_source_blobs": {
+      "status": "passed",
+      "sources": [
+        {
+          "id": "S",
+          "repository_root": "/Users/Reiko/Project/Research/reference/modular-bootstrap",
+          "commit": "755460af76c93d9468280a52d8010ad09aa78dc6",
+          "path": "notes/conjectures/conjectures.tex",
+          "expected_git_blob_sha1": "615f40bf91e2c99375b96f32a91a884f50ac1dcc",
+          "actual_git_blob_sha1": "615f40bf91e2c99375b96f32a91a884f50ac1dcc",
+          "recomputed_git_blob_sha1": "615f40bf91e2c99375b96f32a91a884f50ac1dcc",
+          "content_sha256": "4356d48b0e7287acb4859d721ea583b94550f29e5168ee79b5c7cb5c43f0afcd",
+          "status": "passed"
+        },
+        {
+          "id": "S-current",
+          "repository_root": "/Users/Reiko/Project/Research/reference/modular-bootstrap",
+          "commit": "09655955244e982cae6344d1ccfdc423b6e14277",
+          "path": "notes/large-c-gap-conjectures/large-c-gap-conjectures.tex",
+          "expected_git_blob_sha1": "72aa8e525d726a30395c15cb26d99082cd33674f",
+          "actual_git_blob_sha1": "72aa8e525d726a30395c15cb26d99082cd33674f",
+          "recomputed_git_blob_sha1": "72aa8e525d726a30395c15cb26d99082cd33674f",
+          "content_sha256": "3b006b9d4c58b181b12e626f98a1986038d6900f8a421dfc288ea580132f2c4c",
+          "status": "passed"
+        },
+        {
+          "id": "X",
+          "repository_root": "/Users/Reiko/Project/Research/reference/modular-bootstrap",
+          "commit": "09655955244e982cae6344d1ccfdc423b6e14277",
+          "path": "notes/conjecture-d-counterexample/conjecture-d-counterexample.tex",
+          "expected_git_blob_sha1": "5604c7c0aa916a4d6fbd91502ec3a73fb5736b9d",
+          "actual_git_blob_sha1": "5604c7c0aa916a4d6fbd91502ec3a73fb5736b9d",
+          "recomputed_git_blob_sha1": "5604c7c0aa916a4d6fbd91502ec3a73fb5736b9d",
+          "content_sha256": "43076eabfc1dd2c3f4fae42beec112fe84098db8c9ea60641218c77aca71b952",
+          "status": "passed"
+        },
+        {
+          "id": "X-readme",
+          "repository_root": "/Users/Reiko/Project/Research/reference/modular-bootstrap",
+          "commit": "09655955244e982cae6344d1ccfdc423b6e14277",
+          "path": "notes/conjecture-d-counterexample/README.md",
+          "expected_git_blob_sha1": "65b5554b862909707d92b48b9c55fd20cb3e6a0a",
+          "actual_git_blob_sha1": "65b5554b862909707d92b48b9c55fd20cb3e6a0a",
+          "recomputed_git_blob_sha1": "65b5554b862909707d92b48b9c55fd20cb3e6a0a",
+          "content_sha256": "8d5095c3ff797f11dde53ba2eaa3b8066399cb657c07a00f01cd5ac83d14df38",
+          "status": "passed"
+        },
+        {
+          "id": "C-readme",
+          "repository_root": "/Users/Reiko/Project/Research/modular-bootstrap",
+          "commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
+          "path": "research/modular-bootstrap-conjecture-c/README.md",
+          "expected_git_blob_sha1": "6c0ff67ae8d63364452e2203f0e005fc3da82fb4",
+          "actual_git_blob_sha1": "6c0ff67ae8d63364452e2203f0e005fc3da82fb4",
+          "recomputed_git_blob_sha1": "6c0ff67ae8d63364452e2203f0e005fc3da82fb4",
+          "content_sha256": "50d8b09370c7d014de348f330b7b47d110a99892a2469ed77a72c284df9ff2d8",
+          "status": "passed"
+        },
+        {
+          "id": "C-result",
+          "repository_root": "/Users/Reiko/Project/Research/modular-bootstrap",
+          "commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
+          "path": "research/modular-bootstrap-conjecture-c/output/counterexample.md",
+          "expected_git_blob_sha1": "3849c0297e03110feff22c8918ae0a8d7466cab8",
+          "actual_git_blob_sha1": "3849c0297e03110feff22c8918ae0a8d7466cab8",
+          "recomputed_git_blob_sha1": "3849c0297e03110feff22c8918ae0a8d7466cab8",
+          "content_sha256": "371263efef55fc014c6a584e1d63b6d79959841aa3aa487e6aee0d779a8d81ef",
+          "status": "passed"
+        },
+        {
+          "id": "C-discrete",
+          "repository_root": "/Users/Reiko/Project/Research/modular-bootstrap",
+          "commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
+          "path": "research/modular-bootstrap-conjecture-c/work/discrete-counterexample.md",
+          "expected_git_blob_sha1": "e74897395809226410a243ffbfb48c7b2ddc56f9",
+          "actual_git_blob_sha1": "e74897395809226410a243ffbfb48c7b2ddc56f9",
+          "recomputed_git_blob_sha1": "e74897395809226410a243ffbfb48c7b2ddc56f9",
+          "content_sha256": "b57ab08daf638a1fea39a11bd0b1e76a51d3fff5983ababc362484d58c3bd9ed",
+          "status": "passed"
+        },
+        {
+          "id": "C-kernel",
+          "repository_root": "/Users/Reiko/Project/Research/modular-bootstrap",
+          "commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
+          "path": "research/modular-bootstrap-conjecture-c/work/low-band-kernel.md",
+          "expected_git_blob_sha1": "01f745b1b468a730cb5eff3a98fbc9b2792540a7",
+          "actual_git_blob_sha1": "01f745b1b468a730cb5eff3a98fbc9b2792540a7",
+          "recomputed_git_blob_sha1": "01f745b1b468a730cb5eff3a98fbc9b2792540a7",
+          "content_sha256": "2e5c4e847c75342624216a73f8e25c49b52511bee5b9e720057b3d401a648e0e",
+          "status": "passed"
+        },
+        {
+          "id": "C-seed",
+          "repository_root": "/Users/Reiko/Project/Research/modular-bootstrap",
+          "commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
+          "path": "research/modular-bootstrap-conjecture-c/work/spinning-seed-route.md",
+          "expected_git_blob_sha1": "ea13ea4da8ed38fd53bd460f0e9420d107b9bba5",
+          "actual_git_blob_sha1": "ea13ea4da8ed38fd53bd460f0e9420d107b9bba5",
+          "recomputed_git_blob_sha1": "ea13ea4da8ed38fd53bd460f0e9420d107b9bba5",
+          "content_sha256": "691973e6cb01b4bb8340fd30b376d4d94314e828efe39981facc8b50974271ee",
+          "status": "passed"
+        },
+        {
+          "id": "C-reference",
+          "repository_root": "/Users/Reiko/Project/Research/modular-bootstrap",
+          "commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
+          "path": "research/modular-bootstrap-conjecture-c/work/gapped-continuous-reference.md",
+          "expected_git_blob_sha1": "f0c8a3b929104f35e6584207c4aec7fd19552353",
+          "actual_git_blob_sha1": "f0c8a3b929104f35e6584207c4aec7fd19552353",
+          "recomputed_git_blob_sha1": "f0c8a3b929104f35e6584207c4aec7fd19552353",
+          "content_sha256": "f1de06bf1a58f0db36cf764ab84a06e6ce04a1bba25d28767f0897412c608241",
+          "status": "passed"
+        },
+        {
+          "id": "numerical-scope",
+          "repository_root": "/Users/Reiko/Project/Research/reference/modular-bootstrap",
+          "commit": "09655955244e982cae6344d1ccfdc423b6e14277",
+          "path": "tools/conjecture_d/README.md",
+          "expected_git_blob_sha1": "b5aeb66b704432edb9274cf26c8ac2d01d47e6c1",
+          "actual_git_blob_sha1": "b5aeb66b704432edb9274cf26c8ac2d01d47e6c1",
+          "recomputed_git_blob_sha1": "b5aeb66b704432edb9274cf26c8ac2d01d47e6c1",
+          "content_sha256": "67e20bf921b0d10b1dfc98b536eede4cbadc08d7dfa1ff5d12fc893729f66cbe",
+          "status": "passed"
+        }
+      ]
+    },
+    "external_computational_evidence": {
+      "status": "not_applicable",
+      "adopted_inputs": [],
+      "reason": "No external computational input has been adopted by the implemented proofs. A future computational certificate must add its input/output hashes here."
+    },
+    "override_names": {
+      "status": "passed",
+      "unpinned_overrides": []
+    },
+    "dependency_identities": {
+      "status": "passed",
+      "packages": [
+        {
+          "name": "mathlib",
+          "root": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0",
+          "url": "https://github.com/leanprover-community/mathlib4.git",
+          "locked_revision": "5ed2965256430c3649e86755f9576b54eca72435",
+          "actual_revision": "5ed2965256430c3649e86755f9576b54eca72435",
+          "working_tree_status": "",
+          "uses_path_override": true,
+          "status": "passed"
+        },
+        {
+          "name": "plausible",
+          "root": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/plausible",
+          "url": "https://github.com/leanprover-community/plausible",
+          "locked_revision": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+          "actual_revision": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+          "working_tree_status": "",
+          "uses_path_override": true,
+          "status": "passed"
+        },
+        {
+          "name": "LeanSearchClient",
+          "root": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/LeanSearchClient",
+          "url": "https://github.com/leanprover-community/LeanSearchClient",
+          "locked_revision": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+          "actual_revision": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+          "working_tree_status": "",
+          "uses_path_override": true,
+          "status": "passed"
+        },
+        {
+          "name": "importGraph",
+          "root": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/importGraph",
+          "url": "https://github.com/leanprover-community/import-graph",
+          "locked_revision": "e928b72544873815af278d38681b31c0293588e3",
+          "actual_revision": "e928b72544873815af278d38681b31c0293588e3",
+          "working_tree_status": "",
+          "uses_path_override": true,
+          "status": "passed"
+        },
+        {
+          "name": "proofwidgets",
+          "root": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/proofwidgets",
+          "url": "https://github.com/leanprover-community/ProofWidgets4",
+          "locked_revision": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+          "actual_revision": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+          "working_tree_status": "",
+          "uses_path_override": true,
+          "status": "passed"
+        },
+        {
+          "name": "aesop",
+          "root": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/aesop",
+          "url": "https://github.com/leanprover-community/aesop",
+          "locked_revision": "355695d523e41d0554926416cba2a2b3544fbbc9",
+          "actual_revision": "355695d523e41d0554926416cba2a2b3544fbbc9",
+          "working_tree_status": "",
+          "uses_path_override": true,
+          "status": "passed"
+        },
+        {
+          "name": "Qq",
+          "root": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/Qq",
+          "url": "https://github.com/leanprover-community/quote4",
+          "locked_revision": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+          "actual_revision": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+          "working_tree_status": "",
+          "uses_path_override": true,
+          "status": "passed"
+        },
+        {
+          "name": "batteries",
+          "root": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/batteries",
+          "url": "https://github.com/leanprover-community/batteries",
+          "locked_revision": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+          "actual_revision": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+          "working_tree_status": "",
+          "uses_path_override": true,
+          "status": "passed"
+        },
+        {
+          "name": "Cli",
+          "root": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/Cli",
+          "url": "https://github.com/leanprover/lean4-cli",
+          "locked_revision": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
+          "actual_revision": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
+          "working_tree_status": "",
+          "uses_path_override": true,
+          "status": "passed"
+        }
+      ]
+    },
+    "lean_toolchain": {
+      "status": "passed",
+      "requested": "leanprover/lean4:v4.34.0",
+      "actual": "Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)"
+    },
+    "ambient_lean_path": {
+      "status": "passed",
+      "preexisting_lean_path": null
+    },
+    "clean_project_build": {
+      "status": "passed",
+      "modules": [
+        "ConjectureD"
+      ]
+    },
+    "declaration_export": {
+      "status": "passed",
+      "declaration_count": 129,
+      "report": "declaration.json"
+    },
+    "transitive_axiom_closure": {
+      "status": "passed",
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "additional_axioms": [],
+      "unsafe_or_partial_project_declarations": [],
+      "report": "axiom.json",
+      "scope": "All declarations in built ConjectureD modules; imported transitive axiom closures included."
+    },
+    "actual_construction_endpoints": {
+      "status": "not_run",
+      "designated_endpoints": {},
+      "missing_declarations": {},
+      "reason": "No actual constructed family and unconditional negation of D have yet been designated. Conditional implications and arithmetic lemmas do not satisfy this gate."
+    },
+    "source_unchanged_during_verification": {
+      "status": "passed"
+    }
+  },
+  "commands": [
+    {
+      "label": "repository-head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.011,
+      "stdout_sha256": "ba0c77631b55723904c962228e535df4676749e2566b827758d808a8c31f2463",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/001-repository-head.log"
+    },
+    {
+      "label": "repository-status",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.012,
+      "stdout_sha256": "6e0ffbade770060daf785c48185de2126fea113dd32e7ae5d1931c5546708796",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/002-repository-status.log"
+    },
+    {
+      "label": "frozen-comment",
+      "argv": [
+        "/Users/Reiko/.local/share/uv/python/cpython-3.14-macos-aarch64-none/bin/python3.14",
+        "script/check-source.py"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.023,
+      "stdout_sha256": "48d1ee65468d50b7829892b957a1935b1b55348bcbfe4309dfec2080a57c6788",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/003-frozen-comment.log"
+    },
+    {
+      "label": "source-identity-S",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/reference/modular-bootstrap",
+        "rev-parse",
+        "755460af76c93d9468280a52d8010ad09aa78dc6:notes/conjectures/conjectures.tex"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.015,
+      "stdout_sha256": "42551be08b169e3822757862c976742123371cbbc1485c1bf1a93b023264c66c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/004-source-identity-S.log"
+    },
+    {
+      "label": "source-content-S",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/reference/modular-bootstrap",
+        "cat-file",
+        "blob",
+        "755460af76c93d9468280a52d8010ad09aa78dc6:notes/conjectures/conjectures.tex"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.011,
+      "stdout_sha256": "4356d48b0e7287acb4859d721ea583b94550f29e5168ee79b5c7cb5c43f0afcd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/005-source-content-S.log"
+    },
+    {
+      "label": "source-identity-S-current",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/reference/modular-bootstrap",
+        "rev-parse",
+        "09655955244e982cae6344d1ccfdc423b6e14277:notes/large-c-gap-conjectures/large-c-gap-conjectures.tex"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.011,
+      "stdout_sha256": "311b6d911c54f8bd24534f908b2ada8edece3a1d84493f98a6c1b4d1ffea2014",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/006-source-identity-S-current.log"
+    },
+    {
+      "label": "source-content-S-current",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/reference/modular-bootstrap",
+        "cat-file",
+        "blob",
+        "09655955244e982cae6344d1ccfdc423b6e14277:notes/large-c-gap-conjectures/large-c-gap-conjectures.tex"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.01,
+      "stdout_sha256": "3b006b9d4c58b181b12e626f98a1986038d6900f8a421dfc288ea580132f2c4c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/007-source-content-S-current.log"
+    },
+    {
+      "label": "source-identity-X",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/reference/modular-bootstrap",
+        "rev-parse",
+        "09655955244e982cae6344d1ccfdc423b6e14277:notes/conjecture-d-counterexample/conjecture-d-counterexample.tex"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.01,
+      "stdout_sha256": "c01ade256c75a060cb4c178e77a6499daa3ff93bc6c8dfc55346fabba0e1aeb5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/008-source-identity-X.log"
+    },
+    {
+      "label": "source-content-X",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/reference/modular-bootstrap",
+        "cat-file",
+        "blob",
+        "09655955244e982cae6344d1ccfdc423b6e14277:notes/conjecture-d-counterexample/conjecture-d-counterexample.tex"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.01,
+      "stdout_sha256": "43076eabfc1dd2c3f4fae42beec112fe84098db8c9ea60641218c77aca71b952",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/009-source-content-X.log"
+    },
+    {
+      "label": "source-identity-X-readme",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/reference/modular-bootstrap",
+        "rev-parse",
+        "09655955244e982cae6344d1ccfdc423b6e14277:notes/conjecture-d-counterexample/README.md"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.01,
+      "stdout_sha256": "79065b481a1a20b65ebcf4c76f3a124d82b3c05ecd94a70fabcffbe0c5c8566b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/010-source-identity-X-readme.log"
+    },
+    {
+      "label": "source-content-X-readme",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/reference/modular-bootstrap",
+        "cat-file",
+        "blob",
+        "09655955244e982cae6344d1ccfdc423b6e14277:notes/conjecture-d-counterexample/README.md"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.009,
+      "stdout_sha256": "8d5095c3ff797f11dde53ba2eaa3b8066399cb657c07a00f01cd5ac83d14df38",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/011-source-content-X-readme.log"
+    },
+    {
+      "label": "source-identity-C-readme",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/modular-bootstrap",
+        "rev-parse",
+        "ef00b7c00b5108527a731ea43a7b8406b0685d71:research/modular-bootstrap-conjecture-c/README.md"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.012,
+      "stdout_sha256": "6ee663d46c39e76bd63cd9113d7fa72cec1b9ab5a37bae106bff93f7608bf938",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/012-source-identity-C-readme.log"
+    },
+    {
+      "label": "source-content-C-readme",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/modular-bootstrap",
+        "cat-file",
+        "blob",
+        "ef00b7c00b5108527a731ea43a7b8406b0685d71:research/modular-bootstrap-conjecture-c/README.md"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.012,
+      "stdout_sha256": "50d8b09370c7d014de348f330b7b47d110a99892a2469ed77a72c284df9ff2d8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/013-source-content-C-readme.log"
+    },
+    {
+      "label": "source-identity-C-result",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/modular-bootstrap",
+        "rev-parse",
+        "ef00b7c00b5108527a731ea43a7b8406b0685d71:research/modular-bootstrap-conjecture-c/output/counterexample.md"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.014,
+      "stdout_sha256": "8062b03d1ab2f914a57ba75f00da8eaee5f07c7c1912ba4244303ffb2087daec",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/014-source-identity-C-result.log"
+    },
+    {
+      "label": "source-content-C-result",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/modular-bootstrap",
+        "cat-file",
+        "blob",
+        "ef00b7c00b5108527a731ea43a7b8406b0685d71:research/modular-bootstrap-conjecture-c/output/counterexample.md"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.012,
+      "stdout_sha256": "371263efef55fc014c6a584e1d63b6d79959841aa3aa487e6aee0d779a8d81ef",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/015-source-content-C-result.log"
+    },
+    {
+      "label": "source-identity-C-discrete",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/modular-bootstrap",
+        "rev-parse",
+        "ef00b7c00b5108527a731ea43a7b8406b0685d71:research/modular-bootstrap-conjecture-c/work/discrete-counterexample.md"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.013,
+      "stdout_sha256": "c87848574a77dd1d5c3a7cba2a1cf8e961cd5a915f3c531a96ddfe50ae9b94a9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/016-source-identity-C-discrete.log"
+    },
+    {
+      "label": "source-content-C-discrete",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/modular-bootstrap",
+        "cat-file",
+        "blob",
+        "ef00b7c00b5108527a731ea43a7b8406b0685d71:research/modular-bootstrap-conjecture-c/work/discrete-counterexample.md"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.035,
+      "stdout_sha256": "b57ab08daf638a1fea39a11bd0b1e76a51d3fff5983ababc362484d58c3bd9ed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/017-source-content-C-discrete.log"
+    },
+    {
+      "label": "source-identity-C-kernel",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/modular-bootstrap",
+        "rev-parse",
+        "ef00b7c00b5108527a731ea43a7b8406b0685d71:research/modular-bootstrap-conjecture-c/work/low-band-kernel.md"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.058,
+      "stdout_sha256": "d422fc2c7a3bf069c35d12b18e53eb8f59f9f9dfd642dbd10720363eac8331f1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/018-source-identity-C-kernel.log"
+    },
+    {
+      "label": "source-content-C-kernel",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/modular-bootstrap",
+        "cat-file",
+        "blob",
+        "ef00b7c00b5108527a731ea43a7b8406b0685d71:research/modular-bootstrap-conjecture-c/work/low-band-kernel.md"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.014,
+      "stdout_sha256": "2e5c4e847c75342624216a73f8e25c49b52511bee5b9e720057b3d401a648e0e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/019-source-content-C-kernel.log"
+    },
+    {
+      "label": "source-identity-C-seed",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/modular-bootstrap",
+        "rev-parse",
+        "ef00b7c00b5108527a731ea43a7b8406b0685d71:research/modular-bootstrap-conjecture-c/work/spinning-seed-route.md"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.012,
+      "stdout_sha256": "f4c00d09291ded9b3aafbd02202fc44cc88ff901a966179cd24d065aa1eca0e7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/020-source-identity-C-seed.log"
+    },
+    {
+      "label": "source-content-C-seed",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/modular-bootstrap",
+        "cat-file",
+        "blob",
+        "ef00b7c00b5108527a731ea43a7b8406b0685d71:research/modular-bootstrap-conjecture-c/work/spinning-seed-route.md"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.013,
+      "stdout_sha256": "691973e6cb01b4bb8340fd30b376d4d94314e828efe39981facc8b50974271ee",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/021-source-content-C-seed.log"
+    },
+    {
+      "label": "source-identity-C-reference",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/modular-bootstrap",
+        "rev-parse",
+        "ef00b7c00b5108527a731ea43a7b8406b0685d71:research/modular-bootstrap-conjecture-c/work/gapped-continuous-reference.md"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.016,
+      "stdout_sha256": "66cad15ce70ab27befa6bc4f18b3cc369134e8345dc99f3e6462a4939ddb3ae4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/022-source-identity-C-reference.log"
+    },
+    {
+      "label": "source-content-C-reference",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/modular-bootstrap",
+        "cat-file",
+        "blob",
+        "ef00b7c00b5108527a731ea43a7b8406b0685d71:research/modular-bootstrap-conjecture-c/work/gapped-continuous-reference.md"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.015,
+      "stdout_sha256": "f1de06bf1a58f0db36cf764ab84a06e6ce04a1bba25d28767f0897412c608241",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/023-source-content-C-reference.log"
+    },
+    {
+      "label": "source-identity-numerical-scope",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/reference/modular-bootstrap",
+        "rev-parse",
+        "09655955244e982cae6344d1ccfdc423b6e14277:tools/conjecture_d/README.md"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.013,
+      "stdout_sha256": "4fccede44cb7b74402d5504da5334eb8e60e4a6b987ebbc3d654c5b3aeb7b063",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/024-source-identity-numerical-scope.log"
+    },
+    {
+      "label": "source-content-numerical-scope",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/Project/Research/reference/modular-bootstrap",
+        "cat-file",
+        "blob",
+        "09655955244e982cae6344d1ccfdc423b6e14277:tools/conjecture_d/README.md"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.013,
+      "stdout_sha256": "67e20bf921b0d10b1dfc98b536eede4cbadc08d7dfa1ff5d12fc893729f66cbe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/025-source-content-numerical-scope.log"
+    },
+    {
+      "label": "dependency-head-mathlib",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.015,
+      "stdout_sha256": "32cdc265134a1c8d482764d3fe02900f0f1f7f7899895ef0691000865651df5f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/026-dependency-head-mathlib.log"
+    },
+    {
+      "label": "dependency-status-mathlib",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.026,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/027-dependency-status-mathlib.log"
+    },
+    {
+      "label": "dependency-head-plausible",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/plausible",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.012,
+      "stdout_sha256": "8e19735519205e6e1b0a59824699f406af5b5ce84a32d2a6c583717ce045b900",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/028-dependency-head-plausible.log"
+    },
+    {
+      "label": "dependency-status-plausible",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/plausible",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.014,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/029-dependency-status-plausible.log"
+    },
+    {
+      "label": "dependency-head-LeanSearchClient",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/LeanSearchClient",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.011,
+      "stdout_sha256": "969f2fabfb7ffe3973dce9836aa523b36b30aba71950f358c0148f7daf1909cd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/030-dependency-head-LeanSearchClient.log"
+    },
+    {
+      "label": "dependency-status-LeanSearchClient",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/LeanSearchClient",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.013,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/031-dependency-status-LeanSearchClient.log"
+    },
+    {
+      "label": "dependency-head-importGraph",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/importGraph",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.012,
+      "stdout_sha256": "b7befbf415605485d009aa7b002b346adb7ee3ce028e97b697fe5f259d320274",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/032-dependency-head-importGraph.log"
+    },
+    {
+      "label": "dependency-status-importGraph",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/importGraph",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.014,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/033-dependency-status-importGraph.log"
+    },
+    {
+      "label": "dependency-head-proofwidgets",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/proofwidgets",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.011,
+      "stdout_sha256": "5c6fde3e5ec3bc7c00fcedc25e51a7d1d68b2dd0ba1057f4cd3a742f780cfc1d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/034-dependency-head-proofwidgets.log"
+    },
+    {
+      "label": "dependency-status-proofwidgets",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/proofwidgets",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.013,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/035-dependency-status-proofwidgets.log"
+    },
+    {
+      "label": "dependency-head-aesop",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/aesop",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.013,
+      "stdout_sha256": "e2f238dae0ad15ad802261fd5664fbb7264ca23028ec463653ee359dedad69b1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/036-dependency-head-aesop.log"
+    },
+    {
+      "label": "dependency-status-aesop",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/aesop",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.016,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/037-dependency-status-aesop.log"
+    },
+    {
+      "label": "dependency-head-Qq",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/Qq",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.011,
+      "stdout_sha256": "6ea0e5d827cd28719f0f8303c77c64ffd115d117fb873c61dcc064c789b49021",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/038-dependency-head-Qq.log"
+    },
+    {
+      "label": "dependency-status-Qq",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/Qq",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.012,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/039-dependency-status-Qq.log"
+    },
+    {
+      "label": "dependency-head-batteries",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/batteries",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.012,
+      "stdout_sha256": "a10c5cc1562c7e05002879cbb387405d1e84dfb2b052e4a9da3d7b0915278e17",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/040-dependency-head-batteries.log"
+    },
+    {
+      "label": "dependency-status-batteries",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/batteries",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.014,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/041-dependency-status-batteries.log"
+    },
+    {
+      "label": "dependency-head-Cli",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/Cli",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.011,
+      "stdout_sha256": "2e20e2a649dd57be51b7d287730d045342813e1fa6e2e7de3e2a6c249e2c51c1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/042-dependency-head-Cli.log"
+    },
+    {
+      "label": "dependency-status-Cli",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/Cli",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.012,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/043-dependency-status-Cli.log"
+    },
+    {
+      "label": "lean-version",
+      "argv": [
+        "lake",
+        "--packages",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/package-overrides.json",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.454,
+      "stdout_sha256": "ef292bc08ba85881f3b660d4f1ab1143de776aae5d1c392cff9d8c3221407c2b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/044-lean-version.log"
+    },
+    {
+      "label": "lake-version",
+      "argv": [
+        "lake",
+        "--version"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.04,
+      "stdout_sha256": "242bb637d740597febf655395478ffc9020e35e53e3040d8a7055bf3de6f0541",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/045-lake-version.log"
+    },
+    {
+      "label": "resolved-lean-path",
+      "argv": [
+        "lake",
+        "--packages",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/package-overrides.json",
+        "env",
+        "printenv",
+        "LEAN_PATH"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.4,
+      "stdout_sha256": "3c9c7af1c561d9f61f808a2a988b046dd5e16c9f1d6c541b8dd0bc13b1a74e81",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/046-resolved-lean-path.log"
+    },
+    {
+      "label": "clean-project-build",
+      "argv": [
+        "lake",
+        "--packages",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/package-overrides.json",
+        "--rehash",
+        "--no-cache",
+        "build",
+        "ConjectureD"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 11.42,
+      "stdout_sha256": "f536e7c3bfc11b79025fd00cc8749e6959ee088f290952314ee223d51f5b2dc0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/047-clean-project-build.log"
+    },
+    {
+      "label": "declaration-audit",
+      "argv": [
+        "lake",
+        "--packages",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/package-overrides.json",
+        "env",
+        "lean",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/work/verification/audit-driver.lean"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 38.39,
+      "stdout_sha256": "c736b15ff4d2a89f042c4b24a20bde47f5f07291b89fbf64bad59f590fe6fd03",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "log/048-declaration-audit.log"
+    }
+  ],
+  "base_commit": "e6c93d1a950d9e8eb2cc5081eb36deca4660f1d8",
+  "working_tree_status_at_start": " M research/modular-bootstrap-conjecture-d-lean/lakefile.toml\n M research/modular-bootstrap-conjecture-d-lean/work/STATE.md\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/\n?? research/modular-bootstrap-conjecture-d-lean/script/audit.lean\n?? research/modular-bootstrap-conjecture-d-lean/script/verify.py\n?? research/modular-bootstrap-conjecture-d-lean/work/analytic-inspection.lean\n?? research/modular-bootstrap-conjecture-d-lean/work/analytic-inspection.log\n?? research/modular-bootstrap-conjecture-d-lean/work/analytic-inventory.md\n?? research/modular-bootstrap-conjecture-d-lean/work/quadrature.md\n?? research/modular-bootstrap-conjecture-d-lean/work/regrouping.md\n?? research/modular-bootstrap-conjecture-d-lean/work/verification/\n",
+  "package_overrides": {
+    "path": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/package-overrides.json",
+    "sha256": "c94f474248cbf949c54c5c8c15eeff15ac74c49bde48275d9358045c74eddda9",
+    "content": [
+      {
+        "name": "mathlib",
+        "scope": "",
+        "inherited": false,
+        "configFile": "lakefile.lean",
+        "manifestFile": "lake-manifest.json",
+        "type": "path",
+        "dir": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0"
+      },
+      {
+        "name": "plausible",
+        "scope": "leanprover-community",
+        "inherited": true,
+        "configFile": "lakefile.toml",
+        "manifestFile": "lake-manifest.json",
+        "type": "path",
+        "dir": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/plausible"
+      },
+      {
+        "name": "LeanSearchClient",
+        "scope": "leanprover-community",
+        "inherited": true,
+        "configFile": "lakefile.toml",
+        "manifestFile": "lake-manifest.json",
+        "type": "path",
+        "dir": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/LeanSearchClient"
+      },
+      {
+        "name": "importGraph",
+        "scope": "leanprover-community",
+        "inherited": true,
+        "configFile": "lakefile.toml",
+        "manifestFile": "lake-manifest.json",
+        "type": "path",
+        "dir": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/importGraph"
+      },
+      {
+        "name": "proofwidgets",
+        "scope": "leanprover-community",
+        "inherited": true,
+        "configFile": "lakefile.lean",
+        "manifestFile": "lake-manifest.json",
+        "type": "path",
+        "dir": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/proofwidgets"
+      },
+      {
+        "name": "aesop",
+        "scope": "leanprover-community",
+        "inherited": true,
+        "configFile": "lakefile.toml",
+        "manifestFile": "lake-manifest.json",
+        "type": "path",
+        "dir": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/aesop"
+      },
+      {
+        "name": "Qq",
+        "scope": "leanprover-community",
+        "inherited": true,
+        "configFile": "lakefile.toml",
+        "manifestFile": "lake-manifest.json",
+        "type": "path",
+        "dir": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/Qq"
+      },
+      {
+        "name": "batteries",
+        "scope": "leanprover-community",
+        "inherited": true,
+        "configFile": "lakefile.toml",
+        "manifestFile": "lake-manifest.json",
+        "type": "path",
+        "dir": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/batteries"
+      },
+      {
+        "name": "Cli",
+        "scope": "leanprover",
+        "inherited": true,
+        "configFile": "lakefile.toml",
+        "manifestFile": "lake-manifest.json",
+        "type": "path",
+        "dir": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/Cli"
+      }
+    ]
+  },
+  "resolved_lean_path": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/Cli/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/batteries/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/Qq/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/aesop/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/importGraph/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/plausible/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean:/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean:/Users/Reiko/.elan/toolchains/leanprover--lean4---v4.34.0/lib/lean",
+  "source_content_sha256": {
+    "ACCEPTANCE.md": "11b6484dda304beb2ac61a10e3d8dda0a94faad4614c11a30237aee57a2c37e4",
+    "ConjectureD/Analytic/Eta.lean": "0ec009e1a762c06a8b9e20d0e5f657b0c3c3db756931772d735e7e34052214c8",
+    "ConjectureD/Arithmetic.lean": "92884973793131e494f7a7867f48fb2e8366dde23edfcd8a6a068d2131164223",
+    "ConjectureD/Character.lean": "228c97b9bc66f12db20ea1d0150ae3a2f0f78018eae32ceef96eea77da112ecd",
+    "ConjectureD/Contract.lean": "7b2280b42f626aebcf95ad1973bdb167b72e36c0c61973b16fa8f50f5f0121aa",
+    "ConjectureD/Reduction.lean": "510148eb31a346b64b733f2446290b88dc89ddd50d61029c27cbb68051693b41",
+    "ConjectureD/Regrouping.lean": "dcd4b2ae268f8a98c9dac1ae543dd13c89c9635031697a2203c7f79c3ce8e8b1",
+    "ConjectureD.lean": "a53ce06727f962e3d5a95cc6aaea587b06f76b84d2525b691965cce7821a07d1",
+    "ENTRY.md": "7d62349618e17d0a9811f2b877c84a2434e7089f5b5586d504c55c3bb65807dd",
+    "FORMALIZATION.md": "146a8dd977f8210c8dab3e938a12a048a9e755cf6e93913161a3fc872afb1fe3",
+    "input/construction.md": "93c369c4312e81d33c8d2c1f0abd349e1ce7b1992534dc1217c2489b3807f66f",
+    "input/foundation.md": "168950ca9e54f278fff62733b4dc12f47a282add72326ddf5aa7b3aa87c8a444",
+    "input/snapshot/issue-9-comment-5668048729.json": "2adf55a6b905b1860dafb8925829b53249e68b4b3ac4070decd8fc610e2b0e7a",
+    "input/snapshot/issue-9-comment-5668048729.md": "d523f55ec22202311f238c86ac9c283a98deb80ea2dbc62c08fe016797f6f283",
+    "input/source-manifest.json": "0a722676c58c0f52489a497327d6892848e2901ab5a7240b826664ec864e106f",
+    "input/source-map.md": "1dc6f9fc4a71a6bc19dbb7e3b17274f2a26c9f170b7ba08d9eba58f6251e271b",
+    "input/statement.md": "f2c71664837bc659c770b673f654d9c06ecde8b801455da9f3e4d0f72c5120c1",
+    "lake-manifest.json": "4e54ebe7f9d058bf6fde79d568646b01ce19ee4c7429c6ce3bfd8acf55786bd0",
+    "lakefile.toml": "88d326a0b4e5d4b5cda762901b6f401572eccc25fc8ecf0237491c3b0879c8aa",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "script/audit.lean": "03b54527f7cfce375287696c2a44fde354fd72d7af7161e1626aaf3e1072a930",
+    "script/check-source.py": "8c72124557b5a02b8a72beaa608a1c5c423a6c325000fd8f38d881500e2ed395",
+    "script/verify.py": "615847d5e378ea491071ac3c9d5e6a1da9ff1534c223e554194fd05210b3e04f"
+  },
+  "source_manifest_scope": "Lean sources in the selected import closure, scripts, frozen input, entry and acceptance contract, formalization guidance, and toolchain/dependency locks. Generated reports, Owner review and execution-state prose are excluded. Other project modules are explicitly listed as not built.",
+  "project_sources_not_built": {
+    "ConjectureD/Analytic/CosRoot.lean": "not_run",
+    "ConjectureD/Analytic/ScalarNormalization.lean": "not_run",
+    "ConjectureD/Convergence.lean": "not_run",
+    "ConjectureD/Layer.lean": "not_run",
+    "ConjectureD/NodeSpectrum.lean": "not_run",
+    "ConjectureD/Quadrature/Midpoint.lean": "not_run",
+    "ConjectureD/Quadrature/MomentInterior.lean": "not_run",
+    "ConjectureD/Quadrature/Variation.lean": "not_run",
+    "ConjectureD/Thermal.lean": "not_run"
+  },
+  "retained_previous_project_build": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/verification-backup-b122e33444ce41ff975e7285d5285233/build",
+  "clean_build_method": "Previous unit .lake/build atomically moved aside; all selected project modules rebuilt; shared dependency caches retained.",
+  "audit_driver_sha256": "805cc41b074643ffae66981e16f08563f46e2c1f633c263671a2400259a1b9a3",
+  "semantic_correspondence": "Owner review required; source identity and a successful build do not establish semantic correspondence.",
+  "finished_at": "2026-09-19T02:49:19.495515+00:00",
+  "exit_status": 2
+}

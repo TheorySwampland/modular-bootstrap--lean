@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "scope": "source_integrity_only",
+  "checks": {
+    "snapshot_present": true,
+    "identity": true,
+    "timestamp": true,
+    "sha256": true,
+    "byte_count": true,
+    "newline": true,
+    "file_name": true
+  },
+  "body_sha256": "d523f55ec22202311f238c86ac9c283a98deb80ea2dbc62c08fe016797f6f283",
+  "body_bytes": 49441,
+  "lean_build": "not_run"
+}
+
+--- stderr ---

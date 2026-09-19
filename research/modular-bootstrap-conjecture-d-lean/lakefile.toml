@@ -1,5 +1,9 @@
 name = "conjecture_d"
 version = "0.1.0"
+defaultTargets = ["ConjectureD"]
+
+[[lean_lib]]
+name = "ConjectureD"
 
 [[require]]
 name = "mathlib"

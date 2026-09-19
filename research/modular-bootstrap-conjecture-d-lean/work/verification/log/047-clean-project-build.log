@@ -1,0 +1,10 @@
+✔ [3476/3483] Built ConjectureD.Arithmetic (1.0s)
+✔ [3477/3483] Built ConjectureD.Regrouping (2.3s)
+✔ [3478/3483] Built ConjectureD.Analytic.Eta (3.0s)
+✔ [3479/3483] Built ConjectureD.Contract (3.2s)
+✔ [3480/3483] Built ConjectureD.Reduction (2.5s)
+✔ [3481/3483] Built ConjectureD.Character (2.7s)
+✔ [3482/3483] Built ConjectureD (2.2s)
+Build completed successfully (3483 jobs).
+
+--- stderr ---

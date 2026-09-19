@@ -72,6 +72,9 @@ import ConjectureD.Analytic.CuspMeanZeroMeromorphic
 import ConjectureD.Analytic.CuspAverageTraceZero
 import ConjectureD.Analytic.CuspConstantResponseFormPairing
 import ConjectureD.Analytic.CuspFormDecomposition
+import ConjectureD.Analytic.CuspGreenScalarResponse
+import ConjectureD.Analytic.CuspSchurOperator
+import ConjectureD.Analytic.CuspSchurThreshold
 import ConjectureD.Analytic.CuspLogCoordinate
 import ConjectureD.Analytic.CompactFormSpectralCusp
 import ConjectureD.Analytic.ModularEllipticMollifier

@@ -107,11 +107,12 @@ def write_declarations(directory: Path, declarations: list[dict], *, target: int
     return index
 
 
-def read_declarations(directory: Path) -> list[dict]:
-    index = json.loads((directory / "declaration.json").read_bytes())
+def _load_declarations(directory: Path, index_bytes: bytes) -> tuple[list[dict], str | None]:
+    """Validate one snapshot; legacy arrays have no index-level canonical digest."""
+    index = json.loads(index_bytes)
     # Earlier verified reports remain readable in retained backups.
     if isinstance(index, list):
-        return index
+        return index, None
     if index["format"] != DECLARATION_FORMAT:
         raise ValueError(f"Unknown declaration format: {index['format']}")
     declarations: list[dict] = []
@@ -128,11 +129,18 @@ def read_declarations(directory: Path) -> list[dict]:
                 sorted({record["module"] for record in records}) != shard["modules"]):
             raise ValueError(f"Declaration shard metadata mismatch: {shard['path']}")
         declarations.extend(records)
-    if (len(declarations) != index["declaration_count"] or
-            sha256(json_bytes(declarations)) != index["reconstructed_json_sha256"]):
+    if len(declarations) != index["declaration_count"]:
+        raise ValueError("Reconstructed declaration count or hash mismatch.")
+    canonical_digest = sha256(json_bytes(declarations))
+    if canonical_digest != index["reconstructed_json_sha256"]:
         raise ValueError("Reconstructed declaration count or hash mismatch.")
     if len({record["name"] for record in declarations}) != len(declarations):
         raise ValueError("Duplicate declaration name in export.")
+    return declarations, canonical_digest
+
+
+def read_declarations(directory: Path) -> list[dict]:
+    declarations, _ = _load_declarations(directory, (directory / "declaration.json").read_bytes())
     return declarations
 
 
@@ -164,11 +172,15 @@ def read_report_declarations(directory: Path, export: dict) -> list[dict]:
     """Validate declarations against the verification report, not just their index."""
     if "index_sha256" not in export:
         raise ValueError("Declaration export has no report-anchored index hash.")
-    if sha256((directory / "declaration.json").read_bytes()) != export["index_sha256"]:
+    index_bytes = (directory / "declaration.json").read_bytes()
+    if sha256(index_bytes) != export["index_sha256"]:
         raise ValueError("Declaration index hash mismatch.")
-    declarations = read_declarations(directory)
-    if (len(declarations) != export["declaration_count"] or
-            sha256(json_bytes(declarations)) != export["reconstructed_json_sha256"]):
+    declarations, canonical_digest = _load_declarations(directory, index_bytes)
+    if len(declarations) != export["declaration_count"]:
+        raise ValueError("Declaration count or reconstructed hash disagrees with verification report.")
+    if canonical_digest is None:
+        canonical_digest = sha256(json_bytes(declarations))
+    if canonical_digest != export["reconstructed_json_sha256"]:
         raise ValueError("Declaration count or reconstructed hash disagrees with verification report.")
     return declarations
 

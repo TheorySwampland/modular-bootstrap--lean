@@ -49,6 +49,19 @@ class ArtifactTest(unittest.TestCase):
         self.write_index(self.records)
         self.assertEqual(artifact.read_declarations(self.directory), self.records)
 
+    def test_unanchored_legacy_read_does_not_require_canonical_reencoding(self):
+        # Existing plain-array reads return parsed data even if an unrelated
+        # string cannot be re-encoded by the current canonical UTF-8 writer.
+        legacy = [*self.records, {"name": "Legacy.unrelated", "text": "\ud800"}]
+        (self.directory / "declaration.json").write_text(json.dumps(legacy))
+        export = {"declaration_count": 0,
+                  "index_sha256": artifact.sha256((self.directory / "declaration.json").read_bytes()),
+                  "reconstructed_json_sha256": "0" * 64}
+        with patch.object(artifact, "json_bytes", side_effect=AssertionError("unexpected reencoding")):
+            self.assertEqual(artifact.read_declarations(self.directory), legacy)
+            with self.assertRaisesRegex(ValueError, "disagrees with verification report"):
+                artifact.read_report_declarations(self.directory, export)
+
     def test_changed_shard_bytes_are_rejected(self):
         index = artifact.write_declarations(self.directory, self.records)
         shard = self.directory / index["shards"][0]["path"]
@@ -129,6 +142,73 @@ class ArtifactTest(unittest.TestCase):
         self.write_index(index)
         with self.assertRaisesRegex(ValueError, "index hash"):
             artifact.check_report_artifacts(self.directory, report)
+
+    def test_report_load_reads_index_and_serializes_records_once(self):
+        index = artifact.write_declarations(self.directory, self.records, target=800)
+        index_path = self.directory / "declaration.json"
+        export = {"declaration_count": len(self.records),
+                  "index_sha256": artifact.sha256(index_path.read_bytes()),
+                  "reconstructed_json_sha256": index["reconstructed_json_sha256"]}
+        original_read = Path.read_bytes
+        reads = []
+
+        def read_bytes(path):
+            reads.append(path)
+            return original_read(path)
+
+        with patch.object(Path, "read_bytes", read_bytes), \
+                patch.object(artifact, "json_bytes", wraps=artifact.json_bytes) as encode:
+            self.assertEqual(artifact.read_report_declarations(self.directory, export), self.records)
+            self.assertEqual(reads.count(index_path), 1)
+            self.assertEqual(encode.call_count, 1)
+            self.assertEqual(encode.call_args.args, (self.records,))
+        self.assertEqual(len(reads), 1 + len(index["shards"]))
+
+    def test_report_count_and_canonical_digest_remain_independent_anchors(self):
+        index = artifact.write_declarations(self.directory, self.records)
+        export = {"declaration_count": len(self.records),
+                  "index_sha256": artifact.sha256((self.directory / "declaration.json").read_bytes()),
+                  "reconstructed_json_sha256": index["reconstructed_json_sha256"]}
+        for field, wrong in (("declaration_count", 0), ("reconstructed_json_sha256", "0" * 64)):
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(ValueError, "disagrees with verification report"):
+                    artifact.read_report_declarations(self.directory, {**export, field: wrong})
+
+    def test_report_loader_still_checks_index_count_and_canonical_digest(self):
+        for field, wrong in (("declaration_count", 0), ("reconstructed_json_sha256", "0" * 64)):
+            with self.subTest(field=field):
+                index = artifact.write_declarations(self.directory, self.records)
+                expected_digest = index["reconstructed_json_sha256"]
+                index[field] = wrong
+                self.write_index(index)
+                export = {"declaration_count": len(self.records),
+                          "index_sha256": artifact.sha256((self.directory / "declaration.json").read_bytes()),
+                          "reconstructed_json_sha256": expected_digest}
+                with self.assertRaisesRegex(ValueError, "Reconstructed declaration count or hash"):
+                    artifact.read_report_declarations(self.directory, export)
+
+    def test_successful_report_read_does_not_cache_later_shard_corruption(self):
+        index = artifact.write_declarations(self.directory, self.records)
+        export = {"declaration_count": len(self.records),
+                  "index_sha256": artifact.sha256((self.directory / "declaration.json").read_bytes()),
+                  "reconstructed_json_sha256": index["reconstructed_json_sha256"]}
+        self.assertEqual(artifact.read_report_declarations(self.directory, export), self.records)
+        shard = self.directory / index["shards"][0]["path"]
+        shard.write_bytes(shard.read_bytes().replace(b"propext", b"sorryAx"))
+        with self.assertRaisesRegex(ValueError, "hash or size"):
+            artifact.read_report_declarations(self.directory, export)
+
+    def test_report_anchored_empty_and_legacy_exports_remain_readable(self):
+        for records in ([], self.records):
+            with self.subTest(records=len(records)):
+                self.write_index(records)
+                export = {"declaration_count": len(records),
+                          "index_sha256": artifact.sha256((self.directory / "declaration.json").read_bytes()),
+                          "reconstructed_json_sha256": artifact.sha256(artifact.json_bytes(records))}
+                self.assertEqual(artifact.read_report_declarations(self.directory, export), records)
+                export["reconstructed_json_sha256"] = "0" * 64
+                with self.assertRaisesRegex(ValueError, "disagrees with verification report"):
+                    artifact.read_report_declarations(self.directory, export)
 
     def test_archive_recognizes_shards_but_rejects_unrelated_files(self):
         output = self.directory / "output"

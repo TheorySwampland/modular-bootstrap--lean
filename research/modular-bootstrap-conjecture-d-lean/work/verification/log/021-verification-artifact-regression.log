@@ -14,8 +14,14 @@ test_missing_shard_is_rejected (test_verification_artifact.ArtifactTest.test_mis
 test_omitted_shard_and_changed_metadata_are_rejected (test_verification_artifact.ArtifactTest.test_omitted_shard_and_changed_metadata_are_rejected) ... ok
 test_oversized_declaration_stays_complete_and_gzip_is_deterministic (test_verification_artifact.ArtifactTest.test_oversized_declaration_stays_complete_and_gzip_is_deterministic) ... ok
 test_reordered_or_duplicated_shard_is_rejected (test_verification_artifact.ArtifactTest.test_reordered_or_duplicated_shard_is_rejected) ... ok
+test_report_anchored_empty_and_legacy_exports_remain_readable (test_verification_artifact.ArtifactTest.test_report_anchored_empty_and_legacy_exports_remain_readable) ... ok
+test_report_count_and_canonical_digest_remain_independent_anchors (test_verification_artifact.ArtifactTest.test_report_count_and_canonical_digest_remain_independent_anchors) ... ok
+test_report_load_reads_index_and_serializes_records_once (test_verification_artifact.ArtifactTest.test_report_load_reads_index_and_serializes_records_once) ... ok
+test_report_loader_still_checks_index_count_and_canonical_digest (test_verification_artifact.ArtifactTest.test_report_loader_still_checks_index_count_and_canonical_digest) ... ok
+test_successful_report_read_does_not_cache_later_shard_corruption (test_verification_artifact.ArtifactTest.test_successful_report_read_does_not_cache_later_shard_corruption) ... ok
+test_unanchored_legacy_read_does_not_require_canonical_reencoding (test_verification_artifact.ArtifactTest.test_unanchored_legacy_read_does_not_require_canonical_reencoding) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 0.017s
+Ran 20 tests in 0.024s
 
 OK

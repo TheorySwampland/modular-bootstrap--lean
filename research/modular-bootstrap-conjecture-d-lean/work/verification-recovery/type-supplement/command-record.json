@@ -1,0 +1,52 @@
+{
+  "commands": [
+    {
+      "label": "lean-path",
+      "argv": [
+        "lake",
+        "--packages",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/package-overrides.json",
+        "env",
+        "printenv",
+        "LEAN_PATH"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "started_utc": "2026-09-19T23:19:32.500105+00:00",
+      "duration_seconds": 0.3475675000809133,
+      "exit_code": 0
+    },
+    {
+      "label": "lean-version",
+      "argv": [
+        "lake",
+        "--packages",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/package-overrides.json",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "started_utc": "2026-09-19T23:19:32.847998+00:00",
+      "duration_seconds": 0.4072921249317005,
+      "exit_code": 0
+    },
+    {
+      "label": "type-export",
+      "argv": [
+        "lake",
+        "--packages",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/package-overrides.json",
+        "env",
+        "lean",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/poincare-continuation-promotion/type-supplement/Export.lean"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "started_utc": "2026-09-19T23:19:33.255616+00:00",
+      "duration_seconds": 854.345575583051,
+      "exit_code": 0
+    }
+  ],
+  "ambient_lean_path": null,
+  "ambient_lean_src_path": null,
+  "outputs_requested": "stdout/stderr only; no -o, build, rehash, cache or axiom export"
+}

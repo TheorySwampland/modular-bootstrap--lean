@@ -27,7 +27,7 @@ theorem contDiff_cutoff : ContDiff ℝ ∞ cutoff :=
   Real.smoothTransition.contDiff.comp (contDiff_id.sub contDiff_const)
 
 theorem contDiff_deriv_cutoff : ContDiff ℝ ∞ (deriv cutoff) :=
-  contDiff_cutoff.deriv' 
+  contDiff_cutoff.deriv'
 
 theorem contDiff_deriv2_cutoff : ContDiff ℝ ∞ (deriv (deriv cutoff)) :=
   contDiff_deriv_cutoff.deriv'

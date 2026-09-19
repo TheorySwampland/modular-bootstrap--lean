@@ -102,6 +102,10 @@ import ConjectureD.Analytic.CuspWeightedSchurBound
 import ConjectureD.Analytic.ModularUpperEvaluationCoherence
 import ConjectureD.Analytic.ModularUpperGradientRecovery
 import ConjectureD.Analytic.ModularUpperValueHeight
+import ConjectureD.Analytic.PoincareCompactContinuation
+import ConjectureD.Analytic.PoincareHighCuspPointAnalytic
+import ConjectureD.Analytic.UpperPoincareResidualResponse
+import ConjectureD.Analytic.UpperWeightedThresholdValue
 import ConjectureD.Construction.CellEndpoint
 import ConjectureD.Construction.CellCoordinateResidual
 import ConjectureD.Construction.CellCoordinateVacuum

@@ -1,0 +1,47 @@
+Type-only repair supplement for four current canonical declarations.
+
+The current integrated ConjectureD environment was imported through the same
+lake --packages <unit>/.lake/package-overrides.json env lean convention as
+the verifier. No backup81, scratch import, mutable ExportAudit object,
+axiom collection, definition export, build, -o output, proof source change,
+or current project object change was involved.
+
+Exactly four full canonical complete_type strings were exported: LocalPoisson
+jetOperator_apply, jetOperator_subtype_of_mem, jetOperator_analyticAt and
+jetOperator_analyticOnNhd. All use the exact canonical module
+ConjectureD.Analytic.LocalPoissonProjection and the matching source lines.
+The full printer policy is recorded in before.json and validation.json:
+pp.all/proofs/explicit/fullNames/universes/funBinderTypes/piBinderTypes/
+deepTerms true; pp.coercions false; pp.maxSteps100000000; maxRecDepth10000;
+maxHeartbeats0; pretty width100. Lean4.34.0 and resolved LEAN_PATH are recorded.
+
+The producer parsed every fresh type string and scanned it in full for the
+omission markers, proof placeholders and sorryAx. All four passed. This is
+a formatting/identity supplement; mathematical proofs and transitive axiom
+closures were not rerun. Expanded canonical instance expressions make this
+output large; the metadata review does not claim a fresh manual proof review
+of their repeated instance bodies.
+
+validation.json identifies each type/NN.txt.gz. Its decoded UTF8 payload is
+the exact complete_type string followed by ONE additional newline. The
+complete_type_sha256 and complete_type_bytes exclude that added newline;
+decoded_storage_sha256/bytes include it. The full original stdout byte stream
+is separately preserved as type-export.stdout.gz. Every gzip was decoded to
+verify its exact original bytes/hash and CRC before the newly generated raw
+copy was removed. No original audit shard was removed or modified.
+
+The four original elided compressed shards are copied under original/ and
+remain byte-identical to the original paths and stored hashes in the saved
+index. Original index selections and content findings are retained. No old
+shard body was decompressed or old full declaration archive reexported.
+
+The current root, LocalPoissonProjection and LocalPoissonJet sources/objects,
+locks and overrides match the before/after snapshot. The three selected
+source hashes also match the recovered promotion source-identity receipt.
+Python verifier/artifact/tests and ExportAudit printer-policy sources were
+explicitly outside this driver's immutable inputs, so root could repair those
+independently without changing the imported proof environment.
+
+This supplement repairs exactly four missing complete_type fields. It does
+NOT establish completion or success of the interrupted109 full audit, recover
+missing original command statuses, or replace the original declaration shards.

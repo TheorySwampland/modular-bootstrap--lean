@@ -30,6 +30,21 @@ def json_bytes(value: object) -> bytes:
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
 
+def canonical_json_sha256(value: object) -> str:
+    """Hash exactly json_bytes(value) without assembling its full string/bytes.
+
+    Keep these encoder options and the trailing LF identical to json_bytes.
+    This bounds temporary encoding allocation by a JSON fragment, not the
+    complete declaration array; callers may still hold the decoded records.
+    """
+    digest = hashlib.sha256()
+    encoder = json.JSONEncoder(ensure_ascii=False, indent=2)
+    for fragment in encoder.iterencode(value):
+        digest.update(fragment.encode("utf-8"))
+    digest.update(b"\n")
+    return digest.hexdigest()
+
+
 def contained_path(directory: Path, relative: str) -> Path:
     path = (directory / relative).resolve()
     if Path(relative).is_absolute() or not path.is_relative_to(directory.resolve()):
@@ -74,7 +89,7 @@ def write_declarations(directory: Path, declarations: list[dict], *, target: int
     if target <= 0:
         raise ValueError("Declaration shard target must be positive.")
     index = {"format": DECLARATION_FORMAT, "declaration_count": len(declarations),
-             "reconstructed_json_sha256": sha256(json_bytes(declarations)),
+             "reconstructed_json_sha256": canonical_json_sha256(declarations),
              "shard_target_bytes": target, "shards": []}
     pending: list[dict] = []
     pending_size = 3
@@ -131,7 +146,7 @@ def _load_declarations(directory: Path, index_bytes: bytes) -> tuple[list[dict],
         declarations.extend(records)
     if len(declarations) != index["declaration_count"]:
         raise ValueError("Reconstructed declaration count or hash mismatch.")
-    canonical_digest = sha256(json_bytes(declarations))
+    canonical_digest = canonical_json_sha256(declarations)
     if canonical_digest != index["reconstructed_json_sha256"]:
         raise ValueError("Reconstructed declaration count or hash mismatch.")
     if len({record["name"] for record in declarations}) != len(declarations):
@@ -179,7 +194,7 @@ def read_report_declarations(directory: Path, export: dict) -> list[dict]:
     if len(declarations) != export["declaration_count"]:
         raise ValueError("Declaration count or reconstructed hash disagrees with verification report.")
     if canonical_digest is None:
-        canonical_digest = sha256(json_bytes(declarations))
+        canonical_digest = canonical_json_sha256(declarations)
     if canonical_digest != export["reconstructed_json_sha256"]:
         raise ValueError("Declaration count or reconstructed hash disagrees with verification report.")
     return declarations

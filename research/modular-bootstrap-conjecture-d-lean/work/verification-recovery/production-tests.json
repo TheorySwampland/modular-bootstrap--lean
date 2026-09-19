@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "started_at": "2026-09-19T23:32:02.683622+00:00",
+  "finished_at": "2026-09-19T23:32:03.058184+00:00",
+  "duration_seconds": 0.37446412502322346,
+  "argv": [
+    "/Users/Reiko/.local/share/uv/python/cpython-3.13-macos-aarch64-none/bin/python3.13",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "script",
+    "-p",
+    "test_verif*.py",
+    "-v"
+  ],
+  "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+  "exit_status": 0,
+  "inputs": [
+    {
+      "path": "script/verify.py",
+      "sha256": "2ce6c2851c675d0119cf389c1fbdd9b77dac5d5c8e427d1bb29f53bc1ccc5eee"
+    },
+    {
+      "path": "script/verification_artifact.py",
+      "sha256": "ce98cdbfffef2856217ab111928d20be5542c9b5c1f38ee0e935b1db65c9b0d9"
+    },
+    {
+      "path": "script/test_verify_journal.py",
+      "sha256": "5cf07e3d9e39f61feab106f3b5ea745e311fe0ddcc015ccc863a967cd9a1018d"
+    },
+    {
+      "path": "script/test_verification_artifact.py",
+      "sha256": "d867b708c8800d808dffa0caf0085cf70c38e4386c5afde59df4a6547879f69f"
+    },
+    {
+      "path": "script/verification_query.py",
+      "sha256": "cc9b2d7758d31a455d962afe634f5b640e3b63b8f7fa1dc4c922b00abf244d46"
+    },
+    {
+      "path": "script/test_verification_query.py",
+      "sha256": "25ae6e67e3e4d2c5704855f22818183e9f73a69a00a5eaa8a14ab8962eb5824d"
+    },
+    {
+      "path": "script/audit.lean",
+      "sha256": "7d8a5ec5c32c7465d173e69736a00556f725c13baa5e465595eaf2b244e32270"
+    }
+  ],
+  "streams": {
+    "stdout": {
+      "path": ".lake/poincare-continuation-promotion/verification-repair/production-tests.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stderr": {
+      "path": ".lake/poincare-continuation-promotion/verification-repair/production-tests.stderr.log",
+      "sha256": "0a52c0f0d9b298fbb145fead86d284f524397da03f9ebede4ce3b062ca12943a",
+      "bytes": 12132
+    }
+  },
+  "scope": "Production artifact, query, and durable-journal fixture regressions only. No Lean build, declaration export, current archive scan or full audit."
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "status": "passed_source_only",
+  "recorded_at": "2026-09-19T23:22:32.635762+00:00",
+  "reviewer": "/root/public_contract/elliptic_h1/promotion_decl_collision",
+  "recorded_by": "/root/public_contract/elliptic_h1",
+  "attribution": "Independent reviewer messages, recorded without expanding review scope. Reviewer did not execute tests or read their output.",
+  "candidate": {
+    "path": ".lake/verification-crash-next/verify.next.py",
+    "sha256": "2ce6c2851c675d0119cf389c1fbdd9b77dac5d5c8e427d1bb29f53bc1ccc5eee"
+  },
+  "review_chain": [
+    {
+      "sha256": "efb64d8b7ac1eb991a8d2b13f219f743eae5607771d4aa44c9f1ece4a7c3ef19",
+      "scope": "Core checkpoint, command durability, failure propagation, required gate, source/dependency identity and lock lifecycle. Explicit computed-check-status versus launcher/durability qualification resolves the identified post-replace edge.",
+      "status": "passed"
+    },
+    {
+      "sha256": "46de0b7e8d13a3a0b034ed2868dd318974c234d44c9d57ac5159a70c6604d7c9",
+      "scope": "Archive-only strict generated-temp regex, regular non-symlink requirement and stable ownership prerequisite.",
+      "status": "passed"
+    },
+    {
+      "sha256": "2ce6c2851c675d0119cf389c1fbdd9b77dac5d5c8e427d1bb29f53bc1ccc5eee",
+      "scope": "Final two-string delta: artifact integrity excludes pending/unregistered data; test_verif*.py discovers journal plus artifact regression and excludes the separate vendor pattern.",
+      "status": "passed"
+    }
+  ],
+  "remaining_findings": [],
+  "limitations": [
+    "Source-only bounded review, not a Lean audit or real crash-recovery validation.",
+    "Final report records computed observed-check status; post-replace fsync failure and launcher termination are explicitly distinct.",
+    "No claim that the Python SIGTRAP root cause was identified or fixed."
+  ]
+}

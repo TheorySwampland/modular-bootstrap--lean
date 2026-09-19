@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "status": "ignored_reviewed_candidate_not_applied",
+  "created_utc": "2026-09-19T23:23:38.590Z",
+  "unit_root": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+  "scope": "Streaming canonical hash and durable partial-checkpoint/finalization candidates only; no production mutation, current archive scan, Lean build, export, full verifier run, cache, schema change or acceptance waiver.",
+  "test_summary": {
+    "python": "3.13.2",
+    "exit_status": 0,
+    "tests": 51,
+    "artifact": 28,
+    "journal": 23,
+    "canonical_receipt": ".lake/verification-crash-next/combined-integrated-test-result.json"
+  },
+  "files": [
+    {
+      "path": ".lake/verification-crash-next/journal.patch",
+      "sha256": "a3b25003d77574d2a16c2b6faa0e52b6a87eec54178ad2018ead76d4fbe7ea6d",
+      "bytes": 44544
+    },
+    {
+      "path": ".lake/verification-crash-next/verify.next.py",
+      "sha256": "2ce6c2851c675d0119cf389c1fbdd9b77dac5d5c8e427d1bb29f53bc1ccc5eee",
+      "bytes": 50381
+    },
+    {
+      "path": ".lake/verification-crash-next/test_verify_journal.install.py",
+      "sha256": "5cf07e3d9e39f61feab106f3b5ea745e311fe0ddcc015ccc863a967cd9a1018d",
+      "bytes": 19439
+    },
+    {
+      "path": ".lake/verification-crash-next/combined-integrated-test-result.json",
+      "sha256": "d8607a0b04e65cf93c4d5d55d1b336044ae546ac5d21410061805d6ee7ede034",
+      "bytes": 2246
+    },
+    {
+      "path": ".lake/verification-crash-next/combined-integrated-tests.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".lake/verification-crash-next/combined-integrated-tests.stderr.log",
+      "sha256": "3f92a71a9d59bc95050e2005489a41ab84e08ce3f0131d20973890339a92227d",
+      "bytes": 8166
+    },
+    {
+      "path": ".lake/verification-crash-next/journal-design.json",
+      "sha256": "c256d366bde01c1f992683fc5f991383c9b2704132a484cc11818933ffc7bfbc",
+      "bytes": 8358
+    },
+    {
+      "path": ".lake/verification-crash-next/journal-design.md",
+      "sha256": "dc8c85d53d7fd750ce21f15e9bf95c35881e0b32a4a51266d2470aa42889cfa8",
+      "bytes": 4320
+    },
+    {
+      "path": ".lake/verification-crash-next/journal-source-review.json",
+      "sha256": "2397c6d2bf5ff21df866def84f016b0c0ccfb87272d8070764b79d4bc2db448b",
+      "bytes": 1869
+    },
+    {
+      "path": ".lake/verification-crash-next/streaming-artifact-v2.patch",
+      "sha256": "78b865a4b06e68aa82ded3fc8654cb6b6f0e86a1816850229b92ebb8578cd362",
+      "bytes": 10324
+    },
+    {
+      "path": ".lake/verification-crash-next/streaming-candidate.json",
+      "sha256": "b83f1fa015a8a4ca4aa60cbc733a7574200db014df813f0b6b8db610790adf4e",
+      "bytes": 3826
+    },
+    {
+      "path": ".lake/verification-crash-next/streaming-candidate.md",
+      "sha256": "5bb7c645d427ede9ba6cf04a992665e181507b4c07b97665da111be57d24fa2c",
+      "bytes": 2085
+    },
+    {
+      "path": ".lake/verification-crash-next/artifact/streaming-review.json",
+      "sha256": "6299cfc31d2877c8a238a0ed467a77439c50802ec24efd67c439c30b5de9ba7e",
+      "bytes": 7829
+    },
+    {
+      "path": ".lake/verification-crash-next/artifact/streaming-test-scope-addendum.json",
+      "sha256": "ca7df4a2f96fee0bc7efa228c073efdbd47b96ea2e7bf09e7e7593d6587875ae",
+      "bytes": 3034
+    },
+    {
+      "path": ".lake/verification-crash-next/recovery-review.json",
+      "sha256": "13e45f94ce3a59a8c45ad29856f244b449d5bdb68de48f1e735137f1862a782e",
+      "bytes": 8702
+    },
+    {
+      "path": ".lake/verification-crash-next/printer-gap-addendum.json",
+      "sha256": "dc943f527ceb9dc3e8c0a6ffb14b98d8efd3840e8670a87973d1c7e8503ed789",
+      "bytes": 2132
+    }
+  ],
+  "unchanged_production_sources": [
+    {
+      "path": "script/verify.py",
+      "sha256": "26b1c6ca3f09a37328b0c36761137402cd95e71ec42ed7b8b5bd143817c98f35",
+      "bytes": 42571
+    },
+    {
+      "path": "script/verification_artifact.py",
+      "sha256": "9c5a1599ed7a335b3633e54b40d6ec96c1e278010c3ee1136bd25bf730b84897",
+      "bytes": 10943
+    },
+    {
+      "path": "script/test_verification_artifact.py",
+      "sha256": "7f92f0b0fe62f7ee629670ccb95cf128c0d9db381e6f1fb60e2888c2ef637806",
+      "bytes": 14478
+    }
+  ],
+  "printer_patch": {
+    "path": ".lake/verification-printer-next/next85-printer.patch",
+    "sha256": "1186480d7d1fdc86187acf172203f62badf70101bca3d6c19e8d751271f77ac0",
+    "status": "separate_unapplied_candidate"
+  },
+  "root_recovery": "Owned and preserved separately by root; no current-artifact validation performed for this packet. Historical command outcomes and initial snapshots are not reconstructed.",
+  "readme": {
+    "path": ".lake/verification-crash-next/README.md",
+    "sha256": "8d1675b9e89b278549a4cbbe446f6855a1d6c163c3e4a80f98ac4a36af698b42",
+    "bytes": 2572
+  }
+}

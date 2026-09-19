@@ -1,0 +1,56 @@
+{
+  "status": "content_findings_recorded",
+  "checked_at_utc": "2026-09-19T23:14:32.247816+00:00",
+  "declaration_count": 13903,
+  "forbidden_axioms": [],
+  "unsafe_or_partial": [],
+  "omissions": [
+    {
+      "name": "ConjectureD.Analytic.LocalPoisson.jetOperator_analyticAt",
+      "module": "ConjectureD.Analytic.LocalPoissonProjection",
+      "kind": "theorem",
+      "source_line": 94,
+      "field": "complete_type",
+      "characters": 46693723,
+      "first_offset": 7,
+      "first_context": "\u2200 (E : \u22ef) [inst : \u22ef] [inst_1 : \u22ef] (U : \u22ef) {A : \u22ef} {z : \u22ef},\n  \u22ef \u2192\n    @AnalyticAt.{0, 0, u_1} Complex Complex\n      (@ContinuousL",
+      "shard": "declaration/00291.json.gz"
+    },
+    {
+      "name": "ConjectureD.Analytic.LocalPoisson.jetOperator_analyticOnNhd",
+      "module": "ConjectureD.Analytic.LocalPoissonProjection",
+      "kind": "theorem",
+      "source_line": 101,
+      "field": "complete_type",
+      "characters": 46693763,
+      "first_offset": 7,
+      "first_context": "\u2200 (E : \u22ef) [inst : \u22ef] [inst_1 : \u22ef] (U V : \u22ef) {A : \u22ef},\n  \u22ef \u2192\n    @AnalyticOnNhd.{0, 0, u_1} Complex Complex\n      (@ContinuousLine",
+      "shard": "declaration/00292.json.gz"
+    },
+    {
+      "name": "ConjectureD.Analytic.LocalPoisson.jetOperator_apply",
+      "module": "ConjectureD.Analytic.LocalPoissonProjection",
+      "kind": "theorem",
+      "source_line": 83,
+      "field": "complete_type",
+      "characters": 45450949,
+      "first_offset": 7,
+      "first_context": "\u2200 (E : \u22ef) [inst : \u22ef] [inst_1 : \u22ef] (U : \u22ef) (A : \u22ef) (x : \u22ef),\n  @Eq.{1} (\u21a5(ConjectureD.Analytic.LocalPoisson.JetSpace U))\n    (@DFu",
+      "shard": "declaration/00293.json.gz"
+    },
+    {
+      "name": "ConjectureD.Analytic.LocalPoisson.jetOperator_subtype_of_mem",
+      "module": "ConjectureD.Analytic.LocalPoissonProjection",
+      "kind": "theorem",
+      "source_line": 86,
+      "field": "complete_type",
+      "characters": 47021655,
+      "first_offset": 7,
+      "first_context": "\u2200 (E : \u22ef) [inst : \u22ef] [inst_1 : \u22ef] (U : \u22ef) (A : \u22ef),\n  \u22ef \u2192\n    @Eq.{u_1 + 1}\n      (@ContinuousLinearMap.{0, 0, u_1, 0} Complex Co",
+      "shard": "declaration/00294.json.gz"
+    }
+  ],
+  "scope": "Focused content-failure inspection only; previous recovery run completed original index/shard/reconstructed-hash checks before its content assertion. No artifact hash or canonical-array reconstruction was repeated.",
+  "previous_attempt_script_sha256": "67e21de071c748b6a2d2b4819ca13b659513c73edd112d93a72f396cd68ac0d8",
+  "previous_console_sha256": "f92ea75b3f498988b2b33de9f2fdd782a77cf8bc15b992877bc44e144c3b68c4"
+}

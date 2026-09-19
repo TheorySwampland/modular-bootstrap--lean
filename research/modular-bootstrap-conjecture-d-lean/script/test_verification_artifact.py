@@ -1,5 +1,7 @@
 """Integrity regressions for lossless verification packaging; no Lean shortcuts."""
 
+import hashlib
+import random
 import json
 import io
 from pathlib import Path
@@ -57,7 +59,7 @@ class ArtifactTest(unittest.TestCase):
         export = {"declaration_count": 0,
                   "index_sha256": artifact.sha256((self.directory / "declaration.json").read_bytes()),
                   "reconstructed_json_sha256": "0" * 64}
-        with patch.object(artifact, "json_bytes", side_effect=AssertionError("unexpected reencoding")):
+        with patch.object(artifact, "canonical_json_sha256", side_effect=AssertionError("unexpected reencoding")):
             self.assertEqual(artifact.read_declarations(self.directory), legacy)
             with self.assertRaisesRegex(ValueError, "disagrees with verification report"):
                 artifact.read_report_declarations(self.directory, export)
@@ -157,7 +159,7 @@ class ArtifactTest(unittest.TestCase):
             return original_read(path)
 
         with patch.object(Path, "read_bytes", read_bytes), \
-                patch.object(artifact, "json_bytes", wraps=artifact.json_bytes) as encode:
+                patch.object(artifact, "canonical_json_sha256", wraps=artifact.canonical_json_sha256) as encode:
             self.assertEqual(artifact.read_report_declarations(self.directory, export), self.records)
             self.assertEqual(reads.count(index_path), 1)
             self.assertEqual(encode.call_count, 1)
@@ -243,6 +245,118 @@ class ArtifactTest(unittest.TestCase):
                   "checks": {"declaration_export": {"status": "not_run"}}}
         with self.assertRaisesRegex(ValueError, "report-anchored index hash"):
             artifact.check_report_artifacts(self.directory, report)
+
+
+class CanonicalDigestTest(unittest.TestCase):
+    def test_exact_existing_bytes_across_json_values(self):
+        fixtures = [None, True, False, 0, -123, 1.25, -0.0, 1e-20,
+                    float("inf"), float("-inf"), float("nan"), [], {},
+                    "ℂ ∀ 🪻 ice\\snow\n\r\t\b\f\x00\"quoted\"",
+                    {"z": [1, None, {"α": "λ → β"}], "a": "order retained"},
+                    {3: "integer key", False: "boolean key", None: "null key"}]
+        for value in fixtures:
+            with self.subTest(value=repr(value)):
+                self.assertEqual(artifact.canonical_json_sha256(value),
+                                 artifact.sha256(artifact.json_bytes(value)))
+
+    def test_generated_record_corpus_preserves_field_and_record_order(self):
+        rng = random.Random(731)
+        records = []
+        for i in range(160):
+            records.append({"name": f"Probe.module{i % 7}.d{i}",
+                            "module": f"Probe.module{i % 7}",
+                            "complete_type": "∀ (x : ℂ), x = x\n" * rng.randrange(1, 8),
+                            "definition": None if i % 3 else "fun (x : ℂ) => x",
+                            "universe_parameters": ["u", "v"],
+                            "axioms": ["propext", "Classical.choice", "Quot.sound"],
+                            "future": {"ordered": [rng.randrange(-99, 99), True, "🪻"]}})
+        expected = artifact.sha256(artifact.json_bytes(records))
+        self.assertEqual(artifact.canonical_json_sha256(records), expected)
+        self.assertNotEqual(artifact.canonical_json_sha256(list(reversed(records))), expected)
+
+    def test_stream_helper_never_uses_whole_value_encoder(self):
+        value = [{"name": "Probe.d", "proof": "x" * 10000}]
+        expected = artifact.sha256(artifact.json_bytes(value))
+        with patch.object(artifact, "json_bytes", side_effect=AssertionError("whole json_bytes")), \
+                patch.object(json, "dumps", side_effect=AssertionError("whole dumps")), \
+                patch.object(json.JSONEncoder, "encode", side_effect=AssertionError("whole encode")):
+            self.assertEqual(artifact.canonical_json_sha256(value), expected)
+
+    def test_hash_updates_are_fragmented_with_exact_total_bytes(self):
+        value = [{"name": f"Probe.d{i}", "body": ("α\n\\\"" * 1000)} for i in range(256)]
+        expected_bytes = artifact.json_bytes(value)
+        real_sha256 = hashlib.sha256
+        expected_digest = real_sha256(expected_bytes).hexdigest()
+        sizes = []
+
+        class Recorder:
+            def __init__(self):
+                self.digest = real_sha256()
+
+            def update(self, data):
+                sizes.append(len(data))
+                self.digest.update(data)
+
+            def hexdigest(self):
+                return self.digest.hexdigest()
+
+        with patch.object(artifact.hashlib, "sha256", side_effect=Recorder):
+            self.assertEqual(artifact.canonical_json_sha256(value), expected_digest)
+        self.assertEqual(sum(sizes), len(expected_bytes))
+        self.assertLess(max(sizes), len(expected_bytes) // 8)
+        self.assertGreater(len(sizes), len(value))
+        self.assertEqual(sizes[-1], 1)  # Original canonical trailing LF.
+
+    def test_single_encoding_failures_keep_original_exception_classes(self):
+        circular = []
+        circular.append(circular)
+        for value in [{"unsupported": {1, 2}}, ["\ud800"], circular]:
+            with self.subTest(kind=type(value).__name__):
+                with self.assertRaises(Exception) as old:
+                    artifact.json_bytes(value)
+                with self.assertRaises(type(old.exception)):
+                    artifact.canonical_json_sha256(value)
+
+    def test_mixed_invalid_input_fails_closed_with_earlier_encoding_error(self):
+        # The old encoder serializes the whole value before UTF-8 encoding.
+        # Streaming can reject an earlier malformed string before a later
+        # unsupported value; neither path returns a digest or accepts input.
+        value = ["\ud800", {1}]
+        with self.assertRaises(TypeError):
+            artifact.json_bytes(value)
+        with self.assertRaises(UnicodeEncodeError):
+            artifact.canonical_json_sha256(value)
+
+    def test_writer_and_report_loader_do_not_encode_the_full_array(self):
+        records = [{"name": f"Probe.d{i}", "module": "Probe", "body": "α" * 20000}
+                   for i in range(32)]
+        original = artifact.json_bytes
+        expected = artifact.sha256(original(records))
+
+        def bounded(value):
+            if isinstance(value, list) and len(value) == len(records):
+                raise AssertionError("full declaration array materialized")
+            return original(value)
+
+        with tempfile.TemporaryDirectory() as temporary, patch.object(artifact, "json_bytes", bounded):
+            directory = Path(temporary)
+            index = artifact.write_declarations(directory, records, target=1024)
+            self.assertEqual(index["reconstructed_json_sha256"], expected)
+            export = {"declaration_count": len(records),
+                      "index_sha256": artifact.sha256((directory / "declaration.json").read_bytes()),
+                      "reconstructed_json_sha256": expected}
+            self.assertEqual(artifact.read_report_declarations(directory, export), records)
+
+    def test_report_anchored_legacy_array_uses_streaming_digest(self):
+        records = [{"name": "Legacy.d", "module": "Legacy", "definition": "λ x ↦ x"}]
+        payload = artifact.json_bytes(records)
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            (directory / "declaration.json").write_bytes(payload)
+            export = {"declaration_count": 1, "index_sha256": artifact.sha256(payload),
+                      "reconstructed_json_sha256": artifact.sha256(payload)}
+            with patch.object(artifact, "json_bytes", side_effect=AssertionError("whole legacy encoding")):
+                self.assertEqual(artifact.read_report_declarations(directory, export), records)
 
 
 if __name__ == "__main__":

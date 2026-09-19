@@ -1,0 +1,61 @@
+{
+  "status": "lossless_storage_verified",
+  "created_utc": "2026-09-19T23:36:32.972237+00:00",
+  "files": [
+    {
+      "raw_path": "type-export.stdout",
+      "path": "type-export.stdout.gz",
+      "encoding": "gzip",
+      "compression_level": 1,
+      "decoded_sha256": "0a0dcde43a0465c6240616d86d940c6c31481b0c10bb143a91f1b50bc67f1902",
+      "decoded_bytes": 1495334081,
+      "stored_sha256": "317ab2ab0d0015085dbdd8d021d19dc41d64de9b98590590109d75719c00596c",
+      "stored_bytes": 75665141,
+      "decoded_hash_and_crc_verified": true
+    },
+    {
+      "raw_path": "type/01.txt",
+      "path": "type/01.txt.gz",
+      "encoding": "gzip",
+      "compression_level": 1,
+      "decoded_sha256": "801e4afac125344058aa8b51bc7c56e0facfb66e41d2e37191a9a2ab0e972904",
+      "decoded_bytes": 369239665,
+      "stored_sha256": "462d75813b195bc5dd5cb9ca7ea997c3f843d8775a911a6c3e42ef033c9b3442",
+      "stored_bytes": 18831085,
+      "decoded_hash_and_crc_verified": true
+    },
+    {
+      "raw_path": "type/02.txt",
+      "path": "type/02.txt.gz",
+      "encoding": "gzip",
+      "compression_level": 1,
+      "decoded_sha256": "0121ceb79003c986f25235e88d48aec56673e0637fa7ed4ee9147465075e72f2",
+      "decoded_bytes": 348486762,
+      "stored_sha256": "3e92995e7a874514e1821538fe44c16c5be02e98061ad44e333ba062ab80d19d",
+      "stored_bytes": 17740820,
+      "decoded_hash_and_crc_verified": true
+    },
+    {
+      "raw_path": "type/03.txt",
+      "path": "type/03.txt.gz",
+      "encoding": "gzip",
+      "compression_level": 1,
+      "decoded_sha256": "05549d86abb26f6e475e3a663543826c22bee6ccfe3b093a11d2ee48b230ff44",
+      "decoded_bytes": 379751527,
+      "stored_sha256": "99e75d378bfdbac6ee621707ef3c123fceae36d5e473fd5e1697efb642e348c0",
+      "stored_bytes": 19347009,
+      "decoded_hash_and_crc_verified": true
+    },
+    {
+      "raw_path": "type/04.txt",
+      "path": "type/04.txt.gz",
+      "encoding": "gzip",
+      "compression_level": 1,
+      "decoded_sha256": "bde98d6c0569ce48f4e216fc455936caae0ba1c14f36fe64d50c1818e02a07d7",
+      "decoded_bytes": 379751519,
+      "stored_sha256": "e226b4cf31fdac4b931ad69443c101cb4a2d1c44994a0b7d0e62cc6172ad261f",
+      "stored_bytes": 19341839,
+      "decoded_hash_and_crc_verified": true
+    }
+  ]
+}

@@ -71,3 +71,22 @@ The current clean audit exports **11,804 declarations** from all 508 project pro
 Routine recovery is now shorter: historical state entries are preserved verbatim in [execution history](execution-history.md), and [STATE.md](STATE.md) keeps current scope, evidence and next action. The authoritative full export and artifact checks are preserved. The previous review packet’s complete chronological scope record is also preserved in [review history](owner-review-history.md). Passed export evidence and the verifier’s complete readback are reused rather than regenerated in overlapping full audits. The reader reuses one validated index snapshot and canonical digest per report read; both independent checksum anchors and all existing checks remain.
 
 A separately preserved optional query prototype retrieves exact-module declarations through report/index/shard hash anchors. It passed 28 focused tests and independent review; a fresh-report query retrieved the complete local-evaluation endpoint from five selected shards without a whole-archive reload. It is not adopted by the production verifier and does not change any acceptance check.
+
+
+## Weighted continuation and seam delivery (096483a)
+
+The new batch proves [weighted noncompact Schur continuation](weighted-schur-continuation.md), including actual value and gradient identification, local graph continuation and `H → C(K)` evaluation on regular compact subsets of the fundamental-domain interior. Its complete shifted Poincaré residual now has an actual local analytic response. Identification with the original unshifted seed still requires the full weak residual equation.
+
+Separately, [actual graph-domain evaluation across seams](modular-seam-poisson.md) is bounded and coherent on arbitrary compact upper-half-plane sets. The [upper H¹/Hessian proof](modular-upper-elliptic.md), [gradient recovery](modular-upper-gradient-recovery.md) and [value absorption](modular-upper-value-height.md) discharge the required actual-field inputs. These results do not yet assert weighted parameter continuation across seams or a global unweighted threshold inverse.
+
+All 106 new proof modules are integrated after targeted builds, focused type/axiom checks and independent reviews. Their complete clean audit passes all 22 implemented gates. The [historical review](owner-review-history.md) preserves the preceding scope and verification records; none of their unresolved mathematical hypotheses has been adopted as an axiom.
+
+### Verification
+
+The completed audit of this batch records **13,010 declarations, 788 source hashes, 360 declaration shards and 371 command logs**; all 22 implemented gates pass, with only the three standard logical axioms. The 759 local modules include every project source. No source/dependency drift or omitted expression is reported. Report SHA256: `4c3ad4da9ed89be507ab19b0d4252d1160d902c9fdd158b6bc4d8475eb29f21f`. The focused postcheck confirms the same source identities; authoritative full artifact readback is reused. Actual endpoint designations remain absent, so the result is **incomplete**, exit `2`.
+
+### Remaining limitation
+
+Separate scratch preparation now supplies stronger seam continuation and the actual common-region Poincaré domain/residual/resolvent identity. It is excluded from the current delivered source manifest and will require its own promotion and clean audit.
+
+Within the audited closure, the major missing obligations are the matching spatial kernel/spectral identification, nonzero-spin base continuation, weighted parameter continuation across seams and general-parameter spatial smoothness and Fourier output, the continued central arithmetic term and actual spatial positivity, low-band coercivity/inverse and ordinary-mass anchor estimates, construction-specific reference/cell bounds, the layer recurrence, and convergence to the same modular character partition function. The proved scalar constant channel, finite arithmetic identity, form realization and compressed operator retain the scope documented above. They do not supply the unresolved continued kernel or the actual family. Integer endpoint selection and the original scheduled tail reserve still need the construction's actual densities and vacuum approximation error; the exact physical coordinate, signed-residual transport and both tail reserve inequalities are now proved. See [the gradient route](gradient-route.md), [spectral route](spectral-route.md), and [current state](STATE.md). No `kernel_complete` claim is made.

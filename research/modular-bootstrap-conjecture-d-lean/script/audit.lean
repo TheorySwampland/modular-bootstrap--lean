@@ -8,19 +8,31 @@ The transitive axiom collector is the implementation used by `#print axioms`.
 
 open Lean Meta Elab Command
 
+set_option pp.all true
 set_option pp.universes true
 set_option pp.explicit true
 set_option pp.fullNames true
 set_option pp.funBinderTypes true
 set_option pp.piBinderTypes true
-set_option pp.coercions true
+set_option pp.coercions false
+set_option pp.notation false
+set_option pp.deepTerms true
+set_option pp.instances true
 set_option pp.proofs true
-set_option pp.maxSteps 1000000
+set_option pp.maxSteps 100000000
 set_option maxRecDepth 10000
 set_option maxHeartbeats 0
 
 run_cmd liftTermElabM do
   let env ← getEnv
+  -- Review fields retain notation while sharing the no-truncation/proof settings.
+  let reviewOptions := fun (options : Options) =>
+    options.setBool `pp.all false |>.setBool `pp.explicit false
+      |>.setBool `pp.notation true |>.setBool `pp.coercions true
+      |>.setBool `pp.fieldNotation true |>.setBool `pp.structureInstances true
+      |>.setBool `pp.match true |>.setBool `pp.tagAppFns false
+      |>.setBool `pp.privateNames false |>.setBool `pp.letVarTypes false
+      |>.setBool `pp.piBinderNames false |>.setBool `pp.structureInstanceTypes false
   let moduleOf := fun name => do
     let index ← env.getModuleIdxFor? name
     env.allImportedModuleNames[index.toNat]?
@@ -37,12 +49,12 @@ run_cmd liftTermElabM do
   for name in names do
     let info ← getConstInfo name
     let typeText := (← ppExpr info.type).pretty 100
-    let reviewType ← withOptions (fun options => options.setBool `pp.explicit false) do
+    let reviewType ← withOptions reviewOptions do
       return (← ppExpr info.type).pretty 100
     let valueText ← match info.value? with
       | some value => pure <| Json.str ((← ppExpr value).pretty 100)
       | none => pure Json.null
-    let reviewValue ← withOptions (fun options => options.setBool `pp.explicit false) do
+    let reviewValue ← withOptions reviewOptions do
       match info.value? with
       | some value => pure <| Json.str ((← ppExpr value).pretty 100)
       | none => pure Json.null

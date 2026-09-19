@@ -1,0 +1,67 @@
+{
+  "observed_at_utc": "2026-09-19T23:01:01.881943+00:00",
+  "status": "interrupted_without_final_report",
+  "shell_session": 41577,
+  "shell_exit_status": 133,
+  "process_pid": 8700,
+  "diagnostic_signal": "SIGTRAP",
+  "diagnostic_local_timestamp": "2026-09-20 06:52:22 +0800",
+  "top_fault_frame": "_xzm_reclaim_mark_used_locked.cold.1",
+  "following_frames": [
+    "xzm_segment_group_free_chunk",
+    "_PyObject_Free",
+    "unicode_dealloc",
+    "dict_dealloc",
+    "list_dealloc"
+  ],
+  "report_saved": false,
+  "verification_lock_present": false,
+  "last_observed_command_label": "371 dependency-locked-tree-proofwidgets",
+  "saved_log_count": 371,
+  "declaration_index": {
+    "sha256": "097318ca2c1710f4ffe89c6fb9c8ef32bf69b543dd17e88e0805710cca63c584",
+    "declaration_count": 13903,
+    "shard_count": 450,
+    "reconstructed_json_sha256": "0941355caba2527cd52c783648e834feab4bf85b39b36f86f7144e98d8234476"
+  },
+  "saved_top_level_metadata": {
+    ".verification-output.json": {
+      "sha256": "93d304752945d5d97e3eb98bd7cb6f6220d80be6f01dd68739e0bc67dc9ac76c",
+      "bytes": 114
+    },
+    "imported-module.json": {
+      "sha256": "9148065d67a3a076ed1a4f11888714b825d1b7c3ef2cf0a79e2b9d0b75cb4583",
+      "bytes": 291251
+    },
+    "axiom.json": {
+      "sha256": "6e72192e30a63c8e09edeb95ca885d52c76a3ceb619a30dcc36a5c38d5f40409",
+      "bytes": 492
+    },
+    "declaration.json": {
+      "sha256": "097318ca2c1710f4ffe89c6fb9c8ef32bf69b543dd17e88e0805710cca63c584",
+      "bytes": 451227
+    },
+    "audit-driver.lean": {
+      "sha256": "e621c141a694d90d5e43a7ae1e05fc81b4f0dc06552ead5dc782b0ae8086a29d",
+      "bytes": 4222
+    },
+    "declaration.md": {
+      "sha256": "02b3bd5b5f09d577cf9a10245d2cb5fabebffa31cff2765c832d3d6a84582267",
+      "bytes": 3816006
+    },
+    "imported-source.json": {
+      "sha256": "e2d6eff62ee5ff4a85fbff85f61003a832379eec5e42652271bfe3319ca5caea",
+      "bytes": 3629856
+    }
+  },
+  "lost_evidence": [
+    "In-memory original per-command exit-status/duration records",
+    "In-memory initial source/dependency snapshot and final gate statuses"
+  ],
+  "not_claimed": [
+    "A completed109-module full audit",
+    "All22 implemented gates passed",
+    "Authoritative final full artifact readback passed"
+  ],
+  "preservation": "Existing declaration shards and371 logs retained in work/verification, unchanged. No audit or Lean build restarted."
+}

@@ -436,6 +436,158 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.coordinateSpectrum
+
+[definition declaration](../../ConjectureD/NodeSpectrum.lean#L21)
+
+```lean
+{ι : Type u_1} → (ι → Prod.{0, 0} ℝ ℝ) → ConjectureD.Spectrum
+```
+
+Universe parameters: `u_1`.
+
+Definition:
+
+```lean
+fun {ι : Type u_1} (coordinate : ι → Prod.{0, 0} ℝ ℝ) =>
+  { support := Set.range.{0, u_1 + 1} coordinate,
+    multiplicity := fun (p : Prod.{0, 0} ℝ ℝ) =>
+      if hp : Membership.mem.{0, 0} (Set.range.{0, u_1 + 1} coordinate) p then
+        ConjectureD.Regrouping.multiplicity.{u_1, 0} coordinate (Subtype.mk.{1} p hp)
+      else 0 }
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.coordinateSpectrum_locally_finite
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L47)
+
+```lean
+∀ {ι : Type u_1} {coordinate : ι → Prod.{0, 0} ℝ ℝ},
+  ConjectureD.Regrouping.LocallyFinite.{u_1, 0} coordinate ConjectureD.dimension →
+    ∀ (D : ℝ),
+      Set.Finite.{0}
+        (Set.ofPred.{0} fun (p : Prod.{0, 0} ℝ ℝ) =>
+          Membership.mem.{0, 0} (ConjectureD.coordinateSpectrum.{u_1} coordinate).support p ∧
+            LE.le.{0} (ConjectureD.dimension p) D)
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.coordinateSpectrum_multiplicity
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L33)
+
+```lean
+∀ {ι : Type u_1} (coordinate : ι → Prod.{0, 0} ℝ ℝ) (p : ↑(Set.range.{0, u_1 + 1} coordinate)),
+  Eq.{1} ((ConjectureD.coordinateSpectrum.{u_1} coordinate).multiplicity ↑p)
+    (ConjectureD.Regrouping.multiplicity.{u_1, 0} coordinate p)
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.coordinateSpectrum_multiplicity_pos
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L40)
+
+```lean
+∀ {ι : Type u_1} {coordinate : ι → Prod.{0, 0} ℝ ℝ},
+  ConjectureD.Regrouping.LocallyFinite.{u_1, 0} coordinate ConjectureD.dimension →
+    ∀ (p : Prod.{0, 0} ℝ ℝ),
+      Membership.mem.{0, 0} (ConjectureD.coordinateSpectrum.{u_1} coordinate).support p →
+        LT.lt.{0} 0 ((ConjectureD.coordinateSpectrum.{u_1} coordinate).multiplicity p)
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.coordinateSpectrum_summable
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L65)
+
+```lean
+∀ {ι : Type u_1} {A : Type u_2} [inst : NormedAddCommGroup.{u_2} A] [CompleteSpace.{u_2} A]
+  {coordinate : ι → Prod.{0, 0} ℝ ℝ},
+  ConjectureD.Regrouping.LocallyFinite.{u_1, 0} coordinate ConjectureD.dimension →
+    ∀ (term : Prod.{0, 0} ℝ ℝ → A),
+      (Summable.{u_2, u_1} fun (i : ι) => term (coordinate i)) →
+        Summable.{u_2, 0} fun (p : ↑(ConjectureD.coordinateSpectrum.{u_1} coordinate).support) =>
+          HSMul.hSMul.{0, u_2, u_2}
+            ((ConjectureD.coordinateSpectrum.{u_1} coordinate).multiplicity ↑p) (term ↑p)
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.coordinateSpectrum_support
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L29)
+
+```lean
+∀ {ι : Type u_1} (coordinate : ι → Prod.{0, 0} ℝ ℝ),
+  Eq.{1} (ConjectureD.coordinateSpectrum.{u_1} coordinate).support
+    (Set.range.{0, u_1 + 1} coordinate)
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.coordinateSpectrum_tsum
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L74)
+
+```lean
+∀ {ι : Type u_1} {A : Type u_2} [inst : NormedAddCommGroup.{u_2} A] [CompleteSpace.{u_2} A]
+  {coordinate : ι → Prod.{0, 0} ℝ ℝ},
+  ConjectureD.Regrouping.LocallyFinite.{u_1, 0} coordinate ConjectureD.dimension →
+    ∀ (term : Prod.{0, 0} ℝ ℝ → A),
+      (Summable.{u_2, u_1} fun (i : ι) => term (coordinate i)) →
+        Eq.{u_2 + 1}
+          (∑' (p : ↑(ConjectureD.coordinateSpectrum.{u_1} coordinate).support),
+            HSMul.hSMul.{0, u_2, u_2}
+              ((ConjectureD.coordinateSpectrum.{u_1} coordinate).multiplicity ↑p) (term ↑p))
+          (∑' (i : ι), term (coordinate i))
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.dimension_nodeCoordinate
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L93)
+
+```lean
+∀ {ι : Type u_1} (c : ℝ) (E : ι → ℝ) (J : ι → ℤ) (i : ι),
+  Eq.{1} (ConjectureD.dimension (ConjectureD.nodeCoordinate.{u_1} c E J i))
+    (HAdd.hAdd.{0, 0, 0} (ConjectureD.shift c) (E i))
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.energy_nodeCoordinate
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L99)
+
+```lean
+∀ {ι : Type u_1} (c : ℝ) (E : ι → ℝ) (J : ι → ℤ) (i : ι),
+  Eq.{1} (ConjectureD.energy c (ConjectureD.nodeCoordinate.{u_1} c E J i)) (E i)
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.eta_ne_zero
 
 [theorem declaration](../../ConjectureD/Contract.lean#L91)
@@ -507,6 +659,279 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 ∀ (s : ConjectureD.Spectrum) (g : ℝ),
   ConjectureD.HasGap s g ↔ IsLeast.{0} (Set.image.{0, 0} ConjectureD.dimension s.support) g
 ```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.invariant_of_pointwise_tendsto
+
+[theorem declaration](../../ConjectureD/Convergence.lean#L40)
+
+```lean
+∀ (transform : UpperHalfPlane → UpperHalfPlane) (F : ℕ → UpperHalfPlane → ℂ)
+  (limit : UpperHalfPlane → ℂ),
+  (∀ (n : ℕ) (τ : UpperHalfPlane), Eq.{1} (F n (transform τ)) (F n τ)) →
+    (∀ (τ : UpperHalfPlane),
+        Filter.Tendsto.{0, 0} (fun (n : ℕ) => F n τ) Filter.atTop.{0} (nhds.{0} (limit τ))) →
+      ∀ (τ : UpperHalfPlane), Eq.{1} (limit (transform τ)) (limit τ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.nodeCoordinate
+
+[definition declaration](../../ConjectureD/NodeSpectrum.lean#L86)
+
+```lean
+{ι : Type u_1} → ℝ → (ι → ℝ) → (ι → ℤ) → ι → Prod.{0, 0} ℝ ℝ
+```
+
+Universe parameters: `u_1`.
+
+Definition:
+
+```lean
+fun {ι : Type u_1} (c : ℝ) (E : ι → ℝ) (J : ι → ℤ) (i : ι) =>
+  Prod.mk.{0, 0}
+    (HDiv.hDiv.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (ConjectureD.shift c) (E i)) ↑(J i)) 2)
+    (HDiv.hDiv.{0, 0, 0}
+      (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (ConjectureD.shift c) (E i)) ↑(J i)) 2)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.nodeCoordinate_locallyFinite
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L110)
+
+```lean
+∀ {ι : Type u_1} (c : ℝ) (E : ι → ℝ) (J : ι → ℤ),
+  (∀ (B : ℝ), Set.Finite.{u_1} (Set.ofPred.{u_1} fun (i : ι) => LE.le.{0} (E i) B)) →
+    ConjectureD.Regrouping.LocallyFinite.{u_1, 0} (ConjectureD.nodeCoordinate.{u_1} c E J)
+      ConjectureD.dimension
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.nodeCoordinate_thermal_summable
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L143)
+
+```lean
+∀ {ι : Type u_1} (c : ℝ) (E : ι → ℝ) (J : ι → ℤ) (y : ℝ),
+  (Summable.{0, u_1} fun (i : ι) =>
+      Real.exp
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y) (E i))) →
+    Summable.{0, u_1} fun (i : ι) =>
+      Real.exp
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y)
+          (ConjectureD.dimension (ConjectureD.nodeCoordinate.{u_1} c E J i)))
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.nodeSpectrum
+
+[definition declaration](../../ConjectureD/NodeSpectrum.lean#L90)
+
+```lean
+{ι : Type u_1} → ℝ → (ι → ℝ) → (ι → ℤ) → ConjectureD.Spectrum
+```
+
+Universe parameters: `u_1`.
+
+Definition:
+
+```lean
+fun {ι : Type u_1} (c : ℝ) (E : ι → ℝ) (J : ι → ℤ) =>
+  ConjectureD.coordinateSpectrum.{u_1} (ConjectureD.nodeCoordinate.{u_1} c E J)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.nodeSpectrum_hasGap
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L195)
+
+```lean
+∀ {ι : Type u_1} (c : ℝ) (E : ι → ℝ) (J : ι → ℤ) (b : ℝ),
+  (∀ (i : ι), LE.le.{0} b (E i)) →
+    (∃ (i : ι), Eq.{1} (E i) b) →
+      ConjectureD.HasGap (ConjectureD.nodeSpectrum.{u_1} c E J)
+        (HAdd.hAdd.{0, 0, 0} (ConjectureD.shift c) b)
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.nodeSpectrum_pureAdmissible
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L176)
+
+```lean
+∀ {ι : Type u_1} {c : ℝ},
+  LT.lt.{0} 1 c →
+    ∀ (E : ι → ℝ) (J : ι → ℤ),
+      (∀ (i : ι), LE.le.{0} (abs.{0} ↑(J i)) (E i)) →
+        (∀ (B : ℝ), Set.Finite.{u_1} (Set.ofPred.{u_1} fun (i : ι) => LE.le.{0} (E i) B)) →
+          (∀ (y : ℝ),
+              LT.lt.{0} 0 y →
+                Summable.{0, u_1} fun (i : ι) =>
+                  Real.exp
+                    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y)
+                      (E i))) →
+            (∀ (τ : UpperHalfPlane),
+                Eq.{1}
+                  (ConjectureD.partitionFunction c (ConjectureD.nodeSpectrum.{u_1} c E J)
+                    (HSMul.hSMul.{0, 0, 0} ModularGroup.S τ))
+                  (ConjectureD.partitionFunction c (ConjectureD.nodeSpectrum.{u_1} c E J) τ)) →
+              (∀ (τ : UpperHalfPlane),
+                  Eq.{1}
+                    (ConjectureD.partitionFunction c (ConjectureD.nodeSpectrum.{u_1} c E J)
+                      (HSMul.hSMul.{0, 0, 0} ModularGroup.T τ))
+                    (ConjectureD.partitionFunction c (ConjectureD.nodeSpectrum.{u_1} c E J) τ)) →
+                ConjectureD.PureAdmissible c (ConjectureD.nodeSpectrum.{u_1} c E J)
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.nodeSpectrum_pureAdmissible_of_pointwise_limit
+
+[theorem declaration](../../ConjectureD/Convergence.lean#L81)
+
+```lean
+∀ {ι : Type u_1} {c : ℝ},
+  LT.lt.{0} 1 c →
+    ∀ (E : ι → ℝ) (J : ι → ℤ),
+      (∀ (i : ι), LE.le.{0} (abs.{0} ↑(J i)) (E i)) →
+        (∀ (B : ℝ), Set.Finite.{u_1} (Set.ofPred.{u_1} fun (i : ι) => LE.le.{0} (E i) B)) →
+          (∀ (y : ℝ),
+              LT.lt.{0} 0 y →
+                Summable.{0, u_1} fun (i : ι) =>
+                  Real.exp
+                    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y)
+                      (E i))) →
+            ∀ (F : ℕ → UpperHalfPlane → ℂ),
+              (∀ (n : ℕ) (τ : UpperHalfPlane),
+                  Eq.{1} (F n (HSMul.hSMul.{0, 0, 0} ModularGroup.S τ)) (F n τ)) →
+                (∀ (n : ℕ) (τ : UpperHalfPlane),
+                    Eq.{1} (F n (HSMul.hSMul.{0, 0, 0} ModularGroup.T τ)) (F n τ)) →
+                  (∀ (τ : UpperHalfPlane),
+                      Filter.Tendsto.{0, 0} (fun (n : ℕ) => F n τ) Filter.atTop.{0}
+                        (nhds.{0}
+                          (ConjectureD.reducedNumerator c (ConjectureD.nodeSpectrum.{u_1} c E J)
+                            τ))) →
+                    ConjectureD.PureAdmissible c (ConjectureD.nodeSpectrum.{u_1} c E J)
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.nodeSpectrum_pure_bound
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L122)
+
+```lean
+∀ {ι : Type u_1} (c : ℝ) (E : ι → ℝ) (J : ι → ℤ),
+  (∀ (i : ι), LE.le.{0} (abs.{0} ↑(J i)) (E i)) →
+    ∀ (p : Prod.{0, 0} ℝ ℝ),
+      Membership.mem.{0, 0} (ConjectureD.nodeSpectrum.{u_1} c E J).support p →
+        LE.le.{0} (HDiv.hDiv.{0, 0, 0} (ConjectureD.shift c) 2) p.1 ∧
+          LE.le.{0} (HDiv.hDiv.{0, 0, 0} (ConjectureD.shift c) 2) p.2
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.nodeSpectrum_spin_integral
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L138)
+
+```lean
+∀ {ι : Type u_1} (c : ℝ) (E : ι → ℝ) (J : ι → ℤ) (p : Prod.{0, 0} ℝ ℝ),
+  Membership.mem.{0, 0} (ConjectureD.nodeSpectrum.{u_1} c E J).support p →
+    ∃ (j : ℤ), Eq.{1} (ConjectureD.spin p) ↑j
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.nodeSpectrum_thermal_summable
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L150)
+
+```lean
+∀ {ι : Type u_1} (c : ℝ) (E : ι → ℝ) (J : ι → ℤ),
+  (∀ (B : ℝ), Set.Finite.{u_1} (Set.ofPred.{u_1} fun (i : ι) => LE.le.{0} (E i) B)) →
+    ∀ (y : ℝ),
+      (Summable.{0, u_1} fun (i : ι) =>
+          Real.exp
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y)
+              (E i))) →
+        Summable.{0, 0} fun (p : ↑(ConjectureD.nodeSpectrum.{u_1} c E J).support) =>
+          HMul.hMul.{0, 0, 0} (↑((ConjectureD.nodeSpectrum.{u_1} c E J).multiplicity ↑p))
+            (Real.exp
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y)
+                (ConjectureD.dimension ↑p)))
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.nodeSpectrum_thermal_tsum
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L162)
+
+```lean
+∀ {ι : Type u_1} (c : ℝ) (E : ι → ℝ) (J : ι → ℤ),
+  (∀ (B : ℝ), Set.Finite.{u_1} (Set.ofPred.{u_1} fun (i : ι) => LE.le.{0} (E i) B)) →
+    ∀ (y : ℝ),
+      (Summable.{0, u_1} fun (i : ι) =>
+          Real.exp
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y)
+              (E i))) →
+        Eq.{1}
+          (∑' (p : ↑(ConjectureD.nodeSpectrum.{u_1} c E J).support),
+            HMul.hMul.{0, 0, 0} (↑((ConjectureD.nodeSpectrum.{u_1} c E J).multiplicity ↑p))
+              (Real.exp
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y)
+                  (ConjectureD.dimension ↑p))))
+          (∑' (i : ι),
+            Real.exp
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y)
+                (HAdd.hAdd.{0, 0, 0} (ConjectureD.shift c) (E i))))
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.nodeSpectrum_weight_pos
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L130)
+
+```lean
+∀ {ι : Type u_1} {c : ℝ},
+  LT.lt.{0} 1 c →
+    ∀ (E : ι → ℝ) (J : ι → ℤ),
+      (∀ (i : ι), LE.le.{0} (abs.{0} ↑(J i)) (E i)) →
+        ∀ (p : Prod.{0, 0} ℝ ℝ),
+          Membership.mem.{0, 0} (ConjectureD.nodeSpectrum.{u_1} c E J).support p →
+            LT.lt.{0} 0 p.1 ∧ LT.lt.{0} 0 p.2
+```
+
+Universe parameters: `u_1`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -594,6 +1019,60 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.partitionFunction_eq_reducedNumerator
+
+[theorem declaration](../../ConjectureD/Convergence.lean#L29)
+
+```lean
+∀ (c : ℝ) (s : ConjectureD.Spectrum) (τ : UpperHalfPlane),
+  Eq.{1} (ConjectureD.partitionFunction c s τ)
+    (HDiv.hDiv.{0, 0, 0} (ConjectureD.reducedNumerator c s τ)
+      ↑(ConjectureD.Analytic.etaInvariantDenominator τ))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.partitionFunction_invariant_of_reducedNumerator
+
+[theorem declaration](../../ConjectureD/Convergence.lean#L53)
+
+```lean
+∀ (c : ℝ) (s : ConjectureD.Spectrum) (transform : UpperHalfPlane → UpperHalfPlane),
+  (∀ (τ : UpperHalfPlane),
+      Eq.{1} (ConjectureD.reducedNumerator c s (transform τ))
+        (ConjectureD.reducedNumerator c s τ)) →
+    (∀ (τ : UpperHalfPlane),
+        Eq.{1} (ConjectureD.Analytic.etaInvariantDenominator (transform τ))
+          (ConjectureD.Analytic.etaInvariantDenominator τ)) →
+      ∀ (τ : UpperHalfPlane),
+        Eq.{1} (ConjectureD.partitionFunction c s (transform τ))
+          (ConjectureD.partitionFunction c s τ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.partitionFunction_modular_of_pointwise_limit
+
+[theorem declaration](../../ConjectureD/Convergence.lean#L64)
+
+```lean
+∀ (c : ℝ) (s : ConjectureD.Spectrum) (F : ℕ → UpperHalfPlane → ℂ),
+  (∀ (n : ℕ) (τ : UpperHalfPlane), Eq.{1} (F n (HSMul.hSMul.{0, 0, 0} ModularGroup.S τ)) (F n τ)) →
+    (∀ (n : ℕ) (τ : UpperHalfPlane),
+        Eq.{1} (F n (HSMul.hSMul.{0, 0, 0} ModularGroup.T τ)) (F n τ)) →
+      (∀ (τ : UpperHalfPlane),
+          Filter.Tendsto.{0, 0} (fun (n : ℕ) => F n τ) Filter.atTop.{0}
+            (nhds.{0} (ConjectureD.reducedNumerator c s τ))) →
+        (∀ (τ : UpperHalfPlane),
+            Eq.{1} (ConjectureD.partitionFunction c s (HSMul.hSMul.{0, 0, 0} ModularGroup.S τ))
+              (ConjectureD.partitionFunction c s τ)) ∧
+          ∀ (τ : UpperHalfPlane),
+            Eq.{1} (ConjectureD.partitionFunction c s (HSMul.hSMul.{0, 0, 0} ModularGroup.T τ))
+              (ConjectureD.partitionFunction c s τ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.primaryCharacter_product
 
 [theorem declaration](../../ConjectureD/Character.lean#L81)
@@ -653,6 +1132,39 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.reducedNumerator
+
+[definition declaration](../../ConjectureD/Convergence.lean#L24)
+
+```lean
+ℝ → ConjectureD.Spectrum → UpperHalfPlane → ℂ
+```
+
+Definition:
+
+```lean
+fun (c : ℝ) (s : ConjectureD.Spectrum) (τ : UpperHalfPlane) =>
+  HMul.hMul.{0, 0, 0} (↑√τ.im)
+    (HAdd.hAdd.{0, 0, 0} (ConjectureD.vacuumNumerator c τ)
+      (∑' (p : ↑s.support),
+        HMul.hMul.{0, 0, 0} (↑(s.multiplicity ↑p)) (ConjectureD.primaryNumerator c (↑p) τ)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.spin_nodeCoordinate
+
+[theorem declaration](../../ConjectureD/NodeSpectrum.lean#L104)
+
+```lean
+∀ {ι : Type u_1} (c : ℝ) (E : ι → ℝ) (J : ι → ℤ) (i : ι),
+  Eq.{1} (ConjectureD.spin (ConjectureD.nodeCoordinate.{u_1} c E J i)) ↑(J i)
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.vacuumCharacter_product
 
 [theorem declaration](../../ConjectureD/Character.lean#L98)
@@ -685,6 +1197,128 @@ fun (c : ℝ) (τ : UpperHalfPlane) =>
         (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) τ.im)
           (ConjectureD.shift c))))
     (HPow.hPow.{0, 0, 0} (↑(Norm.norm.{0} (HSub.hSub.{0, 0, 0} 1 (ConjectureD.qPower 1 τ)))) 2)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cosRoot
+
+[definition declaration](../../ConjectureD/Analytic/CosRoot.lean#L24)
+
+```lean
+ℂ → ℂ
+```
+
+Definition:
+
+```lean
+fun (z : ℂ) =>
+  ∑' (n : ℕ),
+    HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (-1) n) (HPow.hPow.{0, 0, 0} z n))
+      ↑(HMul.hMul.{0, 0, 0} 2 n).factorial
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cosRootCoeff
+
+[definition declaration](../../ConjectureD/Analytic/CosRoot.lean#L21)
+
+```lean
+ℕ → ℂ
+```
+
+Definition:
+
+```lean
+fun (n : ℕ) => HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} (-1) n) ↑(HMul.hMul.{0, 0, 0} 2 n).factorial
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cosRootSeries
+
+[definition declaration](../../ConjectureD/Analytic/CosRoot.lean#L134)
+
+```lean
+FormalMultilinearSeries.{0, 0, 0} ℂ ℂ ℂ
+```
+
+Definition:
+
+```lean
+FormalMultilinearSeries.ofScalars.{0, 0} ℂ ConjectureD.Analytic.cosRootCoeff
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cosRootSeries_radius
+
+[theorem declaration](../../ConjectureD/Analytic/CosRoot.lean#L138)
+
+```lean
+Eq.{1} (FormalMultilinearSeries.radius.{0, 0, 0} ConjectureD.Analytic.cosRootSeries) Top.top.{0}
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cosRoot_analyticAt
+
+[theorem declaration](../../ConjectureD/Analytic/CosRoot.lean#L164)
+
+```lean
+∀ (z : ℂ), AnalyticAt.{0, 0, 0} ℂ ConjectureD.Analytic.cosRoot z
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cosRoot_continuous
+
+[theorem declaration](../../ConjectureD/Analytic/CosRoot.lean#L169)
+
+```lean
+Continuous.{0, 0} ConjectureD.Analytic.cosRoot
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cosRoot_hasFPowerSeriesOnBall
+
+[theorem declaration](../../ConjectureD/Analytic/CosRoot.lean#L158)
+
+```lean
+HasFPowerSeriesOnBall.{0, 0, 0} ConjectureD.Analytic.cosRoot ConjectureD.Analytic.cosRootSeries 0
+  Top.top.{0}
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cosRoot_ofReal_nonneg
+
+[theorem declaration](../../ConjectureD/Analytic/CosRoot.lean#L182)
+
+```lean
+∀ {x : ℝ}, LE.le.{0} 0 x → Eq.{1} (ConjectureD.Analytic.cosRoot ↑x) ↑(Real.cos √x)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cosRoot_sq
+
+[theorem declaration](../../ConjectureD/Analytic/CosRoot.lean#L173)
+
+```lean
+∀ (z : ℂ), Eq.{1} (ConjectureD.Analytic.cosRoot (HPow.hPow.{0, 0, 0} z 2)) (Complex.cos z)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cosRoot_zero
+
+[theorem declaration](../../ConjectureD/Analytic/CosRoot.lean#L194)
+
+```lean
+Eq.{1} (ConjectureD.Analytic.cosRoot 0) 1
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -841,6 +1475,195 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.norm_cosRoot_le_exp
+
+[theorem declaration](../../ConjectureD/Analytic/CosRoot.lean#L41)
+
+```lean
+∀ (z : ℂ), LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.cosRoot z)) (Real.exp (Norm.norm.{0} z))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_cosRoot_mul_sub_one_div_le
+
+[theorem declaration](../../ConjectureD/Analytic/CosRoot.lean#L88)
+
+```lean
+∀ (z w : ℂ) (d : ℝ),
+  LE.le.{0} 1 d →
+    LE.le.{0}
+      (Norm.norm.{0}
+        (HSub.hSub.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.cosRoot (HDiv.hDiv.{0, 0, 0} z ↑d))
+            (ConjectureD.Analytic.cosRoot (HDiv.hDiv.{0, 0, 0} w ↑d)))
+          1))
+      (HDiv.hDiv.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (Norm.norm.{0} z) (Norm.norm.{0} w))
+          (Real.exp (HAdd.hAdd.{0, 0, 0} (Norm.norm.{0} z) (Norm.norm.{0} w))))
+        d)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_cosRoot_mul_sub_one_le
+
+[theorem declaration](../../ConjectureD/Analytic/CosRoot.lean#L68)
+
+```lean
+∀ (z w : ℂ),
+  LE.le.{0}
+    (Norm.norm.{0}
+      (HSub.hSub.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.cosRoot z) (ConjectureD.Analytic.cosRoot w)) 1))
+    (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (Norm.norm.{0} z) (Norm.norm.{0} w))
+      (Real.exp (HAdd.hAdd.{0, 0, 0} (Norm.norm.{0} z) (Norm.norm.{0} w))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_cosRoot_ofReal_le_one
+
+[theorem declaration](../../ConjectureD/Analytic/CosRoot.lean#L189)
+
+```lean
+∀ {x : ℝ}, LE.le.{0} 0 x → LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.cosRoot ↑x)) 1
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_cosRoot_sub_one_le
+
+[theorem declaration](../../ConjectureD/Analytic/CosRoot.lean#L51)
+
+```lean
+∀ (z : ℂ),
+  LE.le.{0} (Norm.norm.{0} (HSub.hSub.{0, 0, 0} (ConjectureD.Analytic.cosRoot z) 1))
+    (HMul.hMul.{0, 0, 0} (Norm.norm.{0} z) (Real.exp (Norm.norm.{0} z)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.scalar_origin_atom_transform
+
+[theorem declaration](../../ConjectureD/Analytic/ScalarNormalization.lean#L46)
+
+```lean
+∀ (y : ℝ),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0} (√y)
+      (∫ (E : ℝ),
+        Real.exp
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y)
+            E) ∂MeasureTheory.Measure.dirac.{0} 0))
+    √y
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.scalar_rank_one_integrable
+
+[theorem declaration](../../ConjectureD/Analytic/ScalarNormalization.lean#L15)
+
+```lean
+∀ {y : ℝ},
+  LT.lt.{0} 0 y →
+    MeasureTheory.IntegrableOn.{0, 0}
+      (fun (E : ℝ) =>
+        HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} E (Neg.neg.{0} (1 / 2)))
+          (Real.exp
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y) E)))
+      (Set.Ioi.{0} 0) MeasureTheory.MeasureSpace.volume.{0}
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.scalar_rank_one_integral
+
+[theorem declaration](../../ConjectureD/Analytic/ScalarNormalization.lean#L23)
+
+```lean
+∀ {y : ℝ},
+  LT.lt.{0} 0 y →
+    Eq.{1}
+      (∫ (E : ℝ) in Set.Ioi.{0} 0,
+        HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} E (Neg.neg.{0} (1 / 2)))
+          (Real.exp
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y) E)))
+      (HDiv.hDiv.{0, 0, 0} 1 √(HMul.hMul.{0, 0, 0} 2 y))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.scalar_rank_one_normalization
+
+[theorem declaration](../../ConjectureD/Analytic/ScalarNormalization.lean#L38)
+
+```lean
+∀ {y : ℝ},
+  LT.lt.{0} 0 y →
+    Eq.{1}
+      (HMul.hMul.{0, 0, 0} (√y)
+        (∫ (E : ℝ) in Set.Ioi.{0} 0,
+          HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} E (Neg.neg.{0} (1 / 2)))
+            (Real.exp
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y) E))))
+      (HDiv.hDiv.{0, 0, 0} 1 √2)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.summable_cosRoot
+
+[theorem declaration](../../ConjectureD/Analytic/CosRoot.lean#L31)
+
+```lean
+∀ (z : ℂ),
+  Summable.{0, 0} fun (n : ℕ) =>
+    HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (-1) n) (HPow.hPow.{0, 0, 0} z n))
+      ↑(HMul.hMul.{0, 0, 0} 2 n).factorial
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.summable_cosRoot_mul_sub_one
+
+[theorem declaration](../../ConjectureD/Analytic/CosRoot.lean#L104)
+
+```lean
+∀ (z w : ℂ),
+  Summable.{0, 0} fun (n : ℕ) =>
+    HSub.hSub.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0}
+        (ConjectureD.Analytic.cosRoot
+          (HDiv.hDiv.{0, 0, 0} z (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2)))
+        (ConjectureD.Analytic.cosRoot
+          (HDiv.hDiv.{0, 0, 0} w (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2))))
+      1
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.summable_weighted_cosRoot_mul_sub_one
+
+[theorem declaration](../../ConjectureD/Analytic/CosRoot.lean#L123)
+
+```lean
+∀ (z w : ℂ) (a : ℕ → ℂ),
+  (∀ (n : ℕ), LE.le.{0} (Norm.norm.{0} (a n)) 1) →
+    Summable.{0, 0} fun (n : ℕ) =>
+      HMul.hMul.{0, 0, 0} (a n)
+        (HSub.hSub.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0}
+            (ConjectureD.Analytic.cosRoot
+              (HDiv.hDiv.{0, 0, 0} z (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2)))
+            (ConjectureD.Analytic.cosRoot
+              (HDiv.hDiv.{0, 0, 0} w (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2))))
+          1)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.HasGap.isLeast
 
 [theorem declaration](../../ConjectureD/Contract.lean#L101)
@@ -860,6 +1683,697 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 ∀ {s : ConjectureD.Spectrum} {g g' : ℝ},
   ConjectureD.HasGap s g → ConjectureD.HasGap s g' → Eq.{1} g g'
 ```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.Node
+
+[definition declaration](../../ConjectureD/Layer.lean#L19)
+
+```lean
+ℕ → (ℕ → ℕ) → Type
+```
+
+Definition:
+
+```lean
+fun (initialCount : ℕ) (layerCount : ℕ → ℕ) =>
+  Sum.{0, 0} Unit (Sum.{0, 0} (Fin initialCount) ((m : ℕ) × Fin (layerCount m)))
+```
+
+Transitive axioms: none.
+
+## ConjectureD.Layer.Slot
+
+[definition declaration](../../ConjectureD/Layer.lean#L151)
+
+```lean
+ℕ → Type
+```
+
+Definition:
+
+```lean
+fun (m : ℕ) => Prod.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 m) 1)) (Fin 2)
+```
+
+Transitive axioms: none.
+
+## ConjectureD.Layer.energy
+
+[definition declaration](../../ConjectureD/Layer.lean#L27)
+
+```lean
+{initialCount : ℕ} →
+  {layerCount : ℕ → ℕ} →
+    ℝ →
+      (Fin initialCount → ℝ) →
+        ((m : ℕ) → Fin (layerCount m) → ℝ) → ConjectureD.Layer.Node initialCount layerCount → ℝ
+```
+
+Definition:
+
+```lean
+fun {initialCount : ℕ} {layerCount : ℕ → ℕ} (markerEnergy : ℝ)
+    (initialEnergy : Fin initialCount → ℝ) (layerEnergy : (m : ℕ) → Fin (layerCount m) → ℝ) =>
+  Sum.elim.{0, 0, 1} (fun (x : Unit) => markerEnergy)
+    (Sum.elim.{0, 0, 1} initialEnergy fun (p : (m : ℕ) × Fin (layerCount m)) =>
+      layerEnergy (Sigma.fst.{0, 0} p) (Sigma.snd.{0, 0} p))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.energy_marker
+
+[theorem declaration](../../ConjectureD/Layer.lean#L33)
+
+```lean
+∀ {initialCount : ℕ} {layerCount : ℕ → ℕ} (markerEnergy : ℝ) (initialEnergy : Fin initialCount → ℝ)
+  (layerEnergy : (m : ℕ) → Fin (layerCount m) → ℝ),
+  Eq.{1}
+    (ConjectureD.Layer.energy markerEnergy initialEnergy layerEnergy
+      (ConjectureD.Layer.marker initialCount layerCount))
+    markerEnergy
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.energy_property
+
+[theorem declaration](../../ConjectureD/Layer.lean#L84)
+
+```lean
+∀ {initialCount : ℕ} {layerCount : ℕ → ℕ} (markerEnergy : ℝ) (initialEnergy : Fin initialCount → ℝ)
+  (layerEnergy : (m : ℕ) → Fin (layerCount m) → ℝ) (P : ℝ → Prop),
+  P markerEnergy →
+    (∀ (i : Fin initialCount), P (initialEnergy i)) →
+      (∀ (m : ℕ) (i : Fin (layerCount m)), P (layerEnergy m i)) →
+        ∀ (i : ConjectureD.Layer.Node initialCount layerCount),
+          P (ConjectureD.Layer.energy markerEnergy initialEnergy layerEnergy i)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.finite_energy_sublevel
+
+[theorem declaration](../../ConjectureD/Layer.lean#L51)
+
+```lean
+∀ {initialCount : ℕ} {layerCount : ℕ → ℕ} (markerEnergy : ℝ) (initialEnergy : Fin initialCount → ℝ)
+  (layerEnergy : (m : ℕ) → Fin (layerCount m) → ℝ),
+  (∀ (m : ℕ) (i : Fin (layerCount m)), LE.le.{0} (↑m) (layerEnergy m i)) →
+    ∀ (bound : ℝ),
+      Set.Finite.{0}
+        (Set.ofPred.{0} fun (i : ConjectureD.Layer.Node initialCount layerCount) =>
+          LE.le.{0} (ConjectureD.Layer.energy markerEnergy initialEnergy layerEnergy i) bound)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.finite_layer_sublevel
+
+[theorem declaration](../../ConjectureD/Layer.lean#L39)
+
+```lean
+∀ {layerCount : ℕ → ℕ} (layerEnergy : (m : ℕ) → Fin (layerCount m) → ℝ),
+  (∀ (m : ℕ) (i : Fin (layerCount m)), LE.le.{0} (↑m) (layerEnergy m i)) →
+    ∀ (bound : ℝ),
+      Set.Finite.{0}
+        (Set.ofPred.{0} fun (p : (m : ℕ) × Fin (layerCount m)) =>
+          LE.le.{0} (layerEnergy (Sigma.fst.{0, 0} p) (Sigma.snd.{0, 0} p)) bound)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.front_le_slot
+
+[theorem declaration](../../ConjectureD/Layer.lean#L125)
+
+```lean
+∀ {m front : ℝ} (select : ℝ → ℝ),
+  LE.le.{0} m front →
+    (∀ (L : ℝ),
+        LE.le.{0} m L →
+          LT.lt.{0} L (HAdd.hAdd.{0, 0, 0} m 1) →
+            LE.le.{0} (HAdd.hAdd.{0, 0, 0} L (1 / 2)) (select L)) →
+      LE.le.{0} front (ConjectureD.Layer.slot m select front)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.layerBudget
+
+[definition declaration](../../ConjectureD/Layer.lean#L163)
+
+```lean
+ℕ → ℝ
+```
+
+Definition:
+
+```lean
+fun (m : ℕ) =>
+  HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 ↑m) 2)
+    (ConjectureD.Layer.slotBudget m)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.layerBudget_eq
+
+[theorem declaration](../../ConjectureD/Layer.lean#L171)
+
+```lean
+∀ (m : ℕ),
+  Eq.{1} (ConjectureD.Layer.layerBudget m)
+    (HMul.hMul.{0, 0, 0} (1 / 256)
+      (HSub.hSub.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} (↑m) 1))
+        (HDiv.hDiv.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} (↑m) 2))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.layerBudget_nonneg
+
+[theorem declaration](../../ConjectureD/Layer.lean#L199)
+
+```lean
+∀ (m : ℕ), LE.le.{0} 0 (ConjectureD.Layer.layerBudget m)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.locallyFinite_coordinate
+
+[theorem declaration](../../ConjectureD/Layer.lean#L66)
+
+```lean
+∀ {initialCount : ℕ} {layerCount : ℕ → ℕ} {κ : Type u_1} (markerEnergy : ℝ)
+  (initialEnergy : Fin initialCount → ℝ) (layerEnergy : (m : ℕ) → Fin (layerCount m) → ℝ),
+  (∀ (m : ℕ) (i : Fin (layerCount m)), LE.le.{0} (↑m) (layerEnergy m i)) →
+    ∀ (coordinate : ConjectureD.Layer.Node initialCount layerCount → κ) (dimension : κ → ℝ)
+      (shift : ℝ),
+      (∀ (i : ConjectureD.Layer.Node initialCount layerCount),
+          Eq.{1} (dimension (coordinate i))
+            (HAdd.hAdd.{0, 0, 0} shift
+              (ConjectureD.Layer.energy markerEnergy initialEnergy layerEnergy i))) →
+        ConjectureD.Regrouping.LocallyFinite.{0, u_1} coordinate dimension
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.marker
+
+[definition declaration](../../ConjectureD/Layer.lean#L23)
+
+```lean
+(initialCount : ℕ) → (layerCount : ℕ → ℕ) → ConjectureD.Layer.Node initialCount layerCount
+```
+
+Definition:
+
+```lean
+fun (initialCount : ℕ) (layerCount : ℕ → ℕ) => Sum.inl.{0, 0} ()
+```
+
+Transitive axioms: none.
+
+## ConjectureD.Layer.node_countable
+
+[theorem declaration](../../ConjectureD/Layer.lean#L96)
+
+```lean
+∀ (initialCount : ℕ) (layerCount : ℕ → ℕ),
+  Countable.{1} (ConjectureD.Layer.Node initialCount layerCount)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.slot
+
+[definition declaration](../../ConjectureD/Layer.lean#L121)
+
+```lean
+ℝ → (ℝ → ℝ) → ℝ → ℝ
+```
+
+Definition:
+
+```lean
+fun (m : ℝ) (select : ℝ → ℝ) (front : ℝ) =>
+  ite.{1} (LE.le.{0} (HAdd.hAdd.{0, 0, 0} m 1) front) front (select front)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.slotBudget
+
+[definition declaration](../../ConjectureD/Layer.lean#L159)
+
+```lean
+ℕ → ℝ
+```
+
+Definition:
+
+```lean
+fun (m : ℕ) =>
+  HDiv.hDiv.{0, 0, 0} 1
+    (HMul.hMul.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} 512 (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑m) 1))
+        (HAdd.hAdd.{0, 0, 0} (↑m) 1))
+      (HAdd.hAdd.{0, 0, 0} (↑m) 2))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.slot_card
+
+[theorem declaration](../../ConjectureD/Layer.lean#L154)
+
+```lean
+∀ (m : ℕ),
+  Eq.{1} (Fintype.card.{0} (ConjectureD.Layer.Slot m))
+    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 m) 2)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.sum_layerBudget
+
+[theorem declaration](../../ConjectureD/Layer.lean#L181)
+
+```lean
+∀ (n : ℕ),
+  Eq.{1} (∑ m ∈ Finset.range n, ConjectureD.Layer.layerBudget m)
+    (HMul.hMul.{0, 0, 0} (1 / 256)
+      (HSub.hSub.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} (↑n) 1))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.sum_layerBudget_le
+
+[theorem declaration](../../ConjectureD/Layer.lean#L192)
+
+```lean
+∀ (n : ℕ), LE.le.{0} (∑ m ∈ Finset.range n, ConjectureD.Layer.layerBudget m) (1 / 256)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.sum_slotBudget
+
+[theorem declaration](../../ConjectureD/Layer.lean#L166)
+
+```lean
+∀ (m : ℕ),
+  Eq.{1} (∑ x : ConjectureD.Layer.Slot m, ConjectureD.Layer.slotBudget m)
+    (ConjectureD.Layer.layerBudget m)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.summable_correction
+
+[theorem declaration](../../ConjectureD/Layer.lean#L212)
+
+```lean
+∀ {A : Type u_1} [inst : NormedAddCommGroup.{u_1} A] [CompleteSpace.{u_1} A] (correction : ℕ → A)
+  (majorant : ℝ),
+  (∀ (m : ℕ),
+      LE.le.{0} (Norm.norm.{u_1} (correction m))
+        (HMul.hMul.{0, 0, 0} (ConjectureD.Layer.layerBudget m) majorant)) →
+    Summable.{u_1, 0} correction
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.summable_layerBudget
+
+[theorem declaration](../../ConjectureD/Layer.lean#L204)
+
+```lean
+Summable.{0, 0} ConjectureD.Layer.layerBudget
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.summable_node
+
+[theorem declaration](../../ConjectureD/Layer.lean#L113)
+
+```lean
+∀ {initialCount : ℕ} {layerCount : ℕ → ℕ} {A : Type u_1} [inst : NormedAddCommGroup.{u_1} A]
+  [CompleteSpace.{u_1} A] (term : ConjectureD.Layer.Node initialCount layerCount → A),
+  (Summable.{0, 0} fun (m : ℕ) =>
+      ∑ i : Fin (layerCount m),
+        Norm.norm.{u_1} (term (Sum.inr.{0, 0} (Sum.inr.{0, 0} (Sigma.mk.{0, 0} m i))))) →
+    Summable.{u_1, 0} term
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.summable_node_norm
+
+[theorem declaration](../../ConjectureD/Layer.lean#L100)
+
+```lean
+∀ {initialCount : ℕ} {layerCount : ℕ → ℕ} {A : Type u_1} [inst : NormedAddCommGroup.{u_1} A]
+  (term : ConjectureD.Layer.Node initialCount layerCount → A),
+  (Summable.{0, 0} fun (m : ℕ) =>
+      ∑ i : Fin (layerCount m),
+        Norm.norm.{u_1} (term (Sum.inr.{0, 0} (Sum.inr.{0, 0} (Sigma.mk.{0, 0} m i))))) →
+    Summable.{0, 0} fun (i : ConjectureD.Layer.Node initialCount layerCount) =>
+      Norm.norm.{u_1} (term i)
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.tsum_layerBudget_le
+
+[theorem declaration](../../ConjectureD/Layer.lean#L208)
+
+```lean
+LE.le.{0} (∑' (m : ℕ), ConjectureD.Layer.layerBudget m) (1 / 256)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Layer.two_slots_advance
+
+[theorem declaration](../../ConjectureD/Layer.lean#L135)
+
+```lean
+∀ {m front : ℝ} (first second : ℝ → ℝ),
+  LE.le.{0} m front →
+    (∀ (L : ℝ),
+        LE.le.{0} m L →
+          LT.lt.{0} L (HAdd.hAdd.{0, 0, 0} m 1) →
+            LE.le.{0} (HAdd.hAdd.{0, 0, 0} L (1 / 2)) (first L)) →
+      (∀ (L : ℝ),
+          LE.le.{0} m L →
+            LT.lt.{0} L (HAdd.hAdd.{0, 0, 0} m 1) →
+              LE.le.{0} (HAdd.hAdd.{0, 0, 0} L (1 / 2)) (second L)) →
+        LE.le.{0} (HAdd.hAdd.{0, 0, 0} m 1)
+          (ConjectureD.Layer.slot m second (ConjectureD.Layer.slot m first front))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Quadrature.boundedVariationOn_of_integrable_norm_deriv
+
+[theorem declaration](../../ConjectureD/Quadrature/Variation.lean#L54)
+
+```lean
+∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℝ E] {f : ℝ → E}
+  {a b : ℝ},
+  LE.le.{0} a b →
+    ContinuousOn.{0, u_1} f (Set.Icc.{0} a b) →
+      DifferentiableOn.{0, 0, u_1} ℝ f (Set.Ioo.{0} a b) →
+        IntervalIntegrable.{0} (fun (x : ℝ) => Norm.norm.{u_1} (deriv.{0, u_1} f x))
+            MeasureTheory.MeasureSpace.volume.{0} a b →
+          BoundedVariationOn.{0, u_1} f (Set.Icc.{0} a b)
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Quadrature.closedBall_subset_interior_of_functional_margin
+
+[theorem declaration](../../ConjectureD/Quadrature/MomentInterior.lean#L47)
+
+```lean
+∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℝ E]
+  {s : Set.{u_1} E} {a : E} {r : ℝ},
+  Convex.{0, u_1} ℝ s →
+    Set.Nonempty.{u_1} (interior.{u_1} s) →
+      (∀ (f : StrongDual.{0, u_1} ℝ E),
+          Ne.{u_1 + 1} f 0 →
+            ∃ (y : E),
+              Membership.mem.{u_1, u_1} s y ∧
+                LT.lt.{0} (HAdd.hAdd.{0, 0, 0} (f a) (HMul.hMul.{0, 0, 0} (Norm.norm.{u_1} f) r))
+                  (f y)) →
+        Metric.closedBall.{u_1} a r ⊆ interior.{u_1} s
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Quadrature.composite_midpoint_error_le_variation
+
+[theorem declaration](../../ConjectureD/Quadrature/Midpoint.lean#L81)
+
+```lean
+∀ {f : ℝ → ℝ} {a : ℕ → ℝ} {n : ℕ} {δ : ℝ},
+  Monotone.{0, 0} a →
+    ContinuousOn.{0, 0} f (Set.Icc.{0} (a 0) (a n)) →
+      BoundedVariationOn.{0, 0} f (Set.Icc.{0} (a 0) (a n)) →
+        (∀ (i : ℕ),
+            LT.lt.{0} i n → LE.le.{0} (HSub.hSub.{0, 0, 0} (a (HAdd.hAdd.{0, 0, 0} i 1)) (a i)) δ) →
+          LE.le.{0}
+            (abs.{0}
+              (HSub.hSub.{0, 0, 0}
+                (∑ i ∈ Finset.range n,
+                  HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (a (HAdd.hAdd.{0, 0, 0} i 1)) (a i))
+                    (f
+                      (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (a i) (a (HAdd.hAdd.{0, 0, 0} i 1)))
+                        2)))
+                (∫ (x : ℝ) in a 0..a n, f x)))
+            (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} δ 2)
+              (eVariationOn.{0, 0} f (Set.Icc.{0} (a 0) (a n))).toReal)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Quadrature.eVariationOn_le_integral_norm_deriv
+
+[theorem declaration](../../ConjectureD/Quadrature/Variation.lean#L17)
+
+```lean
+∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℝ E] {f : ℝ → E}
+  {a b : ℝ},
+  LE.le.{0} a b →
+    ContinuousOn.{0, u_1} f (Set.Icc.{0} a b) →
+      DifferentiableOn.{0, 0, u_1} ℝ f (Set.Ioo.{0} a b) →
+        IntervalIntegrable.{0} (fun (x : ℝ) => Norm.norm.{u_1} (deriv.{0, u_1} f x))
+            MeasureTheory.MeasureSpace.volume.{0} a b →
+          LE.le.{0} (eVariationOn.{0, u_1} f (Set.Icc.{0} a b))
+            (ENNReal.ofReal (∫ (x : ℝ) in a..b, Norm.norm.{u_1} (deriv.{0, u_1} f x)))
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Quadrature.mem_interior_of_functional_margin
+
+[theorem declaration](../../ConjectureD/Quadrature/MomentInterior.lean#L18)
+
+```lean
+∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℝ E]
+  {s : Set.{u_1} E} {x : E},
+  Convex.{0, u_1} ℝ s →
+    Set.Nonempty.{u_1} (interior.{u_1} s) →
+      (∀ (f : StrongDual.{0, u_1} ℝ E),
+          Ne.{u_1 + 1} f 0 → ∃ (y : E), Membership.mem.{u_1, u_1} s y ∧ LT.lt.{0} (f x) (f y)) →
+        Membership.mem.{u_1, u_1} (interior.{u_1} s) x
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Quadrature.mem_interior_of_functional_margin_of_le
+
+[theorem declaration](../../ConjectureD/Quadrature/MomentInterior.lean#L30)
+
+```lean
+∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℝ E]
+  {s : Set.{u_1} E} {a x : E} {margin : StrongDual.{0, u_1} ℝ E → ℝ},
+  Convex.{0, u_1} ℝ s →
+    Set.Nonempty.{u_1} (interior.{u_1} s) →
+      (∀ (f : StrongDual.{0, u_1} ℝ E),
+          Ne.{u_1 + 1} f 0 →
+            ∃ (y : E),
+              Membership.mem.{u_1, u_1} s y ∧
+                LT.lt.{0} (HAdd.hAdd.{0, 0, 0} (f a) (margin f)) (f y)) →
+        (∀ (f : StrongDual.{0, u_1} ℝ E),
+            Ne.{u_1 + 1} f 0 → LE.le.{0} (f (HSub.hSub.{u_1, u_1, u_1} x a)) (margin f)) →
+          Membership.mem.{u_1, u_1} (interior.{u_1} s) x
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Quadrature.midpoint_integral_error_le_half_variation
+
+[theorem declaration](../../ConjectureD/Quadrature/Midpoint.lean#L38)
+
+```lean
+∀ {f : ℝ → ℝ} {a b : ℝ},
+  LE.le.{0} a b →
+    ContinuousOn.{0, 0} f (Set.Icc.{0} a b) →
+      BoundedVariationOn.{0, 0} f (Set.Icc.{0} a b) →
+        LE.le.{0}
+          (abs.{0}
+            (HSub.hSub.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} b a)
+                (f (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a b) 2)))
+              (∫ (x : ℝ) in a..b, f x)))
+          (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} b a) 2)
+            (eVariationOn.{0, 0} f (Set.Icc.{0} a b)).toReal)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Quadrature.monotone_transport_midpoint_error
+
+[theorem declaration](../../ConjectureD/Quadrature/Midpoint.lean#L151)
+
+```lean
+∀ {f q : ℝ → ℝ} {a b : ℝ} {n : ℕ},
+  LT.lt.{0} 0 n →
+    ContinuousOn.{0, 0} f (Set.Icc.{0} a b) →
+      BoundedVariationOn.{0, 0} f (Set.Icc.{0} a b) →
+        ContinuousOn.{0, 0} q (Set.Icc.{0} 0 1) →
+          MonotoneOn.{0, 0} q (Set.Icc.{0} 0 1) →
+            Set.MapsTo.{0, 0} q (Set.Icc.{0} 0 1) (Set.Icc.{0} a b) →
+              LE.le.{0}
+                (abs.{0}
+                  (HSub.hSub.{0, 0, 0}
+                    (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 ↑n)
+                      (∑ i ∈ Finset.range n,
+                        f (q (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑i) (1 / 2)) ↑n))))
+                    (∫ (x : ℝ) in 0..1, f (q x))))
+                (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 ↑n))
+                  (eVariationOn.{0, 0} f (Set.Icc.{0} a b)).toReal)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Quadrature.polynomial_boundedVariationOn
+
+[theorem declaration](../../ConjectureD/Quadrature/Variation.lean#L88)
+
+```lean
+∀ (p : Polynomial.{0} ℝ) {a b : ℝ},
+  LE.le.{0} a b →
+    BoundedVariationOn.{0, 0} (fun (x : ℝ) => Polynomial.eval.{0} x p) (Set.Icc.{0} a b)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Quadrature.polynomial_monotone_transport_midpoint_error
+
+[theorem declaration](../../ConjectureD/Quadrature/Variation.lean#L94)
+
+```lean
+∀ (p : Polynomial.{0} ℝ) {q : ℝ → ℝ} {a b : ℝ} {n : ℕ},
+  LT.lt.{0} 0 n →
+    LE.le.{0} a b →
+      ContinuousOn.{0, 0} q (Set.Icc.{0} 0 1) →
+        MonotoneOn.{0, 0} q (Set.Icc.{0} 0 1) →
+          Set.MapsTo.{0, 0} q (Set.Icc.{0} 0 1) (Set.Icc.{0} a b) →
+            LE.le.{0}
+              (abs.{0}
+                (HSub.hSub.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 ↑n)
+                    (∑ i ∈ Finset.range n,
+                      Polynomial.eval.{0}
+                        (q (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑i) (1 / 2)) ↑n)) p))
+                  (∫ (x : ℝ) in 0..1, Polynomial.eval.{0} (q x) p)))
+              (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 ↑n))
+                (∫ (x : ℝ) in a..b, abs.{0} (Polynomial.eval.{0} x (Polynomial.derivative.{0} p))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Quadrature.polynomial_variation_le_integral_abs_derivative
+
+[theorem declaration](../../ConjectureD/Quadrature/Variation.lean#L77)
+
+```lean
+∀ (p : Polynomial.{0} ℝ) {a b : ℝ},
+  LE.le.{0} a b →
+    LE.le.{0}
+      (eVariationOn.{0, 0} (fun (x : ℝ) => Polynomial.eval.{0} x p) (Set.Icc.{0} a b)).toReal
+      (∫ (x : ℝ) in a..b, abs.{0} (Polynomial.eval.{0} x (Polynomial.derivative.{0} p)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Quadrature.sample_integral_error_le_variation
+
+[theorem declaration](../../ConjectureD/Quadrature/Midpoint.lean#L18)
+
+```lean
+∀ {f : ℝ → ℝ} {a b c : ℝ},
+  LE.le.{0} a b →
+    Membership.mem.{0, 0} (Set.Icc.{0} a b) c →
+      IntervalIntegrable.{0} f MeasureTheory.MeasureSpace.volume.{0} a b →
+        BoundedVariationOn.{0, 0} f (Set.Icc.{0} a b) →
+          LE.le.{0}
+            (abs.{0}
+              (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} b a) (f c))
+                (∫ (x : ℝ) in a..b, f x)))
+            (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} b a)
+              (eVariationOn.{0, 0} f (Set.Icc.{0} a b)).toReal)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Quadrature.unit_midpoint_error_le_variation
+
+[theorem declaration](../../ConjectureD/Quadrature/Midpoint.lean#L117)
+
+```lean
+∀ {f : ℝ → ℝ} {n : ℕ},
+  LT.lt.{0} 0 n →
+    ContinuousOn.{0, 0} f (Set.Icc.{0} 0 1) →
+      BoundedVariationOn.{0, 0} f (Set.Icc.{0} 0 1) →
+        LE.le.{0}
+          (abs.{0}
+            (HSub.hSub.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 ↑n)
+                (∑ i ∈ Finset.range n,
+                  f (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑i) (1 / 2)) ↑n)))
+              (∫ (x : ℝ) in 0..1, f x)))
+          (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 ↑n))
+            (eVariationOn.{0, 0} f (Set.Icc.{0} 0 1)).toReal)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Quadrature.variation_le_integral_norm_deriv
+
+[theorem declaration](../../ConjectureD/Quadrature/Variation.lean#L65)
+
+```lean
+∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℝ E] {f : ℝ → E}
+  {a b : ℝ},
+  LE.le.{0} a b →
+    ContinuousOn.{0, u_1} f (Set.Icc.{0} a b) →
+      DifferentiableOn.{0, 0, u_1} ℝ f (Set.Ioo.{0} a b) →
+        IntervalIntegrable.{0} (fun (x : ℝ) => Norm.norm.{u_1} (deriv.{0, u_1} f x))
+            MeasureTheory.MeasureSpace.volume.{0} a b →
+          LE.le.{0} (eVariationOn.{0, u_1} f (Set.Icc.{0} a b)).toReal
+            (∫ (x : ℝ) in a..b, Norm.norm.{u_1} (deriv.{0, u_1} f x))
+```
+
+Universe parameters: `u_1`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -1230,6 +2744,106 @@ Definition:
 
 ```lean
 fun (self : ConjectureD.Spectrum) => self.1
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Thermal.exp_sqrt_thermal_le
+
+[theorem declaration](../../ConjectureD/Thermal.lean#L28)
+
+```lean
+∀ (K : ℝ) {t x : ℝ},
+  LT.lt.{0} 0 t →
+    LE.le.{0} 0 x →
+      LE.le.{0}
+        (Real.exp (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} K √x) (HMul.hMul.{0, 0, 0} t x)))
+        (HMul.hMul.{0, 0, 0}
+          (Real.exp (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} K 2) (HMul.hMul.{0, 0, 0} 2 t)))
+          (Real.exp (HMul.hMul.{0, 0, 0} (Neg.neg.{0} (HDiv.hDiv.{0, 0, 0} t 2)) x)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Thermal.sqrt_growth_le
+
+[theorem declaration](../../ConjectureD/Thermal.lean#L18)
+
+```lean
+∀ (K : ℝ) {t x : ℝ},
+  LT.lt.{0} 0 t →
+    LE.le.{0} 0 x →
+      LE.le.{0} (HMul.hMul.{0, 0, 0} K √x)
+        (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} t x) 2)
+          (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} K 2) (HMul.hMul.{0, 0, 0} 2 t)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Thermal.summable_layer_nodes
+
+[theorem declaration](../../ConjectureD/Thermal.lean#L59)
+
+```lean
+∀ {count : ℕ → ℕ} (E : (m : ℕ) → Fin (count m) → ℝ),
+  (∀ (m : ℕ) (i : Fin (count m)), LE.le.{0} (↑m) (E m i)) →
+    ∀ {t : ℝ},
+      LT.lt.{0} 0 t →
+        (Summable.{0, 0} fun (m : ℕ) =>
+            HMul.hMul.{0, 0, 0} (↑(count m)) (Real.exp (HMul.hMul.{0, 0, 0} (Neg.neg.{0} t) ↑m))) →
+          Summable.{0, 0} fun (i : (m : ℕ) × Fin (count m)) =>
+            Real.exp
+              (HMul.hMul.{0, 0, 0} (Neg.neg.{0} t) (E (Sigma.fst.{0, 0} i) (Sigma.snd.{0, 0} i)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Thermal.summable_layer_nodes_of_growth
+
+[theorem declaration](../../ConjectureD/Thermal.lean#L79)
+
+```lean
+∀ {count : ℕ → ℕ} (E : (m : ℕ) → Fin (count m) → ℝ),
+  (∀ (m : ℕ) (i : Fin (count m)), LE.le.{0} (↑m) (E m i)) →
+    ∀ (p : ℕ) (C K : ℝ),
+      (∀ (m : ℕ),
+          LE.le.{0} (↑(count m))
+            (HMul.hMul.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} C (HAdd.hAdd.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} (↑m) p)))
+              (Real.exp (HMul.hMul.{0, 0, 0} K √↑m)))) →
+        ∀ {t : ℝ},
+          LT.lt.{0} 0 t →
+            Summable.{0, 0} fun (i : (m : ℕ) × Fin (count m)) =>
+              Real.exp
+                (HMul.hMul.{0, 0, 0} (Neg.neg.{0} t) (E (Sigma.fst.{0, 0} i) (Sigma.snd.{0, 0} i)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Thermal.summable_one_add_pow_exp_sqrt
+
+[theorem declaration](../../ConjectureD/Thermal.lean#L51)
+
+```lean
+∀ (p : ℕ) (K : ℝ) {t : ℝ},
+  LT.lt.{0} 0 t →
+    Summable.{0, 0} fun (n : ℕ) =>
+      HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} (↑n) p))
+        (Real.exp (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} K √↑n) (HMul.hMul.{0, 0, 0} t ↑n)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Thermal.summable_pow_exp_sqrt
+
+[theorem declaration](../../ConjectureD/Thermal.lean#L35)
+
+```lean
+∀ (p : ℕ) (K : ℝ) {t : ℝ},
+  LT.lt.{0} 0 t →
+    Summable.{0, 0} fun (n : ℕ) =>
+      HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑n) p)
+        (Real.exp (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} K √↑n) (HMul.hMul.{0, 0, 0} t ↑n)))
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.

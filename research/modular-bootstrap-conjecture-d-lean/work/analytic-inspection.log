@@ -1,0 +1,210 @@
+@ModularForm.eta_ne_zero : ∀ {z : ℂ},
+  Membership.mem.{0, 0} UpperHalfPlane.upperHalfPlaneSet z → Ne.{1} (ModularForm.eta z) 0
+ModularForm.eta_comp_eq_csqrt_I_inv : Set.EqOn.{0, 0}
+  (Function.comp.{1, 1, 1} ModularForm.eta fun x => HDiv.hDiv.{0, 0, 0} (-1) x)
+  (HSMul.hSMul.{0, 0, 0} (Inv.inv.{0} Complex.I.sqrt) (HMul.hMul.{0, 0, 0} Complex.sqrt ModularForm.eta))
+  UpperHalfPlane.upperHalfPlaneSet
+@IsCoercive.continuousLinearEquivOfBilin.{u_1} : {V : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} V] →
+    [inst_1 : InnerProductSpace.{0, u_1} ℝ V] →
+      [CompleteSpace.{u_1} V] →
+        {B :
+            ContinuousLinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) V
+              (ContinuousLinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℝ) V ℝ)} →
+          IsCoercive.{u_1} B → ContinuousLinearEquiv.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) V V
+@IsUnit.one_sub_of_norm_lt_one.{u_1} : ∀ {R : Type u_1} [inst : NormedRing.{u_1} R] [HasSummableGeomSeries.{u_1} R]
+  {x : R}, LT.lt.{0} (Norm.norm.{u_1} x) 1 → IsUnit.{u_1} (HSub.hSub.{u_1, u_1, u_1} 1 x)
+@hasSum_geom_series_inverse.{u_1} : ∀ {R : Type u_1} [inst : NormedRing.{u_1} R] [HasSummableGeomSeries.{u_1} R]
+  (x : R),
+  LT.lt.{0} (Norm.norm.{u_1} x) 1 →
+    HasSum.{u_1, 0} (fun i => HPow.hPow.{u_1, 0, u_1} x i) (Ring.inverse.{u_1} (HSub.hSub.{u_1, u_1, u_1} 1 x))
+Complex.betaIntegral_eq_Gamma_mul_div : ∀ (u v : ℂ),
+  LT.lt.{0} 0 u.re →
+    LT.lt.{0} 0 v.re →
+      Eq.{1} (u.betaIntegral v)
+        (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Complex.Gamma u) (Complex.Gamma v))
+          (Complex.Gamma (HAdd.hAdd.{0, 0, 0} u v)))
+@ContinuousMap.toLp_denseRange.{u_1, u_2,
+    u_3} : ∀ {α : Type u_1} [inst : TopologicalSpace.{u_1} α] [NormalSpace.{u_1} α] [inst_2 : MeasurableSpace.{u_1} α]
+  [inst_3 : BorelSpace.{u_1} α] (E : Type u_2) [inst_4 : NormedAddCommGroup.{u_2} E] (μ : MeasureTheory.Measure.{u_1} α)
+  {p : ENNReal} [inst_5 : SecondCountableTopologyEither.{u_1, u_2} α E] [_i : Fact (LE.le.{0} 1 p)] (𝕜 : Type u_3)
+  [inst_6 : NormedRing.{u_3} 𝕜] [inst_7 : Module.{u_3, u_2} 𝕜 E] [inst_8 : IsBoundedSMul.{u_3, u_2} 𝕜 E]
+  [NormedSpace.{0, u_2} ℝ E] [inst_10 : CompactSpace.{u_1} α] [MeasureTheory.Measure.WeaklyRegular.{u_1} μ]
+  [inst_12 : MeasureTheory.IsFiniteMeasure.{u_1} μ],
+  Ne.{1} p Top.top.{0} → DenseRange.{max u_1 u_2, max u_1 u_2} ⇑(ContinuousMap.toLp.{u_1, u_2, u_3} p μ 𝕜)
+polynomialFunctions.topologicalClosure : ∀ (s : Set.{0} ℝ) [inst : CompactSpace.{0} ↑s],
+  Eq.{1} (Subalgebra.topologicalClosure.{0, 0} (polynomialFunctions.{0} s)) Top.top.{0}
+@Real.integral_rpow_mul_exp_neg_mul_Ioi : ∀ {a r : ℝ},
+  LT.lt.{0} 0 a →
+    LT.lt.{0} 0 r →
+      Eq.{1}
+        (∫ (t : ℝ) in Set.Ioi.{0} 0,
+          HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} t (HSub.hSub.{0, 0, 0} a 1))
+            (Real.exp (Neg.neg.{0} (HMul.hMul.{0, 0, 0} r t))))
+        (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 r) a) (Real.Gamma a))
+@integrableOn_rpow_mul_exp_neg_mul_rpow : ∀ {p s b : ℝ},
+  LT.lt.{0} (-1) s →
+    LT.lt.{0} 0 p →
+      LT.lt.{0} 0 b →
+        MeasureTheory.IntegrableOn.{0, 0}
+          (fun x =>
+            HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} x s)
+              (Real.exp (HMul.hMul.{0, 0, 0} (Neg.neg.{0} b) (HPow.hPow.{0, 0, 0} x p))))
+          (Set.Ioi.{0} 0) MeasureTheory.MeasureSpace.volume.{0}
+Real.Gamma_one_half_eq : Eq.{1} (Real.Gamma (1 / 2)) √Real.pi
+ConjectureD.Analytic.eta_add_one : ∀ (z : ℂ),
+  Eq.{1} (ModularForm.eta (HAdd.hAdd.{0, 0, 0} z 1))
+    (HMul.hMul.{0, 0, 0} (Complex.exp (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑Real.pi) Complex.I) 12))
+      (ModularForm.eta z))
+ConjectureD.Analytic.eta_neg_inv : ∀ (z : UpperHalfPlane),
+  Eq.{1} (ModularForm.eta (HDiv.hDiv.{0, 0, 0} (-1) ↑z))
+    (HMul.hMul.{0, 0, 0} (Inv.inv.{0} Complex.I.sqrt) (HMul.hMul.{0, 0, 0} (↑z).sqrt (ModularForm.eta ↑z)))
+ConjectureD.Analytic.eta_ne_zero : ∀ (z : UpperHalfPlane), Ne.{1} (ModularForm.eta ↑z) 0
+ConjectureD.Analytic.eta_norm_sq_pos : ∀ (z : UpperHalfPlane),
+  LT.lt.{0} 0 (HPow.hPow.{0, 0, 0} (Norm.norm.{0} (ModularForm.eta ↑z)) 2)
+ConjectureD.Analytic.eta_norm_sq_S : ∀ (z : UpperHalfPlane),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (Norm.norm.{0} (ModularForm.eta ↑(HSMul.hSMul.{0, 0, 0} ModularGroup.S z))) 2)
+    (HMul.hMul.{0, 0, 0} (Norm.norm.{0} ↑z) (HPow.hPow.{0, 0, 0} (Norm.norm.{0} (ModularForm.eta ↑z)) 2))
+ConjectureD.Analytic.eta_norm_sq_T : ∀ (z : UpperHalfPlane),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (Norm.norm.{0} (ModularForm.eta ↑(HSMul.hSMul.{0, 0, 0} ModularGroup.T z))) 2)
+    (HPow.hPow.{0, 0, 0} (Norm.norm.{0} (ModularForm.eta ↑z)) 2)
+def ConjectureD.Analytic.etaInvariantDenominator : UpperHalfPlane → ℝ :=
+fun z => HMul.hMul.{0, 0, 0} (√z.im) (HPow.hPow.{0, 0, 0} (Norm.norm.{0} (ModularForm.eta ↑z)) 2)
+ConjectureD.Analytic.etaInvariantDenominator_pos : ∀ (z : UpperHalfPlane),
+  LT.lt.{0} 0 (ConjectureD.Analytic.etaInvariantDenominator z)
+ConjectureD.Analytic.etaInvariantDenominator_S : ∀ (z : UpperHalfPlane),
+  Eq.{1} (ConjectureD.Analytic.etaInvariantDenominator (HSMul.hSMul.{0, 0, 0} ModularGroup.S z))
+    (ConjectureD.Analytic.etaInvariantDenominator z)
+ConjectureD.Analytic.etaInvariantDenominator_T : ∀ (z : UpperHalfPlane),
+  Eq.{1} (ConjectureD.Analytic.etaInvariantDenominator (HSMul.hSMul.{0, 0, 0} ModularGroup.T z))
+    (ConjectureD.Analytic.etaInvariantDenominator z)
+@ConjectureD.Analytic.scalar_rank_one_integrable : ∀ {y : ℝ},
+  LT.lt.{0} 0 y →
+    MeasureTheory.IntegrableOn.{0, 0}
+      (fun E =>
+        HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} E (Neg.neg.{0} (1 / 2)))
+          (Real.exp (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y) E)))
+      (Set.Ioi.{0} 0) MeasureTheory.MeasureSpace.volume.{0}
+@ConjectureD.Analytic.scalar_rank_one_integral : ∀ {y : ℝ},
+  LT.lt.{0} 0 y →
+    Eq.{1}
+      (∫ (E : ℝ) in Set.Ioi.{0} 0,
+        HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} E (Neg.neg.{0} (1 / 2)))
+          (Real.exp (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y) E)))
+      (HDiv.hDiv.{0, 0, 0} 1 √(HMul.hMul.{0, 0, 0} 2 y))
+@ConjectureD.Analytic.scalar_rank_one_normalization : ∀ {y : ℝ},
+  LT.lt.{0} 0 y →
+    Eq.{1}
+      (HMul.hMul.{0, 0, 0} (√y)
+        (∫ (E : ℝ) in Set.Ioi.{0} 0,
+          HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} E (Neg.neg.{0} (1 / 2)))
+            (Real.exp (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y) E))))
+      (HDiv.hDiv.{0, 0, 0} 1 √2)
+ConjectureD.Analytic.scalar_origin_atom_transform : ∀ (y : ℝ),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0} (√y)
+      (∫ (E : ℝ),
+        Real.exp
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (-2) Real.pi) y)
+            E) ∂MeasureTheory.Measure.dirac.{0} 0))
+    √y
+def ConjectureD.Analytic.cosRootCoeff : ℕ → ℂ :=
+fun n => HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} (-1) n) ↑(HMul.hMul.{0, 0, 0} 2 n).factorial
+def ConjectureD.Analytic.cosRoot : ℂ → ℂ :=
+fun z =>
+  ∑' (n : ℕ),
+    HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (-1) n) (HPow.hPow.{0, 0, 0} z n))
+      ↑(HMul.hMul.{0, 0, 0} 2 n).factorial
+ConjectureD.Analytic.summable_cosRoot : ∀ (z : ℂ),
+  Summable.{0, 0} fun n =>
+    HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (-1) n) (HPow.hPow.{0, 0, 0} z n))
+      ↑(HMul.hMul.{0, 0, 0} 2 n).factorial
+ConjectureD.Analytic.norm_cosRoot_le_exp : ∀ (z : ℂ),
+  LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.cosRoot z)) (Real.exp (Norm.norm.{0} z))
+ConjectureD.Analytic.norm_cosRoot_sub_one_le : ∀ (z : ℂ),
+  LE.le.{0} (Norm.norm.{0} (HSub.hSub.{0, 0, 0} (ConjectureD.Analytic.cosRoot z) 1))
+    (HMul.hMul.{0, 0, 0} (Norm.norm.{0} z) (Real.exp (Norm.norm.{0} z)))
+ConjectureD.Analytic.norm_cosRoot_mul_sub_one_le : ∀ (z w : ℂ),
+  LE.le.{0}
+    (Norm.norm.{0}
+      (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.cosRoot z) (ConjectureD.Analytic.cosRoot w)) 1))
+    (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (Norm.norm.{0} z) (Norm.norm.{0} w))
+      (Real.exp (HAdd.hAdd.{0, 0, 0} (Norm.norm.{0} z) (Norm.norm.{0} w))))
+ConjectureD.Analytic.norm_cosRoot_mul_sub_one_div_le : ∀ (z w : ℂ) (d : ℝ),
+  LE.le.{0} 1 d →
+    LE.le.{0}
+      (Norm.norm.{0}
+        (HSub.hSub.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.cosRoot (HDiv.hDiv.{0, 0, 0} z ↑d))
+            (ConjectureD.Analytic.cosRoot (HDiv.hDiv.{0, 0, 0} w ↑d)))
+          1))
+      (HDiv.hDiv.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (Norm.norm.{0} z) (Norm.norm.{0} w))
+          (Real.exp (HAdd.hAdd.{0, 0, 0} (Norm.norm.{0} z) (Norm.norm.{0} w))))
+        d)
+ConjectureD.Analytic.summable_cosRoot_mul_sub_one : ∀ (z w : ℂ),
+  Summable.{0, 0} fun n =>
+    HSub.hSub.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0}
+        (ConjectureD.Analytic.cosRoot (HDiv.hDiv.{0, 0, 0} z (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2)))
+        (ConjectureD.Analytic.cosRoot (HDiv.hDiv.{0, 0, 0} w (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2))))
+      1
+ConjectureD.Analytic.summable_weighted_cosRoot_mul_sub_one : ∀ (z w : ℂ) (a : ℕ → ℂ),
+  (∀ (n : ℕ), LE.le.{0} (Norm.norm.{0} (a n)) 1) →
+    Summable.{0, 0} fun n =>
+      HMul.hMul.{0, 0, 0} (a n)
+        (HSub.hSub.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0}
+            (ConjectureD.Analytic.cosRoot (HDiv.hDiv.{0, 0, 0} z (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2)))
+            (ConjectureD.Analytic.cosRoot (HDiv.hDiv.{0, 0, 0} w (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2))))
+          1)
+def ConjectureD.Analytic.cosRootSeries : FormalMultilinearSeries.{0, 0, 0} ℂ ℂ ℂ :=
+FormalMultilinearSeries.ofScalars.{0, 0} ℂ ConjectureD.Analytic.cosRootCoeff
+ConjectureD.Analytic.cosRootSeries_radius : Eq.{1}
+  (FormalMultilinearSeries.radius.{0, 0, 0} ConjectureD.Analytic.cosRootSeries) Top.top.{0}
+ConjectureD.Analytic.cosRoot_hasFPowerSeriesOnBall : HasFPowerSeriesOnBall.{0, 0, 0} ConjectureD.Analytic.cosRoot
+  ConjectureD.Analytic.cosRootSeries 0 Top.top.{0}
+ConjectureD.Analytic.cosRoot_analyticAt : ∀ (z : ℂ), AnalyticAt.{0, 0, 0} ℂ ConjectureD.Analytic.cosRoot z
+ConjectureD.Analytic.cosRoot_continuous : Continuous.{0, 0} ConjectureD.Analytic.cosRoot
+ConjectureD.Analytic.cosRoot_sq : ∀ (z : ℂ),
+  Eq.{1} (ConjectureD.Analytic.cosRoot (HPow.hPow.{0, 0, 0} z 2)) (Complex.cos z)
+@ConjectureD.Analytic.cosRoot_ofReal_nonneg : ∀ {x : ℝ},
+  LE.le.{0} 0 x → Eq.{1} (ConjectureD.Analytic.cosRoot ↑x) ↑(Real.cos √x)
+@ConjectureD.Analytic.norm_cosRoot_ofReal_le_one : ∀ {x : ℝ},
+  LE.le.{0} 0 x → LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.cosRoot ↑x)) 1
+ConjectureD.Analytic.cosRoot_zero : Eq.{1} (ConjectureD.Analytic.cosRoot 0) 1
+'ModularForm.eta_ne_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ModularForm.eta_comp_eq_csqrt_I_inv' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'IsCoercive.continuousLinearEquivOfBilin' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.eta_add_one' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.eta_neg_inv' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.eta_ne_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.eta_norm_sq_pos' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.eta_norm_sq_S' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.eta_norm_sq_T' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.etaInvariantDenominator_pos' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.etaInvariantDenominator_S' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.etaInvariantDenominator_T' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.scalar_rank_one_integrable' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.scalar_rank_one_integral' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.scalar_rank_one_normalization' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.scalar_origin_atom_transform' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.summable_cosRoot' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.norm_cosRoot_le_exp' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.norm_cosRoot_sub_one_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.norm_cosRoot_mul_sub_one_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.norm_cosRoot_mul_sub_one_div_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'ConjectureD.Analytic.summable_cosRoot_mul_sub_one' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.summable_weighted_cosRoot_mul_sub_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'ConjectureD.Analytic.cosRootSeries_radius' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.cosRoot_hasFPowerSeriesOnBall' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.cosRoot_analyticAt' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.cosRoot_continuous' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.cosRoot_sq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.cosRoot_ofReal_nonneg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.norm_cosRoot_ofReal_le_one' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ConjectureD.Analytic.cosRoot_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

@@ -2,6 +2,8 @@
 
 Start at [ENTRY.md](ENTRY.md).
 
+The implementation is **incomplete**. [ConjectureD.lean](ConjectureD.lean) imports all current proofs; [the generated declaration view](work/verification/declaration.md) exposes their actual types and hypotheses. Run `uv run python script/verify.py --module ConjectureD` for a clean project build, source/dependency checks, and axiom/type export. Exit `2` records passing implemented checks with the concrete construction still absent. See [the Owner review packet](OWNER-REVIEW.md) and [execution state](work/STATE.md) for scope and remaining work.
+
 | File | Purpose |
 |---|---|
 | [ENTRY.md](ENTRY.md) | Task, execution permissions, and workspace boundaries |

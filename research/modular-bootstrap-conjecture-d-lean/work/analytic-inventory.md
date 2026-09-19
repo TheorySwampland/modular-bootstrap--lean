@@ -1,0 +1,80 @@
+# Analytic inventory
+
+This inventory records the analytic search and checked interfaces on 2026-09-19. The counterexample remains incomplete: none of the reusable interfaces below supplies the canonical continued point seed or the spatial positivity theorem required by F1 and F4.
+
+## Source identity
+
+The tested environment is Lean `4.34.0`, with mathlib commit `5ed2965256430c3649e86755f9576b54eca72435` at `/Users/Reiko/.local/share/lean/mathlib/v4.34.0`, selected through the unit's Lake package override. `git rev-parse HEAD` returned that exact commit. The relevant inspected source hashes are:
+
+| File relative to mathlib | SHA-256 |
+|---|---|
+| `Mathlib/NumberTheory/ModularForms/DedekindEta.lean` | `12025975810dd12592bbcfb722a52fc9a446d1b88e96de08cfc9e93df1904886` |
+| `Mathlib/NumberTheory/ModularForms/Discriminant.lean` | `22e4f197de50b674c52e894403eae660c5ddf894fd2e4a4029b884775887ac79` |
+| `Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean` | `eba401b4723e7107cb57769a28232f1f1d1eb670eaca647f7cdc66a9c67091cb` |
+
+The frozen mathematical handoff was read in full: [entry](../ENTRY.md), [acceptance](../ACCEPTANCE.md), [statement](../input/statement.md), [foundation](../input/foundation.md), and [source map](../input/source-map.md). No new mathematical source baseline or external computational input was adopted.
+
+## Search evidence
+
+Local search covered all pinned mathlib `.lean` files for `selberg`, `pretrace`, `kloosterman`, `maass`, and Poincaré-series spellings; module inventories covered `NumberTheory/ModularForms`, spectral/resolvent files, Gamma/Beta, polynomial approximation, and continuous-function density in Lp. The only substantive local Selberg match was `Mathlib/NumberTheory/SelbergSieve.lean`, an upper-bound sieve unrelated to the pretrace formula or finite Kloosterman divisor identity. `Analysis/Normed/Algebra/Spectrum.lean` studies spectra in normed algebras; its resolvent results do not give the unbounded modular Laplacian's spectral resolution. No suitable canonical continuation or pretrace declaration was found.
+
+Web searches included `Lean mathlib Dedekind eta modular transformation eta_S eta_T`, `Lean formalization Selberg trace formula Poincare series Kloosterman spectral`, quoted `Lean`/`pretrace`, `Lean4`/`Selberg`/`trace formula`, `Lean`/`Kloosterman`/`formalization`, and `Lean`/`Poincaré series`/`formalization`, with additional GitHub and mathlib-documentation queries. They identified no reusable checked Lean pretrace or canonical point-seed continuation implementation. This is a search result, not a proof that no implementation exists. No unrelated repository or theorem stated with an analytic axiom was accepted as a dependency.
+
+The search did locate a stronger eta result than the original handoff advertised: [the pinned Discriminant module](https://github.com/leanprover-community/mathlib4/blob/5ed2965256430c3649e86755f9576b54eca72435/Mathlib/NumberTheory/ModularForms/Discriminant.lean) proves the actual eta S transformation. Its [documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/Discriminant.html#ModularForm.eta_comp_eq_csqrt_I_inv) was inspected, then the pinned local declaration and its proof were checked. The proof uses the E2 transformation, logarithmic derivatives, connectedness of the upper half-plane, and evaluation at `I`; the transformation is not an assumption parameter.
+
+## Checked interface
+
+The machine-generated full types and transitive axiom lists are in [analytic-inspection.log](analytic-inspection.log), reproduced from [analytic-inspection.lean](analytic-inspection.lean). These are candidate and bridge checks; they do not establish the counterexample endpoint.
+
+| Requirement | Actual available declaration | Scope |
+|---|---|---|
+| Actual eta nonvanishing | `ModularForm.eta_ne_zero` | Every complex argument in `UpperHalfPlane.upperHalfPlaneSet`; eta is the actual infinite product |
+| Actual eta S transformation | `ModularForm.eta_comp_eq_csqrt_I_inv` | `eta (-1/z) = (sqrt I)⁻¹ * sqrt z * eta z` on the upper half-plane, principal complex square root |
+| Inversion after coercivity | `IsCoercive.continuousLinearEquivOfBilin` | A bounded real bilinear form on a complete real Hilbert space, with an explicit coercivity hypothesis; supplies neither coercivity nor a complex-linear inverse |
+| Complex Neumann route | `IsUnit.one_sub_of_norm_lt_one`, `hasSum_geom_series_inverse` | Normed ring with `HasSummableGeomSeries`, including complete operator algebras; still requires the strict contraction estimate |
+| Gamma/Beta integral | `Complex.betaIntegral_eq_Gamma_mul_div` | Both arguments have positive real part; does not automatically justify continued spectral integrals |
+| Compact Lp density | `ContinuousMap.toLp_denseRange` | Compact normal Borel domain, weakly regular finite measure, `1 ≤ p < ∞`, and the displayed topological/scalar assumptions |
+| Polynomial uniform density | `polynomialFunctions.topologicalClosure` | Polynomial real-valued functions on a compact subset of the real line |
+
+The new [Eta module](../ConjectureD/Analytic/Eta.lean) proves `eta_add_one`, `eta_neg_inv`, `eta_ne_zero`, `eta_norm_sq_pos`, the squared-norm transformation under the public `ModularGroup.S` and `ModularGroup.T` actions, and positivity and S/T invariance of
+
+```text
+etaInvariantDenominator τ = Real.sqrt τ.im * ‖ModularForm.eta τ‖ ^ 2.
+```
+
+This is the exact factor needed to convert a reduced modular completion into a character partition function. The module introduces no new eta-like function or assumed modular multiplier. Its checked axiom closure contains only `propext`, `Classical.choice`, and `Quot.sound`.
+
+The [ScalarNormalization module](../ConjectureD/Analytic/ScalarNormalization.lean) proves ordinary integrability of `E ^ (-1/2) * exp (-2πyE)` on `Ioi 0` for every `y > 0`, evaluates its integral as `1 / sqrt (2*y)`, and proves the F3 normalization after multiplication by `sqrt y`. It separately evaluates the thermal transform of `Measure.dirac 0` as `sqrt y`. These distinguish the constant rank-one density contribution from the scalar threshold atom without inferring integrability from Hilbert membership. The proof reuses the pinned `Real.integral_rpow_mul_exp_neg_mul_Ioi`, `integrableOn_rpow_mul_exp_neg_mul_rpow`, and `Real.Gamma_one_half_eq` with their positive-parameter hypotheses; all four new declarations have only standard logical axioms in their closure.
+
+The [CosRoot module](../ConjectureD/Analytic/CosRoot.lean) defines the exact entire series `∑' n, (-1)^n * z^n / (2*n)!`, proves summability, constructs its `FormalMultilinearSeries` with infinite radius, and proves `AnalyticAt ℂ cosRoot z` at every `z`. `cosRoot_ofReal_nonneg` identifies it with the real square-root cosine only under `0 ≤ x`; no global complex square-root identity is used. The source and [official documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Trigonometric/Series.html#Complex.hasSum_cos) of `Complex.hasSum_cos` were inspected before reuse. The elementary coefficient bound compares `(2*n)!` with `n!` and uses the exponential-series summability theorem.
+
+The same module proves `‖cosRoot z - 1‖ ≤ ‖z‖ * exp ‖z‖`, an intact product-minus-one bound, its scaled bound, and absolute summability over positive squared denominators. `summable_weighted_cosRoot_mul_sub_one` allows coefficients `a n` satisfying the explicit local hypothesis `∀ n, ‖a n‖ ≤ 1`; the actual Kloosterman bound connecting the arithmetic coefficients to this interface is still required. These are pointwise higher-kernel summability results. Parameter-local normal convergence, the zero-order arithmetic term, and canonical Poincaré continuation are not claimed. Every audited declaration has only the three standard logical axioms.
+
+## Verification command
+
+Commands are run from the unit root. The following completed with exit status `0`:
+
+```sh
+lake build Mathlib.NumberTheory.ModularForms.Discriminant
+lake build ConjectureD.Analytic.Eta
+lake build ConjectureD.Analytic.ScalarNormalization
+lake build ConjectureD.Analytic.CosRoot
+lake build Mathlib.Analysis.InnerProductSpace.LaxMilgram Mathlib.Analysis.SpecialFunctions.Gamma.Beta Mathlib.MeasureTheory.Function.ContinuousMapDense Mathlib.Topology.ContinuousMap.StoneWeierstrass
+lake env lean work/analytic-inspection.lean > work/analytic-inspection.log 2>&1
+```
+
+The project build compiled the delivered eta source. This local module check is not the acceptance contract's final clean endpoint build, content manifest, or complete audit; those remain the integration verification's responsibility.
+
+## Remaining proof route
+
+F1 must define the primitive lower-row coset sum in its convergent region, prove its continuation at `s = 1/2`, derive the Fourier–Laplace output with the threshold atom, and prove the compact-parameter estimates. The normally convergent product-minus-one kernel can be developed separately, but its continued zero-order Kloosterman-zeta term cannot be defined by an unproved convergence claim or the default value of `tsum`.
+
+F2 needs the weak all-spin arithmetic estimate and Selberg's finite divisor identity. The order of the fixed-height convergence argument and cusp reduction must follow the handoff to avoid circular thermal-convergence reasoning.
+
+F4 is the largest missing interface. A matching pretrace theorem or the specialized spectral/resolvent development must establish spatial positivity for the continued kernel with exactly the same regularization parameter and constants. Bounded-operator spectral lemmas, eta modularity, and positivity of individual elementary kernels do not prove this result. The modular Laplacian's spectral resolution, cusp and residual control, and dominated passage to `s = 1/2` remain genuine mathematics.
+
+F5 can reuse the checked polynomial and Lp-density theorems after proving finiteness and regularity of the weighted scalar measure and the multiplication/change-of-variable identifications. The finite Laplace-difference identity still needs proof before density can transfer positivity.
+
+F6 should use the complex Neumann route unless the real Lax–Milgram adaptation proves complex linearity explicitly. First prove quantitative propagation and coercivity on the actual low-band operator. F7 and F8 then require ordinary L1 smoothing and the typed anchor; Hilbert membership alone does not provide the mass functional or an ordinary finite signed measure.
+
+The recommended next analytic work is to finish the entire kernel's power-series and local-convergence lemmas in parallel with the specialized modular spectral development. Avoid a generic assumption record for F1/F4: such a record would leave the primary completion target unchanged and incomplete.

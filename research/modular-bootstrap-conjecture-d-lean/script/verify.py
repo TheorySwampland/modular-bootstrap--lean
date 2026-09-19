@@ -54,6 +54,54 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def git_blob_hash(data: bytes) -> str:
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+
+def export_omissions(declarations: list[dict], axioms: list[dict]) -> list[dict]:
+    omissions = []
+    for record in declarations + axioms:
+        for field in ("complete_type", "review_type", "definition", "review_definition"):
+            value = record.get(field)
+            if isinstance(value, str) and re.search(r"⋯|…|\.{3}", value):
+                omissions.append({"name": record["name"], "field": field})
+    return omissions
+
+
+def parse_git_tree(output: bytes) -> dict[str, tuple[str, str, str]]:
+    result = {}
+    for record in output.split(b"\0"):
+        if record:
+            metadata, path = record.split(b"\t", 1)
+            mode, kind, identity = metadata.decode("ascii").split()
+            result[os.fsdecode(path)] = (mode, kind, identity)
+    return result
+
+
+def archive_previous_report(output: Path) -> Path | None:
+    """Preserve prior generated output without moving arbitrary user directories."""
+    if not output.exists() or not any(output.iterdir()):
+        return None
+    allowed = {"log", "report.json", "audit-driver.lean", "declaration.json", "declaration.md",
+               "axiom.json", "imported-module.json", "imported-source.json", ".verification-output.json"}
+    if any(path.name not in allowed for path in output.iterdir()):
+        raise ValueError(f"Refusing to archive a directory containing non-verification files: {output}")
+    metadata = output / ".verification-output.json"
+    previous_report = output / "report.json"
+    recognized = metadata.exists() or previous_report.exists()
+    if not recognized:
+        raise ValueError(f"Existing output has no verification report or ownership marker: {output}")
+    owner = json.loads((metadata if metadata.exists() else previous_report).read_text())
+    if owner.get("unit_root") != str(ROOT):
+        raise ValueError(f"Existing output belongs to another research unit: {output}")
+    archive = ROOT / ".lake" / ("verification-report-backup-" + uuid.uuid4().hex)
+    if archive.resolve().is_relative_to(output.resolve()):
+        raise ValueError(f"Output directory would contain its own archive: {output}")
+    archive.parent.mkdir(exist_ok=True)
+    output.rename(archive)
+    return archive
+
+
 def write_json(path: Path, data: object) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -108,11 +156,17 @@ def source_manifest(modules: list[str]) -> dict[str, str]:
 class Verification:
     def __init__(self, output: Path):
         self.output = output
+        previous_report = archive_previous_report(output)
         self.output.mkdir(parents=True, exist_ok=True)
+        write_json(self.output / ".verification-output.json", {"unit_root": str(ROOT)})
         self.log = output / "log"
         self.log.mkdir(exist_ok=True)
         self.commands: list[dict] = []
         self.checks: dict[str, dict] = {}
+        self.before_sources: dict[str, str] | None = None
+        self.before_dependencies: dict | None = None
+        self.imported_sources: list[dict] | None = None
+        self.dependency_trees: dict[str, dict] = {}
         self.report: dict = {
             "schema_version": 1,
             "started_at": datetime.now(timezone.utc).isoformat(),
@@ -121,6 +175,8 @@ class Verification:
             "additional_axiom_allowlist": [],
             "checks": self.checks, "commands": self.commands,
         }
+        if previous_report is not None:
+            self.report["retained_previous_verification_report"] = str(previous_report)
 
     def run(self, label: str, args: list[str], *, cwd: Path = ROOT) -> subprocess.CompletedProcess:
         index = len(self.commands) + 1
@@ -248,22 +304,14 @@ class Verification:
                           "actual_sha256": patch_hash, "application_status": patch_status},
                    trust="Vendored proof source, rechecked by the clean Lean build; no added mathematical axiom is permitted.")
 
-    def dependencies(self) -> list[str]:
+    def dependency_snapshot(self, stage: str) -> dict:
         manifest = json.loads((ROOT / "lake-manifest.json").read_text())
         overrides_path = ROOT / ".lake/package-overrides.json"
         overrides = {}
-        lake = ["lake"]
+        entries = []
         if overrides_path.exists():
             entries = json.loads(overrides_path.read_text())["packages"]
             overrides = {entry["name"]: entry for entry in entries}
-            self.report["package_overrides"] = {
-                "path": str(overrides_path), "sha256": sha256(overrides_path.read_bytes()),
-                "content": entries,
-            }
-            lake += ["--packages", str(overrides_path)]
-        locked_names = {entry["name"] for entry in manifest["packages"]}
-        extra = sorted(set(overrides) - locked_names)
-        self.check("override_names", not extra, unpinned_overrides=extra)
         dependencies = []
         for entry in manifest["packages"]:
             override = overrides.get(entry["name"])
@@ -274,8 +322,8 @@ class Verification:
             root = Path(override["dir"]) if override else ROOT / manifest["packagesDir"] / entry["name"]
             if not root.is_absolute():
                 root = ROOT / root
-            head = self.run("dependency-head-" + entry["name"], ["git", "-C", str(root), "rev-parse", "HEAD"])
-            dirty = self.run("dependency-status-" + entry["name"],
+            head = self.run(f"dependency-{stage}-head-" + entry["name"], ["git", "-C", str(root), "rev-parse", "HEAD"])
+            dirty = self.run(f"dependency-{stage}-status-" + entry["name"],
                              ["git", "-C", str(root), "status", "--porcelain", "--untracked-files=no"])
             actual = head.stdout.decode().strip()
             passed = entry.get("type") == "git" and head.returncode == dirty.returncode == 0 and actual == entry["rev"] and not dirty.stdout
@@ -284,6 +332,45 @@ class Verification:
                                  "actual_revision": actual, "working_tree_status": dirty.stdout.decode(),
                                  "uses_path_override": override is not None,
                                  "status": "passed" if passed else "failed"})
+        return {
+            "lake_manifest_sha256": sha256((ROOT / "lake-manifest.json").read_bytes()),
+            "manifest": manifest,
+            "package_overrides": {
+                "path": str(overrides_path), "sha256": sha256(overrides_path.read_bytes()) if overrides_path.exists() else None,
+                "content": entries,
+            },
+            "packages": dependencies,
+        }
+
+    def capture_inputs(self, modules: list[str]) -> None:
+        self.before_sources = source_manifest(modules)
+        self.report["source_content_sha256"] = self.before_sources
+        self.report["source_snapshot_time"] = "Before frozen-source preflight, dependency validation, clean build and declaration inspection."
+        self.report["source_manifest_scope"] = "Lean sources in the selected import closure, scripts, frozen input, entry and acceptance contract, formalization guidance, and toolchain/dependency locks. Generated reports, Owner review and execution-state prose are excluded. Other project modules are explicitly listed as not built."
+        self.report["project_sources_not_built"] = {
+            str(p.relative_to(ROOT)): "not_run" for p in sorted((ROOT / "ConjectureD").rglob("*.lean"))
+            if str(p.relative_to(ROOT)) not in self.before_sources
+        }
+        self.before_dependencies = self.dependency_snapshot("before")
+        self.report["dependency_identity_before"] = self.before_dependencies
+
+    def dependencies(self) -> list[str]:
+        if self.before_dependencies is None:
+            raise ValueError("Dependency identities must be captured before preflight.")
+        snapshot = self.before_dependencies
+        manifest = snapshot["manifest"]
+        overrides = snapshot["package_overrides"]
+        entries = overrides["content"]
+        lake = ["lake"]
+        if overrides["sha256"] is not None:
+            self.report["package_overrides"] = overrides
+            lake += ["--packages", overrides["path"]]
+        locked_names = {entry["name"] for entry in manifest["packages"]}
+        extra = sorted({entry["name"] for entry in entries} - locked_names)
+        duplicate_overrides = len(entries) != len({entry["name"] for entry in entries})
+        self.check("override_names", not extra and not duplicate_overrides,
+                   unpinned_overrides=extra, duplicate_override_names=duplicate_overrides)
+        dependencies = snapshot["packages"]
         self.check("dependency_identities", all(x["status"] == "passed" for x in dependencies), packages=dependencies)
         version = self.run("lean-version", lake + ["env", "lean", "--version"])
         requested = (ROOT / "lean-toolchain").read_text().strip()
@@ -293,18 +380,16 @@ class Verification:
         self.run("lake-version", ["lake", "--version"])
         lean_path = self.run("resolved-lean-path", lake + ["env", "printenv", "LEAN_PATH"])
         self.report["resolved_lean_path"] = lean_path.stdout.decode().strip()
-        self.check("ambient_lean_path", not os.environ.get("LEAN_PATH"),
-                   preexisting_lean_path=os.environ.get("LEAN_PATH"))
+        prefix = self.run("lean-toolchain-prefix", lake + ["env", "lean", "--print-prefix"])
+        self.report["lean_toolchain_prefix"] = prefix.stdout.decode().strip()
+        self.check("lean_toolchain_prefix", prefix.returncode == 0 and bool(prefix.stdout.strip()))
+        self.check("ambient_lean_path", not os.environ.get("LEAN_PATH") and not os.environ.get("LEAN_SRC_PATH"),
+                   preexisting_lean_path=os.environ.get("LEAN_PATH"), preexisting_lean_src_path=os.environ.get("LEAN_SRC_PATH"))
         return lake
 
     def build_and_audit(self, lake: list[str], modules: list[str]) -> None:
-        before = source_manifest(modules)
-        self.report["source_content_sha256"] = before
-        self.report["source_manifest_scope"] = "Lean sources in the selected import closure, scripts, frozen input, entry and acceptance contract, formalization guidance, and toolchain/dependency locks. Generated reports, Owner review and execution-state prose are excluded. Other project modules are explicitly listed as not built."
-        self.report["project_sources_not_built"] = {
-            str(p.relative_to(ROOT)): "not_run" for p in sorted((ROOT / "ConjectureD").rglob("*.lean"))
-            if str(p.relative_to(ROOT)) not in before
-        }
+        if self.before_sources is None:
+            raise ValueError("Source identities must be captured before preflight.")
         build_dir = ROOT / ".lake/build"
         if build_dir.exists():
             backup = ROOT / ".lake" / ("verification-backup-" + uuid.uuid4().hex)
@@ -324,7 +409,7 @@ class Verification:
             driver.write_text(audit_source)
             self.report["audit_driver_sha256"] = sha256(driver.read_bytes())
             audit = self.run("declaration-audit", lake + ["env", "lean", str(driver)])
-            declarations, axioms, imported_modules = [], [], []
+            declarations, axioms, imported_modules, imported_sources = [], [], [], []
             for line in audit.stdout.decode().splitlines():
                 if line.startswith("DECLARATION\t"):
                     declarations.append(json.loads(line.split("\t", 1)[1]))
@@ -332,9 +417,17 @@ class Verification:
                     axioms.append(json.loads(line.split("\t", 1)[1]))
                 elif line.startswith("MODULES\t"):
                     imported_modules = json.loads(line.split("\t", 1)[1])
+                elif line.startswith("MODULE_SOURCE\t"):
+                    imported_sources.append(json.loads(line.split("\t", 1)[1]))
             write_json(self.output / "declaration.json", declarations)
             write_json(self.output / "axiom.json", axioms)
             write_json(self.output / "imported-module.json", imported_modules)
+            write_json(self.output / "imported-source.json", imported_sources)
+            self.imported_sources = imported_sources
+            self.check("import_source_export", audit.returncode == 0 and bool(imported_modules) and
+                       len(imported_sources) == len(imported_modules) and
+                       {item["module"] for item in imported_sources} == set(imported_modules),
+                       imported_module_count=len(imported_modules), resolved_source_count=len(imported_sources))
             imported_local_sources = {
                 str(local_module_path(module).relative_to(ROOT))
                 for module in imported_modules if module.split(".", 1)[0] in LOCAL_MODULE_ROOTS
@@ -346,7 +439,9 @@ class Verification:
                        imported_local_sources == expected_local_sources,
                        imported_but_not_hashed=sorted(imported_local_sources - expected_local_sources),
                        hashed_but_not_imported=sorted(expected_local_sources - imported_local_sources))
-            self.check("declaration_export", audit.returncode == 0 and bool(declarations),
+            omissions = export_omissions(declarations, axioms)
+            self.check("complete_printed_expression", not omissions and bool(declarations), omissions=omissions)
+            self.check("declaration_export", audit.returncode == 0 and bool(declarations) and not omissions,
                        declaration_count=len(declarations), report="declaration.json")
             forbidden = sorted({a for d in declarations for a in d["axioms"]} - STANDARD_AXIOMS)
             unsafe = [d["name"] for d in declarations if d["unsafe"] or d["partial"]]
@@ -359,7 +454,76 @@ class Verification:
                 if d["module"].split(".", 1)[0] == "FixedPointTheorems"
             ]
             self.review(declarations)
-        self.check("source_unchanged_during_verification", source_manifest(modules) == before)
+
+    def imported_source_coverage(self) -> None:
+        if self.imported_sources is None or self.before_dependencies is None:
+            return
+        packages = sorted(self.before_dependencies["packages"],
+                          key=lambda entry: len(Path(entry.get("root", "/")).parts), reverse=True)
+        toolchain = Path(self.report["lean_toolchain_prefix"]).resolve()
+        results = []
+        for item in self.imported_sources:
+            module = item["module"]
+            source = Path(item["source"]).resolve()
+            olean = Path(item["olean"]).resolve()
+            module_file = module.replace(".", "/") + ".olean"
+            owner = next((entry for entry in packages if "root" in entry and
+                          olean.is_relative_to(Path(entry["root"]) / ".lake/build/lib/lean")), None)
+            result = dict(item)
+            if owner is not None:
+                root = Path(owner["root"])
+                result.update(kind="dependency", dependency=owner["name"])
+                if owner["name"] not in self.dependency_trees:
+                    tree = self.run("dependency-locked-tree-" + owner["name"],
+                                    ["git", "-C", str(root), "ls-tree", "-r", "-z", "--full-tree", owner["locked_revision"]])
+                    self.dependency_trees[owner["name"]] = parse_git_tree(tree.stdout) if tree.returncode == 0 else {}
+                relative_source = str(source.relative_to(root)) if source.is_relative_to(root) else None
+                locked_entry = self.dependency_trees[owner["name"]].get(relative_source)
+                actual_hash = git_blob_hash(source.read_bytes()) if source.is_file() else None
+                passed = (locked_entry is not None and locked_entry[0] in {"100644", "100755"}
+                          and locked_entry[1] == "blob" and locked_entry[2] == actual_hash
+                          and olean == (root / ".lake/build/lib/lean" / module_file).resolve())
+                result.update(source_relative_to_dependency=relative_source,
+                              locked_git_blob_sha1=locked_entry[2] if locked_entry else None,
+                              actual_git_blob_sha1=actual_hash)
+                if not passed:
+                    result["reason"] = "Resolved imported source/binary is outside its owning locked package, absent from its Git tree, or differs from the pinned regular-file blob."
+            elif olean.is_relative_to(ROOT / ".lake/build/lib/lean"):
+                result["kind"] = "project"
+                passed = (module.split(".", 1)[0] in LOCAL_MODULE_ROOTS and
+                          source == local_module_path(module).resolve() and
+                          olean == (ROOT / ".lake/build/lib/lean" / module_file).resolve())
+                if not passed:
+                    result["reason"] = "Resolved project source or binary does not match the recorded local module root."
+            elif olean.is_relative_to(toolchain / "lib/lean"):
+                result["kind"] = "toolchain"
+                passed = source.is_file() and source.is_relative_to(toolchain / "src/lean")
+                if not passed:
+                    result["reason"] = "Toolchain binary resolves to a source outside the pinned Lean installation."
+            else:
+                result["kind"] = "unknown"
+                result["reason"] = "Imported binary is outside the project, locked dependency roots, and pinned Lean installation."
+                passed = False
+            result["status"] = "passed" if passed else "failed"
+            results.append(result)
+        write_json(self.output / "imported-source.json", results)
+        self.check("imported_dependency_source_coverage", bool(results) and all(item["status"] == "passed" for item in results),
+                   imported_source_count=len(results),
+                   dependency_source_count=sum(item["kind"] == "dependency" for item in results),
+                   failures=[item for item in results if item["status"] == "failed"], report="imported-source.json")
+
+    def revalidate_inputs(self, modules: list[str]) -> None:
+        if self.before_dependencies is not None:
+            after_dependencies = self.dependency_snapshot("after")
+            self.report["dependency_identity_after"] = after_dependencies
+            self.check("dependency_unchanged_during_verification", after_dependencies == self.before_dependencies)
+            self.check("dependency_identity_after", all(item["status"] == "passed" for item in after_dependencies["packages"]))
+        self.imported_source_coverage()
+        if self.before_sources is not None:
+            after_sources = source_manifest(modules)
+            changed = sorted(path for path in self.before_sources.keys() | after_sources.keys()
+                             if self.before_sources.get(path) != after_sources.get(path))
+            self.check("source_unchanged_during_verification", not changed, changed_paths=changed)
 
     def review(self, declarations: list[dict]) -> None:
         by_name = {d["name"]: d for d in declarations}
@@ -399,6 +563,8 @@ class Verification:
 
     def finish(self) -> int:
         for name in ("clean_project_build", "declaration_export", "imported_local_source_coverage",
+                     "import_source_export", "imported_dependency_source_coverage", "complete_printed_expression",
+                     "dependency_unchanged_during_verification", "source_unchanged_during_verification",
                      "transitive_axiom_closure", "actual_construction_endpoints"):
             self.checks.setdefault(name, {"status": "not_run"})
         failed = any(c["status"] == "failed" for c in self.checks.values())
@@ -418,7 +584,6 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=ROOT / "work/verification")
     parser.add_argument("--module", action="append", help="Selected root module; repeat for multiple roots. Defaults to ConjectureD when present.")
     args = parser.parse_args()
-    verification = Verification(args.output.resolve())
     lock = ROOT / ".lake/verification.lock"
     lock.parent.mkdir(exist_ok=True)
     try:
@@ -426,29 +591,41 @@ def main() -> int:
     except FileExistsError:
         print("A verification lock exists. Check its recorded PID before removing a stale lock.", file=sys.stderr)
         return 1
+    verification = None
+    modules = []
     try:
         os.write(descriptor, str(os.getpid()).encode())
         os.close(descriptor)
+        verification = Verification(args.output.resolve())
+        modules = args.module or (["ConjectureD"] if (ROOT / "ConjectureD.lean").exists() else
+            sorted({str(p.relative_to(ROOT).with_suffix("")).replace(os.sep, ".")
+                    for p in (ROOT / "ConjectureD").rglob("*.lean")}))
+        verification.capture_inputs(modules)
         commit = verification.run("repository-head", ["git", "rev-parse", "HEAD"])
         status = verification.run("repository-status", ["git", "status", "--porcelain"])
         verification.report["base_commit"] = commit.stdout.decode().strip()
         verification.report["working_tree_status_at_start"] = status.stdout.decode()
         verification.sources()
         lake = verification.dependencies()
-        modules = args.module or (["ConjectureD"] if (ROOT / "ConjectureD.lean").exists() else
-            sorted({str(p.relative_to(ROOT).with_suffix("")).replace(os.sep, ".")
-                    for p in (ROOT / "ConjectureD").rglob("*.lean")}))
         if not modules:
             verification.check("project_modules", False, reason="No project Lean modules exist.")
         elif any(c["status"] == "failed" for c in verification.checks.values()):
             verification.checks["clean_project_build"] = {"status": "not_run", "reason": "Source/dependency preflight failed."}
         else:
             verification.build_and_audit(lake, modules)
-    except (OSError, ValueError, KeyError) as error:
-        verification.check("verification_execution", False, error=repr(error))
+    except (OSError, ValueError, KeyError, StopIteration) as error:
+        if verification is not None:
+            verification.check("verification_execution", False, error=repr(error))
+        else:
+            print(f"Verification setup failed: {error}", file=sys.stderr)
     finally:
+        if verification is not None:
+            try:
+                verification.revalidate_inputs(modules)
+            except (OSError, ValueError, KeyError) as error:
+                verification.check("input_revalidation", False, error=repr(error))
         lock.unlink(missing_ok=True)
-    return verification.finish()
+    return verification.finish() if verification is not None else 1
 
 
 if __name__ == "__main__":

@@ -1,0 +1,54 @@
+✔ [3946/3970] Built ConjectureD.Arithmetic (2.6s)
+✔ [3951/3970] Built ConjectureD.Regrouping (2.0s)
+✔ [3952/3970] Built ConjectureD.Analytic.ScalarNormalization (3.7s)
+✔ [3953/3970] Built ConjectureD.Analytic.CosRoot (4.0s)
+✔ [3954/3970] Built ConjectureD.Thermal (3.3s)
+✔ [3955/3970] Built ConjectureD.Contract (4.4s)
+✔ [3956/3974] Built ConjectureD.Analytic.Eta (4.6s)
+✔ [3957/3974] Built ConjectureD.Analytic.Poincare (4.7s)
+✔ [3958/3983] Built ConjectureD.Quadrature.MomentInterior (3.3s)
+✔ [3965/3987] Built ConjectureD.Layer (2.0s)
+✔ [3966/3987] Built ConjectureD.Quadrature.Midpoint (3.9s)
+✔ [3970/3995] Built ConjectureD.Analytic.Kloosterman (4.1s)
+✔ [3971/3995] Built ConjectureD.Analytic.MinSeries (4.4s)
+✔ [3974/3995] Built ConjectureD.Character (4.1s)
+✔ [3975/3995] Built ConjectureD.NodeSpectrum (4.1s)
+✔ [3976/3995] Built ConjectureD.Reduction (3.8s)
+✔ [3977/3995] Built ConjectureD.Quadrature.Variation (3.7s)
+⚠ [3978/3995] Built FixedPointTheorems.convex_homeos (3.9s)
+warning: vendor/fixed-point/FixedPointTheorems/convex_homeos.lean:75:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3979/3995] Built FixedPointTheorems.cubical_sperner_prep (5.2s)
+warning: vendor/fixed-point/FixedPointTheorems/cubical_sperner_prep.lean:1617:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [3980/3995] Built ConjectureD.Quadrature.Quantile (4.0s)
+✔ [3981/3995] Built ConjectureD.Quadrature.DensityCorrection (4.2s)
+✔ [3982/3995] Built ConjectureD.Quadrature.MomentCurve (3.5s)
+✔ [3983/3995] Built ConjectureD.Analytic.KernelAnalytic (4.3s)
+✔ [3984/3995] Built ConjectureD.Analytic.PhysicalBound (4.7s)
+✔ [3985/3995] Built ConjectureD.Convergence (3.0s)
+⚠ [3986/3995] Built FixedPointTheorems.cubical_sperner (3.0s)
+warning: vendor/fixed-point/FixedPointTheorems/cubical_sperner.lean:16:32: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: vendor/fixed-point/FixedPointTheorems/cubical_sperner.lean:36:33: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: vendor/fixed-point/FixedPointTheorems/cubical_sperner.lean:115:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: vendor/fixed-point/FixedPointTheorems/cubical_sperner.lean:296:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: vendor/fixed-point/FixedPointTheorems/cubical_sperner.lean:388:17: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: vendor/fixed-point/FixedPointTheorems/cubical_sperner.lean:628:50: `Set.setOf_eq_eq_singleton` has been deprecated: Use `Set.ofPred_eq_eq_singleton` instead
+warning: vendor/fixed-point/FixedPointTheorems/cubical_sperner.lean:794:17: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [3987/3995] Built ConjectureD.Quadrature.MomentCompact (1.0s)
+⚠ [3988/3995] Built FixedPointTheorems.apply_cubical_sperner (2.0s)
+warning: vendor/fixed-point/FixedPointTheorems/apply_cubical_sperner.lean:134:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [3989/3995] Built FixedPointTheorems.brouwer (1.9s)
+✔ [3990/3995] Built ConjectureD.Quadrature.FixedPoint (1.9s)
+✔ [3991/3995] Built ConjectureD.Quadrature.VariationBall (2.0s)
+✔ [3992/3995] Built ConjectureD.Quadrature.MomentFunctional (2.4s)
+✔ [3993/3995] Built ConjectureD.Quadrature.MomentMatching (2.4s)
+✔ [3994/3995] Built ConjectureD (2.0s)
+Build completed successfully (3995 jobs).
+
+--- stderr ---

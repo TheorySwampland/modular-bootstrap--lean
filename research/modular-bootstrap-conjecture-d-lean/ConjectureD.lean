@@ -7,6 +7,9 @@ import ConjectureD.Analytic.Eta
 import ConjectureD.Analytic.CosRoot
 import ConjectureD.Analytic.ScalarNormalization
 import ConjectureD.Analytic.Kloosterman
+import ConjectureD.Analytic.KernelAnalytic
+import ConjectureD.Analytic.PhysicalBound
+import ConjectureD.Analytic.Poincare
 import ConjectureD.NodeSpectrum
 import ConjectureD.Convergence
 import ConjectureD.Layer
@@ -15,3 +18,8 @@ import ConjectureD.Quadrature.Midpoint
 import ConjectureD.Quadrature.Variation
 import ConjectureD.Quadrature.MomentInterior
 import ConjectureD.Quadrature.FixedPoint
+import ConjectureD.Quadrature.DensityCorrection
+import ConjectureD.Quadrature.MomentCompact
+import ConjectureD.Quadrature.MomentFunctional
+import ConjectureD.Quadrature.MomentMatching
+import ConjectureD.Quadrature.Quantile

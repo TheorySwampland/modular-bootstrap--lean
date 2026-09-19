@@ -16,6 +16,7 @@ set_option pp.funBinderTypes true
 set_option pp.piBinderTypes true
 set_option pp.coercions true
 set_option pp.proofs true
+set_option pp.maxSteps 1000000
 set_option maxRecDepth 10000
 set_option maxHeartbeats 0
 
@@ -90,3 +91,11 @@ run_cmd liftTermElabM do
     IO.println ("AXIOM\t" ++ record.compress)
   IO.println ("MODULES\t" ++
     (toJson (env.allImportedModuleNames.map Name.toString)).compress)
+  let sourceSearchPath ← Lean.getSrcSearchPath
+  for moduleName in env.allImportedModuleNames do
+    let olean ← IO.FS.realPath (← Lean.findOLean moduleName)
+    let source ← IO.FS.realPath (← Lean.findLean sourceSearchPath moduleName)
+    IO.println ("MODULE_SOURCE\t" ++ (Json.mkObj [
+      ("module", toJson moduleName.toString),
+      ("olean", toJson olean.toString),
+      ("source", toJson source.toString)]).compress)

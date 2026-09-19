@@ -4,6 +4,14 @@
 
 The delivery is **incomplete**. The concrete family and unconditional negation of D have not been proved. No new mathematical axiom, external computational input, or trusted native evaluation has been adopted.
 
+## Current cycle
+
+The resumed cycle started from clean pushed commit `71bc628`; the preceding turn was concrete progress. The current stable import root adds joint kernel normal convergence and entire dependence, actual physical kernel bounds, the convergent cusp-quotient Poincaré series and gained-power subtraction, the actual moment-body geometry and variation domain, polynomial density corrections, and the actual continuous quantile/substitution/error theorem. These modules passed the strengthened clean audit with 851 exported local declarations and only standard logical axioms.
+
+The verifier now snapshots proof inputs and dependency identities before preflight, revalidates them after the build, checks every actual imported dependency source against its pinned Git tree, and rejects omitted type-printing terms. It allows irrelevant untracked dependency files but rejects imported untracked or modified source. Previous report directories are preserved in ignored `.lake` storage before generating a new coherent report.
+
+The four modules for bump approximation, positive density realization, continuous density-family construction, and the final `exists_unit_nodes_of_variation_reserve` have also compiled and passed targeted axiom inspection. The latest stable-root audit explicitly excludes them while their final integration is completed. The final quadrature theorem derives exactly `Fin N` unit nodes with all moments through degree `k` from the mass and variation reserve alone; no representing density or continuous node family is assumed. Its mathematical adaptation uses the proved polynomial Gram inverse and a finite partition of unity instead of the source's exponential-family minimization.
+
 This goal turn started from clean commit `e6c93d1` and made concrete progress. The first two audited batches were committed and pushed as `90b0313` and `745429c`; the current batch adds the actual higher kernel and audited Brouwer integration. Lean is `leanprover/lean4:v4.34.0`; mathlib is pinned at `5ed2965256430c3649e86755f9576b54eca72435`, with matching shared path overrides recorded under `.lake/package-overrides.json`.
 
 ## Checked implementation

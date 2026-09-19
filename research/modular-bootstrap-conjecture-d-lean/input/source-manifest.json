@@ -1,17 +1,16 @@
 {
   "schema_version": 2,
   "prepared_on": "2026-09-19",
-  "purpose": "Mathematical sources and execution references for Lean formalization of a Conjecture D counterexample.",
+  "purpose": "Mathematical sources and Lean references for formalization of a Conjecture D counterexample.",
   "target": {
     "repository": "ACACIA0047/modular-bootstrap",
-    "branch": "main",
     "unit_path": "research/modular-bootstrap-conjecture-d-lean",
     "entry": "ENTRY.md",
     "acceptance": "ACCEPTANCE.md",
     "owner_review": "OWNER-REVIEW.md"
   },
   "provenance_policy": {
-    "repository_sources": "Git source entries are pinned by commit and blob identity; originals remain remote rather than copying entire repositories.",
+    "repository_sources": "Git source entries are pinned by commit and blob identity.",
     "mutable_issue": "Default comment body frozen locally with original metadata and SHA-256. A later live edit is not silently substituted for this source baseline.",
     "mathematical_status": "Research sources are the construction baseline. This manifest is not independent proof verification or a Lean certificate."
   },
@@ -151,13 +150,7 @@
       "terminal_newline": false
     }
   ],
-  "official_execution_references": [
-    {
-      "url": "https://developers.openai.com/codex/multi-agent",
-      "resolved_url": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
-      "checked_on": "2026-09-19",
-      "use": "Runtime subagent reference; no fixed team size or delegated-work protocol."
-    },
+  "lean_references": [
     {
       "url": "https://lean-lang.org/doc/reference/latest/Axioms/",
       "checked_on": "2026-09-19",

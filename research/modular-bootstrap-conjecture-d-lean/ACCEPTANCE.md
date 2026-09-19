@@ -4,18 +4,18 @@ The mathematical target and required bridges are defined in [input/statement.md]
 
 ## Delivery
 
-Deliver the Lean sources, locked toolchain and dependencies, a documented local verification command with machine-readable results, and the completed [Owner review packet](OWNER-REVIEW.md).
+Deliver the Lean sources, locked toolchain and dependencies, reproducible local verification commands and their outputs, and the completed [Owner review packet](OWNER-REVIEW.md).
 
 The public endpoints must establish the concrete family and refute the original D. Export their **actual complete Lean types**, including explicit, implicit, section, and typeclass parameters, together with the project-defined semantic definitions needed to interpret them. Expand custom semantic aliases to standard pinned library concepts. Collect them in one compact review view with direct declaration links. The review packet maps the original requirements to these declarations and identifies any external trust inputs. Owner checks their mathematical meaning and trust scope; proof bodies and build integrity are checked mechanically.
 
 ## Verification
 
-The verification command must perform or invoke these checks on the same delivered revision:
+Verification must cover the following checks on the same delivered sources. Use the normal Lean/Lake build and declaration-inspection facilities; the organization of commands, scripts, and reports is an implementation choice.
 
 * Build the public-contract modules and actual endpoints. Verify that the constructed family, its admissibility and gap, and the negation of D are connected to the public definitions; unused helper theorems are insufficient.
 * Export declaration identities, complete types, and semantic definitions from the built environment. The review packet must refer to these outputs, rather than handwritten weaker substitutes.
 * Inspect the transitive axiom/dependency closure, including imported libraries. Report standard logical axioms and every additional trust input; reject `sorryAx` and unlisted assumptions. Check the full endpoint types as well: `H → conclusion` can assume H without adding an axiom to `#print axioms`.
-* Rebuild in a clean environment, or provide equivalent clean-build evidence, with pinned Lean, mathlib, third-party sources, and source identities behind any Lake overrides. Matched caches may be reused; stale project artifacts or uncommitted sources cannot establish success.
+* Verify a clean local build from the recorded sources, with pinned Lean, mathlib, third-party sources, and source identities behind any Lake overrides. Matching dependency caches may be reused; stale project build artifacts cannot establish success.
 * Verify frozen-input and computational-evidence hashes. Record commands, exit statuses, theorem names, dependency identities, and the tested commit or precise content manifest. Missing checks are `not_run` or `failed`.
 
 Source integrity and a successful build do not establish that a definition faithfully expresses the original problem. Semantic correspondence remains part of Owner's review.

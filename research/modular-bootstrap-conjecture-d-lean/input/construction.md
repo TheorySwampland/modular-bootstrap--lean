@@ -109,7 +109,7 @@ D=\{z:\|z-a_*\|_*\le r/N\},\quad 1/2<r<\beta,\quad
 
 inside that interior. For each z, minimize log∫exp(θ·v)−θ·z. Interior margins imply coercivity; the covariance Hessian is strictly positive. The unique minimizer depends continuously on z and supplies a strictly positive density with moments z. Its midpoint quantiles give a continuous approximate moment map Q_N with ‖Q_N(z)−z‖_*≤1/(2N). Brouwer applied to z↦a*+z−Q_N(z) gives exact moments.
 
-This route replaces a design theorem with continuous minimizers, exponential densities and quantiles. The [Brouwer candidate](../FORMALIZATION.md#library-candidate) supplies only its fixed-point step. The construction itself needs only classical choice of a qualifying tuple; node-selection continuity is not required.
+This route replaces a design theorem with continuous minimizers, exponential densities and quantiles; it is not automatically cheaper. Search actual Lean support before choosing. The source-inspected Brouwer candidate supplies only its fixed-point step. No need to implement both routes or to develop node-selection continuity outside a proof that genuinely uses it. The construction itself needs only classical choice of a qualifying tuple.
 
 ## C5. Marker reference and vacuum estimates
 

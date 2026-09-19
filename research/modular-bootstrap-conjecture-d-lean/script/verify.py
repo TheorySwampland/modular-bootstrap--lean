@@ -18,11 +18,16 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import uuid
 
 
 ROOT = Path(__file__).resolve().parents[1]
+LOCAL_MODULE_ROOTS = {
+    "ConjectureD": ROOT,
+    "FixedPointTheorems": ROOT / "vendor/fixed-point",
+}
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 # Deliberately empty: a conditional refutation lemma is not a constructed family.
 # Populate this mapping only when actual closed construction/refutation theorems
@@ -41,6 +46,7 @@ REVIEW_DECLARATIONS = [
     "ConjectureD.HasGap.firstDimension_eq",
     "ConjectureD.familyCharge", "ConjectureD.familyGap", "ConjectureD.familyMargin",
     "ConjectureD.family_gap_violation", "ConjectureD.exists_family_index",
+    "brouwer_fixed_point",
 ]
 
 
@@ -52,12 +58,24 @@ def write_json(path: Path, data: object) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def local_module_path(module: str) -> Path:
+    prefix = module.split(".", 1)[0]
+    return LOCAL_MODULE_ROOTS[prefix] / (module.replace(".", "/") + ".lean")
+
+
+def contained_file(directory: Path, relative: str) -> Path:
+    path = (directory / relative).resolve()
+    if not path.is_relative_to(directory.resolve()):
+        raise ValueError(f"Source path escapes its declared directory: {relative}")
+    return path
+
+
 def project_source_closure(modules: list[str]) -> list[Path]:
     paths: set[Path] = set()
     pending = list(modules)
     while pending:
         module = pending.pop()
-        path = ROOT / (module.replace(".", "/") + ".lean")
+        path = local_module_path(module)
         if path in paths:
             continue
         paths.add(path)
@@ -65,7 +83,7 @@ def project_source_closure(modules: list[str]) -> list[Path]:
             match = re.match(r"(?:public\s+)?import\s+(.*)", line)
             if match:
                 pending.extend(name for name in match.group(1).split()
-                               if name == "ConjectureD" or name.startswith("ConjectureD."))
+                               if name.split(".", 1)[0] in LOCAL_MODULE_ROOTS)
     return sorted(paths)
 
 
@@ -79,6 +97,11 @@ def source_manifest(modules: list[str]) -> dict[str, str]:
     for directory in ("script", "input"):
         paths += [p for p in (ROOT / directory).rglob("*")
                   if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"]
+    vendor = ROOT / "vendor/fixed-point"
+    if vendor.exists():
+        paths += [p for p in vendor.rglob("*") if p.is_file() and p.suffix != ".lean"]
+        provenance = json.loads((vendor / "PROVENANCE.json").read_text())
+        paths.append(contained_file(ROOT, provenance["patch"]["path"]))
     return {str(p.relative_to(ROOT)): sha256(p.read_bytes()) for p in sorted(set(paths))}
 
 
@@ -145,6 +168,85 @@ class Verification:
             "reason": "No external computational input has been adopted by the implemented proofs. "
                       "A future computational certificate must add its input/output hashes here.",
         }
+        self.vendored_sources()
+
+    def vendored_sources(self) -> None:
+        vendor = ROOT / "vendor/fixed-point"
+        if not vendor.exists():
+            self.checks["vendored_fixed_point_source"] = {
+                "status": "not_applicable", "reason": "No vendored fixed-point source is present."
+            }
+            return
+        provenance_path = vendor / "PROVENANCE.json"
+        provenance = json.loads(provenance_path.read_text())
+        upstream = Path(os.path.expandvars(provenance["upstream_local_repository"])).expanduser()
+        if not upstream.is_absolute():
+            upstream = ROOT / upstream
+        patch = contained_file(ROOT, provenance["patch"]["path"])
+        patch_hash = sha256(patch.read_bytes())
+        entries = provenance["files"]
+        listed = {entry["path"] for entry in entries}
+        observed = {str(path.relative_to(vendor)) for path in vendor.rglob("*.lean")}
+        observed.add("LICENSE")
+        layout_ok = listed == observed and len(listed) == len(entries)
+        source_map = json.loads((ROOT / "input/source-manifest.json").read_text())
+        candidates = source_map["formal_library_candidates"]
+        candidate = next(entry for entry in candidates if
+                         entry["repository"] == "harfe/fixed-point-theorems-lean4")
+        pin_ok = provenance["commit"] == candidate["commit"]
+        repository_ok = provenance["repository"].removesuffix(".git").removeprefix("https://github.com/") == candidate["repository"]
+        file_results = []
+        with tempfile.TemporaryDirectory(prefix="conjecture-d-vendor-") as temporary:
+            original_tree = Path(temporary)
+            for entry in entries:
+                current = contained_file(vendor, entry["path"])
+                original_path = contained_file(original_tree, entry["path"])
+                object_name = provenance["commit"] + ":" + entry["path"]
+                identity = self.run("vendor-identity-" + current.stem,
+                                    ["git", "-C", str(upstream), "rev-parse", object_name])
+                content = self.run("vendor-content-" + current.stem,
+                                   ["git", "-C", str(upstream), "cat-file", "blob", object_name])
+                actual_git_blob = hashlib.sha1(b"blob " + str(len(content.stdout)).encode() + b"\0" + content.stdout).hexdigest()
+                original_ok = identity.returncode == content.returncode == 0 and (
+                    identity.stdout.decode().strip() == actual_git_blob == entry["upstream_git_blob_sha1"]
+                    and sha256(content.stdout) == entry["upstream_sha256"])
+                current_hash = sha256(current.read_bytes())
+                current_ok = current_hash == entry["sha256"]
+                original_path.parent.mkdir(parents=True, exist_ok=True)
+                original_path.write_bytes(content.stdout)
+                file_results.append({
+                    "path": entry["path"], "expected_git_blob_sha1": entry["upstream_git_blob_sha1"],
+                    "actual_git_blob_sha1": actual_git_blob,
+                    "expected_upstream_sha256": entry["upstream_sha256"],
+                    "actual_upstream_sha256": sha256(content.stdout),
+                    "expected_vendored_sha256": entry["sha256"], "actual_vendored_sha256": current_hash,
+                    "upstream_identity_status": "passed" if original_ok else "failed",
+                    "vendored_identity_status": "passed" if current_ok else "failed",
+                })
+            originals_ok = all(item["upstream_identity_status"] == "passed" for item in file_results)
+            patch_hash_ok = patch_hash == provenance["patch"]["sha256"]
+            patch_status = "not_run"
+            if originals_ok and patch_hash_ok and layout_ok:
+                applied = self.run("vendor-apply-compatibility-patch", ["git", "apply", str(patch)], cwd=original_tree)
+                patch_status = "passed" if applied.returncode == 0 else "failed"
+                for item in file_results:
+                    reconstructed = contained_file(original_tree, item["path"])
+                    reconstructed_hash = sha256(reconstructed.read_bytes()) if reconstructed.exists() else None
+                    item["patched_upstream_sha256"] = reconstructed_hash
+                    item["patch_reconstruction_status"] = "passed" if reconstructed_hash == item["actual_vendored_sha256"] else "failed"
+                reconstructed_paths = {str(path.relative_to(original_tree)) for path in original_tree.rglob("*") if path.is_file()}
+                if reconstructed_paths != listed:
+                    patch_status = "failed"
+            patched_ok = patch_status == "passed" and all(item.get("patch_reconstruction_status") == "passed" for item in file_results)
+        self.check("vendored_fixed_point_source", pin_ok and repository_ok and layout_ok and patch_hash_ok and
+                   patched_ok and all(item["vendored_identity_status"] == "passed" for item in file_results),
+                   repository=provenance["repository"], commit=provenance["commit"], upstream_repository=str(upstream),
+                   provenance_sha256=sha256(provenance_path.read_bytes()), files=file_results,
+                   pin_matches_source_map=pin_ok and repository_ok,
+                   missing_manifest_entries=sorted(observed - listed), extra_manifest_entries=sorted(listed - observed),
+                   patch={"path": str(patch.relative_to(ROOT)), "expected_sha256": provenance["patch"]["sha256"],
+                          "actual_sha256": patch_hash, "application_status": patch_status},
+                   trust="Vendored proof source, rechecked by the clean Lean build; no added mathematical axiom is permitted.")
 
     def dependencies(self) -> list[str]:
         manifest = json.loads((ROOT / "lake-manifest.json").read_text())
@@ -233,6 +335,17 @@ class Verification:
             write_json(self.output / "declaration.json", declarations)
             write_json(self.output / "axiom.json", axioms)
             write_json(self.output / "imported-module.json", imported_modules)
+            imported_local_sources = {
+                str(local_module_path(module).relative_to(ROOT))
+                for module in imported_modules if module.split(".", 1)[0] in LOCAL_MODULE_ROOTS
+            }
+            expected_local_sources = {
+                str(path.relative_to(ROOT)) for path in project_source_closure(modules)
+            }
+            self.check("imported_local_source_coverage", audit.returncode == 0 and
+                       imported_local_sources == expected_local_sources,
+                       imported_but_not_hashed=sorted(imported_local_sources - expected_local_sources),
+                       hashed_but_not_imported=sorted(expected_local_sources - imported_local_sources))
             self.check("declaration_export", audit.returncode == 0 and bool(declarations),
                        declaration_count=len(declarations), report="declaration.json")
             forbidden = sorted({a for d in declarations for a in d["axioms"]} - STANDARD_AXIOMS)
@@ -240,7 +353,11 @@ class Verification:
             self.check("transitive_axiom_closure", audit.returncode == 0 and bool(declarations) and not forbidden and not unsafe,
                        standard_axioms=sorted({a for d in declarations for a in d["axioms"]} & STANDARD_AXIOMS),
                        additional_axioms=forbidden, unsafe_or_partial_project_declarations=unsafe,
-                       report="axiom.json", scope="All declarations in built ConjectureD modules; imported transitive axiom closures included.")
+                       report="axiom.json", scope="All declarations in built ConjectureD and vendored FixedPointTheorems modules; imported transitive axiom closures included.")
+            self.report["vendored_declaration_names"] = [
+                d["name"] for d in declarations
+                if d["module"].split(".", 1)[0] == "FixedPointTheorems"
+            ]
             self.review(declarations)
         self.check("source_unchanged_during_verification", source_manifest(modules) == before)
 
@@ -270,7 +387,7 @@ class Verification:
             if name not in by_name:
                 continue
             d = by_name[name]
-            source = d["module"].replace(".", "/") + ".lean"
+            source = str(local_module_path(d["module"]).relative_to(ROOT))
             link = "../../" + source + ("#L" + str(d["source_line"]) if d["source_line"] else "")
             lines += ["## " + name, "", f"[{d['kind']} declaration]({link})", "", "```lean", d["review_type"], "```", ""]
             if d["universe_parameters"]:
@@ -281,7 +398,8 @@ class Verification:
         (self.output / "declaration.md").write_text("\n".join(lines), encoding="utf-8")
 
     def finish(self) -> int:
-        for name in ("clean_project_build", "declaration_export", "transitive_axiom_closure", "actual_construction_endpoints"):
+        for name in ("clean_project_build", "declaration_export", "imported_local_source_coverage",
+                     "transitive_axiom_closure", "actual_construction_endpoints"):
             self.checks.setdefault(name, {"status": "not_run"})
         failed = any(c["status"] == "failed" for c in self.checks.values())
         incomplete = self.checks["actual_construction_endpoints"]["status"] != "passed"

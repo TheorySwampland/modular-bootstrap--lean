@@ -436,6 +436,23 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## brouwer_fixed_point
+
+[theorem declaration](../../vendor/fixed-point/FixedPointTheorems/brouwer.lean#L17)
+
+```lean
+∀ {V : Type u_1} [inst : NormedAddCommGroup.{u_1} V] [inst_1 : NormedSpace.{0, u_1} ℝ V]
+  [FiniteDimensional.{0, u_1} ℝ V] (s : Set.{u_1} V),
+  Convex.{0, u_1} ℝ s →
+    IsCompact.{u_1} s →
+      Set.Nonempty.{u_1} s →
+        ∀ (f : ContinuousMap.{u_1, u_1} ↑s ↑s), ∃ (x : ↑s), Eq.{u_1 + 1} (f x) x
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.coordinateSpectrum
 
 [definition declaration](../../ConjectureD/NodeSpectrum.lean#L21)
@@ -1475,6 +1492,268 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.higherKernel
+
+[definition declaration](../../ConjectureD/Analytic/Kloosterman.lean#L95)
+
+```lean
+ℤ → ℤ → ℂ → ℂ → ℂ
+```
+
+Definition:
+
+```lean
+fun (j J : ℤ) (e E : ℂ) =>
+  HMul.hMul.{0, 0, 0} 2 (∑' (n : ℕ), ConjectureD.Analytic.higherKernelTerm j J e E n)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.higherKernelArgMinus
+
+[definition declaration](../../ConjectureD/Analytic/Kloosterman.lean#L85)
+
+```lean
+ℤ → ℤ → ℂ → ℂ → ℂ
+```
+
+Definition:
+
+```lean
+fun (j J : ℤ) (e E : ℂ) =>
+  HMul.hMul.{0, 0, 0}
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} (↑Real.pi) 2))
+      (HSub.hSub.{0, 0, 0} E ↑J))
+    (HSub.hSub.{0, 0, 0} e ↑j)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.higherKernelArgPlus
+
+[definition declaration](../../ConjectureD/Analytic/Kloosterman.lean#L81)
+
+```lean
+ℤ → ℤ → ℂ → ℂ → ℂ
+```
+
+Definition:
+
+```lean
+fun (j J : ℤ) (e E : ℂ) =>
+  HMul.hMul.{0, 0, 0}
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} (↑Real.pi) 2))
+      (HAdd.hAdd.{0, 0, 0} E ↑J))
+    (HAdd.hAdd.{0, 0, 0} e ↑j)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.higherKernelTerm
+
+[definition declaration](../../ConjectureD/Analytic/Kloosterman.lean#L89)
+
+```lean
+ℤ → ℤ → ℂ → ℂ → ℕ → ℂ
+```
+
+Definition:
+
+```lean
+fun (j J : ℤ) (e E : ℂ) (n : ℕ) =>
+  HMul.hMul.{0, 0, 0}
+    (HDiv.hDiv.{0, 0, 0} (ConjectureD.Analytic.kloostermanSum j J n) ↑(HAdd.hAdd.{0, 0, 0} n 1))
+    (HSub.hSub.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0}
+        (ConjectureD.Analytic.cosRoot
+          (HDiv.hDiv.{0, 0, 0} (ConjectureD.Analytic.higherKernelArgPlus j J e E)
+            (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2)))
+        (ConjectureD.Analytic.cosRoot
+          (HDiv.hDiv.{0, 0, 0} (ConjectureD.Analytic.higherKernelArgMinus j J e E)
+            (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2))))
+      1)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.higherKernelTerm_physical
+
+[theorem declaration](../../ConjectureD/Analytic/Kloosterman.lean#L123)
+
+```lean
+∀ (j J : ℤ) (e E : ℝ),
+  LE.le.{0} (abs.{0} ↑j) e →
+    LE.le.{0} (abs.{0} ↑J) E →
+      ∀ (n : ℕ),
+        Eq.{1} (ConjectureD.Analytic.higherKernelTerm j J (↑e) (↑E) n)
+          (HMul.hMul.{0, 0, 0}
+            (HDiv.hDiv.{0, 0, 0} (ConjectureD.Analytic.kloostermanSum j J n)
+              ↑(HAdd.hAdd.{0, 0, 0} n 1))
+            (HSub.hSub.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0}
+                ↑(Real.cos
+                    √(HDiv.hDiv.{0, 0, 0}
+                        (HMul.hMul.{0, 0, 0}
+                          (HMul.hMul.{0, 0, 0}
+                            (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} Real.pi 2))
+                            (HAdd.hAdd.{0, 0, 0} E ↑J))
+                          (HAdd.hAdd.{0, 0, 0} e ↑j))
+                        (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2)))
+                ↑(Real.cos
+                    √(HDiv.hDiv.{0, 0, 0}
+                        (HMul.hMul.{0, 0, 0}
+                          (HMul.hMul.{0, 0, 0}
+                            (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} Real.pi 2))
+                            (HSub.hSub.{0, 0, 0} E ↑J))
+                          (HSub.hSub.{0, 0, 0} e ↑j))
+                        (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2))))
+              1))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.higherKernelTerm_scalar_input_zero
+
+[theorem declaration](../../ConjectureD/Analytic/Kloosterman.lean#L149)
+
+```lean
+∀ (j : ℤ) (e : ℂ) (n : ℕ), Eq.{1} (ConjectureD.Analytic.higherKernelTerm j 0 e 0 n) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.higherKernelTerm_scalar_output_zero
+
+[theorem declaration](../../ConjectureD/Analytic/Kloosterman.lean#L157)
+
+```lean
+∀ (J : ℤ) (E : ℂ) (n : ℕ), Eq.{1} (ConjectureD.Analytic.higherKernelTerm 0 J 0 E n) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.higherKernelTerm_zero
+
+[theorem declaration](../../ConjectureD/Analytic/Kloosterman.lean#L117)
+
+```lean
+∀ (j J : ℤ) (e E : ℂ),
+  Eq.{1} (ConjectureD.Analytic.higherKernelTerm j J e E 0)
+    (HSub.hSub.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0}
+        (ConjectureD.Analytic.cosRoot (ConjectureD.Analytic.higherKernelArgPlus j J e E))
+        (ConjectureD.Analytic.cosRoot (ConjectureD.Analytic.higherKernelArgMinus j J e E)))
+      1)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.higherKernel_hasSum
+
+[theorem declaration](../../ConjectureD/Analytic/Kloosterman.lean#L112)
+
+```lean
+∀ (j J : ℤ) (e E : ℂ),
+  HasSum.{0, 0}
+    (fun (n : ℕ) => HMul.hMul.{0, 0, 0} 2 (ConjectureD.Analytic.higherKernelTerm j J e E n))
+    (ConjectureD.Analytic.higherKernel j J e E)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.higherKernel_scalar_input_zero
+
+[theorem declaration](../../ConjectureD/Analytic/Kloosterman.lean#L153)
+
+```lean
+∀ (j : ℤ) (e : ℂ), Eq.{1} (ConjectureD.Analytic.higherKernel j 0 e 0) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.higherKernel_scalar_output_zero
+
+[theorem declaration](../../ConjectureD/Analytic/Kloosterman.lean#L161)
+
+```lean
+∀ (J : ℤ) (E : ℂ), Eq.{1} (ConjectureD.Analytic.higherKernel 0 J 0 E) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.kloostermanPhase
+
+[definition declaration](../../ConjectureD/Analytic/Kloosterman.lean#L24)
+
+```lean
+ℤ → ℤ → (n : ℕ) → Units.{0} (ZMod (HAdd.hAdd.{0, 0, 0} n 1)) → ℂ
+```
+
+Definition:
+
+```lean
+fun (j J : ℤ) (n : ℕ) (d : Units.{0} (ZMod (HAdd.hAdd.{0, 0, 0} n 1))) =>
+  ZMod.stdAddChar
+    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} ↑j ↑d) (HMul.hMul.{0, 0, 0} ↑J ↑(Inv.inv.{0} d)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.kloostermanPhase_eq_exp
+
+[theorem declaration](../../ConjectureD/Analytic/Kloosterman.lean#L69)
+
+```lean
+∀ (j J : ℤ) (n : ℕ) (d : Units.{0} (ZMod (HAdd.hAdd.{0, 0, 0} n 1))),
+  Eq.{1} (ConjectureD.Analytic.kloostermanPhase j J n d)
+    (Complex.exp
+      (HDiv.hDiv.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑Real.pi) Complex.I)
+          (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} ↑j ↑(↑d).val)
+            (HMul.hMul.{0, 0, 0} ↑J ↑(↑(Inv.inv.{0} d)).val)))
+        (HAdd.hAdd.{0, 0, 0} (↑n) 1)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.kloostermanPhase_zero
+
+[theorem declaration](../../ConjectureD/Analytic/Kloosterman.lean#L56)
+
+```lean
+∀ (j J : ℤ) (d : Units.{0} (ZMod (HAdd.hAdd.{0, 0, 0} 0 1))),
+  Eq.{1} (ConjectureD.Analytic.kloostermanPhase j J 0 d) 1
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.kloostermanSum
+
+[definition declaration](../../ConjectureD/Analytic/Kloosterman.lean#L29)
+
+```lean
+ℤ → ℤ → ℕ → ℂ
+```
+
+Definition:
+
+```lean
+fun (j J : ℤ) (n : ℕ) =>
+  ∑ d : Units.{0} (ZMod (HAdd.hAdd.{0, 0, 0} n 1)), ConjectureD.Analytic.kloostermanPhase j J n d
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.kloostermanSum_zero
+
+[theorem declaration](../../ConjectureD/Analytic/Kloosterman.lean#L65)
+
+```lean
+∀ (j J : ℤ), Eq.{1} (ConjectureD.Analytic.kloostermanSum j J 0) 1
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.norm_cosRoot_le_exp
 
 [theorem declaration](../../ConjectureD/Analytic/CosRoot.lean#L41)
@@ -1540,6 +1819,42 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 ∀ (z : ℂ),
   LE.le.{0} (Norm.norm.{0} (HSub.hSub.{0, 0, 0} (ConjectureD.Analytic.cosRoot z) 1))
     (HMul.hMul.{0, 0, 0} (Norm.norm.{0} z) (Real.exp (Norm.norm.{0} z)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_kloostermanPhase
+
+[theorem declaration](../../ConjectureD/Analytic/Kloosterman.lean#L33)
+
+```lean
+∀ (j J : ℤ) (n : ℕ) (d : Units.{0} (ZMod (HAdd.hAdd.{0, 0, 0} n 1))),
+  Eq.{1} (Norm.norm.{0} (ConjectureD.Analytic.kloostermanPhase j J n d)) 1
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_kloostermanSum_div_le_one
+
+[theorem declaration](../../ConjectureD/Analytic/Kloosterman.lean#L49)
+
+```lean
+∀ (j J : ℤ) (n : ℕ),
+  LE.le.{0}
+    (Norm.norm.{0}
+      (HDiv.hDiv.{0, 0, 0} (ConjectureD.Analytic.kloostermanSum j J n) ↑(HAdd.hAdd.{0, 0, 0} n 1)))
+    1
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_kloostermanSum_le
+
+[theorem declaration](../../ConjectureD/Analytic/Kloosterman.lean#L37)
+
+```lean
+∀ (j J : ℤ) (n : ℕ),
+  LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.kloostermanSum j J n)) (HAdd.hAdd.{0, 0, 0} (↑n) 1)
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -1640,6 +1955,27 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
         (ConjectureD.Analytic.cosRoot
           (HDiv.hDiv.{0, 0, 0} w (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2))))
       1
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.summable_higherKernelTerm
+
+[theorem declaration](../../ConjectureD/Analytic/Kloosterman.lean#L99)
+
+```lean
+∀ (j J : ℤ) (e E : ℂ), Summable.{0, 0} (ConjectureD.Analytic.higherKernelTerm j J e E)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.summable_norm_higherKernelTerm
+
+[theorem declaration](../../ConjectureD/Analytic/Kloosterman.lean#L107)
+
+```lean
+∀ (j J : ℤ) (e E : ℂ),
+  Summable.{0, 0} fun (n : ℕ) => Norm.norm.{0} (ConjectureD.Analytic.higherKernelTerm j J e E n)
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -2171,6 +2507,24 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
             MeasureTheory.MeasureSpace.volume.{0} a b →
           LE.le.{0} (eVariationOn.{0, u_1} f (Set.Icc.{0} a b))
             (ENNReal.ofReal (∫ (x : ℝ) in a..b, Norm.norm.{u_1} (deriv.{0, u_1} f x)))
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Quadrature.exists_eq_center_of_error_le
+
+[theorem declaration](../../ConjectureD/Quadrature/FixedPoint.lean#L18)
+
+```lean
+∀ {V : Type u_1} [inst : NormedAddCommGroup.{u_1} V] [inst_1 : NormedSpace.{0, u_1} ℝ V]
+  [FiniteDimensional.{0, u_1} ℝ V] (a : V) {r : ℝ},
+  LE.le.{0} 0 r →
+    ∀ (Q : ContinuousMap.{u_1, u_1} (↑(Metric.closedBall.{u_1} a r)) V),
+      (∀ (z : ↑(Metric.closedBall.{u_1} a r)),
+          LE.le.{0} (Norm.norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (Q z) ↑z)) r) →
+        ∃ (z : ↑(Metric.closedBall.{u_1} a r)), Eq.{u_1 + 1} (Q z) a
 ```
 
 Universe parameters: `u_1`.

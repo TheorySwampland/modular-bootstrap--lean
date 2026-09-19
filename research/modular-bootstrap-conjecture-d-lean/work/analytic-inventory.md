@@ -48,7 +48,17 @@ The [ScalarNormalization module](../ConjectureD/Analytic/ScalarNormalization.lea
 
 The [CosRoot module](../ConjectureD/Analytic/CosRoot.lean) defines the exact entire series `∑' n, (-1)^n * z^n / (2*n)!`, proves summability, constructs its `FormalMultilinearSeries` with infinite radius, and proves `AnalyticAt ℂ cosRoot z` at every `z`. `cosRoot_ofReal_nonneg` identifies it with the real square-root cosine only under `0 ≤ x`; no global complex square-root identity is used. The source and [official documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Trigonometric/Series.html#Complex.hasSum_cos) of `Complex.hasSum_cos` were inspected before reuse. The elementary coefficient bound compares `(2*n)!` with `n!` and uses the exponential-series summability theorem.
 
-The same module proves `‖cosRoot z - 1‖ ≤ ‖z‖ * exp ‖z‖`, an intact product-minus-one bound, its scaled bound, and absolute summability over positive squared denominators. `summable_weighted_cosRoot_mul_sub_one` allows coefficients `a n` satisfying the explicit local hypothesis `∀ n, ‖a n‖ ≤ 1`; the actual Kloosterman bound connecting the arithmetic coefficients to this interface is still required. These are pointwise higher-kernel summability results. Parameter-local normal convergence, the zero-order arithmetic term, and canonical Poincaré continuation are not claimed. Every audited declaration has only the three standard logical axioms.
+The same module proves `‖cosRoot z - 1‖ ≤ ‖z‖ * exp ‖z‖`, an intact product-minus-one bound, its scaled bound, and absolute summability over positive squared denominators. `summable_weighted_cosRoot_mul_sub_one` allows coefficients `a n` satisfying the explicit local hypothesis `∀ n, ‖a n‖ ≤ 1`. The Kloosterman module below now proves that bound for the actual arithmetic weights. These are pointwise higher-kernel summability results. Parameter-local normal convergence, the zero-order arithmetic term, and canonical Poincaré continuation are not claimed. Every audited declaration has only the three standard logical axioms.
+
+## Finite arithmetic and higher kernel
+
+The [Kloosterman module](../ConjectureD/Analytic/Kloosterman.lean) defines the finite sum over `(ZMod (n + 1))ˣ` using the actual standard additive character. Before implementation, local declaration search and [official CircleAddChar documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Complex/CircleAddChar.html#ZMod.stdAddChar_coe) identified `ZMod.stdAddChar_coe` as the bridge to `exp (2 * π * I * k / ℓ)`, `AddChar.norm_apply` for its unit norm on a finite group, and `Fintype.card_le_of_injective` with `Units.val_injective` for the unit-count bound. The pinned modules `Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar` and `Mathlib.Analysis.Normed.Ring.Finite` were compiled before use.
+
+`kloostermanPhase_eq_exp` fixes the normalization using integer representatives of the unit and its unit-group inverse. `norm_kloostermanSum_le` proves `|S(j,J;n+1)| ≤ n+1`; `kloostermanPhase_zero` and `kloostermanSum_zero` prove the denominator-one phase and sum equal one. There is no primality, coprimality, or nonzero-spin hypothesis on these endpoints.
+
+`higherKernelTerm` contains the two exact arguments `4π²(E+J)(e+j)` and `4π²(E−J)(e−j)`, divided by `(n+1)²`, and multiplies the intact product-minus-one by `S(j,J;n+1)/(n+1)`. `higherKernel` includes the overall factor two. The declarations `summable_higherKernelTerm`, `summable_norm_higherKernelTerm`, and `higherKernel_hasSum` prove genuine pointwise convergence for every pair of complex energies and integer spins, using the proved arithmetic bound rather than a bounded-weight hypothesis. `higherKernelTerm_physical` proves agreement with the two real square-root cosines on `e ≥ |j|`, `E ≥ |J|`. The scalar input and output origin vanishing identities are also proved.
+
+The higher kernel is only the nonzero-order series. No continued Kloosterman-zeta central term or canonical point seed is defined here. Uniform convergence on parameter compacts and full-kernel physical reality remain separate obligations.
 
 ## Verification command
 
@@ -59,15 +69,19 @@ lake build Mathlib.NumberTheory.ModularForms.Discriminant
 lake build ConjectureD.Analytic.Eta
 lake build ConjectureD.Analytic.ScalarNormalization
 lake build ConjectureD.Analytic.CosRoot
+lake build Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar Mathlib.Analysis.Normed.Ring.Finite
+lake build ConjectureD.Analytic.Kloosterman
 lake build Mathlib.Analysis.InnerProductSpace.LaxMilgram Mathlib.Analysis.SpecialFunctions.Gamma.Beta Mathlib.MeasureTheory.Function.ContinuousMapDense Mathlib.Topology.ContinuousMap.StoneWeierstrass
 lake env lean work/analytic-inspection.lean > work/analytic-inspection.log 2>&1
 ```
 
 The project build compiled the delivered eta source. This local module check is not the acceptance contract's final clean endpoint build, content manifest, or complete audit; those remain the integration verification's responsibility.
 
+The Kloosterman source build completed with exit `0` (3330 jobs). A subsequent `lake env lean --stdin` inspection of `kloostermanPhase_eq_exp`, `norm_kloostermanSum_le`, `kloostermanSum_zero`, `higherKernelTerm_physical`, `summable_norm_higherKernelTerm`, and `higherKernel_hasSum` also completed with exit `0`; `#print axioms` reported only `propext`, `Classical.choice`, and `Quot.sound`. The earlier `analytic-inspection.log` predates this module; the full integration audit must discover and export its declarations with the other delivered sources.
+
 ## Remaining proof route
 
-F1 must define the primitive lower-row coset sum in its convergent region, prove its continuation at `s = 1/2`, derive the Fourier–Laplace output with the threshold atom, and prove the compact-parameter estimates. The normally convergent product-minus-one kernel can be developed separately, but its continued zero-order Kloosterman-zeta term cannot be defined by an unproved convergence claim or the default value of `tsum`.
+F1 must define the primitive lower-row coset sum in its convergent region, prove its continuation at `s = 1/2`, derive the Fourier–Laplace output with the threshold atom, and prove the compact-parameter estimates. Pointwise absolute convergence of the actual product-minus-one higher kernel is proved. Local normal convergence remains to be packaged, and its continued zero-order Kloosterman-zeta term cannot be defined by an unproved convergence claim or the default value of `tsum`.
 
 F2 needs the weak all-spin arithmetic estimate and Selberg's finite divisor identity. The order of the fixed-height convergence argument and cusp reduction must follow the handoff to avoid circular thermal-convergence reasoning.
 

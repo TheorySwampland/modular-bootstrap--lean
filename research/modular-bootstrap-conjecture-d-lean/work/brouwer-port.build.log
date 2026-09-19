@@ -1,0 +1,23 @@
+⚠ [3125/3129] Built FixedPointTheorems.convex_homeos (1.0s)
+warning: FixedPointTheorems/convex_homeos.lean:75:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3126/3129] Built FixedPointTheorems.cubical_sperner_prep (2.6s)
+warning: FixedPointTheorems/cubical_sperner_prep.lean:1617:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [3127/3129] Built FixedPointTheorems.cubical_sperner (2.2s)
+warning: FixedPointTheorems/cubical_sperner.lean:16:32: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: FixedPointTheorems/cubical_sperner.lean:36:33: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: FixedPointTheorems/cubical_sperner.lean:115:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: FixedPointTheorems/cubical_sperner.lean:296:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: FixedPointTheorems/cubical_sperner.lean:388:17: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: FixedPointTheorems/cubical_sperner.lean:628:50: `Set.setOf_eq_eq_singleton` has been deprecated: Use `Set.ofPred_eq_eq_singleton` instead
+warning: FixedPointTheorems/cubical_sperner.lean:794:17: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [3128/3129] Built FixedPointTheorems.apply_cubical_sperner (2.0s)
+warning: FixedPointTheorems/apply_cubical_sperner.lean:134:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [3129/3129] Built FixedPointTheorems.brouwer (1.0s)
+Build completed successfully (3129 jobs).

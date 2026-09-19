@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+  "commit": "770940ddf9878cf61952ed53d910b92bca841838",
+  "upstream_local_repository": ".lake/vendor-source/fixed-point",
+  "license": "MIT",
+  "scope": "Minimal five-module dependency closure of brouwer_fixed_point; theorem statement unchanged.",
+  "patch": {
+    "path": "work/brouwer-port.patch",
+    "sha256": "85aed369418db3df86c2408444e981cd65ff87dade74eed3d14161398bca222b"
+  },
+  "files": [
+    {
+      "path": "FixedPointTheorems/brouwer.lean",
+      "upstream_git_blob_sha1": "7384d5b7fcbe476d461e02544a964d249a477eb9",
+      "upstream_sha256": "b014d761a559abbb87eebe4299191571c85de37f2d967ef0ee16e1ec2148d7de",
+      "sha256": "b014d761a559abbb87eebe4299191571c85de37f2d967ef0ee16e1ec2148d7de"
+    },
+    {
+      "path": "FixedPointTheorems/apply_cubical_sperner.lean",
+      "upstream_git_blob_sha1": "ffbbbcd1c1c66c6ae8956ac7d8de1e3c311b38fc",
+      "upstream_sha256": "d059b34aa7ad20cd07020eed07fa7a217f67fe7c2c6324e94345ab85d68b50ee",
+      "sha256": "d059b34aa7ad20cd07020eed07fa7a217f67fe7c2c6324e94345ab85d68b50ee"
+    },
+    {
+      "path": "FixedPointTheorems/cubical_sperner.lean",
+      "upstream_git_blob_sha1": "0380c46b9fa683ed06ae091692ee7f4caa6ce167",
+      "upstream_sha256": "edd0295e8f0ae1e572d82705e89594f7069796877572563c9750a3d82ab0b005",
+      "sha256": "de561de66944d82f165e3314c0b508a13fefeb313d1a58a919cfa6983b787254"
+    },
+    {
+      "path": "FixedPointTheorems/cubical_sperner_prep.lean",
+      "upstream_git_blob_sha1": "243b3dbbeb52b883bfbc85e4ae9adfd44558feb5",
+      "upstream_sha256": "dbc747f080b54b79ffc77f1adacec7c964daf56dc5210c0ddff1350b42343f43",
+      "sha256": "e48efd489afd88a7c32b1d96377f8e1744967f218f5bca6fc6fcd939c1243e33"
+    },
+    {
+      "path": "FixedPointTheorems/convex_homeos.lean",
+      "upstream_git_blob_sha1": "944544a81b1282f3de164cdb7332d8727d8cc6f2",
+      "upstream_sha256": "c9ee9d5b6ce22a8d84d1b391f7a77de2e12a5a13c5cb12f723b61e287436269a",
+      "sha256": "c9ee9d5b6ce22a8d84d1b391f7a77de2e12a5a13c5cb12f723b61e287436269a"
+    },
+    {
+      "path": "LICENSE",
+      "upstream_git_blob_sha1": "5c0d13a10ee9d860d8fd71c02880d986df549b95",
+      "upstream_sha256": "4a13a0903dfd7cde7c8558f9cf263c0a13cabc86a34a2a43410cbed517034dbf",
+      "sha256": "4a13a0903dfd7cde7c8558f9cf263c0a13cabc86a34a2a43410cbed517034dbf"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import ConjectureD.Regrouping
 import ConjectureD.Analytic.Eta
 import ConjectureD.Analytic.CosRoot
 import ConjectureD.Analytic.ScalarNormalization
+import ConjectureD.Analytic.Kloosterman
 import ConjectureD.NodeSpectrum
 import ConjectureD.Convergence
 import ConjectureD.Layer
@@ -13,3 +14,4 @@ import ConjectureD.Thermal
 import ConjectureD.Quadrature.Midpoint
 import ConjectureD.Quadrature.Variation
 import ConjectureD.Quadrature.MomentInterior
+import ConjectureD.Quadrature.FixedPoint

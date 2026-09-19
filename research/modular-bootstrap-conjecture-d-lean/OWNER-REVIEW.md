@@ -40,6 +40,8 @@ The verifier preserves the old project build directory, rebuilds the selected im
 
 No external computational evidence has been adopted. The axiom allowlist consists only of `propext`, `Classical.choice`, and `Quot.sound`; the verifier rejects additional axioms, `sorryAx`, and unsafe or partial project declarations. The report is authoritative for the tested import closure.
 
+The additional formal library is the MIT-licensed [Brouwer proof](vendor/fixed-point/README.md), pinned at `770940ddf9878cf61952ed53d910b92bca841838` with a recorded Lean 4.34 compatibility patch. Its source and proof are compiled by Lean; it is not an external mathematical axiom. [PROVENANCE.json](vendor/fixed-point/PROVENANCE.json) records every original and delivered file hash. The verifier checks original commit membership, reconstructs the patch result, and audits the imported proof's actual transitive closure. `Quadrature.exists_eq_center_of_error_le` applies it to the correction map; constructing the continuous quadrature map is still an explicit obligation.
+
 Generic intermediary theorems retain ordinary explicit mathematical hypotheses, visible in their complete exported types. In particular, `MarkerFamilyExists` is the unproved family-existence target, not an adopted input and not a computational certificate. Its truth cannot be inferred from an axiom-free proof of the conditional reduction.
 
 ## Remaining limitation

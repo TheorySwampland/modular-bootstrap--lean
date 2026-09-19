@@ -1,0 +1,92 @@
+@brouwer_fixed_point.{u_1} : ∀ {V : Type u_1} [inst : NormedAddCommGroup.{u_1} V] [inst_1 : NormedSpace.{0, u_1} ℝ V]
+  [FiniteDimensional.{0, u_1} ℝ V] (s : Set.{u_1} V),
+  Convex.{0, u_1} ℝ s →
+    IsCompact.{u_1} s → Set.Nonempty.{u_1} s → ∀ (f : ContinuousMap.{u_1, u_1} ↑s ↑s), ∃ x, Eq.{u_1 + 1} (f x) x
+@brouwer_fixed_point.{u_1} : ∀ {V : Type u_1} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : @NormedSpace.{0, u_1} Real V Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} V inst)]
+  [@FiniteDimensional.{0, u_1} Real V Real.instDivisionRing (@NormedAddCommGroup.toAddCommGroup.{u_1} V inst)
+      (@NormedSpace.toModule.{0, u_1} Real V Real.normedField
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} V inst) inst_1)]
+  (s : Set.{u_1} V),
+  @Convex.{0, u_1} Real V Real.semiring Real.partialOrder
+      (@AddCommGroup.toAddCommMonoid.{u_1} V (@NormedAddCommGroup.toAddCommGroup.{u_1} V inst))
+      (@SMulZeroClass.toSMul.{0, u_1} Real V
+        (@AddZero.toZero.{u_1} V
+          (@AddZeroClass.toAddZero.{u_1} V
+            (@AddMonoid.toAddZeroClass.{u_1} V
+              (@SubNegMonoid.toAddMonoid.{u_1} V
+                (@AddGroup.toSubNegMonoid.{u_1} V
+                  (@AddCommGroup.toAddGroup.{u_1} V (@NormedAddCommGroup.toAddCommGroup.{u_1} V inst)))))))
+        (@DistribSMul.toSMulZeroClass.{0, u_1} Real V
+          (@AddMonoid.toAddZeroClass.{u_1} V
+            (@SubNegMonoid.toAddMonoid.{u_1} V
+              (@AddGroup.toSubNegMonoid.{u_1} V
+                (@AddCommGroup.toAddGroup.{u_1} V (@NormedAddCommGroup.toAddCommGroup.{u_1} V inst)))))
+          (@DistribMulAction.toDistribSMul.{0, u_1} Real V Real.instMonoid
+            (@SubNegMonoid.toAddMonoid.{u_1} V
+              (@AddGroup.toSubNegMonoid.{u_1} V
+                (@AddCommGroup.toAddGroup.{u_1} V (@NormedAddCommGroup.toAddCommGroup.{u_1} V inst))))
+            (@Module.toDistribMulAction.{0, u_1} Real V Real.semiring
+              (@AddCommGroup.toAddCommMonoid.{u_1} V (@NormedAddCommGroup.toAddCommGroup.{u_1} V inst))
+              (@NormedSpace.toModule.{0, u_1} Real V Real.normedField
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} V inst) inst_1)))))
+      s →
+    @IsCompact.{u_1} V
+        (@UniformSpace.toTopologicalSpace.{u_1} V
+          (@PseudoMetricSpace.toUniformSpace.{u_1} V
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} V
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} V inst))))
+        s →
+      @Set.Nonempty.{u_1} V s →
+        ∀
+          (f :
+            @ContinuousMap.{u_1, u_1} (@Set.Elem.{u_1} V s) (@Set.Elem.{u_1} V s)
+              (@instTopologicalSpaceSubtype.{u_1} V
+                (fun x => @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V) s x)
+                (@UniformSpace.toTopologicalSpace.{u_1} V
+                  (@PseudoMetricSpace.toUniformSpace.{u_1} V
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} V
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} V inst)))))
+              (@instTopologicalSpaceSubtype.{u_1} V
+                (fun x => @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V) s x)
+                (@UniformSpace.toTopologicalSpace.{u_1} V
+                  (@PseudoMetricSpace.toUniformSpace.{u_1} V
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} V
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} V inst)))))),
+          ∃ x,
+            @Eq.{u_1 + 1} (@Set.Elem.{u_1} V s)
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1}
+                (@ContinuousMap.{u_1, u_1} (@Set.Elem.{u_1} V s) (@Set.Elem.{u_1} V s)
+                  (@instTopologicalSpaceSubtype.{u_1} V
+                    (fun x => @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V) s x)
+                    (@UniformSpace.toTopologicalSpace.{u_1} V
+                      (@PseudoMetricSpace.toUniformSpace.{u_1} V
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} V
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} V inst)))))
+                  (@instTopologicalSpaceSubtype.{u_1} V
+                    (fun x => @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V) s x)
+                    (@UniformSpace.toTopologicalSpace.{u_1} V
+                      (@PseudoMetricSpace.toUniformSpace.{u_1} V
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} V
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} V inst))))))
+                (@Set.Elem.{u_1} V s) (fun x => @Set.Elem.{u_1} V s)
+                (@ContinuousMap.instFunLike.{u_1, u_1} (@Set.Elem.{u_1} V s) (@Set.Elem.{u_1} V s)
+                  (@instTopologicalSpaceSubtype.{u_1} V
+                    (fun x => @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V) s x)
+                    (@UniformSpace.toTopologicalSpace.{u_1} V
+                      (@PseudoMetricSpace.toUniformSpace.{u_1} V
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} V
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} V inst)))))
+                  (@instTopologicalSpaceSubtype.{u_1} V
+                    (fun x => @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V) s x)
+                    (@UniformSpace.toTopologicalSpace.{u_1} V
+                      (@PseudoMetricSpace.toUniformSpace.{u_1} V
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} V
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} V inst))))))
+                f x)
+              x
+'brouwer_fixed_point' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'brouwer_fixed_point_isFixedPt' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'brouwer_fixedPoints_nonempty' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'fixed_point_unit_cube' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'homeo_unit_cube_of_convex_compact' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

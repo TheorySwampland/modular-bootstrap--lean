@@ -2,6 +2,10 @@
  M research/modular-bootstrap-conjecture-d-lean/OWNER-REVIEW.md
  M research/modular-bootstrap-conjecture-d-lean/work/STATE.md
  M research/modular-bootstrap-conjecture-d-lean/work/analytic-inventory.md
+ M research/modular-bootstrap-conjecture-d-lean/work/laplace-test.md
+ M research/modular-bootstrap-conjecture-d-lean/work/poincare-analytic.md
+ M research/modular-bootstrap-conjecture-d-lean/work/poincare.md
+ M research/modular-bootstrap-conjecture-d-lean/work/spectral-route.md
  D research/modular-bootstrap-conjecture-d-lean/work/verification/audit-driver.lean
  D research/modular-bootstrap-conjecture-d-lean/work/verification/axiom.json
  D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration.json
@@ -79,31 +83,33 @@
  D research/modular-bootstrap-conjecture-d-lean/work/verification/log/087-dependency-locked-tree-LeanSearchClient.log
  D research/modular-bootstrap-conjecture-d-lean/work/verification/log/088-dependency-locked-tree-proofwidgets.log
  D research/modular-bootstrap-conjecture-d-lean/work/verification/report.json
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LaplaceDensity.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LaplaceTest.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LaplaceWeight.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/MomentCancellation.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/MomentIntegral.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/PoincareAnalytic.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ReferenceEdge.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ReferenceMeasure.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/SignedMomentIntegral.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/SinhLower.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/SpectralScattering.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/SpinRadical.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/Vacuum.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/VacuumFactor.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/MarkovBound.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/PolynomialBound.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/PolynomialMass.lean
-?? research/modular-bootstrap-conjecture-d-lean/work/laplace-density.md
-?? research/modular-bootstrap-conjecture-d-lean/work/laplace-test.md
-?? research/modular-bootstrap-conjecture-d-lean/work/moment-cancellation-audit.txt
-?? research/modular-bootstrap-conjecture-d-lean/work/moment-cancellation.md
-?? research/modular-bootstrap-conjecture-d-lean/work/poincare-analytic.md
-?? research/modular-bootstrap-conjecture-d-lean/work/polynomial-bound.md
-?? research/modular-bootstrap-conjecture-d-lean/work/reference-measure.md
-?? research/modular-bootstrap-conjecture-d-lean/work/spectral-route.md
-?? research/modular-bootstrap-conjecture-d-lean/work/vacuum.md
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CoshBound.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/FiniteLaplaceDensity.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/KernelFormContinuity.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LatticeEisenstein.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LatticeHeight.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LatticeTheta.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LowBandWeight.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/NegativeSeedBound.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/PolynomialExtrapolation.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/PolynomialL2.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/PositiveKernelFeature.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/PositiveKernelIntegral.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/Propagation.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ReferenceDualMoment.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ScalarSeedContinuation.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ThetaContinuation.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ThetaTransform.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/VacuumRemainder.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/WeakKernelForm.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/WeightedMoment.lean
+?? research/modular-bootstrap-conjecture-d-lean/work/finite-laplace-density.md
+?? research/modular-bootstrap-conjecture-d-lean/work/kernel-form-continuity.md
+?? research/modular-bootstrap-conjecture-d-lean/work/lattice-eisenstein.md
+?? research/modular-bootstrap-conjecture-d-lean/work/positive-kernel-integral.md
+?? research/modular-bootstrap-conjecture-d-lean/work/propagation.md
+?? research/modular-bootstrap-conjecture-d-lean/work/theta-continuation.md
+?? research/modular-bootstrap-conjecture-d-lean/work/vacuum-remainder.md
+?? research/modular-bootstrap-conjecture-d-lean/work/weighted-moment.md
 
 --- stderr ---

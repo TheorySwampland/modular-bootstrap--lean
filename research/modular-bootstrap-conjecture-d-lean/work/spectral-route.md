@@ -1,5 +1,7 @@
 # Spectral continuation route
 
+The subsequent [theta/Mellin construction](theta-continuation.md) now proves the canonical scalar-spin seeds, actual automorphy and regularity at one half. It uses the checked scattering arithmetic described below. Its Fourier/cusp expansion and the spectral/gluing stages remain unproved; the dependency list below is updated accordingly.
+
 The pinned X source was inspected at commit `09655955244e982cae6344d1ccfdc423b6e14277`, blob `5604c7c0aa916a4d6fbd91502ec3a73fb5736b9d`, in full for `app:eisenstein`, `app:spectral-resolution`, and `app:poincare-continuation`. This note records a new checked arithmetic component and a compatible external operator-theory candidate. Neither establishes the continued automorphic seed or spatial positivity.
 
 ## Checked scattering component
@@ -33,7 +35,7 @@ The larger [Spectra spectral theorem](https://github.com/adambornemann-glitch/Sp
 
 ## Concrete dependency order
 
-1. Construct the scalar Eisenstein family from an actually normally convergent Fourier or theta-integral representation. Its constant term must use the proved scattering formula, and its nonconstant coefficient must use the proved reciprocal-zeta factor. Prove equality with `poincareSeries 0 0 s` for real `s > 1`, then obtain automorphy by analytic continuation. Bessel integral convergence, the Fourier transform, and Ramanujan arithmetic remain necessary; defining the Fourier expression alone would not prove modularity.
+1. The actual scalar theta/Mellin family, equality with the convergent Poincaré sum, and automorphy are now proved. Next derive its Fourier expansion and cusp asymptotics, including the threshold derivative. The constant term must agree with the checked scattering formula and the nonconstant coefficient with the checked reciprocal-zeta factor. Bessel integral convergence, Fourier unfolding and Ramanujan arithmetic remain necessary.
 2. Define the modular Hilbert space using hyperbolic volume on a measurable fundamental domain. Pinned mathlib already provides `UpperHalfPlane.volume_def`, `volume_eq_lintegral`, and an invariant-measure instance. Construct the closed Dirichlet form from globally smooth automorphic functions, establish dense domain and closedness, and realize its Laplacian as an actual self-adjoint `LinearPMap`. The checked external resolvent component can then be applied.
 3. Prove the core/cusp compactness needed by the scalar Dirichlet cut. This requires local compact Sobolev embedding and the nonzero-mode tail estimate. Identify the scalar channel by the unitary substitution `f₀(y)=sqrt(y)u(log y)`; derive `−u''+u/4`, its Dirichlet Green kernel, and its removable limit `min(t,u)−t₀` at the threshold.
 4. Prove the rank-one gluing formula from the two boundary traces and Green's identity. This is the step supplying continuation through the continuous spectrum. It cannot be replaced by abstract resolvent analyticity on its existing resolvent set.

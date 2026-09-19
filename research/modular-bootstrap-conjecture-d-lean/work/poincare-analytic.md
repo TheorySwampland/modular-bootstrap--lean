@@ -1,5 +1,7 @@
 # Analytic energy correction
 
+Later work constructs the full scalar-spin continuation in [theta-continuation.md](theta-continuation.md). The nonzero-spin base continuation, spatial smoothness and Fourier–Laplace output remain missing. The component scope below describes this module’s own declarations.
+
 [PoincareAnalytic.lean](../ConjectureD/Analytic/PoincareAnalytic.lean) extends the actual cusp-quotient Poincaré construction to complex input energy and complex convergence exponent. It proves local normal convergence of the energy correction for `re s > 0`, uniformly on compact spatial sets, and proves entire energy dependence and holomorphic exponent dependence. The zero-energy spin seed's continuation remains missing, so this module does not claim a completed F1.
 
 ## Source correspondence

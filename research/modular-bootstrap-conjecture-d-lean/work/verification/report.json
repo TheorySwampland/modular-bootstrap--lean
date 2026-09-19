@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "started_at": "2026-09-19T03:51:55.214018+00:00",
+  "started_at": "2026-09-19T04:12:02.557065+00:00",
   "status": "incomplete",
   "unit_root": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
   "standard_axiom_allowlist": [
@@ -362,8 +362,8 @@
     },
     "import_source_export": {
       "status": "passed",
-      "imported_module_count": 6397,
-      "resolved_source_count": 6397
+      "imported_module_count": 6418,
+      "resolved_source_count": 6418
     },
     "imported_local_source_coverage": {
       "status": "passed",
@@ -376,7 +376,7 @@
     },
     "declaration_export": {
       "status": "passed",
-      "declaration_count": 1271,
+      "declaration_count": 1644,
       "report": "declaration.json"
     },
     "transitive_axiom_closure": {
@@ -405,8 +405,8 @@
     },
     "imported_dependency_source_coverage": {
       "status": "passed",
-      "imported_source_count": 6397,
-      "dependency_source_count": 3985,
+      "imported_source_count": 6418,
+      "dependency_source_count": 3986,
       "failures": [],
       "report": "imported-source.json"
     },
@@ -427,7 +427,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.01,
       "stdout_sha256": "32cdc265134a1c8d482764d3fe02900f0f1f7f7899895ef0691000865651df5f",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/001-dependency-before-head-mathlib.log"
@@ -444,7 +444,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.022,
+      "duration_seconds": 0.017,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/002-dependency-before-status-mathlib.log"
@@ -460,7 +460,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.009,
       "stdout_sha256": "8e19735519205e6e1b0a59824699f406af5b5ce84a32d2a6c583717ce045b900",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/003-dependency-before-head-plausible.log"
@@ -477,7 +477,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.009,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/004-dependency-before-status-plausible.log"
@@ -493,7 +493,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.008,
       "stdout_sha256": "969f2fabfb7ffe3973dce9836aa523b36b30aba71950f358c0148f7daf1909cd",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/005-dependency-before-head-LeanSearchClient.log"
@@ -510,7 +510,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.009,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/006-dependency-before-status-LeanSearchClient.log"
@@ -526,7 +526,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.008,
       "stdout_sha256": "b7befbf415605485d009aa7b002b346adb7ee3ce028e97b697fe5f259d320274",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/007-dependency-before-head-importGraph.log"
@@ -543,7 +543,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.012,
+      "duration_seconds": 0.009,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/008-dependency-before-status-importGraph.log"
@@ -559,7 +559,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.008,
       "stdout_sha256": "5c6fde3e5ec3bc7c00fcedc25e51a7d1d68b2dd0ba1057f4cd3a742f780cfc1d",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/009-dependency-before-head-proofwidgets.log"
@@ -576,7 +576,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.012,
+      "duration_seconds": 0.01,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/010-dependency-before-status-proofwidgets.log"
@@ -592,7 +592,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.008,
       "stdout_sha256": "e2f238dae0ad15ad802261fd5664fbb7264ca23028ec463653ee359dedad69b1",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/011-dependency-before-head-aesop.log"
@@ -609,7 +609,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.014,
+      "duration_seconds": 0.01,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/012-dependency-before-status-aesop.log"
@@ -625,7 +625,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.008,
       "stdout_sha256": "6ea0e5d827cd28719f0f8303c77c64ffd115d117fb873c61dcc064c789b49021",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/013-dependency-before-head-Qq.log"
@@ -642,7 +642,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.009,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/014-dependency-before-status-Qq.log"
@@ -658,7 +658,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.009,
       "stdout_sha256": "a10c5cc1562c7e05002879cbb387405d1e84dfb2b052e4a9da3d7b0915278e17",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/015-dependency-before-head-batteries.log"
@@ -675,7 +675,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.012,
+      "duration_seconds": 0.011,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/016-dependency-before-status-batteries.log"
@@ -691,7 +691,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.008,
       "stdout_sha256": "2e20e2a649dd57be51b7d287730d045342813e1fa6e2e7de3e2a6c249e2c51c1",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/017-dependency-before-head-Cli.log"
@@ -708,7 +708,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.009,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/018-dependency-before-status-Cli.log"
@@ -723,7 +723,7 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.008,
-      "stdout_sha256": "0021db2fb0908c84136b5c3faa1f89bc930954d69ce24c1562d0c2c95c4bc567",
+      "stdout_sha256": "14701306f395ab9c8500dcf6e3a3b0d00bd43be27427c7113fa2957d13492028",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/019-repository-head.log"
     },
@@ -737,7 +737,7 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.012,
-      "stdout_sha256": "1d405beeb6dbb710f6dfa7ba18236f2fdf768bbd12acedcdbebe28cdefbb1dae",
+      "stdout_sha256": "7ea9613a94604b5eca885781bde80ef9a640c893517b28c9cf0509aabb2a1dc7",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/020-repository-status.log"
     },
@@ -782,7 +782,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.009,
       "stdout_sha256": "4356d48b0e7287acb4859d721ea583b94550f29e5168ee79b5c7cb5c43f0afcd",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/023-source-content-S.log"
@@ -881,7 +881,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.009,
       "stdout_sha256": "8d5095c3ff797f11dde53ba2eaa3b8066399cb657c07a00f01cd5ac83d14df38",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/029-source-content-X-readme.log"
@@ -897,7 +897,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.009,
       "stdout_sha256": "6ee663d46c39e76bd63cd9113d7fa72cec1b9ab5a37bae106bff93f7608bf938",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/030-source-identity-C-readme.log"
@@ -1322,7 +1322,7 @@
         "apply",
         "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/work/brouwer-port.patch"
       ],
-      "cwd": "/var/folders/zg/lpzdr3617ml95cty5xbfsk1w0000gn/T/conjecture-d-vendor-50lpbise",
+      "cwd": "/var/folders/zg/lpzdr3617ml95cty5xbfsk1w0000gn/T/conjecture-d-vendor-6bz48ike",
       "exit_status": 0,
       "duration_seconds": 0.009,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -1341,7 +1341,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.37,
+      "duration_seconds": 0.382,
       "stdout_sha256": "ef292bc08ba85881f3b660d4f1ab1143de776aae5d1c392cff9d8c3221407c2b",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/057-lean-version.log"
@@ -1354,7 +1354,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.041,
+      "duration_seconds": 0.038,
       "stdout_sha256": "242bb637d740597febf655395478ffc9020e35e53e3040d8a7055bf3de6f0541",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/058-lake-version.log"
@@ -1371,7 +1371,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.319,
+      "duration_seconds": 0.317,
       "stdout_sha256": "3c9c7af1c561d9f61f808a2a988b046dd5e16c9f1d6c541b8dd0bc13b1a74e81",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/059-resolved-lean-path.log"
@@ -1388,7 +1388,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.346,
+      "duration_seconds": 0.343,
       "stdout_sha256": "6ee1a37f409c31be07de09e22c6c9c7547cce885d7e49df705f351397d663c51",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/060-lean-toolchain-prefix.log"
@@ -1406,8 +1406,8 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 42.328,
-      "stdout_sha256": "b81a6210568e9bb79445b77206f74e2193e38cfebccd135ece6194eb634f9712",
+      "duration_seconds": 55.938,
+      "stdout_sha256": "e72db26ec995e291ea7837835d694e31f892729bd1718f4cc72fddd0e5b3d095",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/061-clean-project-build.log"
     },
@@ -1423,8 +1423,8 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 48.567,
-      "stdout_sha256": "0688c97c19f46e918f499f78f3106ae3ccddc1d4b64e6b76c41bb0d8ac37ca13",
+      "duration_seconds": 51.201,
+      "stdout_sha256": "4814e48d48294159b7c8f31b807a243b0379952c3d16ef3e507728a5d8b878a6",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/062-declaration-audit.log"
     },
@@ -1489,7 +1489,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.01,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/066-dependency-after-status-plausible.log"
@@ -1588,7 +1588,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.01,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/072-dependency-after-status-proofwidgets.log"
@@ -1621,7 +1621,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.01,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/074-dependency-after-status-aesop.log"
@@ -1637,7 +1637,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.011,
       "stdout_sha256": "6ea0e5d827cd28719f0f8303c77c64ffd115d117fb873c61dcc064c789b49021",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/075-dependency-after-head-Qq.log"
@@ -1654,7 +1654,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.011,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/076-dependency-after-status-Qq.log"
@@ -1670,7 +1670,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.011,
       "stdout_sha256": "a10c5cc1562c7e05002879cbb387405d1e84dfb2b052e4a9da3d7b0915278e17",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/077-dependency-after-head-batteries.log"
@@ -1703,7 +1703,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.009,
       "stdout_sha256": "2e20e2a649dd57be51b7d287730d045342813e1fa6e2e7de3e2a6c249e2c51c1",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/079-dependency-after-head-Cli.log"
@@ -1720,7 +1720,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.01,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/080-dependency-after-status-Cli.log"
@@ -1739,7 +1739,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.018,
+      "duration_seconds": 0.017,
       "stdout_sha256": "aa18be60c448f659e27003edc038e4a5283ee8105b2165ac4912737b3099c4d2",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/081-dependency-locked-tree-mathlib.log"
@@ -1758,7 +1758,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.015,
+      "duration_seconds": 0.011,
       "stdout_sha256": "25f484ff26bdfba887bee924aff3c4428311fb12dca40021015813e5452f516d",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/082-dependency-locked-tree-batteries.log"
@@ -1796,7 +1796,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.012,
+      "duration_seconds": 0.01,
       "stdout_sha256": "c66485c65112be5b4e5e65fc35eb1bb0b4f2ab600edd6cb9897ab5a99ee695ba",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/084-dependency-locked-tree-aesop.log"
@@ -1815,7 +1815,7 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.012,
+      "duration_seconds": 0.01,
       "stdout_sha256": "bc5df1bfbce005bb41a5e67dcc5949f7cf51df08fb01385b6639ac8dada8d0da",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/085-dependency-locked-tree-Qq.log"
@@ -1872,37 +1872,57 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.012,
+      "duration_seconds": 0.01,
       "stdout_sha256": "5d5e28695cd6199e6b07d00493fb977c84849a3c2cb077f5d038bea9abcca8ff",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "log": "log/088-dependency-locked-tree-proofwidgets.log"
     }
   ],
-  "retained_previous_verification_report": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/verification-report-backup-3d054fa11e83484aa8cc77bb1fbee745",
+  "retained_previous_verification_report": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/verification-report-backup-c1ca59b09a9941798bee45f7b7f679c6",
   "source_content_sha256": {
     "ACCEPTANCE.md": "11b6484dda304beb2ac61a10e3d8dda0a94faad4614c11a30237aee57a2c37e4",
     "ConjectureD/Analytic/CosRoot.lean": "5c197445c909fb31f9817cd7c51f428e61268aa4fb7cf6625fff40e92f8e1d7f",
+    "ConjectureD/Analytic/CoshBound.lean": "487af1279b1bd93d3b46ab61f2624285a1082c84517a992e71f2ce7e459847de",
     "ConjectureD/Analytic/Eta.lean": "0ec009e1a762c06a8b9e20d0e5f657b0c3c3db756931772d735e7e34052214c8",
+    "ConjectureD/Analytic/FiniteLaplaceDensity.lean": "c30d292aaa79fed508ad50139fc43fc8ded14123d5075f185ac9eb511c935fda",
     "ConjectureD/Analytic/KernelAnalytic.lean": "a855910d2e876e0d1d37070878283a3a5a292c2c4e0160218cc554006459c60c",
+    "ConjectureD/Analytic/KernelFormContinuity.lean": "398492bc4064bad38f41f47baccf558c8efb20f5b9eeed3500c2c8f1c85d4978",
     "ConjectureD/Analytic/Kloosterman.lean": "c1b5a1d7bedbd738d3f9ffabe9ebe86792c47d06393c8bb6c22afab356043b4c",
     "ConjectureD/Analytic/LaplaceDensity.lean": "3b7556cb734fb5c0da90073c92c2b5413fbebefd7973fb7b8f917acb8ac99172",
     "ConjectureD/Analytic/LaplaceTest.lean": "1c1028e2fc68a64e0e9ec143ba76f0bb06da1e43faa68e0d4cb91e8729af7ab6",
     "ConjectureD/Analytic/LaplaceWeight.lean": "3041dc081df9735a14cabaf127f2b94f89aad43929042c2e5bbb476fd7af3bb0",
+    "ConjectureD/Analytic/LatticeEisenstein.lean": "b6a15eda92839241c3ce49dea1662c550a8ab3c66626b464ea28070f0c4f33b5",
+    "ConjectureD/Analytic/LatticeHeight.lean": "c06fed1c66b6728d8e075631a2015673c048855c0716631efab4959bfa797bfb",
+    "ConjectureD/Analytic/LatticeTheta.lean": "035a7f52127711f1e5680cdb17b01352ccb5940cefab64827ef2451017dcc980",
+    "ConjectureD/Analytic/LowBandWeight.lean": "2e6f668b0bad53d5b70ee5798d27a09fb45e71773b7e9895503138b576270d6f",
     "ConjectureD/Analytic/MinSeries.lean": "4d97b1f666f80dac430804f84ef5898dcc23c8baac63052b9e1c48b2ff748cb3",
     "ConjectureD/Analytic/MomentCancellation.lean": "ae3a53d9625bc9e49637f4ef9cbbb7ae655a15d0b9ce92714b8f380197352cd4",
     "ConjectureD/Analytic/MomentIntegral.lean": "9675850b748f23da6aad09c84a4bbf3c93add1f81457f35a84efae99ce010fa3",
+    "ConjectureD/Analytic/NegativeSeedBound.lean": "e555335621e1b8f8d21cac579d24b04d827ddb5312c4a8492591ed00e99f2c0c",
     "ConjectureD/Analytic/PhysicalBound.lean": "598ab878409d2f78a1463b082957b002be0583b86d172c68b47805742c7e404e",
     "ConjectureD/Analytic/Poincare.lean": "83d0c3d7f7a536396c5a1dad532d8dba50fbf4da4b758d83e60a24599d40ceec",
     "ConjectureD/Analytic/PoincareAnalytic.lean": "a3b0b4ee9c430120426d4f9dae48ac1270490053d8802036242922618a6c8508",
+    "ConjectureD/Analytic/PolynomialExtrapolation.lean": "71b70d736ddc88152fdf6d18d8da1463f88e5058f7fa1d71e4ea418e2e3865c0",
+    "ConjectureD/Analytic/PolynomialL2.lean": "69bf28ca1d10ee81fd778a4aa317290e342040f7c24c21e5fd26edfae432d59a",
+    "ConjectureD/Analytic/PositiveKernelFeature.lean": "6be8a7b15aba3f855481e2ca9aed40fafb8b53af213292e38018d05a0624ab61",
+    "ConjectureD/Analytic/PositiveKernelIntegral.lean": "825b60aff6a80ba1ecedbb7b53ef740fcb4561dba1f4cc529a1e4a19775bdb70",
+    "ConjectureD/Analytic/Propagation.lean": "2cf13b88cdd11882cadae49892e37fa93c33586a029c17114a3fde977a817bc5",
+    "ConjectureD/Analytic/ReferenceDualMoment.lean": "d841ed175a4b5b373bb6824322babb0a6ab4784220b843ef00267f57ea907449",
     "ConjectureD/Analytic/ReferenceEdge.lean": "7e735eb8302022735ebd75a5e1e47aeb836fb6601217da3685b201f78aac688c",
     "ConjectureD/Analytic/ReferenceMeasure.lean": "d8f2e6c006443000ff78853104ddd46a8ff08a661d1dc4216df580d3f613ba48",
     "ConjectureD/Analytic/ScalarNormalization.lean": "b2c70c60f29435c0d4736e119613afaa61442413c86712227be2e8e14042510b",
+    "ConjectureD/Analytic/ScalarSeedContinuation.lean": "3e9e91715f3638a31e8f8cabbbc537554fbae40b72f7b6bbddbf0a00a4de916c",
     "ConjectureD/Analytic/SignedMomentIntegral.lean": "cbb8a506314b293b55de47f77af9764cd719d5a947d7a128525b1a077b07a41f",
     "ConjectureD/Analytic/SinhLower.lean": "dd54fad12c5693e81337dc2eba197be6334e0fa8a9cb4185b67ff461f1443fe4",
     "ConjectureD/Analytic/SpectralScattering.lean": "74544026a5f4a7e2c44557c9fbcc5926e3e590df069134e5cad24ebf345cf2b4",
     "ConjectureD/Analytic/SpinRadical.lean": "fed37a32169cf8c44a8264c2248c779239c1287f907173224c4a5bca89b3df28",
+    "ConjectureD/Analytic/ThetaContinuation.lean": "284858ff36b21efb6885010761445455b74bb27c3d1c0a73031a9b7ef577e760",
+    "ConjectureD/Analytic/ThetaTransform.lean": "5a51d1642229fc16cfc1320505180fd47457d4559e574d16e15f7fd6241624ff",
     "ConjectureD/Analytic/Vacuum.lean": "6b0a2633daefdb1b3b2b3ef9ef2cd419fb4c7e5f11065387d83f87a6836c2a37",
     "ConjectureD/Analytic/VacuumFactor.lean": "76d4e606d0efbd1986b9839611988aeaaab89266a751dc9bb3b7d633936c7022",
+    "ConjectureD/Analytic/VacuumRemainder.lean": "6c662818bf551b05c6d6feb81e163e35850f6f1bc55d54b4803ba1e95027fc7e",
+    "ConjectureD/Analytic/WeakKernelForm.lean": "3036201a08872c2145f5f38fa510f63eba68748ddd93b5f4fb7d607fc81dc6b9",
+    "ConjectureD/Analytic/WeightedMoment.lean": "a50bef9717c495dbceb131be9910e53651b634353d274425d4b4c36cb5402345",
     "ConjectureD/Arithmetic.lean": "92884973793131e494f7a7867f48fb2e8366dde23edfcd8a6a068d2131164223",
     "ConjectureD/Character.lean": "228c97b9bc66f12db20ea1d0150ae3a2f0f78018eae32ceef96eea77da112ecd",
     "ConjectureD/Contract.lean": "7b2280b42f626aebcf95ad1973bdb167b72e36c0c61973b16fa8f50f5f0121aa",
@@ -1930,7 +1950,7 @@
     "ConjectureD/Reduction.lean": "510148eb31a346b64b733f2446290b88dc89ddd50d61029c27cbb68051693b41",
     "ConjectureD/Regrouping.lean": "dcd4b2ae268f8a98c9dac1ae543dd13c89c9635031697a2203c7f79c3ce8e8b1",
     "ConjectureD/Thermal.lean": "7282ae9b93b760cd6e18d01729517b475602443ca49770b45d0324681191e6ab",
-    "ConjectureD.lean": "d77d1e9aaefaaaf618282852ed837d8183d791b280c34f8490bf5a45f27302ab",
+    "ConjectureD.lean": "01636b095b9db2e8ed24a169827910100d16184ef75fef24c16cc71f0b26cd84",
     "ENTRY.md": "7d62349618e17d0a9811f2b877c84a2434e7089f5b5586d504c55c3bb65807dd",
     "FORMALIZATION.md": "146a8dd977f8210c8dab3e938a12a048a9e755cf6e93913161a3fc872afb1fe3",
     "input/construction.md": "93c369c4312e81d33c8d2c1f0abd349e1ce7b1992534dc1217c2489b3807f66f",
@@ -2258,8 +2278,8 @@
       }
     ]
   },
-  "base_commit": "25d3128e3ab1e5f1d0c98898e3b8730cab3db14a",
-  "working_tree_status_at_start": " M research/modular-bootstrap-conjecture-d-lean/ConjectureD.lean\n M research/modular-bootstrap-conjecture-d-lean/OWNER-REVIEW.md\n M research/modular-bootstrap-conjecture-d-lean/work/STATE.md\n M research/modular-bootstrap-conjecture-d-lean/work/analytic-inventory.md\n D research/modular-bootstrap-conjecture-d-lean/work/verification/audit-driver.lean\n D research/modular-bootstrap-conjecture-d-lean/work/verification/axiom.json\n D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration.json\n D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration.md\n D research/modular-bootstrap-conjecture-d-lean/work/verification/imported-module.json\n D research/modular-bootstrap-conjecture-d-lean/work/verification/imported-source.json\n M research/modular-bootstrap-conjecture-d-lean/work/verification/log/019-repository-head.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/020-repository-status.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/021-frozen-comment.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/022-source-identity-S.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/023-source-content-S.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/024-source-identity-S-current.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/025-source-content-S-current.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/026-source-identity-X.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/027-source-content-X.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/028-source-identity-X-readme.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/029-source-content-X-readme.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/030-source-identity-C-readme.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/031-source-content-C-readme.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/032-source-identity-C-result.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/033-source-content-C-result.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/034-source-identity-C-discrete.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/035-source-content-C-discrete.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/036-source-identity-C-kernel.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/037-source-content-C-kernel.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/038-source-identity-C-seed.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/039-source-content-C-seed.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/040-source-identity-C-reference.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/041-source-content-C-reference.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/042-source-identity-numerical-scope.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/043-source-content-numerical-scope.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/044-vendor-identity-brouwer.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/045-vendor-content-brouwer.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/046-vendor-identity-apply_cubical_sperner.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/047-vendor-content-apply_cubical_sperner.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/048-vendor-identity-cubical_sperner.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/049-vendor-content-cubical_sperner.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/050-vendor-identity-cubical_sperner_prep.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/051-vendor-content-cubical_sperner_prep.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/052-vendor-identity-convex_homeos.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/053-vendor-content-convex_homeos.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/054-vendor-identity-LICENSE.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/055-vendor-content-LICENSE.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/056-vendor-apply-compatibility-patch.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/057-lean-version.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/058-lake-version.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/059-resolved-lean-path.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/060-lean-toolchain-prefix.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/061-clean-project-build.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/062-declaration-audit.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/063-dependency-after-head-mathlib.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/064-dependency-after-status-mathlib.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/065-dependency-after-head-plausible.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/066-dependency-after-status-plausible.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/067-dependency-after-head-LeanSearchClient.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/068-dependency-after-status-LeanSearchClient.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/069-dependency-after-head-importGraph.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/070-dependency-after-status-importGraph.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/071-dependency-after-head-proofwidgets.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/072-dependency-after-status-proofwidgets.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/073-dependency-after-head-aesop.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/074-dependency-after-status-aesop.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/075-dependency-after-head-Qq.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/076-dependency-after-status-Qq.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/077-dependency-after-head-batteries.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/078-dependency-after-status-batteries.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/079-dependency-after-head-Cli.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/080-dependency-after-status-Cli.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/081-dependency-locked-tree-mathlib.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/082-dependency-locked-tree-batteries.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/083-dependency-locked-tree-importGraph.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/084-dependency-locked-tree-aesop.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/085-dependency-locked-tree-Qq.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/086-dependency-locked-tree-plausible.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/087-dependency-locked-tree-LeanSearchClient.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/088-dependency-locked-tree-proofwidgets.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/report.json\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LaplaceDensity.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LaplaceTest.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LaplaceWeight.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/MomentCancellation.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/MomentIntegral.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/PoincareAnalytic.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ReferenceEdge.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ReferenceMeasure.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/SignedMomentIntegral.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/SinhLower.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/SpectralScattering.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/SpinRadical.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/Vacuum.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/VacuumFactor.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/MarkovBound.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/PolynomialBound.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/PolynomialMass.lean\n?? research/modular-bootstrap-conjecture-d-lean/work/laplace-density.md\n?? research/modular-bootstrap-conjecture-d-lean/work/laplace-test.md\n?? research/modular-bootstrap-conjecture-d-lean/work/moment-cancellation-audit.txt\n?? research/modular-bootstrap-conjecture-d-lean/work/moment-cancellation.md\n?? research/modular-bootstrap-conjecture-d-lean/work/poincare-analytic.md\n?? research/modular-bootstrap-conjecture-d-lean/work/polynomial-bound.md\n?? research/modular-bootstrap-conjecture-d-lean/work/reference-measure.md\n?? research/modular-bootstrap-conjecture-d-lean/work/spectral-route.md\n?? research/modular-bootstrap-conjecture-d-lean/work/vacuum.md\n",
+  "base_commit": "6daa8e3721e02ed0b558bca71976bba3773ac072",
+  "working_tree_status_at_start": " M research/modular-bootstrap-conjecture-d-lean/ConjectureD.lean\n M research/modular-bootstrap-conjecture-d-lean/OWNER-REVIEW.md\n M research/modular-bootstrap-conjecture-d-lean/work/STATE.md\n M research/modular-bootstrap-conjecture-d-lean/work/analytic-inventory.md\n M research/modular-bootstrap-conjecture-d-lean/work/laplace-test.md\n M research/modular-bootstrap-conjecture-d-lean/work/poincare-analytic.md\n M research/modular-bootstrap-conjecture-d-lean/work/poincare.md\n M research/modular-bootstrap-conjecture-d-lean/work/spectral-route.md\n D research/modular-bootstrap-conjecture-d-lean/work/verification/audit-driver.lean\n D research/modular-bootstrap-conjecture-d-lean/work/verification/axiom.json\n D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration.json\n D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration.md\n D research/modular-bootstrap-conjecture-d-lean/work/verification/imported-module.json\n D research/modular-bootstrap-conjecture-d-lean/work/verification/imported-source.json\n M research/modular-bootstrap-conjecture-d-lean/work/verification/log/019-repository-head.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/020-repository-status.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/021-frozen-comment.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/022-source-identity-S.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/023-source-content-S.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/024-source-identity-S-current.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/025-source-content-S-current.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/026-source-identity-X.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/027-source-content-X.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/028-source-identity-X-readme.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/029-source-content-X-readme.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/030-source-identity-C-readme.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/031-source-content-C-readme.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/032-source-identity-C-result.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/033-source-content-C-result.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/034-source-identity-C-discrete.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/035-source-content-C-discrete.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/036-source-identity-C-kernel.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/037-source-content-C-kernel.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/038-source-identity-C-seed.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/039-source-content-C-seed.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/040-source-identity-C-reference.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/041-source-content-C-reference.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/042-source-identity-numerical-scope.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/043-source-content-numerical-scope.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/044-vendor-identity-brouwer.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/045-vendor-content-brouwer.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/046-vendor-identity-apply_cubical_sperner.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/047-vendor-content-apply_cubical_sperner.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/048-vendor-identity-cubical_sperner.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/049-vendor-content-cubical_sperner.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/050-vendor-identity-cubical_sperner_prep.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/051-vendor-content-cubical_sperner_prep.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/052-vendor-identity-convex_homeos.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/053-vendor-content-convex_homeos.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/054-vendor-identity-LICENSE.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/055-vendor-content-LICENSE.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/056-vendor-apply-compatibility-patch.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/057-lean-version.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/058-lake-version.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/059-resolved-lean-path.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/060-lean-toolchain-prefix.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/061-clean-project-build.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/062-declaration-audit.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/063-dependency-after-head-mathlib.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/064-dependency-after-status-mathlib.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/065-dependency-after-head-plausible.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/066-dependency-after-status-plausible.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/067-dependency-after-head-LeanSearchClient.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/068-dependency-after-status-LeanSearchClient.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/069-dependency-after-head-importGraph.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/070-dependency-after-status-importGraph.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/071-dependency-after-head-proofwidgets.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/072-dependency-after-status-proofwidgets.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/073-dependency-after-head-aesop.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/074-dependency-after-status-aesop.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/075-dependency-after-head-Qq.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/076-dependency-after-status-Qq.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/077-dependency-after-head-batteries.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/078-dependency-after-status-batteries.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/079-dependency-after-head-Cli.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/080-dependency-after-status-Cli.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/081-dependency-locked-tree-mathlib.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/082-dependency-locked-tree-batteries.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/083-dependency-locked-tree-importGraph.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/084-dependency-locked-tree-aesop.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/085-dependency-locked-tree-Qq.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/086-dependency-locked-tree-plausible.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/087-dependency-locked-tree-LeanSearchClient.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/088-dependency-locked-tree-proofwidgets.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/report.json\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CoshBound.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/FiniteLaplaceDensity.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/KernelFormContinuity.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LatticeEisenstein.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LatticeHeight.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LatticeTheta.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LowBandWeight.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/NegativeSeedBound.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/PolynomialExtrapolation.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/PolynomialL2.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/PositiveKernelFeature.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/PositiveKernelIntegral.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/Propagation.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ReferenceDualMoment.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ScalarSeedContinuation.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ThetaContinuation.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ThetaTransform.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/VacuumRemainder.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/WeakKernelForm.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/WeightedMoment.lean\n?? research/modular-bootstrap-conjecture-d-lean/work/finite-laplace-density.md\n?? research/modular-bootstrap-conjecture-d-lean/work/kernel-form-continuity.md\n?? research/modular-bootstrap-conjecture-d-lean/work/lattice-eisenstein.md\n?? research/modular-bootstrap-conjecture-d-lean/work/positive-kernel-integral.md\n?? research/modular-bootstrap-conjecture-d-lean/work/propagation.md\n?? research/modular-bootstrap-conjecture-d-lean/work/theta-continuation.md\n?? research/modular-bootstrap-conjecture-d-lean/work/vacuum-remainder.md\n?? research/modular-bootstrap-conjecture-d-lean/work/weighted-moment.md\n",
   "package_overrides": {
     "path": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/package-overrides.json",
     "sha256": "c94f474248cbf949c54c5c8c15eeff15ac74c49bde48275d9358045c74eddda9",
@@ -2349,7 +2369,7 @@
   },
   "resolved_lean_path": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/Cli/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/batteries/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/Qq/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/aesop/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/importGraph/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/plausible/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean:/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean:/Users/Reiko/.elan/toolchains/leanprover--lean4---v4.34.0/lib/lean",
   "lean_toolchain_prefix": "/Users/Reiko/.elan/toolchains/leanprover--lean4---v4.34.0",
-  "retained_previous_project_build": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/verification-backup-765d5e076db841fabf2e6c65de17824e/build",
+  "retained_previous_project_build": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/verification-backup-41089d617811422bb86cf85d03db0bf9/build",
   "clean_build_method": "Previous unit .lake/build atomically moved aside; all selected project modules rebuilt; shared dependency caches retained.",
   "audit_driver_sha256": "c8fcfc9827f135ee80a4d9eebb819cd82805b3617a572c06dbbef9a66fe8da95",
   "vendored_declaration_names": [
@@ -2981,6 +3001,6 @@
     ]
   },
   "semantic_correspondence": "Owner review required; source identity and a successful build do not establish semantic correspondence.",
-  "finished_at": "2026-09-19T03:53:29.982968+00:00",
+  "finished_at": "2026-09-19T04:13:53.583311+00:00",
   "exit_status": 2
 }

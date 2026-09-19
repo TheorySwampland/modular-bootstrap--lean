@@ -1,5 +1,7 @@
 # Analytic inventory
 
+The latest [theta continuation](theta-continuation.md) constructs the scalar-spin seeds and supersedes the former blanket zero-energy continuation gap. New [propagation](propagation.md), [vacuum remainder](vacuum-remainder.md), [finite-spin density](finite-laplace-density.md), [weighted form](weighted-moment.md) and [integral positivity](positive-kernel-integral.md) results further narrow the obligations. [STATE.md](STATE.md) is authoritative for the current remaining scope.
+
 The current cycle adds [complex Poincaré analysis](poincare-analytic.md), [scattering arithmetic and a concrete spectral route](spectral-route.md), [vacuum leading bounds](vacuum.md), [signed holomorphic cancellation](moment-cancellation.md), and [actual weighted Laplace-test density](laplace-test.md). The search record below is historical; these newer notes and [STATE.md](STATE.md) govern current scope.
 
 The later [kernel-analytic note](kernel-analytic.md) records the proved normal convergence, joint complex differentiability, and separate entire dependence of the actual higher kernel. [physical-bound.md](physical-bound.md) records its `64π² sqrt(eE)` and `32π² eE` bounds. [poincare.md](poincare.md) records the actual convergent cusp-quotient series, full modularity for real `s>1`, and energy-subtraction convergence for real `s>0`. These additions close the corresponding elementary/convergent-region obligations below; canonical continuation of the full seeds, the central continued arithmetic term and spatial positivity remain unproved.

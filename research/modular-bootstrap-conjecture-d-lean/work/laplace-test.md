@@ -24,7 +24,7 @@ in the matched spin. The proof evaluates the ordinary horizontal integral, rathe
 
 `exists_regularized_laplacePolynomial_eLpNorm_sub_lt` therefore approximates every complex weighted-row `MemLp` function by `ψ(E)p(exp(−E))`. The polynomial expansion is then explicitly converted to a finite sum of actual `laplaceTest k E`. The main endpoint is `exists_finite_laplaceTest_eLpNorm_sub_lt`: for every integer spin, every complex weighted-row `MemLp` function, and every positive error, it returns a finite complex coefficient tuple, proves the resulting finite test belongs to that same space, and bounds the extended `L²` error. It has no assumed finite measure, compactification, approximation oracle, or regularizer-nonvanishing premise.
 
-This is the row density required in D's F17–F18. The finite-spin direct-sum packaging, continuity of the actual continued-kernel quadratic form, the horizontal integral positivity passage, and the continued Fourier–Laplace identity are still needed before F19's positive compression can be claimed.
+This is the row density required in D's F17–F18. The subsequent [finite-spin theorem](finite-laplace-density.md), [integral-positivity theorem](positive-kernel-integral.md), and [weighted form-difference bounds](kernel-form-continuity.md) complete the corresponding generic passages. The actual continued kernel and its Fourier–Laplace identity remain necessary before F19’s positive compression can be claimed.
 
 ## Verification
 

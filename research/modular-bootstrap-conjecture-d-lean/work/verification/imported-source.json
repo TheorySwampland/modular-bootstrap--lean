@@ -54711,30 +54711,134 @@
     "status": "passed"
   },
   {
-    "module": "ConjectureD.NodeSpectrum",
-    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/NodeSpectrum.olean",
-    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/NodeSpectrum.lean",
+    "module": "ConjectureD.Analytic.LatticeHeight",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/LatticeHeight.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LatticeHeight.lean",
     "kind": "project",
     "status": "passed"
   },
   {
-    "module": "ConjectureD.Convergence",
-    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Convergence.olean",
-    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Convergence.lean",
+    "module": "ConjectureD.Analytic.LatticeTheta",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/LatticeTheta.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LatticeTheta.lean",
     "kind": "project",
     "status": "passed"
   },
   {
-    "module": "ConjectureD.Layer",
-    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Layer.olean",
-    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Layer.lean",
+    "module": "ConjectureD.Analytic.ThetaTransform",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ThetaTransform.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ThetaTransform.lean",
     "kind": "project",
     "status": "passed"
   },
   {
-    "module": "ConjectureD.Thermal",
-    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Thermal.olean",
-    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Thermal.lean",
+    "module": "ConjectureD.Analytic.LatticeEisenstein",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/LatticeEisenstein.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LatticeEisenstein.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ThetaContinuation",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ThetaContinuation.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ThetaContinuation.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ScalarSeedContinuation",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ScalarSeedContinuation.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ScalarSeedContinuation.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CoshBound",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CoshBound.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CoshBound.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.NegativeSeedBound",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/NegativeSeedBound.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/NegativeSeedBound.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.VacuumRemainder",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/VacuumRemainder.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/VacuumRemainder.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Algebra.Polynomial.Sequence",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/Sequence.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Algebra/Polynomial/Sequence.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Algebra/Polynomial/Sequence.lean",
+    "locked_git_blob_sha1": "63718f3e1e4bb02bbcab89408f0c7d760f5e81b2",
+    "actual_git_blob_sha1": "63718f3e1e4bb02bbcab89408f0c7d760f5e81b2",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.RingTheory.Polynomial.Chebyshev",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/RingTheory/Polynomial/Chebyshev.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/RingTheory/Polynomial/Chebyshev.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/RingTheory/Polynomial/Chebyshev.lean",
+    "locked_git_blob_sha1": "e51d5a2321ab17ff93507d577a4688980e17edad",
+    "actual_git_blob_sha1": "e51d5a2321ab17ff93507d577a4688980e17edad",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.lean",
+    "locked_git_blob_sha1": "e02d1282447af38e43f5d9e73e8ffff219e0125f",
+    "actual_git_blob_sha1": "e02d1282447af38e43f5d9e73e8ffff219e0125f",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.Lagrange",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/LinearAlgebra/Lagrange.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/LinearAlgebra/Lagrange.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/LinearAlgebra/Lagrange.lean",
+    "locked_git_blob_sha1": "1ce7a74eea2aa244e90b856c63ff1976d2943728",
+    "actual_git_blob_sha1": "1ce7a74eea2aa244e90b856c63ff1976d2943728",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Extremal",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Extremal.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Extremal.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Extremal.lean",
+    "locked_git_blob_sha1": "2eb9c7be31f2c96f41bc6a7e97e29256d9b76163",
+    "actual_git_blob_sha1": "2eb9c7be31f2c96f41bc6a7e97e29256d9b76163",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Quadrature.MarkovBound",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/MarkovBound.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/MarkovBound.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.PolynomialExtrapolation",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/PolynomialExtrapolation.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/PolynomialExtrapolation.lean",
     "kind": "project",
     "status": "passed"
   },
@@ -54750,13 +54854,6 @@
     "status": "passed"
   },
   {
-    "module": "ConjectureD.Quadrature.Midpoint",
-    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/Midpoint.olean",
-    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/Midpoint.lean",
-    "kind": "project",
-    "status": "passed"
-  },
-  {
     "module": "Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral",
     "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/DistLEIntegral.olean",
     "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/Integral/IntervalIntegral/DistLEIntegral.lean",
@@ -54765,6 +54862,13 @@
     "source_relative_to_dependency": "Mathlib/MeasureTheory/Integral/IntervalIntegral/DistLEIntegral.lean",
     "locked_git_blob_sha1": "f6c00a2bf7286cdf0fd7c681fa741f00670eb766",
     "actual_git_blob_sha1": "f6c00a2bf7286cdf0fd7c681fa741f00670eb766",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Quadrature.Midpoint",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/Midpoint.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/Midpoint.lean",
+    "kind": "project",
     "status": "passed"
   },
   {
@@ -54812,6 +54916,24 @@
     "source_relative_to_dependency": "Mathlib/Analysis/Normed/Affine/AddTorsorBases.lean",
     "locked_git_blob_sha1": "a20149adf21bf52aabae70ba6da519213f7325fa",
     "actual_git_blob_sha1": "a20149adf21bf52aabae70ba6da519213f7325fa",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.Polynomial.Basic",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/Polynomial/Basic.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/Polynomial/Basic.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/Polynomial/Basic.lean",
+    "locked_git_blob_sha1": "ea47ed65a027729e75532e896cac84790169d110",
+    "actual_git_blob_sha1": "ea47ed65a027729e75532e896cac84790169d110",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Quadrature.MomentCurve",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/MomentCurve.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/MomentCurve.lean",
+    "kind": "project",
     "status": "passed"
   },
   {
@@ -54901,6 +55023,34 @@
     "status": "passed"
   },
   {
+    "module": "ConjectureD.Quadrature.VariationBall",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/VariationBall.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/VariationBall.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Quadrature.MomentMatching",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/MomentMatching.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/MomentMatching.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Quadrature.MomentFunctional",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/MomentFunctional.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/MomentFunctional.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Quadrature.Quantile",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/Quantile.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/Quantile.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
     "module": "Mathlib.Algebra.Polynomial.OfFn",
     "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/OfFn.olean",
     "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Algebra/Polynomial/OfFn.lean",
@@ -54915,70 +55065,6 @@
     "module": "ConjectureD.Quadrature.DensityCorrection",
     "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/DensityCorrection.olean",
     "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/DensityCorrection.lean",
-    "kind": "project",
-    "status": "passed"
-  },
-  {
-    "module": "Mathlib.Analysis.Polynomial.Basic",
-    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/Polynomial/Basic.olean",
-    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/Polynomial/Basic.lean",
-    "kind": "dependency",
-    "dependency": "mathlib",
-    "source_relative_to_dependency": "Mathlib/Analysis/Polynomial/Basic.lean",
-    "locked_git_blob_sha1": "ea47ed65a027729e75532e896cac84790169d110",
-    "actual_git_blob_sha1": "ea47ed65a027729e75532e896cac84790169d110",
-    "status": "passed"
-  },
-  {
-    "module": "ConjectureD.Quadrature.MomentCurve",
-    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/MomentCurve.olean",
-    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/MomentCurve.lean",
-    "kind": "project",
-    "status": "passed"
-  },
-  {
-    "module": "Mathlib.Analysis.Convex.Caratheodory",
-    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/Convex/Caratheodory.olean",
-    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/Convex/Caratheodory.lean",
-    "kind": "dependency",
-    "dependency": "mathlib",
-    "source_relative_to_dependency": "Mathlib/Analysis/Convex/Caratheodory.lean",
-    "locked_git_blob_sha1": "ed18655cbfd064d8f50d03a37f336430b502f267",
-    "actual_git_blob_sha1": "ed18655cbfd064d8f50d03a37f336430b502f267",
-    "status": "passed"
-  },
-  {
-    "module": "ConjectureD.Quadrature.MomentCompact",
-    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/MomentCompact.olean",
-    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/MomentCompact.lean",
-    "kind": "project",
-    "status": "passed"
-  },
-  {
-    "module": "ConjectureD.Quadrature.VariationBall",
-    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/VariationBall.olean",
-    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/VariationBall.lean",
-    "kind": "project",
-    "status": "passed"
-  },
-  {
-    "module": "ConjectureD.Quadrature.MomentFunctional",
-    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/MomentFunctional.olean",
-    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/MomentFunctional.lean",
-    "kind": "project",
-    "status": "passed"
-  },
-  {
-    "module": "ConjectureD.Quadrature.MomentMatching",
-    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/MomentMatching.olean",
-    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/MomentMatching.lean",
-    "kind": "project",
-    "status": "passed"
-  },
-  {
-    "module": "ConjectureD.Quadrature.Quantile",
-    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/Quantile.olean",
-    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/Quantile.lean",
     "kind": "project",
     "status": "passed"
   },
@@ -55022,68 +55108,6 @@
     "status": "passed"
   },
   {
-    "module": "Mathlib.Algebra.Polynomial.Sequence",
-    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/Sequence.olean",
-    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Algebra/Polynomial/Sequence.lean",
-    "kind": "dependency",
-    "dependency": "mathlib",
-    "source_relative_to_dependency": "Mathlib/Algebra/Polynomial/Sequence.lean",
-    "locked_git_blob_sha1": "63718f3e1e4bb02bbcab89408f0c7d760f5e81b2",
-    "actual_git_blob_sha1": "63718f3e1e4bb02bbcab89408f0c7d760f5e81b2",
-    "status": "passed"
-  },
-  {
-    "module": "Mathlib.RingTheory.Polynomial.Chebyshev",
-    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/RingTheory/Polynomial/Chebyshev.olean",
-    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/RingTheory/Polynomial/Chebyshev.lean",
-    "kind": "dependency",
-    "dependency": "mathlib",
-    "source_relative_to_dependency": "Mathlib/RingTheory/Polynomial/Chebyshev.lean",
-    "locked_git_blob_sha1": "e51d5a2321ab17ff93507d577a4688980e17edad",
-    "actual_git_blob_sha1": "e51d5a2321ab17ff93507d577a4688980e17edad",
-    "status": "passed"
-  },
-  {
-    "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic",
-    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.olean",
-    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.lean",
-    "kind": "dependency",
-    "dependency": "mathlib",
-    "source_relative_to_dependency": "Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.lean",
-    "locked_git_blob_sha1": "e02d1282447af38e43f5d9e73e8ffff219e0125f",
-    "actual_git_blob_sha1": "e02d1282447af38e43f5d9e73e8ffff219e0125f",
-    "status": "passed"
-  },
-  {
-    "module": "Mathlib.LinearAlgebra.Lagrange",
-    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/LinearAlgebra/Lagrange.olean",
-    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/LinearAlgebra/Lagrange.lean",
-    "kind": "dependency",
-    "dependency": "mathlib",
-    "source_relative_to_dependency": "Mathlib/LinearAlgebra/Lagrange.lean",
-    "locked_git_blob_sha1": "1ce7a74eea2aa244e90b856c63ff1976d2943728",
-    "actual_git_blob_sha1": "1ce7a74eea2aa244e90b856c63ff1976d2943728",
-    "status": "passed"
-  },
-  {
-    "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Extremal",
-    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Extremal.olean",
-    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Extremal.lean",
-    "kind": "dependency",
-    "dependency": "mathlib",
-    "source_relative_to_dependency": "Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Extremal.lean",
-    "locked_git_blob_sha1": "2eb9c7be31f2c96f41bc6a7e97e29256d9b76163",
-    "actual_git_blob_sha1": "2eb9c7be31f2c96f41bc6a7e97e29256d9b76163",
-    "status": "passed"
-  },
-  {
-    "module": "ConjectureD.Quadrature.MarkovBound",
-    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/MarkovBound.olean",
-    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/MarkovBound.lean",
-    "kind": "project",
-    "status": "passed"
-  },
-  {
     "module": "ConjectureD.Quadrature.PolynomialMass",
     "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/PolynomialMass.olean",
     "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/PolynomialMass.lean",
@@ -55094,6 +55118,133 @@
     "module": "ConjectureD.Quadrature.PolynomialBound",
     "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/PolynomialBound.olean",
     "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/PolynomialBound.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.PolynomialL2",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/PolynomialL2.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/PolynomialL2.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.Propagation",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/Propagation.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/Propagation.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.InnerProductSpace.Completion",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Completion.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/InnerProductSpace/Completion.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/InnerProductSpace/Completion.lean",
+    "locked_git_blob_sha1": "c34bae7710e3d4d3f37f0340c203a2aeb46bba47",
+    "actual_git_blob_sha1": "c34bae7710e3d4d3f37f0340c203a2aeb46bba47",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.PositiveKernelFeature",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/PositiveKernelFeature.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/PositiveKernelFeature.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.PositiveKernelIntegral",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/PositiveKernelIntegral.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/PositiveKernelIntegral.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.FiniteLaplaceDensity",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/FiniteLaplaceDensity.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/FiniteLaplaceDensity.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.LowBandWeight",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/LowBandWeight.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LowBandWeight.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ReferenceDualMoment",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ReferenceDualMoment.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ReferenceDualMoment.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.WeightedMoment",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/WeightedMoment.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/WeightedMoment.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.WeakKernelForm",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/WeakKernelForm.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/WeakKernelForm.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.KernelFormContinuity",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/KernelFormContinuity.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/KernelFormContinuity.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.NodeSpectrum",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/NodeSpectrum.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/NodeSpectrum.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Convergence",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Convergence.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Convergence.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Layer",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Layer.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Layer.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Thermal",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Thermal.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Thermal.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.Convex.Caratheodory",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/Convex/Caratheodory.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/Convex/Caratheodory.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/Convex/Caratheodory.lean",
+    "locked_git_blob_sha1": "ed18655cbfd064d8f50d03a37f336430b502f267",
+    "actual_git_blob_sha1": "ed18655cbfd064d8f50d03a37f336430b502f267",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Quadrature.MomentCompact",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Quadrature/MomentCompact.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Quadrature/MomentCompact.lean",
     "kind": "project",
     "status": "passed"
   },

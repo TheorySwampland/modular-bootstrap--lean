@@ -1,5 +1,7 @@
 # Convergent point seed
 
+Later work constructs the full scalar-spin continuation in [theta-continuation.md](theta-continuation.md). The nonzero-spin base continuation, spatial smoothness and Fourier–Laplace output remain missing. The component scope below describes this module’s own declarations.
+
 The module [Poincare.lean](../ConjectureD/Analytic/Poincare.lean) implements the actual point-seed Poincaré series, proves absolute convergence for every real energy and real `s > 1`, and proves full modular-group invariance. The zero-energy subtraction is separately absolutely convergent for real `s > 0`. This is part of F1; it does not prove the canonical continuation at `s = 1/2`.
 
 ## Source correspondence

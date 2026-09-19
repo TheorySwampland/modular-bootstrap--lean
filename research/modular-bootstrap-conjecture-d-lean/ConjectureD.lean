@@ -15,6 +15,13 @@ import ConjectureD.Analytic.SpectralScattering
 import ConjectureD.Analytic.Vacuum
 import ConjectureD.Analytic.MomentCancellation
 import ConjectureD.Analytic.LaplaceWeight
+import ConjectureD.Analytic.ScalarSeedContinuation
+import ConjectureD.Analytic.VacuumRemainder
+import ConjectureD.Analytic.Propagation
+import ConjectureD.Analytic.PositiveKernelIntegral
+import ConjectureD.Analytic.FiniteLaplaceDensity
+import ConjectureD.Analytic.LowBandWeight
+import ConjectureD.Analytic.KernelFormContinuity
 import ConjectureD.NodeSpectrum
 import ConjectureD.Convergence
 import ConjectureD.Layer

@@ -1,0 +1,871 @@
+{
+  "toolchain": "leanprover/lean4:v4.34.0",
+  "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+  "entries": [
+    {
+      "module": "Homogenization.Ambient.Basic",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "82e5ea4b769a4e84be3c89270e53027c0ebceb95b574f9e558d6545e8971e332"
+    },
+    {
+      "module": "Homogenization.Geometry.Domain",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "a85447425dc65e8159d79d95a267f3e9e770abe93acaa13538daf00b3928389c"
+    },
+    {
+      "module": "Homogenization.Geometry.TriadicCube",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "7650f922bf50692969a1978064a7758adac609c92f166bab8156eea3f4c23caf"
+    },
+    {
+      "module": "Homogenization.Geometry.TriadicPartition",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "0294d66e726d47e189fc5a27baee8ee304e4dd7537703dbb38ef7238fd1bf66c"
+    },
+    {
+      "module": "Homogenization.Geometry.BoundaryLayer",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "ad6fedb47170c0b29dfcec38df84a2d8d7251ec0ea5ee0e8f133974e6da0f825"
+    },
+    {
+      "module": "Homogenization.Geometry.CubeMeasure",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "4772b3df0fcbbd9a57b6d793b89e096eb9164f662b1be542d52fe4e291fb8bcc"
+    },
+    {
+      "module": "Homogenization.Multiscale.CubeAverage",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "65f3ed664b0ede8370f0d7506e1e00067fa740726e85eed4154255042e04d14e"
+    },
+    {
+      "module": "Homogenization.Multiscale.Projection",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "428a70d430627496b4978eedf6964d3b5b4c47879a3f4b045b639d86e1fb0863"
+    },
+    {
+      "module": "Homogenization.Multiscale.NormalizedNorms",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "3aa3d02d948e3705ed39228fd89c3db2441fa8c9c1ed19d08a513f7da2f4c17c"
+    },
+    {
+      "module": "Homogenization.Multiscale.ProjectionLp",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "c3f99846abfb20ede7fe147ef50b41d97560b1743b57ab31d2a99bc89a0482a1"
+    },
+    {
+      "module": "Homogenization.Besov.Basic",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "ef34254bef79d4e75e993bf4e103cdfdfd8d444b104bd1e5f8c12201a854d092"
+    },
+    {
+      "module": "Homogenization.Besov.Positive",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "57d79a39b5d38805971a4c1d7260276922bee0cad8b775e3274d3a72b3265b26"
+    },
+    {
+      "module": "Homogenization.Besov.ProjectionCharacterization",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "8071f1d0da2d8c5f305c6f61fb26f54fc3db569a19d0ce1c4c3d6c03acf119b5"
+    },
+    {
+      "module": "Homogenization.Besov.Localization",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "0d6b4e62681baacf5bc1970adca35f8f39f66aabce8e9face410ff917028a686"
+    },
+    {
+      "module": "Homogenization.Besov.Negative",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "67cd063b82536f8dfa2fc84b7c9c5f346a029d9d67e64d92c6470c37d792a420"
+    },
+    {
+      "module": "Homogenization.Besov.Duality.Definitions",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "8488d9fac0dd9af635feeda51c87f7dc7d4ee84fad2e1443137d445ddbfa6e8d"
+    },
+    {
+      "module": "Homogenization.Besov.Duality.Elementary",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "809dbfd29c609dddf634d77b7d1d31d3546406277b9152862286b86eb7ed7f5d"
+    },
+    {
+      "module": "Homogenization.Besov.Duality.Full",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "6f4a83a4abf01fdd42db3d638c346854184da3fdd8ee353357ad19f51f64dd20"
+    },
+    {
+      "module": "Homogenization.Besov.Duality.ProjectedPairing.Projections",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "208a77abfb03f2e0c141f7ceb1eedc4fb6d5c519e97f9b66a03e73fb0217c805"
+    },
+    {
+      "module": "Homogenization.Besov.Duality.ProjectedPairing.Integrability",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "c7d7f1fc699a8624f92e2ebf5153bb95aac8bd44f013d99883189ab11b528216"
+    },
+    {
+      "module": "Homogenization.Besov.Duality.ProjectedPairing.Averages",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "7f782c69234452e538d3438233cc2cad2776cafae3c64a29ef5465e58d2531d8"
+    },
+    {
+      "module": "Homogenization.Besov.Duality.ProjectedPairing.MainBounds",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "3894f3e51ef6ee4236792104fdf116486e7259ffb3987f2f90f0d59bf3340136"
+    },
+    {
+      "module": "Homogenization.Besov.Duality.ProjectedPairing",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "1a70195be01fc8cf1ebcef0e9c7b2d179cd78ee3fcc9e701ddf74f908b51e0d3"
+    },
+    {
+      "module": "Homogenization.Besov.Duality.WrapperComparison",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "e330896a412d797b519c38d7bdac84ffa4fbf52ecbe0e0006642e9fe8acc5a58"
+    },
+    {
+      "module": "Homogenization.Geometry.CubeMetric",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "1eabbd65d36c13662b1a9efe38d7136bfe2a05dbf05d73b840e3fffdf42c70d9"
+    },
+    {
+      "module": "Homogenization.Multiscale.ProjectionConvergence",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "67c1c6c895a579e542a6635e928d7f66ed2aaab8dadcd26fde10f5522d6aaa7a"
+    },
+    {
+      "module": "Homogenization.Besov.Duality.ProjectionLimit",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "78052423d77b849a2de5c9f63f804d53555cf360c5d63859d22f5eb6feacbafb"
+    },
+    {
+      "module": "Homogenization.Besov.Duality.GlobalComparison",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "a42049e82894b96846e79d5ed263129e914b563bca8bba9a86c6dd1f0504a4cf"
+    },
+    {
+      "module": "Homogenization.Geometry.OriginCubeBoundaryPush",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "7068accb16f637779972cfc5c632daa1ea6eb3dc526cad3a39c2237ca135ee2d"
+    },
+    {
+      "module": "Homogenization.Geometry.Translation",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "26ca9bdae2763ca9bebc55f9368105899834744bf9bdc1d19844be348bf61899"
+    },
+    {
+      "module": "Homogenization.Geometry.ConvexDomain",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "7d79cdb06d215c0b65b57cf84639be53ec27e802a4c0b682e1ea3ccebccf02b1"
+    },
+    {
+      "module": "Homogenization.Sobolev.WeakDerivatives",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "ec2cde06741ae26cb94bf628d7569a9df0ad9cec83b9fbe612540dbc7909a941"
+    },
+    {
+      "module": "Homogenization.Sobolev.H1.Definitions",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "ff12a4348e4b06d4b7d4e1b572f9d68bd2a07ae296e23777e11acf638785156c"
+    },
+    {
+      "module": "Homogenization.Ambient.BlockMatrix",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "e8536e31e480ccafd8c01c575174d14fb9006fd98c92c6749debe660a3ea9fa9"
+    },
+    {
+      "module": "Homogenization.Ambient.HilbertFinite",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "477da2c0d9cb08d5526336c13af5ce45fff9a1cb2dc56fd4dfe6d3e7096e9de4"
+    },
+    {
+      "module": "Homogenization.Sobolev.L2Ambient",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "308b906adeb4ea6b5d7ccd2b877830fe0581f4f23e5d6fa87a26bfe3da0b7206"
+    },
+    {
+      "module": "Homogenization.Sobolev.H1.BasicLemmas",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "96731cc22d01ae9b0d6f257df37ea2126df21ac639160d9728a7c1fd3a4b0fd3"
+    },
+    {
+      "module": "Homogenization.Sobolev.W1p.Definitions",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "b26a8da5e64477aae15348920c7c370e7bcdb5caaa9139219a517f978f9a6caf"
+    },
+    {
+      "module": "Homogenization.Sobolev.W1p.BasicLemmas",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "b03947b39d97ee7cb57e2c76f5f693e33a1f4d7dc226a06f529cfa551362da28"
+    },
+    {
+      "module": "Homogenization.Sobolev.W1p.ConvolutionLp",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "197acb8dea539235039d2a393ead4f5835fd694c14cac725e566582413e1887b"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.PoincareSegment",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "ba1e9fcb529a6bf8f0f701de21d4067ad25a474999a239a6a3ffeb7ab249c544"
+    },
+    {
+      "module": "Homogenization.Sobolev.W1p.ConvexApproxGeometry",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "8fb840b71df5f4847c4d5b68682aef1ece9ebf635b7631d6a11d1593b179e908"
+    },
+    {
+      "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.Kernel",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "f1f0e0eeaf7c7273260ba2035259a94bf614e9a17d719049d30a1aa62a9e0f45"
+    },
+    {
+      "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.SmoothRepresentative",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "edfc5a7c54063d9ea62172798d06cf8dfe77ec33b5c3ea19632e91992f2e3fa3"
+    },
+    {
+      "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.WeakDerivComp",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "4917a2cadafdcdbc635e4385f1692642f5228d13f4f95edc8ec790335f186f5a"
+    },
+    {
+      "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.WeakDerivSmoothing",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "8721c6beb81fc14783bc279f7e302fe6f71c20dcd5f45bbb114f9ce2bbfed039"
+    },
+    {
+      "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.Continuity",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "c54547680b7007e40d83051baa4403300a4882dd1efcee50070fa43ea6418cf5"
+    },
+    {
+      "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.PointwiseBounds",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "523e663fb0ae073896075344db0a04d3e851cbd5d737ea338e75f416fa1daa36"
+    },
+    {
+      "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.Convergence",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "059947cc7de84dad23c5c9b28d225e77f2029b215213a00a860212a6ece4fa56"
+    },
+    {
+      "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "40eeb6a4a269399e0af9dc55a0beb2aef1df3969333e01711d65eac6322c8c61"
+    },
+    {
+      "module": "Homogenization.Sobolev.H1.Algebra.H1Function",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "9ae72e18f644121408f30d1d7171f75eacb15d65855e3c2d4bc8ec04eb015d47"
+    },
+    {
+      "module": "Homogenization.Sobolev.H1.Algebra.H10Function",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "3ba2e997aeb2a1f9572b0a15b1a340f60ccfa8e55019550dc39684be22260789"
+    },
+    {
+      "module": "Homogenization.Sobolev.H1.Algebra.Membership",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "4cc1cc54ae79709c070ddb055b88f4a10f6e96b0ce30e473f05a05510b45e37c"
+    },
+    {
+      "module": "Homogenization.Sobolev.H1.Algebra",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "5dc4d8b4a603b1b7c045d6da6c94008204a8bc0c91180393cc386f59dd65ebb9"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.MeanZero",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "e19f79bab0701c7a051d253e345a22356e2ea14e9b67f877aee93e51ba6021b5"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CoerciveH1",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "33c6a615cf03fb85aa3b711f1b5783c22e61418fc3be3489143789386f029ae2"
+    },
+    {
+      "module": "Homogenization.Geometry.TriadicCubeTranslation",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "624880b7813e4aee9bfc58a177d8ac81fc09c8e7780f56646fe1a71b08e44b43"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CoerciveH1Dilation",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "e4736a899d261a284488441228eb6b55e926dfe6453636774281ba71fcdab64c"
+    },
+    {
+      "module": "Homogenization.Sobolev.H1.Translation",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "651ba1f157ef7a8037db87876bb5048c901c74f7dddb3c77d5146dd9ff4afb45"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CoerciveH1Translation",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "290eb9acb1359e4d7f835f38ecafbd742a4a6cf973cd5560a8e2d3e89ce7812d"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.H1Graph.Preliminaries",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "0dceb0e602ab1b2f6717f521e24dd635fdf4b88b9a6c90773cb53c05b0292bb6"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.H1Graph.Graph",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "4dde572625d137225c183019472ed661c93c4c9fe04904bf0142a1d8e8db4f32"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.H1Graph.CoerciveHilbert",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "7a9c8ebec2475ec6ec466faf8b3306c4bb932bcc40fa64151a5b4bc5132bbf00"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.H1Graph",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "3f7b77867e9fa74ccf5f26bfa23587b5d951ba4490ffde949ea26afc19d43d75"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.PoincareLpIntegral",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "a33b0ac07290863eb65f21999a76ae6fb640709905087b10cdcda0c2504df84a"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.PoincareLpKernel.Basic",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "28f5f66e91dd2105d5df51d37b7331f0a32366c4e8a563a6414b07dab35b7edd"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.PoincareLpKernel.SegmentChangeOfVariables",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "80db1c44089f8d32b1b985f6b389aea180001b4d3862666ae5a9e279622c5b17"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.PoincareLpKernel.TimeCollapse",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "71a11dd6eb4ef38bd98d652cc9fe0a1da10f67468880aa0faf49474ea8e90028"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.PoincareLpKernel.RieszPowerMean",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "4b370a9db74b74d96b8e6fdffedd7ede6e2c021b5d9a3bca8091ddd5fbcb9100"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.PoincareLpKernel",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "8e24aef763072380d3f0a1c0f795209a821956e9c9dbb1d2709adccfd4ebed47"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.PoincareLpSmooth",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "f047b32f4f243d6982b10019de928075deb8bba5b95f97ac92d811bc10d330c1"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.PoincareLp",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "e416fc5fbdb06683011272d18e6221bc57ecc17653c0869b5a6d9142e4e4d3d5"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.PoincareMeanZero",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "723c9b18d74608b11944495b40b6d08f808c7080f3e9c675cb17eab730e3e0cf"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeCoerciveH1",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "b0f16d0f91fd3424b6b819cbd284ce6578bbe5619d808c759b183dda40a3b4fd"
+    },
+    {
+      "module": "Homogenization.Sobolev.H1",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "56b2f06dace7a8f281617a60e1481ca94b427fae4c1360afb9a744a0299e20aa"
+    },
+    {
+      "module": "Homogenization.Sobolev.PotentialSolenoidal",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "f318c6dc3928ee8bbe4d51576cb91fc77a7ed7d8da5a0bb014a3218cd2a619a6"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.ZeroTraceAverages",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "1570a67f7b1bb820437829cc37c2d895fc3fecac5a51f50ad2e4981da410cb76"
+    },
+    {
+      "module": "Homogenization.Sobolev.PotentialSolenoidalL2",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "d13dd1d040444bcf02faf9b29655f39e5a762c4bd6192486d41a174d1ac1b39d"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubePoisson.Solver",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "d11399619872552786eb8cb5383ad3c69d04deb23c5ac2b6aefdbe47f7e193b3"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubePoisson.BesovEstimate",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "9fab810812b8ad23add08466a09468c9f525dbc7df46ce1f5b8c20d4ed5f8afc"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubePoisson.DualTestNorm",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "51e5736c0d5eefaecf165f066d3437432a3a998866ba6f1c772621523387fd60"
+    },
+    {
+      "module": "Homogenization.Besov.Duality.CaccioppoliBridge",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "0a26ea390f5bf364d092cef9d8079ab05d8db06ded2a11d10b85ddea5cff6475"
+    },
+    {
+      "module": "Homogenization.Besov.Duality.CaccioppoliVectorization",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "c5363fdc93837f045941497ee75844bd88870378ce1a91854d2ffbce203afec0"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubePoisson.EndpointDuality",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "bbb631377830d8773e743cb9814c54ce07a4d2af30b09ba321e893ae3348793f"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubePoisson.AnalyticInput",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "6e6f0a124b772e555d62408db01fde84823a5ee995e037feba441d81434fe046"
+    },
+    {
+      "module": "Homogenization.Besov.Poincare.Structures",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "fb26666727a6824b25c00f2bf2fc9048884152baf7d1fd224c4e3880d1285b61"
+    },
+    {
+      "module": "Homogenization.Besov.Poincare.Projection",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "6dce254c92e482bec21c343ce18bc8d629bdd2a731f08ee178c3499942e26ef5"
+    },
+    {
+      "module": "Homogenization.Besov.Poincare.Descendants",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "c790ad321e5086919e741c2809ac8b29fadd7ad29b702b22f793a60fbb1952e1"
+    },
+    {
+      "module": "Homogenization.Besov.Poincare.Bounds",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "91803857674f0f1e1b1fd6c18f5919adbad2418226a99f6283855c86f8d7aad8"
+    },
+    {
+      "module": "Homogenization.Besov.Poincare.HarmonicGradient.Definitions",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "511fcf3e1a4b3c7d1105e4c1ceecc90b8bd757fa05142556320bb83830bc18a3"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubePoisson.FullVectorPoincare",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "256071fc92baf083c95b10b0420ef8c8a8051e429d4f644a70ea66e1fadbb047"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubePoisson.FullVectorPoincareL2",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "7f2e5040eb2538bc32dac5da324e80aaf0992f234dcdd8c019ac887208434e05"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubePoisson.ProjectedVectorPoincare",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "0f2dd08ce16c360bf4b52cb7bcdd2f968c18343d18ed3dcabf5d5878b7e81e1f"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubePoisson",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "6ff580b34de6b6bd65f92c1de09352a7f4bc9064476267b1ebca6375f95f089d"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.EuclideanL2CZ",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "6bf102345dca10cb97162683d2c0d960d41b55b004be48d3fe50384728efa364"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeReflection.Reflections",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "b94f6bcc5e160a4daaae609c38e028ca579764b031707036440cd90b982824f3"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeReflection.Folding.Geometry",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "16bd529f614cf79870935d9648fb613b4c2b65f49382695a6783a7609d5dcad9"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeReflection.Folding.BlockDecomposition",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "a4c5be61a76aea074bcf645f764c9cfb64ee878c5a2a815d2160bc2bd8614574"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeReflection.Folding.BlockIntegrals",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "026ff58f44521d622d707635b831d3f52693d739faa817d8d4e3e231fe07dd60"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeReflection.Folding",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "4f60d6ed9e3f401fabf672f7e584b8523dc1178eb9066ce6d58ad3914d48f095"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeReflection.Homeomorphism",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "dcd607d5f148d9e18261a6c84875af5d464e088c348a472e372c0d485d3b4b6a"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeReflection.Derivatives",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "671a406a287bd9c6b47d4e7567bc7a0367a481df7dbf1c1f228ec6d8971365ba"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeReflection.CubePairings",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "3512c8eed2722d5b95259b4d1dc0a5ec2be84ba5288d4bdc9f7d8091155f87f5"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeReflection",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "6d165362f5486623989eb43fd7a36aae499d2d74aef91f58bc97bd072da89775"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.Definitions",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "3f920f22472b6623fc509ad146ebace3e691f3098cc9a9ea39b6a06e36880ed3"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.WeakEquationHelpers",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "38d3d0d9065f4eee00f8a68f03caefd5f777bd8472bca23f6d344ba2b98e422d"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.MemL2AndPairings",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "7ae59fe7c13afbd6eaf42bb4a324aa809a160e5e2c585d7f8942463fd9add13c"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.BlockFold",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "4cf22639fb286f37bd99edba02b8ddb2635d4107697a6e969c6db471f31d9642"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.FoldedAndWeakScalar",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "db1e2b7b32d507f6643352de156e49df91bd4861ad4066616ba4cd000a2fc3b7"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.ReflectedEqCellSlab",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "99c6d28735f46e007f391122929bbeb60ebe0d793eb6ae461e970d83ac4a3cc5"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.BlockGlobalAndApex",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "e6682bf4f32624b3b5a327ff153c4841641dc74b5175c6b3cf6293b9c3dbe006"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "67a7d3fa4aa1625241c745d61dc51cd322b958b712a88772748f69f3cfb0dbaa"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInterior",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "921c99f7bbce7dabb290561f8eb79e7a4123134275800c0292c391a2f64dc48a"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.DifferenceQuotient",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "8a4c667b173f97236b97af2c8878af25319db64ae90f3e512d00280889ff6f7a"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.DifferenceQuotientH1",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "4fdbe72614f7dc4be5ee4cd74688314c21689f023606beb9fc3630d4643c7d6a"
+    },
+    {
+      "module": "Homogenization.Ambient.Euclidean",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "cc8e7e513734b4f15327c629951e4d7494a3459c891162318beccfa90151d51b"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.Cutoff.Euclidean",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "e2450e34039013230f06d9939725f3f90a43a8dd89981d8667769d8622d63959"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.Cutoff.Profile",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "570a12050d31e9c0fae793abd28276398aeb6ae310490c0fd1a08bf9acfcdbb3"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.Cutoff.DerivativeBounds",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "98fb492d431ad0e0d5ebca9dc54502104beb7eab26fa6eb441ed4e9615a0e96e"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.Cutoff.Ball",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "7e74d8de3b8e211dc93d6e65abf929a2c0dca3d1995f3fb2440856f0185abe23"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.Cutoff.Cube",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "8975b8f2a1fcb4b8547db87675135a968ad70115a194d21677977bfc10383322"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.QuantitativeCutoff",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "3a39aca5c3181d570ee1bdd64891b28c074698fc4114882a19129fb175126c17"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.TestSubmodule",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "b7c038cecfe4124475a78e58541b0d95431060aaf80054762202d3996d474ff9"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.EnergyIntegrand",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "261cbd49d9be85338802a09f917b43abca1738b28a7e99a0a070fcb3c81acc14"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.DiffQuotientLp",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "43f071de75882166248c65729fa2420564db0ca0241f46e7feafd83a9f597247"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.Localizations",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "46ebb8af74e1791f80652492b74c764599b3e95129ea9bfddc47a56d5e6b2ae3"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SqCutoffH10",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "ceac5e4f2d56fe521582d02e315b690f84d518179c10765f48d995b4f2fa9e35"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.IntegralIdentity",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "b2efd85029029ad5c6db9b589a563b9e1913c0ba203e757637c280da300745b4"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.EnergyHalf",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "c9adf4add9df66e1f729af9c4878ca6863f5f7234130a6780a0927071c8534e2"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.QuantCutoffLowerH1",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "bee0a7bf8b0c2eafa25a1ce0bbebf4b4d617081e67570ae3efaa55d1d74bbd95"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.InnerCubeAndHessian",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "38028a5a4d313174bbf5ddae155cea5847e80e41adf2a6eb348754ceccbe2c69"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.OpenInnerFunctional",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "27786eb128470a51787f9ccbdd448c129f021d46ce864ff2a326f47442fd681c"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.QuotientHessianRiesz",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "3bca8fb9bea17b6fe90f107fbb7fb2a13848b27b0a067f35dec823ebbb1e6f95"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.LimitHessian",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "ff1bb4dd1207cba9fe0d0e38d85268b6b560e485209c84260cd7a71675966030"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SummationByParts",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "2666ee06aaf06be20c2eafbc51260965ab34bc2a57b1586ca0dfc876992cbabb"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.LimitPairing",
+      "exit": 0,
+      "cached": true,
+      "fingerprint": "4114dfda535b5f5d4a9d7fa94cef06db52c23e6c99e398378b6399a5651cb261"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SmoothLimit",
+      "command": [
+        "/Users/Reiko/.elan/bin/lean",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-o",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/SmoothLimit.olean",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/SmoothLimit.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.249926583026536,
+      "log": "port-log/1789817725904499000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SmoothLimit.log",
+      "source_sha256": "8c24bb21546141e5e196c59d33a5a0a1aea80856eb690ac8fe9cf68b96c834fc",
+      "fingerprint": "45c6bb9bfeead2cc2fc81c9565ffa9d3468ec416086a7c01145e7c765d37bdf4"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SmoothPointwise",
+      "command": [
+        "/Users/Reiko/.elan/bin/lean",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-o",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/SmoothPointwise.olean",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/SmoothPointwise.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.064157292013988,
+      "log": "port-log/1789817725904499000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SmoothPointwise.log",
+      "source_sha256": "25418943d8fff408e3d6e5a5f82909cb6c5adb6117b8974c9625aca9e80e6a33",
+      "fingerprint": "60b4f9a2bdf0e7188b0b7c75fd4064bc24b851d33c4692ba0774489ea8d1ab2a"
+    },
+    {
+      "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.LimitHessianPointwise",
+      "command": [
+        "/Users/Reiko/.elan/bin/lean",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-o",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/LimitHessianPointwise.olean",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/LimitHessianPointwise.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.167546958080493,
+      "log": "port-log/1789817725904499000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.LimitHessianPointwise.log",
+      "source_sha256": "28374b24d1836e82c0911c7a9c80d6a2f1201027ab1726e4584d1ead9a6aa720",
+      "fingerprint": "b5199b6fcc5429b8b6401bdbc0dff512020ff9c64bc5d3daa0b5592e0f25f2ee"
+    }
+  ],
+  "status": "complete"
+}

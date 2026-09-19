@@ -1,0 +1,836 @@
+[
+  {
+    "module": "Homogenization.Ambient.Basic",
+    "recorded_path": "log/Homogenization.Ambient.Basic.log",
+    "sha256": "cdfe3919dc5109518193625cf25c14ff4757a374e94013d0353014d9e9b0e1f4",
+    "combined_stdout_stderr": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Ambient/Basic.lean:4:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Real.Basic\n"
+  },
+  {
+    "module": "Homogenization.Geometry.Domain",
+    "recorded_path": "log/Homogenization.Geometry.Domain.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Geometry.TriadicCube",
+    "recorded_path": "log/Homogenization.Geometry.TriadicCube.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Geometry.TriadicPartition",
+    "recorded_path": "log/Homogenization.Geometry.TriadicPartition.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Geometry.BoundaryLayer",
+    "recorded_path": "log/Homogenization.Geometry.BoundaryLayer.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Geometry.CubeMeasure",
+    "recorded_path": "log/Homogenization.Geometry.CubeMeasure.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Multiscale.CubeAverage",
+    "recorded_path": "log/Homogenization.Multiscale.CubeAverage.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Multiscale.Projection",
+    "recorded_path": "log/Homogenization.Multiscale.Projection.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Multiscale.NormalizedNorms",
+    "recorded_path": "port-log/1789816222333014000-Homogenization.Multiscale.NormalizedNorms.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Multiscale.ProjectionLp",
+    "recorded_path": "port-log/1789816222333014000-Homogenization.Multiscale.ProjectionLp.log",
+    "sha256": "b1384116d36e827573d02193f24a95946291bee2496994b98bbd38a0a4d1a990",
+    "combined_stdout_stderr": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Multiscale/ProjectionLp.lean:2:0: warning: \n'Mathlib.MeasureTheory.Measure.MeasureSpace' has been deprecated: please replace this import by\n\nimport Mathlib.Algebra.Order.Module.Field\nimport Mathlib.Data.EReal.Inv\nimport Mathlib.Tactic.Measurability\nimport Mathlib.Topology.Algebra.InfiniteSum.Order\nimport Mathlib.Topology.MetricSpace.Bounded\n"
+  },
+  {
+    "module": "Homogenization.Besov.Basic",
+    "recorded_path": "port-log/1789816222333014000-Homogenization.Besov.Basic.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Positive",
+    "recorded_path": "port-log/1789816222333014000-Homogenization.Besov.Positive.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.ProjectionCharacterization",
+    "recorded_path": "port-log/1789816222333014000-Homogenization.Besov.ProjectionCharacterization.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Localization",
+    "recorded_path": "port-log/1789816249396637000-Homogenization.Besov.Localization.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Negative",
+    "recorded_path": "port-log/1789816249396637000-Homogenization.Besov.Negative.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Duality.Definitions",
+    "recorded_path": "port-log/1789816249396637000-Homogenization.Besov.Duality.Definitions.log",
+    "sha256": "ac9c09aefbe4700da49cad4996b8f995dad2ce749013b9c3063faf35783413b3",
+    "combined_stdout_stderr": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Besov/Duality/Definitions.lean:4:0: warning: \n'Mathlib.Data.Real.ConjExponents' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Real.ConjExponents\n/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Besov/Duality/Definitions.lean:241:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Besov/Duality/Definitions.lean:246:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n"
+  },
+  {
+    "module": "Homogenization.Besov.Duality.Elementary",
+    "recorded_path": "port-log/1789816249396637000-Homogenization.Besov.Duality.Elementary.log",
+    "sha256": "3a1c2760d0edc502294436ec62aa15d80e96e728798466b50b33d21ed924c954",
+    "combined_stdout_stderr": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Besov/Duality/Elementary.lean:91:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Besov/Duality/Elementary.lean:94:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Besov/Duality/Elementary.lean:106:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Besov/Duality/Elementary.lean:109:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n"
+  },
+  {
+    "module": "Homogenization.Besov.Duality.Full",
+    "recorded_path": "port-log/1789816249396637000-Homogenization.Besov.Duality.Full.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Duality.ProjectedPairing.Projections",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Besov.Duality.ProjectedPairing.Projections.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Duality.ProjectedPairing.Integrability",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Besov.Duality.ProjectedPairing.Integrability.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Duality.ProjectedPairing.Averages",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Besov.Duality.ProjectedPairing.Averages.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Duality.ProjectedPairing.MainBounds",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Besov.Duality.ProjectedPairing.MainBounds.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Duality.ProjectedPairing",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Besov.Duality.ProjectedPairing.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Duality.WrapperComparison",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Besov.Duality.WrapperComparison.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Geometry.CubeMetric",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Geometry.CubeMetric.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Multiscale.ProjectionConvergence",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Multiscale.ProjectionConvergence.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Duality.ProjectionLimit",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Besov.Duality.ProjectionLimit.log",
+    "sha256": "a13ddf0b39fd0f9677d3c380f9b8a84919be44bf676437352726eba2b3787487",
+    "combined_stdout_stderr": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Besov/Duality/ProjectionLimit.lean:5:0: warning: \n'Mathlib.MeasureTheory.Measure.MeasureSpace' has been deprecated: please replace this import by\n\nimport Mathlib.Algebra.Order.Module.Field\nimport Mathlib.Data.EReal.Inv\nimport Mathlib.Tactic.Measurability\nimport Mathlib.Topology.Algebra.InfiniteSum.Order\nimport Mathlib.Topology.MetricSpace.Bounded\n"
+  },
+  {
+    "module": "Homogenization.Besov.Duality.GlobalComparison",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Besov.Duality.GlobalComparison.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Geometry.OriginCubeBoundaryPush",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Geometry.OriginCubeBoundaryPush.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Geometry.Translation",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Geometry.Translation.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Geometry.ConvexDomain",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Geometry.ConvexDomain.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.WeakDerivatives",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Sobolev.WeakDerivatives.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.H1.Definitions",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Sobolev.H1.Definitions.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Ambient.BlockMatrix",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Ambient.BlockMatrix.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Ambient.HilbertFinite",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Ambient.HilbertFinite.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.L2Ambient",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Sobolev.L2Ambient.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.H1.BasicLemmas",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Sobolev.H1.BasicLemmas.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.Definitions",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Sobolev.W1p.Definitions.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.BasicLemmas",
+    "recorded_path": "port-log/1789816302150697000-Homogenization.Sobolev.W1p.BasicLemmas.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvolutionLp",
+    "recorded_path": "port-log/1789816383455479000-Homogenization.Sobolev.W1p.ConvolutionLp.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareSegment",
+    "recorded_path": "port-log/1789816383455479000-Homogenization.Sobolev.Foundations.PoincareSegment.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxGeometry",
+    "recorded_path": "port-log/1789816383455479000-Homogenization.Sobolev.W1p.ConvexApproxGeometry.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.Kernel",
+    "recorded_path": "port-log/1789816383455479000-Homogenization.Sobolev.W1p.ConvexApproxSmoothing.Kernel.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.SmoothRepresentative",
+    "recorded_path": "port-log/1789816434266239000-Homogenization.Sobolev.W1p.ConvexApproxSmoothing.SmoothRepresentative.log",
+    "sha256": "5c144852819f85ad33709d5e9d106b4b129ae6e9da85f238fc235387b1392570",
+    "combined_stdout_stderr": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Sobolev/W1p/ConvexApproxSmoothing/SmoothRepresentative.lean:170:5: warning: Variable name `hp` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hp\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n"
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.WeakDerivComp",
+    "recorded_path": "port-log/1789816434266239000-Homogenization.Sobolev.W1p.ConvexApproxSmoothing.WeakDerivComp.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.WeakDerivSmoothing",
+    "recorded_path": "port-log/1789816434266239000-Homogenization.Sobolev.W1p.ConvexApproxSmoothing.WeakDerivSmoothing.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.Continuity",
+    "recorded_path": "port-log/1789816434266239000-Homogenization.Sobolev.W1p.ConvexApproxSmoothing.Continuity.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.PointwiseBounds",
+    "recorded_path": "port-log/1789816434266239000-Homogenization.Sobolev.W1p.ConvexApproxSmoothing.PointwiseBounds.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.Convergence",
+    "recorded_path": "port-log/1789816742040633000-Homogenization.Sobolev.W1p.ConvexApproxSmoothing.Convergence.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing",
+    "recorded_path": "port-log/1789816742040633000-Homogenization.Sobolev.W1p.ConvexApproxSmoothing.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.H1.Algebra.H1Function",
+    "recorded_path": "port-log/1789816793569675000-Homogenization.Sobolev.H1.Algebra.H1Function.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.H1.Algebra.H10Function",
+    "recorded_path": "port-log/1789816853523920000-Homogenization.Sobolev.H1.Algebra.H10Function.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.H1.Algebra.Membership",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.H1.Algebra.Membership.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.H1.Algebra",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.H1.Algebra.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.MeanZero",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.Foundations.MeanZero.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CoerciveH1",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.Foundations.CoerciveH1.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Geometry.TriadicCubeTranslation",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Geometry.TriadicCubeTranslation.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CoerciveH1Dilation",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.Foundations.CoerciveH1Dilation.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.H1.Translation",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.H1.Translation.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CoerciveH1Translation",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.Foundations.CoerciveH1Translation.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.H1Graph.Preliminaries",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.Foundations.H1Graph.Preliminaries.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.H1Graph.Graph",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.Foundations.H1Graph.Graph.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.H1Graph.CoerciveHilbert",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.Foundations.H1Graph.CoerciveHilbert.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.H1Graph",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.Foundations.H1Graph.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareLpIntegral",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.Foundations.PoincareLpIntegral.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareLpKernel.Basic",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.Foundations.PoincareLpKernel.Basic.log",
+    "sha256": "cdb097c952f7c7e8719ffedb9f0079b91e862633def802dd312fc19ccc52a219",
+    "combined_stdout_stderr": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Sobolev/Foundations/PoincareLpKernel/Basic.lean:85:10: warning: `if_true` has been deprecated: Use `ite_true` instead\n/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Sobolev/Foundations/PoincareLpKernel/Basic.lean:91:10: warning: `if_false` has been deprecated: Use `ite_false` instead\n/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Sobolev/Foundations/PoincareLpKernel/Basic.lean:111:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareLpKernel.SegmentChangeOfVariables",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.Foundations.PoincareLpKernel.SegmentChangeOfVariables.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareLpKernel.TimeCollapse",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.Foundations.PoincareLpKernel.TimeCollapse.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareLpKernel.RieszPowerMean",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.Foundations.PoincareLpKernel.RieszPowerMean.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareLpKernel",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.Foundations.PoincareLpKernel.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareLpSmooth",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.Foundations.PoincareLpSmooth.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareLp",
+    "recorded_path": "port-log/1789816886838979000-Homogenization.Sobolev.Foundations.PoincareLp.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareMeanZero",
+    "recorded_path": "port-log/1789816980270110000-Homogenization.Sobolev.Foundations.PoincareMeanZero.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeCoerciveH1",
+    "recorded_path": "port-log/1789816980270110000-Homogenization.Sobolev.Foundations.CubeCoerciveH1.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.H1",
+    "recorded_path": "port-log/1789816980270110000-Homogenization.Sobolev.H1.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.PotentialSolenoidal",
+    "recorded_path": "port-log/1789816980270110000-Homogenization.Sobolev.PotentialSolenoidal.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.ZeroTraceAverages",
+    "recorded_path": "port-log/1789817018054373000-Homogenization.Sobolev.Foundations.ZeroTraceAverages.log",
+    "sha256": "6531efffc816bfae3178e49e7a2563cadf417b155664b24d8b32fc90d7c488ba",
+    "combined_stdout_stderr": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Sobolev/Foundations/ZeroTraceAverages.lean:297:58: warning: `MeasureTheory.MemLp.mul'` has been deprecated: Use `MeasureTheory.MemLp.fun_mul` instead\n"
+  },
+  {
+    "module": "Homogenization.Sobolev.PotentialSolenoidalL2",
+    "recorded_path": "port-log/1789817018054373000-Homogenization.Sobolev.PotentialSolenoidalL2.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson.Solver",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubePoisson.Solver.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson.BesovEstimate",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubePoisson.BesovEstimate.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson.DualTestNorm",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubePoisson.DualTestNorm.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Duality.CaccioppoliBridge",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Besov.Duality.CaccioppoliBridge.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Duality.CaccioppoliVectorization",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Besov.Duality.CaccioppoliVectorization.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson.EndpointDuality",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubePoisson.EndpointDuality.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson.AnalyticInput",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubePoisson.AnalyticInput.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Poincare.Structures",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Besov.Poincare.Structures.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Poincare.Projection",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Besov.Poincare.Projection.log",
+    "sha256": "0039da73708a61ba0f49d1bc9d39e4f58a2989f040f729a4f49aba8cad268c95",
+    "combined_stdout_stderr": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Besov/Poincare/Projection.lean:420:37: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n"
+  },
+  {
+    "module": "Homogenization.Besov.Poincare.Descendants",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Besov.Poincare.Descendants.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Poincare.Bounds",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Besov.Poincare.Bounds.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Besov.Poincare.HarmonicGradient.Definitions",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Besov.Poincare.HarmonicGradient.Definitions.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson.FullVectorPoincare",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubePoisson.FullVectorPoincare.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson.FullVectorPoincareL2",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubePoisson.FullVectorPoincareL2.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson.ProjectedVectorPoincare",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubePoisson.ProjectedVectorPoincare.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubePoisson.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.EuclideanL2CZ",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.EuclideanL2CZ.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection.Reflections",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubeReflection.Reflections.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection.Folding.Geometry",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubeReflection.Folding.Geometry.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection.Folding.BlockDecomposition",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubeReflection.Folding.BlockDecomposition.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection.Folding.BlockIntegrals",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubeReflection.Folding.BlockIntegrals.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection.Folding",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubeReflection.Folding.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection.Homeomorphism",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubeReflection.Homeomorphism.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection.Derivatives",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubeReflection.Derivatives.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection.CubePairings",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubeReflection.CubePairings.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubeReflection.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.Definitions",
+    "recorded_path": "port-log/1789817054254158000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.Definitions.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.WeakEquationHelpers",
+    "recorded_path": "port-log/1789817139088227000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.WeakEquationHelpers.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.MemL2AndPairings",
+    "recorded_path": "port-log/1789817139088227000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.MemL2AndPairings.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.BlockFold",
+    "recorded_path": "port-log/1789817139088227000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.BlockFold.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.FoldedAndWeakScalar",
+    "recorded_path": "port-log/1789817139088227000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.FoldedAndWeakScalar.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.ReflectedEqCellSlab",
+    "recorded_path": "port-log/1789817139088227000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.ReflectedEqCellSlab.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.BlockGlobalAndApex",
+    "recorded_path": "port-log/1789817139088227000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.BlockGlobalAndApex.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex",
+    "recorded_path": "port-log/1789817139088227000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInterior",
+    "recorded_path": "port-log/1789817139088227000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInterior.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.DifferenceQuotient",
+    "recorded_path": "port-log/1789817139088227000-Homogenization.Sobolev.Foundations.DifferenceQuotient.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.DifferenceQuotientH1",
+    "recorded_path": "port-log/1789817139088227000-Homogenization.Sobolev.Foundations.DifferenceQuotientH1.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Ambient.Euclidean",
+    "recorded_path": "port-log/1789817139088227000-Homogenization.Ambient.Euclidean.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.Cutoff.Euclidean",
+    "recorded_path": "port-log/1789817139088227000-Homogenization.Sobolev.Foundations.Cutoff.Euclidean.log",
+    "sha256": "136f0886bf03e32392ea084b922ac4005a11e87b16d14b41562c2c50a912303c",
+    "combined_stdout_stderr": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Sobolev/Foundations/Cutoff/Euclidean.lean:4:0: warning: \n'Mathlib.Data.Real.Pointwise' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Real.Pointwise\n"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.Cutoff.Profile",
+    "recorded_path": "port-log/1789817139088227000-Homogenization.Sobolev.Foundations.Cutoff.Profile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.Cutoff.DerivativeBounds",
+    "recorded_path": "port-log/1789817139088227000-Homogenization.Sobolev.Foundations.Cutoff.DerivativeBounds.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.Cutoff.Ball",
+    "recorded_path": "port-log/1789817139088227000-Homogenization.Sobolev.Foundations.Cutoff.Ball.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.Cutoff.Cube",
+    "recorded_path": "port-log/1789817202180449000-Homogenization.Sobolev.Foundations.Cutoff.Cube.log",
+    "sha256": "8e546c3328bf8585c7b1828d9d66be0d8c7f91b765cca61da8a792944a4cfebb",
+    "combined_stdout_stderr": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Sobolev/Foundations/Cutoff/Cube.lean:154:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.QuantitativeCutoff",
+    "recorded_path": "port-log/1789817202180449000-Homogenization.Sobolev.Foundations.QuantitativeCutoff.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.TestSubmodule",
+    "recorded_path": "port-log/1789817267831118000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.TestSubmodule.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.EnergyIntegrand",
+    "recorded_path": "port-log/1789817544378934000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.EnergyIntegrand.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.DiffQuotientLp",
+    "recorded_path": "port-log/1789817577073114000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.DiffQuotientLp.log",
+    "sha256": "9af717a535939cdb092af5f83801a614c2747c68fd83f4b09e956cf025790427",
+    "combined_stdout_stderr": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/DiffQuotientLp.lean:471:60: warning: `MeasureTheory.MemLp.mul'` has been deprecated: Use `MeasureTheory.MemLp.fun_mul` instead\n"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.Localizations",
+    "recorded_path": "port-log/1789817610185141000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.Localizations.log",
+    "sha256": "3c0bf17dad479e61b0c24804a316dd9931314c0a44b1ae3bb06c855388c9f14e",
+    "combined_stdout_stderr": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/Localizations.lean:56:60: warning: `MeasureTheory.MemLp.mul'` has been deprecated: Use `MeasureTheory.MemLp.fun_mul` instead\n"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SqCutoffH10",
+    "recorded_path": "port-log/1789817610185141000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SqCutoffH10.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.IntegralIdentity",
+    "recorded_path": "port-log/1789817610185141000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.IntegralIdentity.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.EnergyHalf",
+    "recorded_path": "port-log/1789817610185141000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.EnergyHalf.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.QuantCutoffLowerH1",
+    "recorded_path": "port-log/1789817610185141000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.QuantCutoffLowerH1.log",
+    "sha256": "8295ae6853800d7ea932d6a4242d933b87909f2a9df03e391cfa7f4c6c1b4588",
+    "combined_stdout_stderr": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/QuantCutoffLowerH1.lean:663:22: warning: `MeasureTheory.MemLp.mul'` has been deprecated: Use `MeasureTheory.MemLp.fun_mul` instead\n/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/QuantCutoffLowerH1.lean:673:14: warning: `MeasureTheory.MemLp.mul'` has been deprecated: Use `MeasureTheory.MemLp.fun_mul` instead\n"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.InnerCubeAndHessian",
+    "recorded_path": "port-log/1789817610185141000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.InnerCubeAndHessian.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.OpenInnerFunctional",
+    "recorded_path": "port-log/1789817610185141000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.OpenInnerFunctional.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.QuotientHessianRiesz",
+    "recorded_path": "port-log/1789817610185141000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.QuotientHessianRiesz.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.LimitHessian",
+    "recorded_path": "port-log/1789817610185141000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.LimitHessian.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SummationByParts",
+    "recorded_path": "port-log/1789817610185141000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SummationByParts.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.LimitPairing",
+    "recorded_path": "port-log/1789817610185141000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.LimitPairing.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SmoothLimit",
+    "recorded_path": "port-log/1789817725904499000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SmoothLimit.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SmoothPointwise",
+    "recorded_path": "port-log/1789817725904499000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SmoothPointwise.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.LimitHessianPointwise",
+    "recorded_path": "port-log/1789817725904499000-Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.LimitHessianPointwise.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_stdout_stderr": ""
+  }
+]

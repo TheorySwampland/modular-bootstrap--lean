@@ -1,0 +1,1082 @@
+@Homogenization.WeakPoissonEquationOn.exists_hasWeakHessianOn_restrict_hessianCoordL2NormSum_le_of_strict_inner_margin : ∀
+  {d : Nat} {V : Set.{0} (Homogenization.Vec d)} {Q : Homogenization.TriadicCube d}
+  {uQ : @Homogenization.H1Function d (@Homogenization.openCubeSet d Q)} {f : Homogenization.Vec d → Real},
+  @Homogenization.WeakPoissonEquationOn d (@Homogenization.openCubeSet d Q) uQ f →
+    @Homogenization.MemScalarL2 d (@Homogenization.openCubeSet d Q) f →
+      @Homogenization.IsOpenBoundedConvexDomain d V →
+        ∀ {ρ₁ ρ₂ σ₁ σ₂ ν : Real} (η : @Homogenization.QuantitativeCubeCutoff d Q ρ₁ ρ₂),
+          @LE.le.{0} (Set.{0} (Homogenization.Vec d)) (@Set.instLE.{0} (Homogenization.Vec d))
+              (@tsupport.{0, 0} (Homogenization.Vec d) Real Real.instZero
+                (@Pi.topologicalSpace.{0, 0} (Fin d) (fun a => Real) fun i =>
+                  @UniformSpace.toTopologicalSpace.{0} Real
+                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (@Homogenization.QuantitativeCubeCutoff.toFun d Q ρ₁ ρ₂ η))
+              V →
+            @LE.le.{0} (Set.{0} (Homogenization.Vec d)) (@Set.instLE.{0} (Homogenization.Vec d))
+                (@Homogenization.scaledClosedCubeSet d Q ρ₁) V →
+              ∀ (θ : @Homogenization.QuantitativeCubeCutoff d Q σ₁ σ₂),
+                @LE.le.{0} (Set.{0} (Homogenization.Vec d)) (@Set.instLE.{0} (Homogenization.Vec d)) V
+                    (@Homogenization.scaledClosedCubeSet d Q ν) →
+                  @LE.le.{0} Real Real.instLE
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν →
+                    @LT.lt.{0} Real Real.instLT ν σ₁ →
+                      @LT.lt.{0} Real Real.instLT σ₁
+                          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+                        @LE.le.{0} Real Real.instLE
+                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) σ₂ →
+                          @LT.lt.{0} Real Real.instLT σ₂
+                              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+                            @LE.le.{0} Real Real.instLE
+                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ρ₁ →
+                              ∃ uS,
+                                And
+                                  (@Eq.{1} (Homogenization.Vec d → Real)
+                                    (@Homogenization.H1Function.toFun d (@Homogenization.scaledOpenCubeSet d Q ρ₁) uS)
+                                    (@Homogenization.H1Function.toFun d (@Homogenization.openCubeSet d Q) uQ))
+                                  (And
+                                    (@Eq.{1} (Homogenization.Vec d → Homogenization.Vec d)
+                                      (@Homogenization.H1Function.grad d (@Homogenization.scaledOpenCubeSet d Q ρ₁) uS)
+                                      (@Homogenization.H1Function.grad d (@Homogenization.openCubeSet d Q) uQ))
+                                    (∃ H,
+                                      @LE.le.{0} Real Real.instLE
+                                        (@Homogenization.HasWeakHessianOn.hessianCoordL2NormSum d
+                                          (@Homogenization.scaledOpenCubeSet d Q ρ₁) uS H)
+                                        (∑ i,
+                                          ∑ _j,
+                                            @Homogenization.WeakPoissonEquationOn.openCubeInnerQuotientHessianSmoothTestBound
+                                              d Q uQ f i ρ₁ ρ₂ σ₁ σ₂ θ)))
+'Homogenization.WeakPoissonEquationOn.exists_hasWeakHessianOn_restrict_hessianCoordL2NormSum_le_of_strict_inner_margin' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@[reducible] def Homogenization.Vec : Nat → Type :=
+fun d => Fin d → Real
+structure Homogenization.H1Function {d : Nat} (U : Set.{0} (Homogenization.Vec d)) : Type
+number of parameters: 2
+fields:
+  Homogenization.H1Function.toFun : Homogenization.Vec d → Real
+  Homogenization.H1Function.grad : Homogenization.Vec d → Homogenization.Vec d
+  Homogenization.H1Function.memL2 : @Homogenization.MemL2On d U (@Homogenization.H1Function.toFun d U self)
+  Homogenization.H1Function.gradMemL2 : @Homogenization.GradMemL2On d U (@Homogenization.H1Function.grad d U self)
+  Homogenization.H1Function.hasWeakGradient : @Homogenization.HasWeakGradientOn d U
+      (@Homogenization.H1Function.toFun d U self) (@Homogenization.H1Function.grad d U self)
+constructor:
+  Homogenization.H1Function.mk {d : Nat} {U : Set.{0} (Homogenization.Vec d)} (toFun : Homogenization.Vec d → Real)
+    (grad : Homogenization.Vec d → Homogenization.Vec d) (memL2 : @Homogenization.MemL2On d U toFun)
+    (gradMemL2 : @Homogenization.GradMemL2On d U grad)
+    (hasWeakGradient : @Homogenization.HasWeakGradientOn d U toFun grad) : @Homogenization.H1Function d U
+@[reducible] def Homogenization.MemL2On : {d : Nat} →
+  Set.{0} (Homogenization.Vec d) → (Homogenization.Vec d → Real) → Prop :=
+fun {d} U u =>
+  @MeasureTheory.MemLp.{0, 0} (Homogenization.Vec d) Real
+    (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} (Homogenization.Vec d)
+      (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin d) (Fin.fintype d) (fun a => Real) fun i => Real.measureSpace))
+    (@ContinuousENorm.toENorm.{0} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real
+        (@PseudoMetricSpace.toUniformSpace.{0} Real
+          (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real
+            (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))
+      (@SeminormedAddGroup.toContinuousENorm.{0} Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) u
+    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+        Homogenization.MemL2On._proof_1))
+    (@MeasureTheory.Measure.restrict.{0} (Homogenization.Vec d)
+      (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} (Homogenization.Vec d)
+        (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin d) (Fin.fintype d) (fun a => Real) fun i => Real.measureSpace))
+      (@MeasureTheory.MeasureSpace.volume.{0} (Homogenization.Vec d)
+        (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin d) (Fin.fintype d) (fun a => Real) fun i => Real.measureSpace))
+      U)
+def Homogenization.GradMemL2On : {d : Nat} →
+  Set.{0} (Homogenization.Vec d) → (Homogenization.Vec d → Homogenization.Vec d) → Prop :=
+fun {d} U Du => ∀ (i : Fin d), @Homogenization.MemL2On d U fun x => Du x i
+def Homogenization.HasWeakGradientOn : {d : Nat} →
+  Set.{0} (Homogenization.Vec d) →
+    (Homogenization.Vec d → Real) → (Homogenization.Vec d → Homogenization.Vec d) → Prop :=
+fun {d} U u Du => ∀ (i : Fin d), @Homogenization.HasWeakPartialDerivOn d U i u fun x => Du x i
+def Homogenization.HasWeakPartialDerivOn : {d : Nat} →
+  Set.{0} (Homogenization.Vec d) → Fin d → (Homogenization.Vec d → Real) → (Homogenization.Vec d → Real) → Prop :=
+fun {d} U i u gi =>
+  ∀ (φ : Homogenization.Vec d → Real),
+    @ContDiff.{0, 0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+        (Homogenization.Vec d)
+        (@Pi.normedAddCommGroup.{0, 0} (Fin d) (fun a => Real) (Fin.fintype d) fun i => Real.normedAddCommGroup)
+        (@Pi.normedSpace.{0, 0, 0} Real
+          (@NontriviallyNormedField.toNormedField.{0} Real
+            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+          (Fin d) (fun a => Real) (Fin.fintype d)
+          (fun i =>
+            @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+          fun i =>
+          @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        (@WithTop.some.{0} ENat (@Top.top.{0} ENat instTopENat)) φ →
+      @HasCompactSupport.{0, 0} (Homogenization.Vec d) Real
+          (@Pi.topologicalSpace.{0, 0} (Fin d) (fun a => Real) fun i =>
+            @UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          Real.instZero φ →
+        @LE.le.{0} (Set.{0} (Homogenization.Vec d)) (@Set.instLE.{0} (Homogenization.Vec d))
+            (@tsupport.{0, 0} (Homogenization.Vec d) Real Real.instZero
+              (@Pi.topologicalSpace.{0, 0} (Fin d) (fun a => Real) fun i =>
+                @UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              φ)
+            U →
+          @Eq.{1} Real
+            (@MeasureTheory.integral.{0, 0} (Homogenization.Vec d) Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} (Homogenization.Vec d)
+                (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin d) (Fin.fintype d) (fun a => Real) fun i =>
+                  Real.measureSpace))
+              (@MeasureTheory.Measure.restrict.{0} (Homogenization.Vec d)
+                (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} (Homogenization.Vec d)
+                  (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin d) (Fin.fintype d) (fun a => Real) fun i =>
+                    Real.measureSpace))
+                (@MeasureTheory.MeasureSpace.volume.{0} (Homogenization.Vec d)
+                  (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin d) (Fin.fintype d) (fun a => Real) fun i =>
+                    Real.measureSpace))
+                U)
+              fun x =>
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (u x)
+                (@DFunLike.coe.{1, 1, 1}
+                  (@ContinuousLinearMap.{0, 0, 0, 0} Real Real
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                    (@RingHom.id.{0} Real
+                      (@Semiring.toNonAssocSemiring.{0} Real
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                    Real.denselyNormedField))))))))
+                    (Homogenization.Vec d)
+                    (@Pi.topologicalSpace.{0, 0} (Fin d) (fun a => Real) fun i =>
+                      @UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                    (@AddCommGroup.toAddCommMonoid.{0} (Homogenization.Vec d)
+                      (@Pi.addCommGroup.{0, 0} (Fin d) (fun a => Real) fun i => Real.instAddCommGroup))
+                    Real
+                    (@UniformSpace.toTopologicalSpace.{0} Real
+                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                    (@AddCommGroup.toAddCommMonoid.{0} Real Real.instAddCommGroup)
+                    (@Pi.Function.module.{0, 0, 0} (Fin d) Real Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                      (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                      (@Semiring.toModule.{0} Real
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                    Real.denselyNormedField))))))))
+                    (@Semiring.toModule.{0} Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+                  (Homogenization.Vec d) (fun x => Real)
+                  (@ContinuousLinearMap.funLike.{0, 0, 0, 0} Real Real
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                    (@RingHom.id.{0} Real
+                      (@Semiring.toNonAssocSemiring.{0} Real
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                    Real.denselyNormedField))))))))
+                    (Homogenization.Vec d)
+                    (@Pi.topologicalSpace.{0, 0} (Fin d) (fun a => Real) fun i =>
+                      @UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                    (@AddCommGroup.toAddCommMonoid.{0} (Homogenization.Vec d)
+                      (@Pi.addCommGroup.{0, 0} (Fin d) (fun a => Real) fun i => Real.instAddCommGroup))
+                    Real
+                    (@UniformSpace.toTopologicalSpace.{0} Real
+                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                    (@AddCommGroup.toAddCommMonoid.{0} Real Real.instAddCommGroup)
+                    (@Pi.Function.module.{0, 0, 0} (Fin d) Real Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                      (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                      (@Semiring.toModule.{0} Real
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                    Real.denselyNormedField))))))))
+                    (@Semiring.toModule.{0} Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+                  (@fderiv.{0, 0, 0} Real
+                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+                    (Homogenization.Vec d)
+                    (@Pi.addCommGroup.{0, 0} (Fin d) (fun a => Real) fun i => Real.instAddCommGroup)
+                    (@Pi.Function.module.{0, 0, 0} (Fin d) Real Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                      (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                      (@Semiring.toModule.{0} Real
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                    Real.denselyNormedField))))))))
+                    (@Pi.topologicalSpace.{0, 0} (Fin d) (fun a => Real) fun i =>
+                      @UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                    Real Real.instAddCommGroup
+                    (@Semiring.toModule.{0} Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+                    (@UniformSpace.toTopologicalSpace.{0} Real
+                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                    φ x)
+                  (@Homogenization.basisVec d i)))
+            (@Neg.neg.{0} Real Real.instNeg
+              (@MeasureTheory.integral.{0, 0} (Homogenization.Vec d) Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} (Homogenization.Vec d)
+                  (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin d) (Fin.fintype d) (fun a => Real) fun i =>
+                    Real.measureSpace))
+                (@MeasureTheory.Measure.restrict.{0} (Homogenization.Vec d)
+                  (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} (Homogenization.Vec d)
+                    (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin d) (Fin.fintype d) (fun a => Real) fun i =>
+                      Real.measureSpace))
+                  (@MeasureTheory.MeasureSpace.volume.{0} (Homogenization.Vec d)
+                    (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin d) (Fin.fintype d) (fun a => Real) fun i =>
+                      Real.measureSpace))
+                  U)
+                fun x => @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (gi x) (φ x)))
+def Homogenization.WeakPoissonEquationOn : {d : Nat} →
+  (U : Set.{0} (Homogenization.Vec d)) → @Homogenization.H1Function d U → (Homogenization.Vec d → Real) → Prop :=
+fun {d} U u f =>
+  ∀ (φ : Homogenization.Vec d → Real),
+    @ContDiff.{0, 0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+        (Homogenization.Vec d)
+        (@Pi.normedAddCommGroup.{0, 0} (Fin d) (fun a => Real) (Fin.fintype d) fun i => Real.normedAddCommGroup)
+        (@Pi.normedSpace.{0, 0, 0} Real
+          (@NontriviallyNormedField.toNormedField.{0} Real
+            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+          (Fin d) (fun a => Real) (Fin.fintype d)
+          (fun i =>
+            @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+          fun i =>
+          @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        (@WithTop.some.{0} ENat (@Top.top.{0} ENat instTopENat)) φ →
+      @HasCompactSupport.{0, 0} (Homogenization.Vec d) Real
+          (@Pi.topologicalSpace.{0, 0} (Fin d) (fun a => Real) fun i =>
+            @UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          Real.instZero φ →
+        @LE.le.{0} (Set.{0} (Homogenization.Vec d)) (@Set.instLE.{0} (Homogenization.Vec d))
+            (@tsupport.{0, 0} (Homogenization.Vec d) Real Real.instZero
+              (@Pi.topologicalSpace.{0, 0} (Fin d) (fun a => Real) fun i =>
+                @UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              φ)
+            U →
+          @Eq.{1} Real
+            (@MeasureTheory.integral.{0, 0} (Homogenization.Vec d) Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} (Homogenization.Vec d)
+                (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin d) (Fin.fintype d) (fun a => Real) fun i =>
+                  Real.measureSpace))
+              (@MeasureTheory.Measure.restrict.{0} (Homogenization.Vec d)
+                (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} (Homogenization.Vec d)
+                  (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin d) (Fin.fintype d) (fun a => Real) fun i =>
+                    Real.measureSpace))
+                (@MeasureTheory.MeasureSpace.volume.{0} (Homogenization.Vec d)
+                  (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin d) (Fin.fintype d) (fun a => Real) fun i =>
+                    Real.measureSpace))
+                U)
+              fun x =>
+              @Homogenization.vecDot d (@Homogenization.H1Function.grad d U u x)
+                (@Homogenization.euclideanGradient d φ x))
+            (@MeasureTheory.integral.{0, 0} (Homogenization.Vec d) Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} (Homogenization.Vec d)
+                (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin d) (Fin.fintype d) (fun a => Real) fun i =>
+                  Real.measureSpace))
+              (@MeasureTheory.Measure.restrict.{0} (Homogenization.Vec d)
+                (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} (Homogenization.Vec d)
+                  (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin d) (Fin.fintype d) (fun a => Real) fun i =>
+                    Real.measureSpace))
+                (@MeasureTheory.MeasureSpace.volume.{0} (Homogenization.Vec d)
+                  (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin d) (Fin.fintype d) (fun a => Real) fun i =>
+                    Real.measureSpace))
+                U)
+              fun x => @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (f x) (φ x))
+structure Homogenization.HasWeakHessianOn {d : Nat} (U : Set.{0} (Homogenization.Vec d))
+  (u : @Homogenization.H1Function d U) : Type
+number of parameters: 3
+fields:
+  Homogenization.HasWeakHessianOn.hess : Fin d → Fin d → Homogenization.Vec d → Real
+  Homogenization.HasWeakHessianOn.hess_memL2 : ∀ (i j : Fin d),
+      @Homogenization.MemScalarL2 d U (@Homogenization.HasWeakHessianOn.hess d U u self i j)
+  Homogenization.HasWeakHessianOn.weak_second : ∀ (i j : Fin d),
+      @Homogenization.HasWeakPartialDerivOn d U j (fun x => @Homogenization.H1Function.grad d U u x i)
+        (@Homogenization.HasWeakHessianOn.hess d U u self i j)
+constructor:
+  Homogenization.HasWeakHessianOn.mk {d : Nat} {U : Set.{0} (Homogenization.Vec d)} {u : @Homogenization.H1Function d U}
+    (hess : Fin d → Fin d → Homogenization.Vec d → Real)
+    (hess_memL2 : ∀ (i j : Fin d), @Homogenization.MemScalarL2 d U (hess i j))
+    (weak_second :
+      ∀ (i j : Fin d),
+        @Homogenization.HasWeakPartialDerivOn d U j (fun x => @Homogenization.H1Function.grad d U u x i) (hess i j)) :
+    @Homogenization.HasWeakHessianOn d U u
+@[reducible] def Homogenization.MemScalarL2 : {d : Nat} →
+  Set.{0} (Homogenization.Vec d) → (Homogenization.Vec d → Real) → Prop :=
+fun {d} U u =>
+  @MeasureTheory.MemLp.{0, 0} (Homogenization.Vec d) Real
+    (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} (Homogenization.Vec d)
+      (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin d) (Fin.fintype d) (fun a => Real) fun i => Real.measureSpace))
+    (@ContinuousENorm.toENorm.{0} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real
+        (@PseudoMetricSpace.toUniformSpace.{0} Real
+          (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real
+            (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))
+      (@SeminormedAddGroup.toContinuousENorm.{0} Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) u
+    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+        Homogenization.ScalarL2._proof_1))
+    (@Homogenization.volumeMeasureOn d U)
+def Homogenization.IsOpenBoundedConvexDomain : {d : Nat} → Set.{0} (Homogenization.Vec d) → Prop :=
+fun {d} U =>
+  And
+    (@IsOpen.{0} (Homogenization.Vec d)
+      (@Pi.topologicalSpace.{0, 0} (Fin d) (fun a => Real) fun i =>
+        @UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      U)
+    (And (@Homogenization.IsBoundedDomain d U)
+      (@Convex.{0, 0} Real (Homogenization.Vec d) Real.semiring Real.partialOrder
+        (@Pi.addCommMonoid.{0, 0} (Fin d) (fun a => Real) fun i => Real.instAddCommMonoid)
+        (@Function.hasSMul.{0, 0, 0} (Fin d) Real Real (@instSMulOfMul.{0} Real Real.instMul)) U))
+structure Homogenization.QuantitativeCubeCutoff {d : Nat} (Q : Homogenization.TriadicCube d) (ρ₁ ρ₂ : Real) : Type
+number of parameters: 4
+fields:
+  Homogenization.QuantitativeCubeCutoff.toFun : Homogenization.Vec d → Real
+  Homogenization.QuantitativeCubeCutoff.smooth : @ContDiff.{0, 0, 0} Real
+      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) (Homogenization.Vec d)
+      (@Pi.normedAddCommGroup.{0, 0} (Fin d) (fun a => Real) (Fin.fintype d) fun i => Real.normedAddCommGroup)
+      (@Pi.normedSpace.{0, 0, 0} Real
+        (@NontriviallyNormedField.toNormedField.{0} Real
+          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+        (Fin d) (fun a => Real) (Fin.fintype d)
+        (fun i =>
+          @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+        fun i =>
+        @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@WithTop.some.{0} ENat (@Top.top.{0} ENat instTopENat))
+      (@Homogenization.QuantitativeCubeCutoff.toFun d Q ρ₁ ρ₂ self)
+  Homogenization.QuantitativeCubeCutoff.hasCompactSupport : @HasCompactSupport.{0, 0} (Homogenization.Vec d) Real
+      (@Pi.topologicalSpace.{0, 0} (Fin d) (fun a => Real) fun i =>
+        @UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      Real.instZero (@Homogenization.QuantitativeCubeCutoff.toFun d Q ρ₁ ρ₂ self)
+  Homogenization.QuantitativeCubeCutoff.support_subset : @LE.le.{0} (Set.{0} (Homogenization.Vec d))
+      (@Set.instLE.{0} (Homogenization.Vec d))
+      (@Function.support.{0, 0} (Homogenization.Vec d) Real Real.instZero
+        (@Homogenization.QuantitativeCubeCutoff.toFun d Q ρ₁ ρ₂ self))
+      (@Homogenization.scaledOpenCubeSet d Q ρ₂)
+  Homogenization.QuantitativeCubeCutoff.nonneg : ∀ (x : Homogenization.Vec d),
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (@Homogenization.QuantitativeCubeCutoff.toFun d Q ρ₁ ρ₂ self x)
+  Homogenization.QuantitativeCubeCutoff.le_one : ∀ (x : Homogenization.Vec d),
+      @LE.le.{0} Real Real.instLE (@Homogenization.QuantitativeCubeCutoff.toFun d Q ρ₁ ρ₂ self x)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+  Homogenization.QuantitativeCubeCutoff.eq_one_on_inner : ∀ (x : Homogenization.Vec d),
+      @Membership.mem.{0, 0} (Homogenization.Vec d) (Set.{0} (Homogenization.Vec d))
+          (@Set.instMembership.{0} (Homogenization.Vec d)) (@Homogenization.scaledClosedCubeSet d Q ρ₁) x →
+        @Eq.{1} Real (@Homogenization.QuantitativeCubeCutoff.toFun d Q ρ₁ ρ₂ self x)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+  Homogenization.QuantitativeCubeCutoff.gradient_bound : ∀ (x : Homogenization.Vec d),
+      @LE.le.{0} Real Real.instLE
+        (@Norm.norm.{0}
+          (@ContinuousLinearMap.{0, 0, 0, 0} Real Real
+            (@CommSemiring.toSemiring.{0} Real
+              (@Semifield.toCommSemiring.{0} Real
+                (@Field.toSemifield.{0} Real
+                  (@NormedField.toField.{0} Real
+                    (@NontriviallyNormedField.toNormedField.{0} Real
+                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+            (@CommSemiring.toSemiring.{0} Real
+              (@Semifield.toCommSemiring.{0} Real
+                (@Field.toSemifield.{0} Real
+                  (@NormedField.toField.{0} Real
+                    (@NontriviallyNormedField.toNormedField.{0} Real
+                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+            (@RingHom.id.{0} Real
+              (@Semiring.toNonAssocSemiring.{0} Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+            (Homogenization.Vec d)
+            (@Pi.topologicalSpace.{0, 0} (Fin d) (fun a => Real) fun i =>
+              @UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (@AddCommGroup.toAddCommMonoid.{0} (Homogenization.Vec d)
+              (@Pi.addCommGroup.{0, 0} (Fin d) (fun a => Real) fun i => Real.instAddCommGroup))
+            Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (@AddCommGroup.toAddCommMonoid.{0} Real Real.instAddCommGroup)
+            (@Pi.Function.module.{0, 0, 0} (Fin d) Real Real
+              (@CommSemiring.toSemiring.{0} Real
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+              (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+              (@Semiring.toModule.{0} Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+            (@Semiring.toModule.{0} Real
+              (@CommSemiring.toSemiring.{0} Real
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+          (@ContinuousLinearMap.hasOpNorm.{0, 0, 0, 0} Real Real (Homogenization.Vec d) Real
+            (@Pi.seminormedAddCommGroup.{0, 0} (Fin d) (fun a => Real) (Fin.fintype d) fun i =>
+              @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+            (@Pi.normedSpace.{0, 0, 0} Real
+              (@NontriviallyNormedField.toNormedField.{0} Real
+                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+              (Fin d) (fun a => Real) (Fin.fintype d)
+              (fun i =>
+                @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+              fun i =>
+              @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            (@RingHom.id.{0} Real
+              (@Semiring.toNonAssocSemiring.{0} Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))))
+          (@fderiv.{0, 0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+            (Homogenization.Vec d) (@Pi.addCommGroup.{0, 0} (Fin d) (fun a => Real) fun i => Real.instAddCommGroup)
+            (@Pi.Function.module.{0, 0, 0} (Fin d) Real Real
+              (@CommSemiring.toSemiring.{0} Real
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+              (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+              (@Semiring.toModule.{0} Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+            (@Pi.topologicalSpace.{0, 0} (Fin d) (fun a => Real) fun i =>
+              @UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            Real Real.instAddCommGroup
+            (@Semiring.toModule.{0} Real
+              (@CommSemiring.toSemiring.{0} Real
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (@Homogenization.QuantitativeCubeCutoff.toFun d Q ρ₁ ρ₂ self) x))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (Homogenization.quantitativeCubeCutoffGradientConst d)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) ρ₂ ρ₁)
+            (@Homogenization.cubeRadius d Q)))
+  Homogenization.QuantitativeCubeCutoff.hessian_bound : ∀ (x : Homogenization.Vec d),
+      @LE.le.{0} Real Real.instLE
+        (@Norm.norm.{0}
+          (@ContinuousMultilinearMap.{0, 0, 0, 0} Real
+            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun _i => Homogenization.Vec d) Real
+            (@CommSemiring.toSemiring.{0} Real
+              (@Semifield.toCommSemiring.{0} Real
+                (@Field.toSemifield.{0} Real
+                  (@NormedField.toField.{0} Real
+                    (@NontriviallyNormedField.toNormedField.{0} Real
+                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+            (fun i =>
+              @AddCommGroup.toAddCommMonoid.{0} (Homogenization.Vec d)
+                (@NormedAddCommGroup.toAddCommGroup.{0} (Homogenization.Vec d)
+                  (@Pi.normedAddCommGroup.{0, 0} (Fin d) (fun a => Real) (Fin.fintype d) fun i =>
+                    Real.normedAddCommGroup)))
+            (@AddCommGroup.toAddCommMonoid.{0} Real
+              (@NormedAddCommGroup.toAddCommGroup.{0} Real Real.normedAddCommGroup))
+            (fun i =>
+              @NormedSpace.toModule.{0, 0} Real (Homogenization.Vec d)
+                (@NontriviallyNormedField.toNormedField.{0} Real
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (Homogenization.Vec d)
+                  (@Pi.normedAddCommGroup.{0, 0} (Fin d) (fun a => Real) (Fin.fintype d) fun i =>
+                    Real.normedAddCommGroup))
+                (@Pi.normedSpace.{0, 0, 0} Real
+                  (@NontriviallyNormedField.toNormedField.{0} Real
+                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+                  (Fin d) (fun a => Real) (Fin.fintype d)
+                  (fun i =>
+                    @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                          (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                  fun i =>
+                  @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                          (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                    (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike)))
+            (@NormedSpace.toModule.{0, 0} Real Real
+              (@NontriviallyNormedField.toNormedField.{0} Real
+                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike)))
+            (fun i =>
+              @UniformSpace.toTopologicalSpace.{0} (Homogenization.Vec d)
+                (@PseudoMetricSpace.toUniformSpace.{0} (Homogenization.Vec d)
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (Homogenization.Vec d)
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (Homogenization.Vec d)
+                      (@Pi.normedAddCommGroup.{0, 0} (Fin d) (fun a => Real) (Fin.fintype d) fun i =>
+                        Real.normedAddCommGroup)))))
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)))))
+          (@ContinuousMultilinearMap.hasOpNorm'.{0, 0, 0, 0} Real
+            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (Homogenization.Vec d) Real
+            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+            (@Pi.seminormedAddCommGroup.{0, 0} (Fin d) (fun a => Real) (Fin.fintype d) fun i =>
+              @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+            (@Pi.normedSpace.{0, 0, 0} Real
+              (@NontriviallyNormedField.toNormedField.{0} Real
+                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+              (Fin d) (fun a => Real) (Fin.fintype d)
+              (fun i =>
+                @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+              fun i =>
+              @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@iteratedFDeriv.{0, 0, 0} Real
+            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) (Homogenization.Vec d)
+            (@Pi.normedAddCommGroup.{0, 0} (Fin d) (fun a => Real) (Fin.fintype d) fun i => Real.normedAddCommGroup)
+            (@Pi.normedSpace.{0, 0, 0} Real
+              (@NontriviallyNormedField.toNormedField.{0} Real
+                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+              (Fin d) (fun a => Real) (Fin.fintype d)
+              (fun i =>
+                @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+              fun i =>
+              @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@Homogenization.QuantitativeCubeCutoff.toFun d Q ρ₁ ρ₂ self) x))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (Homogenization.quantitativeCubeCutoffHessianConst d)
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) ρ₂ ρ₁)
+              (@Homogenization.cubeRadius d Q))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+constructor:
+  Homogenization.QuantitativeCubeCutoff.mk {d : Nat} {Q : Homogenization.TriadicCube d} {ρ₁ ρ₂ : Real}
+    (toFun : Homogenization.Vec d → Real)
+    (smooth :
+      @ContDiff.{0, 0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+        (Homogenization.Vec d)
+        (@Pi.normedAddCommGroup.{0, 0} (Fin d) (fun a => Real) (Fin.fintype d) fun i => Real.normedAddCommGroup)
+        (@Pi.normedSpace.{0, 0, 0} Real
+          (@NontriviallyNormedField.toNormedField.{0} Real
+            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+          (Fin d) (fun a => Real) (Fin.fintype d)
+          (fun i =>
+            @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+          fun i =>
+          @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        (@WithTop.some.{0} ENat (@Top.top.{0} ENat instTopENat)) toFun)
+    (hasCompactSupport :
+      @HasCompactSupport.{0, 0} (Homogenization.Vec d) Real
+        (@Pi.topologicalSpace.{0, 0} (Fin d) (fun a => Real) fun i =>
+          @UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        Real.instZero toFun)
+    (support_subset :
+      @LE.le.{0} (Set.{0} (Homogenization.Vec d)) (@Set.instLE.{0} (Homogenization.Vec d))
+        (@Function.support.{0, 0} (Homogenization.Vec d) Real Real.instZero toFun)
+        (@Homogenization.scaledOpenCubeSet d Q ρ₂))
+    (nonneg :
+      ∀ (x : Homogenization.Vec d),
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+          (toFun x))
+    (le_one :
+      ∀ (x : Homogenization.Vec d),
+        @LE.le.{0} Real Real.instLE (toFun x) (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+    (eq_one_on_inner :
+      ∀ (x : Homogenization.Vec d),
+        @Membership.mem.{0, 0} (Homogenization.Vec d) (Set.{0} (Homogenization.Vec d))
+            (@Set.instMembership.{0} (Homogenization.Vec d)) (@Homogenization.scaledClosedCubeSet d Q ρ₁) x →
+          @Eq.{1} Real (toFun x) (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+    (gradient_bound :
+      ∀ (x : Homogenization.Vec d),
+        @LE.le.{0} Real Real.instLE
+          (@Norm.norm.{0}
+            (@ContinuousLinearMap.{0, 0, 0, 0} Real Real
+              (@CommSemiring.toSemiring.{0} Real
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+              (@CommSemiring.toSemiring.{0} Real
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+              (@RingHom.id.{0} Real
+                (@Semiring.toNonAssocSemiring.{0} Real
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+              (Homogenization.Vec d)
+              (@Pi.topologicalSpace.{0, 0} (Fin d) (fun a => Real) fun i =>
+                @UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (@AddCommGroup.toAddCommMonoid.{0} (Homogenization.Vec d)
+                (@Pi.addCommGroup.{0, 0} (Fin d) (fun a => Real) fun i => Real.instAddCommGroup))
+              Real
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (@AddCommGroup.toAddCommMonoid.{0} Real Real.instAddCommGroup)
+              (@Pi.Function.module.{0, 0, 0} (Fin d) Real Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                (@Semiring.toModule.{0} Real
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+              (@Semiring.toModule.{0} Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+            (@ContinuousLinearMap.hasOpNorm.{0, 0, 0, 0} Real Real (Homogenization.Vec d) Real
+              (@Pi.seminormedAddCommGroup.{0, 0} (Fin d) (fun a => Real) (Fin.fintype d) fun i =>
+                @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+              (@Pi.normedSpace.{0, 0, 0} Real
+                (@NontriviallyNormedField.toNormedField.{0} Real
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+                (Fin d) (fun a => Real) (Fin.fintype d)
+                (fun i =>
+                  @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                fun i =>
+                @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              (@RingHom.id.{0} Real
+                (@Semiring.toNonAssocSemiring.{0} Real
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))))
+            (@fderiv.{0, 0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+              (Homogenization.Vec d) (@Pi.addCommGroup.{0, 0} (Fin d) (fun a => Real) fun i => Real.instAddCommGroup)
+              (@Pi.Function.module.{0, 0, 0} (Fin d) Real Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                (@Semiring.toModule.{0} Real
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+              (@Pi.topologicalSpace.{0, 0} (Fin d) (fun a => Real) fun i =>
+                @UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              Real Real.instAddCommGroup
+              (@Semiring.toModule.{0} Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              toFun x))
+          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (Homogenization.quantitativeCubeCutoffGradientConst d)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) ρ₂ ρ₁)
+              (@Homogenization.cubeRadius d Q))))
+    (hessian_bound :
+      ∀ (x : Homogenization.Vec d),
+        @LE.le.{0} Real Real.instLE
+          (@Norm.norm.{0}
+            (@ContinuousMultilinearMap.{0, 0, 0, 0} Real
+              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun _i => Homogenization.Vec d) Real
+              (@CommSemiring.toSemiring.{0} Real
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+              (fun i =>
+                @AddCommGroup.toAddCommMonoid.{0} (Homogenization.Vec d)
+                  (@NormedAddCommGroup.toAddCommGroup.{0} (Homogenization.Vec d)
+                    (@Pi.normedAddCommGroup.{0, 0} (Fin d) (fun a => Real) (Fin.fintype d) fun i =>
+                      Real.normedAddCommGroup)))
+              (@AddCommGroup.toAddCommMonoid.{0} Real
+                (@NormedAddCommGroup.toAddCommGroup.{0} Real Real.normedAddCommGroup))
+              (fun i =>
+                @NormedSpace.toModule.{0, 0} Real (Homogenization.Vec d)
+                  (@NontriviallyNormedField.toNormedField.{0} Real
+                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (Homogenization.Vec d)
+                    (@Pi.normedAddCommGroup.{0, 0} (Fin d) (fun a => Real) (Fin.fintype d) fun i =>
+                      Real.normedAddCommGroup))
+                  (@Pi.normedSpace.{0, 0, 0} Real
+                    (@NontriviallyNormedField.toNormedField.{0} Real
+                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+                    (Fin d) (fun a => Real) (Fin.fintype d)
+                    (fun i =>
+                      @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                            (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                    fun i =>
+                    @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                            (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike)))
+              (@NormedSpace.toModule.{0, 0} Real Real
+                (@NontriviallyNormedField.toNormedField.{0} Real
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike)))
+              (fun i =>
+                @UniformSpace.toTopologicalSpace.{0} (Homogenization.Vec d)
+                  (@PseudoMetricSpace.toUniformSpace.{0} (Homogenization.Vec d)
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (Homogenization.Vec d)
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (Homogenization.Vec d)
+                        (@Pi.normedAddCommGroup.{0, 0} (Fin d) (fun a => Real) (Fin.fintype d) fun i =>
+                          Real.normedAddCommGroup)))))
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)))))
+            (@ContinuousMultilinearMap.hasOpNorm'.{0, 0, 0, 0} Real
+              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (Homogenization.Vec d) Real
+              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+              (@Pi.seminormedAddCommGroup.{0, 0} (Fin d) (fun a => Real) (Fin.fintype d) fun i =>
+                @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+              (@Pi.normedSpace.{0, 0, 0} Real
+                (@NontriviallyNormedField.toNormedField.{0} Real
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+                (Fin d) (fun a => Real) (Fin.fintype d)
+                (fun i =>
+                  @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                fun i =>
+                @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (@iteratedFDeriv.{0, 0, 0} Real
+              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) (Homogenization.Vec d)
+              (@Pi.normedAddCommGroup.{0, 0} (Fin d) (fun a => Real) (Fin.fintype d) fun i => Real.normedAddCommGroup)
+              (@Pi.normedSpace.{0, 0, 0} Real
+                (@NontriviallyNormedField.toNormedField.{0} Real
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+                (Fin d) (fun a => Real) (Fin.fintype d)
+                (fun i =>
+                  @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                fun i =>
+                @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) toFun x))
+          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (Homogenization.quantitativeCubeCutoffHessianConst d)
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) ρ₂ ρ₁)
+                (@Homogenization.cubeRadius d Q))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))) :
+    @Homogenization.QuantitativeCubeCutoff d Q ρ₁ ρ₂

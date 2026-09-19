@@ -1,0 +1,9 @@
+import Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.LimitHessianPointwise
+
+set_option pp.all true
+
+#check @Homogenization.WeakPoissonEquationOn.exists_hasWeakHessianOn_restrict_hessianCoordL2NormSum_le_of_strict_inner_margin
+#print Homogenization.HasWeakHessianOn
+#print Homogenization.HasWeakPartialDerivOn
+#print Homogenization.MemScalarL2
+#print axioms Homogenization.WeakPoissonEquationOn.exists_hasWeakHessianOn_restrict_hessianCoordL2NormSum_le_of_strict_inner_margin

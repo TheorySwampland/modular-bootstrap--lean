@@ -1,148 +1,165 @@
  M research/modular-bootstrap-conjecture-d-lean/ConjectureD.lean
  M research/modular-bootstrap-conjecture-d-lean/OWNER-REVIEW.md
- M research/modular-bootstrap-conjecture-d-lean/script/verify.py
  M research/modular-bootstrap-conjecture-d-lean/work/STATE.md
- M research/modular-bootstrap-conjecture-d-lean/work/verification-guide.md
  D research/modular-bootstrap-conjecture-d-lean/work/verification/audit-driver.lean
  D research/modular-bootstrap-conjecture-d-lean/work/verification/axiom.json
  D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration.json
  D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration.md
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00001.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00002.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00003.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00004.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00005.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00006.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00007.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00008.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00009.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00010.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00011.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00012.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00013.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00014.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00015.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00016.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00017.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00018.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00019.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00020.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00021.json
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration/00022.json
  D research/modular-bootstrap-conjecture-d-lean/work/verification/imported-module.json
  D research/modular-bootstrap-conjecture-d-lean/work/verification/imported-source.json
  M research/modular-bootstrap-conjecture-d-lean/work/verification/log/019-repository-head.log
  D research/modular-bootstrap-conjecture-d-lean/work/verification/log/020-repository-status.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/021-frozen-comment.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/022-source-identity-S.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/023-source-content-S.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/024-source-identity-S-current.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/025-source-content-S-current.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/026-source-identity-X.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/027-source-content-X.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/028-source-identity-X-readme.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/029-source-content-X-readme.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/030-source-identity-C-readme.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/031-source-content-C-readme.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/032-source-identity-C-result.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/033-source-content-C-result.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/034-source-identity-C-discrete.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/035-source-content-C-discrete.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/036-source-identity-C-kernel.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/037-source-content-C-kernel.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/038-source-identity-C-seed.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/039-source-content-C-seed.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/040-source-identity-C-reference.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/041-source-content-C-reference.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/042-source-identity-numerical-scope.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/043-source-content-numerical-scope.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/044-vendor-identity-brouwer.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/045-vendor-content-brouwer.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/046-vendor-identity-apply_cubical_sperner.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/047-vendor-content-apply_cubical_sperner.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/048-vendor-identity-cubical_sperner.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/049-vendor-content-cubical_sperner.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/050-vendor-identity-cubical_sperner_prep.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/051-vendor-content-cubical_sperner_prep.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/052-vendor-identity-convex_homeos.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/053-vendor-content-convex_homeos.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/054-vendor-identity-LICENSE.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/055-vendor-content-LICENSE.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/056-vendor-apply-compatibility-patch.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/057-lean-version.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/058-lake-version.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/059-resolved-lean-path.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/060-lean-toolchain-prefix.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/061-clean-project-build.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/062-declaration-audit.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/063-dependency-after-head-mathlib.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/064-dependency-after-status-mathlib.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/065-dependency-after-head-plausible.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/066-dependency-after-status-plausible.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/067-dependency-after-head-LeanSearchClient.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/068-dependency-after-status-LeanSearchClient.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/069-dependency-after-head-importGraph.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/070-dependency-after-status-importGraph.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/071-dependency-after-head-proofwidgets.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/072-dependency-after-status-proofwidgets.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/073-dependency-after-head-aesop.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/074-dependency-after-status-aesop.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/075-dependency-after-head-Qq.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/076-dependency-after-status-Qq.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/077-dependency-after-head-batteries.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/078-dependency-after-status-batteries.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/079-dependency-after-head-Cli.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/080-dependency-after-status-Cli.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/081-dependency-locked-tree-mathlib.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/082-dependency-locked-tree-batteries.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/083-dependency-locked-tree-importGraph.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/084-dependency-locked-tree-aesop.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/085-dependency-locked-tree-Qq.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/086-dependency-locked-tree-plausible.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/087-dependency-locked-tree-LeanSearchClient.log
- D research/modular-bootstrap-conjecture-d-lean/work/verification/log/088-dependency-locked-tree-proofwidgets.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/021-verification-artifact-regression.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/022-frozen-comment.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/023-source-identity-S.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/024-source-content-S.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/025-source-identity-S-current.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/026-source-content-S-current.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/027-source-identity-X.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/028-source-content-X.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/029-source-identity-X-readme.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/030-source-content-X-readme.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/031-source-identity-C-readme.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/032-source-content-C-readme.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/033-source-identity-C-result.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/034-source-content-C-result.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/035-source-identity-C-discrete.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/036-source-content-C-discrete.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/037-source-identity-C-kernel.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/038-source-content-C-kernel.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/039-source-identity-C-seed.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/040-source-content-C-seed.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/041-source-identity-C-reference.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/042-source-content-C-reference.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/043-source-identity-numerical-scope.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/044-source-content-numerical-scope.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/045-vendor-identity-brouwer.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/046-vendor-content-brouwer.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/047-vendor-identity-apply_cubical_sperner.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/048-vendor-content-apply_cubical_sperner.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/049-vendor-identity-cubical_sperner.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/050-vendor-content-cubical_sperner.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/051-vendor-identity-cubical_sperner_prep.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/052-vendor-content-cubical_sperner_prep.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/053-vendor-identity-convex_homeos.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/054-vendor-content-convex_homeos.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/055-vendor-identity-LICENSE.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/056-vendor-content-LICENSE.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/057-vendor-apply-compatibility-patch.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/058-lean-version.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/059-lake-version.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/060-resolved-lean-path.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/061-lean-toolchain-prefix.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/062-clean-project-build.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/063-declaration-audit.log.gz
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/064-dependency-after-head-mathlib.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/065-dependency-after-status-mathlib.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/066-dependency-after-head-plausible.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/067-dependency-after-status-plausible.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/068-dependency-after-head-LeanSearchClient.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/069-dependency-after-status-LeanSearchClient.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/070-dependency-after-head-importGraph.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/071-dependency-after-status-importGraph.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/072-dependency-after-head-proofwidgets.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/073-dependency-after-status-proofwidgets.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/074-dependency-after-head-aesop.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/075-dependency-after-status-aesop.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/076-dependency-after-head-Qq.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/077-dependency-after-status-Qq.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/078-dependency-after-head-batteries.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/079-dependency-after-status-batteries.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/080-dependency-after-head-Cli.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/081-dependency-after-status-Cli.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/082-dependency-locked-tree-mathlib.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/083-dependency-locked-tree-batteries.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/084-dependency-locked-tree-importGraph.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/085-dependency-locked-tree-aesop.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/086-dependency-locked-tree-Qq.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/087-dependency-locked-tree-plausible.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/088-dependency-locked-tree-LeanSearchClient.log
+ D research/modular-bootstrap-conjecture-d-lean/work/verification/log/089-dependency-locked-tree-proofwidgets.log
  D research/modular-bootstrap-conjecture-d-lean/work/verification/report.json
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/BesselDerivative.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/BesselDerivativeBound.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenBoundaryData.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenBoundaryHeight.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenBoundaryIdentity.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenTrace.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenTraceAnalytic.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenTraceFlux.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalHilbert.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalHilbertBasic.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalHilbertClosed.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalHilbertHeight.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalHilbertMean.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdDerivative.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdDerivativeBound.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdDerivativeCoefficient.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdDerivativeGeometric.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdDerivativeHorizontal.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdDerivativeVertical.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdDerivativeVerticalBound.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdDerivativeVerticalRealBound.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/KloostermanZeroBound.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/KloostermanZeroBoundDivisor.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompact.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactCore.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactEnergy.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactOperator.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactRellich.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactSmooth.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactUpper.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactUpperEnergy.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactUpperOperator.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactUpperRellich.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactUpperSmooth.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactWeight.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularSeamCompact.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularSeamCoordinate.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularSeamCoordinateMeasure.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularSeamCover.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularSeamEnergy.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularSeamLinear.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularSeamMeasure.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinate.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateBound.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateGeometry.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateIntegral.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateMeasure.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateNodes.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateResidual.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateSignedDensity.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateVacuum.lean
-?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateWindow.lean
-?? research/modular-bootstrap-conjecture-d-lean/script/test_verification_artifact.py
-?? research/modular-bootstrap-conjecture-d-lean/script/verification_artifact.py
-?? research/modular-bootstrap-conjecture-d-lean/work/cell-coordinate-geometry.md
-?? research/modular-bootstrap-conjecture-d-lean/work/cell-coordinate-vacuum.md
-?? research/modular-bootstrap-conjecture-d-lean/work/cell-coordinate.md
-?? research/modular-bootstrap-conjecture-d-lean/work/cusp-green-trace.md
-?? research/modular-bootstrap-conjecture-d-lean/work/cusp-horizontal-hilbert-height.md
-?? research/modular-bootstrap-conjecture-d-lean/work/cusp-horizontal-hilbert.md
-?? research/modular-bootstrap-conjecture-d-lean/work/eisenstein-threshold-derivative.md
-?? research/modular-bootstrap-conjecture-d-lean/work/kloosterman-zero-bound.md
-?? research/modular-bootstrap-conjecture-d-lean/work/modular-interior-compact.md
-?? research/modular-bootstrap-conjecture-d-lean/work/modular-seam.md
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/BesselODE.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/BesselODEDerivative.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/BesselODEDerivativeBound.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/BesselODEIntegral.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CompactFormSpectral.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CompactFormSpectralCusp.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CompactPositiveContraction.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenOperatorAnalytic.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenOperatorBasic.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenOperatorDensity.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenOperatorKernel.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenOperatorLinear.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenOperatorTrace.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenOperatorTraceAnalytic.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspMeanZeroCoercive.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspMeanZeroCompact.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspMeanZeroConstant.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspMeanZeroForm.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspMeanZeroFormTruncation.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspMeanZeroKernel.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspMeanZeroResolvent.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspMeanZeroResolventBound.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdEquation.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdEquationBound.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdEquationCoefficient.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdEquationGeometric.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdEquationHorizontal.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdEquationVertical.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdEquationVerticalBound.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticLocalL2.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticMollifier.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticWeakPoisson.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularTruncatedCompact.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularTruncatedCutoff.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularTruncatedForm.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularTruncatedIndicator.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularTruncatedTransport.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularTruncatedTransportBasic.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularTruncatedTransportWeight.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularTruncatedTransportZero.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/WeakLaplacianMollifier.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellReserve.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellReserveBound.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellReserveTerminal.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellReserveUniform.lean
+?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellScheduleDegree.lean
+?? research/modular-bootstrap-conjecture-d-lean/work/cell-reserve-terminal.md
+?? research/modular-bootstrap-conjecture-d-lean/work/cell-reserve.md
+?? research/modular-bootstrap-conjecture-d-lean/work/compact-form-spectral.md
+?? research/modular-bootstrap-conjecture-d-lean/work/cusp-green-operator.md
+?? research/modular-bootstrap-conjecture-d-lean/work/cusp-mean-zero-coercive.md
+?? research/modular-bootstrap-conjecture-d-lean/work/cusp-mean-zero-compact.md
+?? research/modular-bootstrap-conjecture-d-lean/work/cusp-mean-zero-form.md
+?? research/modular-bootstrap-conjecture-d-lean/work/cusp-mean-zero-kernel.md
+?? research/modular-bootstrap-conjecture-d-lean/work/eisenstein-threshold-equation.md
+?? research/modular-bootstrap-conjecture-d-lean/work/elliptic-candidate/
+?? research/modular-bootstrap-conjecture-d-lean/work/modular-elliptic-mollifier.md
+?? research/modular-bootstrap-conjecture-d-lean/work/modular-truncated-cutoff.md
+?? research/modular-bootstrap-conjecture-d-lean/work/modular-truncated-transport.md
+?? research/modular-bootstrap-conjecture-d-lean/work/modular-truncated.md
 
 --- stderr ---

@@ -1234,6 +1234,22 @@ Quotient.{1} (QuotientGroup.rightRel.{0} ConjectureD.Analytic.cuspInfinity)
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.CuspGreenCollar
+
+[definition declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L18)
+
+```lean
+ℝ → ℝ → Type
+```
+
+Definition:
+
+```lean
+fun (t₀ T : ℝ) => ↑(Set.Icc.{0} t₀ T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.DivisorUnit
 
 [definition declaration](../../ConjectureD/Analytic/SelbergGcd.lean#L16)
@@ -1599,6 +1615,37 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.analyticAt_cuspGreenCollarL2Operator
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorAnalytic.lean#L51)
+
+```lean
+∀ (t₀ T : ℝ) (κ : ℂ), AnalyticAt.{0, 0, 0} ℂ (ConjectureD.Analytic.cuspGreenCollarL2Operator t₀ T) κ
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.analyticAt_cuspGreenCollarOperator
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorAnalytic.lean#L46)
+
+```lean
+∀ (t₀ T : ℝ) (κ : ℂ), AnalyticAt.{0, 0, 0} ℂ (ConjectureD.Analytic.cuspGreenCollarOperator t₀ T) κ
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.analyticAt_cuspGreenCollarTraceOperator
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTraceAnalytic.lean#L55)
+
+```lean
+∀ (t₀ T : ℝ) (κ : ℂ),
+  AnalyticAt.{0, 0, 0} ℂ (ConjectureD.Analytic.cuspGreenCollarTraceOperator t₀ T) κ
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.analyticAt_cuspGreenCutoffSolution_parameter
 
 [theorem declaration](../../ConjectureD/Analytic/CuspGreenThresholdCutoff.lean#L85)
@@ -1818,6 +1865,162 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.besselK0ODEPrimitive
+
+[definition declaration](../../ConjectureD/Analytic/BesselODEIntegral.lean#L20)
+
+```lean
+ℝ → ℝ → ℝ
+```
+
+Definition:
+
+```lean
+fun (t v : ℝ) =>
+  HMul.hMul.{0, 0, 0} (Real.exp (HMul.hMul.{0, 0, 0} (Neg.neg.{0} t) v))
+    √(HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} v 2) 1)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.besselK0ODEPrimitive_eq_secondMoment_sub
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEIntegral.lean#L67)
+
+```lean
+∀ (t : ℝ) {v : ℝ},
+  LT.lt.{0} 1 v →
+    Eq.{1} (ConjectureD.Analytic.besselK0ODEPrimitive t v)
+      (HSub.hSub.{0, 0, 0} (ConjectureD.Analytic.besselK0SecondMomentIntegrand t v)
+        (ConjectureD.Analytic.besselK0Integrand t v))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.besselK0ODEPrimitive_hasDerivAt
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEIntegral.lean#L44)
+
+```lean
+∀ (t : ℝ) {v : ℝ},
+  LT.lt.{0} 1 v →
+    HasDerivAt.{0, 0} (ConjectureD.Analytic.besselK0ODEPrimitive t)
+      (HSub.hSub.{0, 0, 0} (ConjectureD.Analytic.besselK0FirstMomentIntegrand t v)
+        (HMul.hMul.{0, 0, 0} t (ConjectureD.Analytic.besselK0ODEPrimitive t v)))
+      v
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.besselK0ODEPrimitive_integrable
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEIntegral.lean#L79)
+
+```lean
+∀ {t : ℝ},
+  LT.lt.{0} 0 t →
+    MeasureTheory.IntegrableOn.{0, 0} (ConjectureD.Analytic.besselK0ODEPrimitive t) (Set.Ioi.{0} 1)
+      MeasureTheory.MeasureSpace.volume.{0}
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.besselK0ODEPrimitive_one
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEIntegral.lean#L24)
+
+```lean
+∀ (t : ℝ), Eq.{1} (ConjectureD.Analytic.besselK0ODEPrimitive t 1) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.besselK0ODEPrimitive_tendsto_atTop
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEIntegral.lean#L31)
+
+```lean
+∀ {t : ℝ},
+  LT.lt.{0} 0 t →
+    Filter.Tendsto.{0, 0} (ConjectureD.Analytic.besselK0ODEPrimitive t) Filter.atTop.{0}
+      (nhds.{0} 0)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.besselK0SecondMomentIntegrand
+
+[definition declaration](../../ConjectureD/Analytic/BesselODEDerivativeBound.lean#L17)
+
+```lean
+ℝ → ℝ → ℝ
+```
+
+Definition:
+
+```lean
+fun (t v : ℝ) =>
+  HDiv.hDiv.{0, 0, 0}
+    (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} v 2)
+      (Real.exp (HMul.hMul.{0, 0, 0} (Neg.neg.{0} t) v)))
+    √(HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} v 2) 1)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.besselK0SecondMomentIntegrand_antitone
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEDerivativeBound.lean#L27)
+
+```lean
+∀ {s t v : ℝ},
+  LT.lt.{0} 1 v →
+    LE.le.{0} s t →
+      LE.le.{0} (ConjectureD.Analytic.besselK0SecondMomentIntegrand t v)
+        (ConjectureD.Analytic.besselK0SecondMomentIntegrand s v)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.besselK0SecondMomentIntegrand_integrable
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEDerivativeBound.lean#L68)
+
+```lean
+∀ {t : ℝ},
+  LT.lt.{0} 0 t →
+    MeasureTheory.IntegrableOn.{0, 0} (ConjectureD.Analytic.besselK0SecondMomentIntegrand t)
+      (Set.Ioi.{0} 1) MeasureTheory.MeasureSpace.volume.{0}
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.besselK0SecondMomentIntegrand_le_half
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEDerivativeBound.lean#L42)
+
+```lean
+∀ {t : ℝ},
+  LT.lt.{0} 0 t →
+    ∀ {v : ℝ},
+      LT.lt.{0} 1 v →
+        LE.le.{0} (ConjectureD.Analytic.besselK0SecondMomentIntegrand t v)
+          (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 2 t)
+            (ConjectureD.Analytic.besselK0FirstMomentIntegrand (HDiv.hDiv.{0, 0, 0} t 2) v))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.besselK0SecondMomentIntegrand_nonneg
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEDerivativeBound.lean#L21)
+
+```lean
+∀ (t v : ℝ), LE.le.{0} 0 (ConjectureD.Analytic.besselK0SecondMomentIntegrand t v)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.besselK0ShiftIntegrand
 
 [definition declaration](../../ConjectureD/Analytic/BesselBasic.lean#L23)
@@ -1951,6 +2154,19 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.besselK0_deriv_hasDerivAt
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEDerivative.lean#L30)
+
+```lean
+∀ {t : ℝ},
+  LT.lt.{0} 0 t →
+    HasDerivAt.{0, 0} (deriv.{0, 0} ConjectureD.Analytic.besselK0)
+      (∫ (v : ℝ) in Set.Ioi.{0} 1, ConjectureD.Analytic.besselK0SecondMomentIntegrand t v) t
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.besselK0_eq_coshIntegral
 
 [theorem declaration](../../ConjectureD/Analytic/EisensteinNonconstantBesselCosh.lean#L34)
@@ -1972,6 +2188,22 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
   Eq.{1} (ConjectureD.Analytic.besselK0 t)
     (HMul.hMul.{0, 0, 0} (Real.exp (Neg.neg.{0} t))
       (∫ (w : ℝ) in Set.Ioi.{0} 0, ConjectureD.Analytic.besselK0ShiftIntegrand t w))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.besselK0_firstMoment_eq_mul_secondMoment_sub
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEIntegral.lean#L97)
+
+```lean
+∀ {t : ℝ},
+  LT.lt.{0} 0 t →
+    Eq.{1} (∫ (v : ℝ) in Set.Ioi.{0} 1, ConjectureD.Analytic.besselK0FirstMomentIntegrand t v)
+      (HMul.hMul.{0, 0, 0} t
+        (HSub.hSub.{0, 0, 0}
+          (∫ (v : ℝ) in Set.Ioi.{0} 1, ConjectureD.Analytic.besselK0SecondMomentIntegrand t v)
+          (ConjectureD.Analytic.besselK0 t)))
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -2001,6 +2233,21 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
     HasDerivAt.{0, 0} ConjectureD.Analytic.besselK0
       (Neg.neg.{0}
         (∫ (v : ℝ) in Set.Ioi.{0} 1, ConjectureD.Analytic.besselK0FirstMomentIntegrand t v))
+      t
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.besselK0_hasDerivAt_deriv
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODE.lean#L18)
+
+```lean
+∀ {t : ℝ},
+  LT.lt.{0} 0 t →
+    HasDerivAt.{0, 0} (deriv.{0, 0} ConjectureD.Analytic.besselK0)
+      (HSub.hSub.{0, 0, 0} (ConjectureD.Analytic.besselK0 t)
+        (HDiv.hDiv.{0, 0, 0} (deriv.{0, 0} ConjectureD.Analytic.besselK0 t) t))
       t
 ```
 
@@ -2073,6 +2320,25 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ```lean
 ∀ (t : ℝ), LE.le.{0} 0 (ConjectureD.Analytic.besselK0 t)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.besselK0_ode
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODE.lean#L34)
+
+```lean
+∀ {t : ℝ},
+  LT.lt.{0} 0 t →
+    Eq.{1}
+      (HSub.hSub.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2)
+            (deriv.{0, 0} (deriv.{0, 0} ConjectureD.Analytic.besselK0) t))
+          (HMul.hMul.{0, 0, 0} t (deriv.{0, 0} ConjectureD.Analytic.besselK0 t)))
+        (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2) (ConjectureD.Analytic.besselK0 t)))
+      0
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -2559,6 +2825,28 @@ fun {X : Type u_1} {Y : Type u_2} [TopologicalSpace.{u_1} X] [MeasurableSpace.{u
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.compactKernelIntegralOperator_add
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorLinear.lean#L24)
+
+```lean
+∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_1} X]
+  [inst_2 : BorelSpace.{u_1} X] [inst_3 : CompactSpace.{u_1} X] [inst_4 : TopologicalSpace.{u_2} Y]
+  [inst_5 : CompactSpace.{u_2} Y] (μ : MeasureTheory.Measure.{u_1} X)
+  [inst_6 : MeasureTheory.IsFiniteMeasure.{u_1} μ]
+  (k l : ContinuousMap.{max u_1 u_2, 0} (Prod.{u_2, u_1} Y X) ℂ),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    (ConjectureD.Analytic.compactKernelIntegralOperator.{u_1, u_2} μ
+      (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2} k l))
+    (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+      (ConjectureD.Analytic.compactKernelIntegralOperator.{u_1, u_2} μ k)
+      (ConjectureD.Analytic.compactKernelIntegralOperator.{u_1, u_2} μ l))
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.compactKernelIntegralOperator_apply
 
 [theorem declaration](../../ConjectureD/Analytic/CompactKernelIntegral.lean#L136)
@@ -2578,6 +2866,27 @@ Universe parameters: `u_1`, `u_2`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.compactKernelIntegralOperator_smul
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorLinear.lean#L33)
+
+```lean
+∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_1} X]
+  [inst_2 : BorelSpace.{u_1} X] [inst_3 : CompactSpace.{u_1} X] [inst_4 : TopologicalSpace.{u_2} Y]
+  [inst_5 : CompactSpace.{u_2} Y] (μ : MeasureTheory.Measure.{u_1} X)
+  [inst_6 : MeasureTheory.IsFiniteMeasure.{u_1} μ] (a : ℂ)
+  (k : ContinuousMap.{max u_1 u_2, 0} (Prod.{u_2, u_1} Y X) ℂ),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    (ConjectureD.Analytic.compactKernelIntegralOperator.{u_1, u_2} μ
+      (HSMul.hSMul.{0, max u_1 u_2, max u_1 u_2} a k))
+    (HSMul.hSMul.{0, max u_1 u_2, max u_1 u_2} a
+      (ConjectureD.Analytic.compactKernelIntegralOperator.{u_1, u_2} μ k))
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.compactKernelIntegral_integrable
 
 [theorem declaration](../../ConjectureD/Analytic/CompactKernelIntegral.lean#L132)
@@ -2590,6 +2899,171 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
   (f : ↥(MeasureTheory.Lp.{0, u_1} ℂ 2 μ)) (y : Y),
   MeasureTheory.Integrable.{0, u_1}
     (fun (x : X) => HMul.hMul.{0, 0, 0} (k (Prod.mk.{u_2, u_1} y x)) (↑↑f x)) μ
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.compactKernelL2OperatorMap
+
+[definition declaration](../../ConjectureD/Analytic/CuspGreenOperatorLinear.lean#L80)
+
+```lean
+{X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace.{u_1} X] →
+      [inst_1 : MeasurableSpace.{u_1} X] →
+        [BorelSpace.{u_1} X] →
+          [CompactSpace.{u_1} X] →
+            [inst_4 : TopologicalSpace.{u_2} Y] →
+              [CompactSpace.{u_2} Y] →
+                (μ : MeasureTheory.Measure.{u_1} X) →
+                  [MeasureTheory.IsFiniteMeasure.{u_1} μ] →
+                    [inst_7 : MeasurableSpace.{u_2} Y] →
+                      [BorelSpace.{u_2} Y] →
+                        (ν : MeasureTheory.Measure.{u_2} Y) →
+                          [MeasureTheory.IsFiniteMeasure.{u_2} ν] →
+                            ContinuousLinearMap.{0, 0, max u_1 u_2, max u_2 u_1} (RingHom.id.{0} ℂ)
+                              (ContinuousMap.{max u_1 u_2, 0} (Prod.{u_2, u_1} Y X) ℂ)
+                              (ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ)
+                                ↥(MeasureTheory.Lp.{0, u_1} ℂ 2 μ)
+                                ↥(MeasureTheory.Lp.{0, u_2} ℂ 2 ν))
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Definition:
+
+```lean
+fun {X : Type u_1} {Y : Type u_2} [TopologicalSpace.{u_1} X] [MeasurableSpace.{u_1} X]
+    [BorelSpace.{u_1} X] [CompactSpace.{u_1} X] [TopologicalSpace.{u_2} Y] [CompactSpace.{u_2} Y]
+    (μ : MeasureTheory.Measure.{u_1} X) [MeasureTheory.IsFiniteMeasure.{u_1} μ]
+    [MeasurableSpace.{u_2} Y] [BorelSpace.{u_2} Y] (ν : MeasureTheory.Measure.{u_2} Y)
+    [MeasureTheory.IsFiniteMeasure.{u_2} ν] =>
+  ContinuousLinearMap.comp.{0, 0, 0, max u_1 u_2, max u_1 u_2, max u_1 u_2}
+    ((ContinuousLinearMap.compL.{0, u_1, u_2, u_2} ℂ (↥(MeasureTheory.Lp.{0, u_1} ℂ 2 μ))
+        (ContinuousMap.{u_2, 0} Y ℂ) ↥(MeasureTheory.Lp.{0, u_2} ℂ 2 ν))
+      (ContinuousMap.toLp.{u_2, 0, 0} 2 ν ℂ))
+    (ConjectureD.Analytic.compactKernelOperatorMap.{u_1, u_2} μ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.compactKernelL2OperatorMap_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorLinear.lean#L86)
+
+```lean
+∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_1} X]
+  [inst_2 : BorelSpace.{u_1} X] [inst_3 : CompactSpace.{u_1} X] [inst_4 : TopologicalSpace.{u_2} Y]
+  [inst_5 : CompactSpace.{u_2} Y] (μ : MeasureTheory.Measure.{u_1} X)
+  [inst_6 : MeasureTheory.IsFiniteMeasure.{u_1} μ] [inst_7 : MeasurableSpace.{u_2} Y]
+  [inst_8 : BorelSpace.{u_2} Y] (ν : MeasureTheory.Measure.{u_2} Y)
+  [inst_9 : MeasureTheory.IsFiniteMeasure.{u_2} ν]
+  (k : ContinuousMap.{max u_1 u_2, 0} (Prod.{u_2, u_1} Y X) ℂ),
+  Eq.{max (u_1 + 1) (u_2 + 1)} ((ConjectureD.Analytic.compactKernelL2OperatorMap.{u_1, u_2} μ ν) k)
+    (ContinuousLinearMap.comp.{0, 0, 0, u_1, u_2, u_2} (ContinuousMap.toLp.{u_2, 0, 0} 2 ν ℂ)
+      (ConjectureD.Analytic.compactKernelIntegralOperator.{u_1, u_2} μ k))
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.compactKernelL2OperatorMap_coeFn
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorLinear.lean#L91)
+
+```lean
+∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_1} X]
+  [inst_2 : BorelSpace.{u_1} X] [inst_3 : CompactSpace.{u_1} X] [inst_4 : TopologicalSpace.{u_2} Y]
+  [inst_5 : CompactSpace.{u_2} Y] (μ : MeasureTheory.Measure.{u_1} X)
+  [inst_6 : MeasureTheory.IsFiniteMeasure.{u_1} μ] [inst_7 : MeasurableSpace.{u_2} Y]
+  [inst_8 : BorelSpace.{u_2} Y] (ν : MeasureTheory.Measure.{u_2} Y)
+  [inst_9 : MeasureTheory.IsFiniteMeasure.{u_2} ν]
+  (k : ContinuousMap.{max u_1 u_2, 0} (Prod.{u_2, u_1} Y X) ℂ)
+  (f : ↥(MeasureTheory.Lp.{0, u_1} ℂ 2 μ)),
+  ↑↑(((ConjectureD.Analytic.compactKernelL2OperatorMap.{u_1, u_2} μ ν) k) f) =ᵐ[ν] fun (y : Y) =>
+    ∫ (x : X), HMul.hMul.{0, 0, 0} (k (Prod.mk.{u_2, u_1} y x)) (↑↑f x) ∂μ
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.compactKernelOperatorMap
+
+[definition declaration](../../ConjectureD/Analytic/CuspGreenOperatorLinear.lean#L41)
+
+```lean
+{X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace.{u_1} X] →
+      [inst_1 : MeasurableSpace.{u_1} X] →
+        [BorelSpace.{u_1} X] →
+          [CompactSpace.{u_1} X] →
+            [inst_4 : TopologicalSpace.{u_2} Y] →
+              [inst_5 : CompactSpace.{u_2} Y] →
+                (μ : MeasureTheory.Measure.{u_1} X) →
+                  [MeasureTheory.IsFiniteMeasure.{u_1} μ] →
+                    ContinuousLinearMap.{0, 0, max u_1 u_2, max u_2 u_1} (RingHom.id.{0} ℂ)
+                      (ContinuousMap.{max u_1 u_2, 0} (Prod.{u_2, u_1} Y X) ℂ)
+                      (ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ)
+                        (↥(MeasureTheory.Lp.{0, u_1} ℂ 2 μ)) (ContinuousMap.{u_2, 0} Y ℂ))
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Definition:
+
+```lean
+fun {X : Type u_1} {Y : Type u_2} [TopologicalSpace.{u_1} X] [MeasurableSpace.{u_1} X]
+    [BorelSpace.{u_1} X] [CompactSpace.{u_1} X] [TopologicalSpace.{u_2} Y] [CompactSpace.{u_2} Y]
+    (μ : MeasureTheory.Measure.{u_1} X) [MeasureTheory.IsFiniteMeasure.{u_1} μ] =>
+  LinearMap.mkContinuous.{0, 0, max u_1 u_2, max u_1 u_2}
+    (LinearMap.mk.{0, 0, max u_1 u_2, max u_1 u_2}
+      (AddHom.mk.{max u_1 u_2, max u_1 u_2}
+        (ConjectureD.Analytic.compactKernelIntegralOperator.{u_1, u_2} μ)
+        (ConjectureD.Analytic.compactKernelIntegralOperator_add.{u_1, u_2} μ))
+      (ConjectureD.Analytic.compactKernelIntegralOperator_smul.{u_1, u_2} μ))
+    (√(MeasureTheory.Measure.real.{u_1} μ Set.univ.{u_1}))
+    (ConjectureD.Analytic.norm_compactKernelIntegralOperator_le.{u_1, u_2} μ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.compactKernelOperatorMap_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorLinear.lean#L50)
+
+```lean
+∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_1} X]
+  [inst_2 : BorelSpace.{u_1} X] [inst_3 : CompactSpace.{u_1} X] [inst_4 : TopologicalSpace.{u_2} Y]
+  [inst_5 : CompactSpace.{u_2} Y] (μ : MeasureTheory.Measure.{u_1} X)
+  [inst_6 : MeasureTheory.IsFiniteMeasure.{u_1} μ]
+  (k : ContinuousMap.{max u_1 u_2, 0} (Prod.{u_2, u_1} Y X) ℂ),
+  Eq.{max (u_1 + 1) (u_2 + 1)} ((ConjectureD.Analytic.compactKernelOperatorMap.{u_1, u_2} μ) k)
+    (ConjectureD.Analytic.compactKernelIntegralOperator.{u_1, u_2} μ k)
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.compactKernelOperatorMap_apply_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorLinear.lean#L54)
+
+```lean
+∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_1} X]
+  [inst_2 : BorelSpace.{u_1} X] [inst_3 : CompactSpace.{u_1} X] [inst_4 : TopologicalSpace.{u_2} Y]
+  [inst_5 : CompactSpace.{u_2} Y] (μ : MeasureTheory.Measure.{u_1} X)
+  [inst_6 : MeasureTheory.IsFiniteMeasure.{u_1} μ]
+  (k : ContinuousMap.{max u_1 u_2, 0} (Prod.{u_2, u_1} Y X) ℂ)
+  (f : ↥(MeasureTheory.Lp.{0, u_1} ℂ 2 μ)) (y : Y),
+  Eq.{1} ((((ConjectureD.Analytic.compactKernelOperatorMap.{u_1, u_2} μ) k) f) y)
+    (∫ (x : X), HMul.hMul.{0, 0, 0} (k (Prod.mk.{u_2, u_1} y x)) (↑↑f x) ∂μ)
 ```
 
 Universe parameters: `u_1`, `u_2`.
@@ -3322,6 +3796,16 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.complex_int_sq_eq_natAbs_sq
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVerticalBound.lean#L17)
+
+```lean
+∀ (j : ℤ), Eq.{1} (HPow.hPow.{0, 0, 0} (↑j) 2) (HPow.hPow.{0, 0, 0} (↑j.natAbs) 2)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.complex_mellin_half_weight
 
 [theorem declaration](../../ConjectureD/Analytic/EisensteinNonconstantGaussian.lean#L17)
@@ -3433,6 +3917,18 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
     ∀ {y : ℝ},
       LT.lt.{0} 0 y →
         ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) (ConjectureD.Analytic.cuspHorizontalSlice F y)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.contDiff_reflected_kernel
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L115)
+
+```lean
+∀ {η : ℂ → ℝ},
+  ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) η →
+    ∀ (y : ℂ), ContDiff.{0, 0, 0} ℝ ↑Top.top.{0} fun (t : ℂ) => η (HSub.hSub.{0, 0, 0} y t)
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -3572,6 +4068,21 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.continuousAt_besselK0SecondMoment_integral
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEDerivative.lean#L79)
+
+```lean
+∀ {t : ℝ},
+  LT.lt.{0} 0 t →
+    ContinuousAt.{0, 0}
+      (fun (s : ℝ) =>
+        ∫ (v : ℝ) in Set.Ioi.{0} 1, ConjectureD.Analytic.besselK0SecondMomentIntegrand s v)
+      t
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.continuousAt_deriv_besselK0
 
 [theorem declaration](../../ConjectureD/Analytic/BesselDerivative.lean#L102)
@@ -3579,6 +4090,30 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 ```lean
 ∀ {t : ℝ}, LT.lt.{0} 0 t → ContinuousAt.{0, 0} (deriv.{0, 0} ConjectureD.Analytic.besselK0) t
 ```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.continuousAt_deriv_deriv_besselK0
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEDerivative.lean#L98)
+
+```lean
+∀ {t : ℝ},
+  LT.lt.{0} 0 t → ContinuousAt.{0, 0} (deriv.{0, 0} (deriv.{0, 0} ConjectureD.Analytic.besselK0)) t
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.continuousKernel_exp_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorKernel.lean#L28)
+
+```lean
+∀ {X : Type u_1} [inst : TopologicalSpace.{u_1} X] [inst_1 : CompactSpace.{u_1} X]
+  (f : ContinuousMap.{u_1, 0} X ℂ) (x : X), Eq.{1} ((NormedSpace.exp.{u_1} f) x) (Complex.exp (f x))
+```
+
+Universe parameters: `u_1`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -3636,6 +4171,16 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ```lean
 ContinuousOn.{0, 0} (deriv.{0, 0} ConjectureD.Analytic.besselK0) (Set.Ioi.{0} 0)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.continuousOn_deriv_deriv_besselK0
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEDerivative.lean#L104)
+
+```lean
+ContinuousOn.{0, 0} (deriv.{0, 0} (deriv.{0, 0} ConjectureD.Analytic.besselK0)) (Set.Ioi.{0} 0)
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -3719,6 +4264,16 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.continuous_besselK0ODEPrimitive
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEIntegral.lean#L27)
+
+```lean
+∀ (t : ℝ), Continuous.{0, 0} (ConjectureD.Analytic.besselK0ODEPrimitive t)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.continuous_coordinateTheta
 
 [theorem declaration](../../ConjectureD/Analytic/EisensteinFourierTheta.lean#L57)
@@ -3740,6 +4295,17 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
   Continuous.{0, 0} f →
     HasCompactSupport.{0, 0} f →
       ∀ (κ : ℂ), Continuous.{0, 0} fun (t : ℝ) => ConjectureD.Analytic.cuspGreenBoundaryTrace t κ f
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.continuous_cuspGreen_position
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L43)
+
+```lean
+∀ (t₀ : ℝ) (κ : ℂ),
+  Continuous.{0, 0} fun (p : Prod.{0, 0} ℝ ℝ) => ConjectureD.Analytic.cuspGreen t₀ p.1 p.2 κ
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -4325,6 +4891,20 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.cuspAverage_modularConstant
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroConstant.lean#L21)
+
+```lean
+∀ (H : ℝ) (hH : LE.le.{0} 1 H),
+  Eq.{1}
+    ((ConjectureD.Analytic.cuspAverage H hH)
+      ((ConjectureD.Analytic.cuspRestrict H) ConjectureD.Analytic.modularConstant))
+    ((ConjectureD.Analytic.cuspRestrict H) ConjectureD.Analytic.modularConstant)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.cuspAverage_norm_le
 
 [theorem declaration](../../ConjectureD/Analytic/CuspHorizontalHilbert.lean#L93)
@@ -4561,6 +5141,42 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ```lean
 ∀ (H : ℝ), DenseRange.{0, 0} ⇑(ConjectureD.Analytic.cuspCoreValue H)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspFormAverage
+
+[definition declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L18)
+
+```lean
+ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥ConjectureD.Analytic.ModularGradient.FormDomain
+  ↥(ConjectureD.Analytic.cuspHilbert 1)
+```
+
+Definition:
+
+```lean
+ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+  (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+    (ConjectureD.Analytic.cuspAverage 1 ConjectureD.Analytic.cuspFormAverage._proof_9)
+    (ConjectureD.Analytic.cuspRestrict 1))
+  ConjectureD.Analytic.ModularGradient.formEmbedding
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspFormAverage_core_ae
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L22)
+
+```lean
+∀ (F : ↥ConjectureD.Analytic.ModularGradient.smoothCore),
+  ↑↑(ConjectureD.Analytic.cuspFormAverage
+          (ConjectureD.Analytic.ModularGradient.coreForm
+            F)) =ᵐ[MeasureTheory.Measure.restrict.{0} ConjectureD.Analytic.modularMeasure
+      (Set.ofPred.{0} fun (τ : UpperHalfPlane) => LT.lt.{0} 1 τ.im)]
+    fun (τ : UpperHalfPlane) => ConjectureD.Analytic.cuspHorizontalAverage (↑F) τ.im
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -4913,6 +5529,618 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.cuspGreenCollarKernel
+
+[definition declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L53)
+
+```lean
+(t₀ T : ℝ) →
+  ℂ →
+    ContinuousMap.{0, 0}
+      (Prod.{0, 0} (ConjectureD.Analytic.CuspGreenCollar t₀ T)
+        (ConjectureD.Analytic.CuspGreenCollar t₀ T))
+      ℂ
+```
+
+Definition:
+
+```lean
+fun (t₀ T : ℝ) (κ : ℂ) =>
+  ContinuousMap.mk.{0, 0}
+    (fun
+        (p :
+          Prod.{0, 0} (ConjectureD.Analytic.CuspGreenCollar t₀ T)
+            (ConjectureD.Analytic.CuspGreenCollar t₀ T)) =>
+      ConjectureD.Analytic.cuspGreen t₀ (↑p.1) (↑p.2) κ)
+    (ConjectureD.Analytic.cuspGreenCollarKernel._proof_1 t₀ T κ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarKernel_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L61)
+
+```lean
+∀ (t₀ T : ℝ) (κ : ℂ) (t u : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+  Eq.{1} ((ConjectureD.Analytic.cuspGreenCollarKernel t₀ T κ) (Prod.mk.{0, 0} t u))
+    (ConjectureD.Analytic.cuspGreen t₀ (↑t) (↑u) κ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarL2Operator
+
+[definition declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L108)
+
+```lean
+(t₀ T : ℝ) →
+  ℂ →
+    ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ)
+      ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T))
+      ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T))
+```
+
+Definition:
+
+```lean
+fun (t₀ T : ℝ) (κ : ℂ) =>
+  ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+    (ContinuousMap.toLp.{0, 0, 0} 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T) ℂ)
+    (ConjectureD.Analytic.cuspGreenCollarOperator t₀ T κ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarL2Operator_coeFn
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L119)
+
+```lean
+∀ (t₀ T : ℝ) (κ : ℂ)
+  (f : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T))),
+  ↑↑((ConjectureD.Analytic.cuspGreenCollarL2Operator t₀ T κ)
+          f) =ᵐ[ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T]
+    fun (t : ConjectureD.Analytic.CuspGreenCollar t₀ T) =>
+    ∫ (u : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+      HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.cuspGreen t₀ (↑t) (↑u) κ)
+        (↑↑f u) ∂ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarL2Operator_tendsto_zero
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorAnalytic.lean#L55)
+
+```lean
+∀ (t₀ T : ℝ),
+  Filter.Tendsto.{0, 0} (ConjectureD.Analytic.cuspGreenCollarL2Operator t₀ T) (nhds.{0} 0)
+    (nhds.{0} (ConjectureD.Analytic.cuspGreenCollarL2Operator t₀ T 0))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarMeasure
+
+[definition declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L21)
+
+```lean
+(t₀ T : ℝ) → MeasureTheory.Measure.{0} (ConjectureD.Analytic.CuspGreenCollar t₀ T)
+```
+
+Definition:
+
+```lean
+fun (t₀ T : ℝ) =>
+  MeasureTheory.Measure.comap.{0, 0} Subtype.val.{1} MeasureTheory.MeasureSpace.volume.{0}
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarMeasure_finite
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L25)
+
+```lean
+∀ (t₀ T : ℝ), MeasureTheory.IsFiniteMeasure.{0} (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarMeasure_real_univ
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L39)
+
+```lean
+∀ (t₀ T : ℝ),
+  LE.le.{0} t₀ T →
+    Eq.{1}
+      (MeasureTheory.Measure.real.{0} (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)
+        Set.univ.{0})
+      (HSub.hSub.{0, 0, 0} T t₀)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarMeasure_univ
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L33)
+
+```lean
+∀ (t₀ T : ℝ),
+  Eq.{1} ((ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T) Set.univ.{0})
+    (ENNReal.ofReal (HSub.hSub.{0, 0, 0} T t₀))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarOperator
+
+[definition declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L75)
+
+```lean
+(t₀ T : ℝ) →
+  ℂ →
+    ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ)
+      (↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)))
+      (ContinuousMap.{0, 0} (ConjectureD.Analytic.CuspGreenCollar t₀ T) ℂ)
+```
+
+Definition:
+
+```lean
+fun (t₀ T : ℝ) (κ : ℂ) =>
+  ConjectureD.Analytic.compactKernelIntegralOperator.{0, 0}
+    (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)
+    (ConjectureD.Analytic.cuspGreenCollarKernel t₀ T κ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarOperator_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L86)
+
+```lean
+∀ (t₀ T : ℝ) (κ : ℂ)
+  (f : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)))
+  (t : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+  Eq.{1} (((ConjectureD.Analytic.cuspGreenCollarOperator t₀ T κ) f) t)
+    (∫ (u : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+      HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.cuspGreen t₀ (↑t) (↑u) κ)
+        (↑↑f u) ∂ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarOperator_apply_continuous
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorDensity.lean#L15)
+
+```lean
+∀ (t₀ T : ℝ) (κ : ℂ) (f : ContinuousMap.{0, 0} (ConjectureD.Analytic.CuspGreenCollar t₀ T) ℂ)
+  (t : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+  Eq.{1}
+    (((ConjectureD.Analytic.cuspGreenCollarOperator t₀ T κ)
+        ((ContinuousMap.toLp.{0, 0, 0} 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T) ℂ) f))
+      t)
+    (∫ (u : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+      HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.cuspGreen t₀ (↑t) (↑u) κ)
+        (f u) ∂ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarOperator_apply_source
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L167)
+
+```lean
+∀ (t₀ T : ℝ) (κ : ℂ) (f : ℝ → ℂ) (hf : Continuous.{0, 0} f)
+  (t : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+  Eq.{1}
+    (((ConjectureD.Analytic.cuspGreenCollarOperator t₀ T κ)
+        (ConjectureD.Analytic.cuspGreenCollarSource t₀ T f hf))
+      t)
+    (∫ (u : ℝ) in Set.Icc.{0} t₀ T,
+      HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.cuspGreen t₀ (↑t) u κ) (f u))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarOperator_boundary
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L192)
+
+```lean
+∀ (t₀ T : ℝ) (hT : LE.le.{0} t₀ T) (κ : ℂ)
+  (f : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T))),
+  Eq.{1}
+    (((ConjectureD.Analytic.cuspGreenCollarOperator t₀ T κ) f) (Subtype.mk.{1} t₀ ⟨le_rfl.{0}, hT⟩))
+    0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarOperator_eq_solution
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L181)
+
+```lean
+∀ (t₀ T : ℝ),
+  LE.le.{0} t₀ T →
+    ∀ (κ : ℂ) (f : ℝ → ℂ) (hf : Continuous.{0, 0} f),
+      (∀ (u : ℝ), LT.lt.{0} T u → Eq.{1} (f u) 0) →
+        ∀ (t : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+          Eq.{1}
+            (((ConjectureD.Analytic.cuspGreenCollarOperator t₀ T κ)
+                (ConjectureD.Analytic.cuspGreenCollarSource t₀ T f hf))
+              t)
+            (ConjectureD.Analytic.cuspGreenSolution t₀ κ f ↑t)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarOperator_ext_continuousSource
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorDensity.lean#L27)
+
+```lean
+∀ (t₀ T : ℝ) {F : Type u_1} [inst : NormedAddCommGroup.{u_1} F] [inst_1 : NormedSpace.{0, u_1} ℂ F]
+  {A B :
+    ContinuousLinearMap.{0, 0, 0, u_1} (RingHom.id.{0} ℂ)
+      (↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T))) F},
+  (∀ (f : ContinuousMap.{0, 0} (ConjectureD.Analytic.CuspGreenCollar t₀ T) ℂ),
+      Eq.{u_1 + 1}
+        (A
+          ((ContinuousMap.toLp.{0, 0, 0} 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T) ℂ) f))
+        (B
+          ((ContinuousMap.toLp.{0, 0, 0} 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T) ℂ)
+            f))) →
+    Eq.{u_1 + 1} A B
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarOperator_unique
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorDensity.lean#L38)
+
+```lean
+∀ (t₀ T : ℝ) (κ : ℂ)
+  (A :
+    ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ)
+      (↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)))
+      (ContinuousMap.{0, 0} (ConjectureD.Analytic.CuspGreenCollar t₀ T) ℂ)),
+  (∀ (f : ContinuousMap.{0, 0} (ConjectureD.Analytic.CuspGreenCollar t₀ T) ℂ)
+      (t : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+      Eq.{1}
+        ((A
+            ((ContinuousMap.toLp.{0, 0, 0} 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T) ℂ)
+              f))
+          t)
+        (∫ (u : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+          HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.cuspGreen t₀ (↑t) (↑u) κ)
+            (f u) ∂ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)) →
+    Eq.{1} A (ConjectureD.Analytic.cuspGreenCollarOperator t₀ T κ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarOperator_zero_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorAnalytic.lean#L61)
+
+```lean
+∀ (t₀ T : ℝ) (f : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)))
+  (t : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+  Eq.{1} (((ConjectureD.Analytic.cuspGreenCollarOperator t₀ T 0) f) t)
+    (∫ (u : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+      HMul.hMul.{0, 0, 0} (↑(HSub.hSub.{0, 0, 0} (Min.min.{0} ↑t ↑u) t₀))
+        (↑↑f u) ∂ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarResponse
+
+[definition declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L122)
+
+```lean
+(t₀ T : ℝ) →
+  ℂ → ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)) → ℝ → ℂ
+```
+
+Definition:
+
+```lean
+fun (t₀ T : ℝ) (κ : ℂ)
+    (f : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)))
+    (t : ℝ) =>
+  ∫ (u : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+    HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.cuspGreen t₀ t (↑u) κ)
+      (↑↑f u) ∂ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarResponse_boundary
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L136)
+
+```lean
+∀ (t₀ T : ℝ) (κ : ℂ)
+  (f : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T))),
+  Eq.{1} (ConjectureD.Analytic.cuspGreenCollarResponse t₀ T κ f t₀) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarResponse_eq_operator
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L144)
+
+```lean
+∀ (t₀ T : ℝ) (κ : ℂ)
+  (f : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)))
+  (t : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+  Eq.{1} (ConjectureD.Analytic.cuspGreenCollarResponse t₀ T κ f ↑t)
+    (((ConjectureD.Analytic.cuspGreenCollarOperator t₀ T κ) f) t)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarResponse_integrable
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L127)
+
+```lean
+∀ (t₀ T t : ℝ) (κ : ℂ)
+  (f : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T))),
+  MeasureTheory.Integrable.{0, 0}
+    (fun (u : ConjectureD.Analytic.CuspGreenCollar t₀ T) =>
+      HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.cuspGreen t₀ t (↑u) κ) (↑↑f u))
+    (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarSource
+
+[definition declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L156)
+
+```lean
+(t₀ T : ℝ) →
+  (f : ℝ → ℂ) →
+    Continuous.{0, 0} f →
+      ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T))
+```
+
+Definition:
+
+```lean
+fun (t₀ T : ℝ) (f : ℝ → ℂ) (hf : Continuous.{0, 0} f) =>
+  (ContinuousMap.toLp.{0, 0, 0} 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T) ℂ)
+    (ContinuousMap.mk.{0, 0} (fun (u : ConjectureD.Analytic.CuspGreenCollar t₀ T) => f ↑u)
+      (ConjectureD.Analytic.cuspGreenCollarSource._proof_1 t₀ T f hf))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarSource_coeFn
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L162)
+
+```lean
+∀ (t₀ T : ℝ) (f : ℝ → ℂ) (hf : Continuous.{0, 0} f),
+  ↑↑(ConjectureD.Analytic.cuspGreenCollarSource t₀ T f
+          hf) =ᵐ[ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T]
+    fun (u : ConjectureD.Analytic.CuspGreenCollar t₀ T) => f ↑u
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarSource_integrable
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L91)
+
+```lean
+∀ (t₀ T : ℝ)
+  (f : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T))),
+  MeasureTheory.Integrable.{0, 0} (↑↑f) (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarTraceKernel
+
+[definition declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L13)
+
+```lean
+(t₀ T : ℝ) → ℂ → ContinuousMap.{0, 0} (ConjectureD.Analytic.CuspGreenCollar t₀ T) ℂ
+```
+
+Definition:
+
+```lean
+fun (t₀ T : ℝ) (κ : ℂ) =>
+  ContinuousMap.mk.{0, 0}
+    (fun (u : ConjectureD.Analytic.CuspGreenCollar t₀ T) =>
+      Complex.exp (HMul.hMul.{0, 0, 0} (Neg.neg.{0} κ) ↑(HSub.hSub.{0, 0, 0} (↑u) t₀)))
+    (ConjectureD.Analytic.cuspGreenCollarTraceKernel._proof_1 t₀ T κ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarTraceOperator
+
+[definition declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L17)
+
+```lean
+(t₀ T : ℝ) →
+  ℂ →
+    ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ)
+      ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)) ℂ
+```
+
+Definition:
+
+```lean
+fun (t₀ T : ℝ) (κ : ℂ) =>
+  (innerSL.{0, 0} ℂ)
+    ((ContinuousMap.toLp.{0, 0, 0} 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T) ℂ)
+      (Star.star.{0} (ConjectureD.Analytic.cuspGreenCollarTraceKernel t₀ T κ)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarTraceOperator_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L34)
+
+```lean
+∀ (t₀ T : ℝ) (κ : ℂ)
+  (f : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T))),
+  Eq.{1} ((ConjectureD.Analytic.cuspGreenCollarTraceOperator t₀ T κ) f)
+    (∫ (u : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+      HMul.hMul.{0, 0, 0}
+        (Complex.exp (HMul.hMul.{0, 0, 0} (Neg.neg.{0} κ) ↑(HSub.hSub.{0, 0, 0} (↑u) t₀)))
+        (↑↑f u) ∂ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarTraceOperator_eq_trace
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L103)
+
+```lean
+∀ (t₀ T : ℝ),
+  LE.le.{0} t₀ T →
+    ∀ (κ : ℂ) (f : ℝ → ℂ) (hf : Continuous.{0, 0} f),
+      (∀ (u : ℝ), LT.lt.{0} T u → Eq.{1} (f u) 0) →
+        Eq.{1}
+          ((ConjectureD.Analytic.cuspGreenCollarTraceOperator t₀ T κ)
+            (ConjectureD.Analytic.cuspGreenCollarSource t₀ T f hf))
+          (ConjectureD.Analytic.cuspGreenBoundaryTrace t₀ κ f)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarTraceOperator_tendsto_zero
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTraceAnalytic.lean#L60)
+
+```lean
+∀ (t₀ T : ℝ),
+  Filter.Tendsto.{0, 0} (ConjectureD.Analytic.cuspGreenCollarTraceOperator t₀ T) (nhds.{0} 0)
+    (nhds.{0} (ConjectureD.Analytic.cuspGreenCollarTraceOperator t₀ T 0))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarTraceOperator_zero
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L97)
+
+```lean
+∀ (t₀ T : ℝ)
+  (f : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T))),
+  Eq.{1} ((ConjectureD.Analytic.cuspGreenCollarTraceOperator t₀ T 0) f)
+    (∫ (u : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+      ↑↑f u ∂ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollarTrace_integrable
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L23)
+
+```lean
+∀ (t₀ T : ℝ) (κ : ℂ)
+  (f : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T))),
+  MeasureTheory.Integrable.{0, 0}
+    (fun (u : ConjectureD.Analytic.CuspGreenCollar t₀ T) =>
+      HMul.hMul.{0, 0, 0}
+        (Complex.exp (HMul.hMul.{0, 0, 0} (Neg.neg.{0} κ) ↑(HSub.hSub.{0, 0, 0} (↑u) t₀))) (↑↑f u))
+    (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenCollar_integrable
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L80)
+
+```lean
+∀ (t₀ T : ℝ) (κ : ℂ)
+  (f : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)))
+  (t : ConjectureD.Analytic.CuspGreenCollar t₀ T),
+  MeasureTheory.Integrable.{0, 0}
+    (fun (u : ConjectureD.Analytic.CuspGreenCollar t₀ T) =>
+      HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.cuspGreen t₀ (↑t) (↑u) κ) (↑↑f u))
+    (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenContinuousKernel
+
+[definition declaration](../../ConjectureD/Analytic/CuspGreenOperatorKernel.lean#L13)
+
+```lean
+{X : Type u_1} →
+  [inst : TopologicalSpace.{u_1} X] →
+    ℝ → ContinuousMap.{u_1, 0} X ℝ → ContinuousMap.{u_1, 0} X ℝ → ℂ → ContinuousMap.{u_1, 0} X ℂ
+```
+
+Universe parameters: `u_1`.
+
+Definition:
+
+```lean
+fun {X : Type u_1} [TopologicalSpace.{u_1} X] (t₀ : ℝ) (t u : ContinuousMap.{u_1, 0} X ℝ) (κ : ℂ) =>
+  ContinuousMap.mk.{u_1, 0} (fun (x : X) => ConjectureD.Analytic.cuspGreen t₀ (t x) (u x) κ)
+    (ConjectureD.Analytic.cuspGreenContinuousKernel._proof_1.{u_1} t₀ t u κ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenContinuousKernel_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorKernel.lean#L25)
+
+```lean
+∀ {X : Type u_1} [inst : TopologicalSpace.{u_1} X] (t₀ : ℝ) (t u : ContinuousMap.{u_1, 0} X ℝ)
+  (κ : ℂ) (x : X),
+  Eq.{1} ((ConjectureD.Analytic.cuspGreenContinuousKernel.{u_1} t₀ t u κ) x)
+    (ConjectureD.Analytic.cuspGreen t₀ (t x) (u x) κ)
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenContinuousKernel_eq_dslope
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorKernel.lean#L54)
+
+```lean
+∀ {X : Type u_1} [inst : TopologicalSpace.{u_1} X] [inst_1 : CompactSpace.{u_1} X] (t₀ : ℝ)
+  (t u : ContinuousMap.{u_1, 0} X ℝ) (κ : ℂ),
+  Eq.{u_1 + 1} (ConjectureD.Analytic.cuspGreenContinuousKernel.{u_1} t₀ t u κ)
+    (HSMul.hSMul.{0, u_1, u_1} (1 / 2)
+      (dslope.{0, u_1} (ConjectureD.Analytic.cuspGreenKernelNumerator.{u_1} t₀ t u) 0 κ))
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.cuspGreenCutoffSolution
 
 [definition declaration](../../ConjectureD/Analytic/CuspGreenThresholdCutoff.lean#L21)
@@ -4967,6 +6195,61 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
   HasCompactSupport.{0, 0} χ →
     ∀ (f : ℝ → ℂ), HasCompactSupport.{0, 0} (ConjectureD.Analytic.cuspGreenCutoffSolution t₀ κ χ f)
 ```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenKernelNumerator
+
+[definition declaration](../../ConjectureD/Analytic/CuspGreenOperatorKernel.lean#L35)
+
+```lean
+{X : Type u_1} →
+  [inst : TopologicalSpace.{u_1} X] →
+    [CompactSpace.{u_1} X] →
+      ℝ → ContinuousMap.{u_1, 0} X ℝ → ContinuousMap.{u_1, 0} X ℝ → ℂ → ContinuousMap.{u_1, 0} X ℂ
+```
+
+Universe parameters: `u_1`.
+
+Definition:
+
+```lean
+fun {X : Type u_1} [TopologicalSpace.{u_1} X] [CompactSpace.{u_1} X] (t₀ : ℝ)
+    (t u : ContinuousMap.{u_1, 0} X ℝ) (κ : ℂ) =>
+  HSub.hSub.{u_1, u_1, u_1}
+    (NormedSpace.exp.{u_1}
+      (HSMul.hSMul.{0, u_1, u_1} κ
+        (ContinuousMap.mk.{u_1, 0}
+          (fun (x : X) => Neg.neg.{0} ↑(abs.{0} (HSub.hSub.{0, 0, 0} (t x) (u x))))
+          (ConjectureD.Analytic.cuspGreenKernelNumerator._proof_5.{u_1} t u))))
+    (NormedSpace.exp.{u_1}
+      (HSMul.hSMul.{0, u_1, u_1} κ
+        (ContinuousMap.mk.{u_1, 0}
+          (fun (x : X) =>
+            Neg.neg.{0}
+              ↑(HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (t x) (u x)) (HMul.hMul.{0, 0, 0} 2 t₀)))
+          (ConjectureD.Analytic.cuspGreenKernelNumerator._proof_7.{u_1} t₀ t u))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspGreenKernelNumerator_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorKernel.lean#L40)
+
+```lean
+∀ {X : Type u_1} [inst : TopologicalSpace.{u_1} X] [inst_1 : CompactSpace.{u_1} X] (t₀ : ℝ)
+  (t u : ContinuousMap.{u_1, 0} X ℝ) (κ : ℂ) (x : X),
+  Eq.{1} ((ConjectureD.Analytic.cuspGreenKernelNumerator.{u_1} t₀ t u κ) x)
+    (HSub.hSub.{0, 0, 0}
+      (Complex.exp
+        (HMul.hMul.{0, 0, 0} (Neg.neg.{0} κ) ↑(abs.{0} (HSub.hSub.{0, 0, 0} (t x) (u x)))))
+      (Complex.exp
+        (HMul.hMul.{0, 0, 0} (Neg.neg.{0} κ)
+          ↑(HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (t x) (u x)) (HMul.hMul.{0, 0, 0} 2 t₀)))))
+```
+
+Universe parameters: `u_1`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -6377,6 +7660,16 @@ fun (F : ℂ → ℂ) (y : ℝ) =>
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.cuspHorizontalAverage_const
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroConstant.lean#L16)
+
+```lean
+∀ (c : ℂ) (y : ℝ), Eq.{1} (ConjectureD.Analytic.cuspHorizontalAverage (fun (x : ℂ) => c) y) c
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.cuspHorizontalAverage_core_add
 
 [theorem declaration](../../ConjectureD/Analytic/CuspHorizontalHilbert.lean#L19)
@@ -6756,6 +8049,558 @@ Universe parameters: `u_1`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.cuspMeanZeroCoercivity
+
+[definition declaration](../../ConjectureD/Analytic/CuspMeanZeroCoercive.lean#L76)
+
+```lean
+ℝ
+```
+
+Definition:
+
+```lean
+HSub.hSub.{0, 0, 0} 1 (Norm.norm.{0} ConjectureD.Analytic.cuspMeanZeroWeakResolvent)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroCoercivity_pos
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroCoercive.lean#L79)
+
+```lean
+LT.lt.{0} 0 ConjectureD.Analytic.cuspMeanZeroCoercivity
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroEnergySolution
+
+[definition declaration](../../ConjectureD/Analytic/CuspMeanZeroCoercive.lean#L108)
+
+```lean
+ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥ConjectureD.Analytic.ModularHilbert
+  ↥ConjectureD.Analytic.cuspMeanZeroForm
+```
+
+Definition:
+
+```lean
+ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} ConjectureD.Analytic.cuspMeanZeroWeakSolution
+  ↑(ContinuousLinearEquiv.symm.{0, 0, 0, 0} ConjectureD.Analytic.cuspMeanZeroOneSubEquiv)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroEnergySolution_equation
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroCoercive.lean#L112)
+
+```lean
+∀ (f : ↥ConjectureD.Analytic.ModularHilbert) (v : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  Eq.{1}
+    (Inner.inner.{0, 0} ℂ
+      (ConjectureD.Analytic.cuspMeanZeroGradient
+        (ConjectureD.Analytic.cuspMeanZeroEnergySolution f))
+      (ConjectureD.Analytic.cuspMeanZeroGradient v))
+    (Inner.inner.{0, 0} ℂ f (ConjectureD.Analytic.meanZeroCuspEmbedding v))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroEnergySolution_unique
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroCoercive.lean#L126)
+
+```lean
+∀ (f : ↥ConjectureD.Analytic.ModularHilbert) (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  (∀ (v : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+      Eq.{1}
+        (Inner.inner.{0, 0} ℂ (ConjectureD.Analytic.cuspMeanZeroGradient u)
+          (ConjectureD.Analytic.cuspMeanZeroGradient v))
+        (Inner.inner.{0, 0} ℂ f (ConjectureD.Analytic.meanZeroCuspEmbedding v))) →
+    Eq.{1} u (ConjectureD.Analytic.cuspMeanZeroEnergySolution f)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroForm
+
+[definition declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L28)
+
+```lean
+Submodule.{0, 0} ℂ ↥ConjectureD.Analytic.ModularGradient.FormDomain
+```
+
+Definition:
+
+```lean
+LinearMap.ker.{0, 0, 0, 0} ↑ConjectureD.Analytic.cuspFormAverage
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroForm_completeSpace
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L40)
+
+```lean
+CompleteSpace.{0} ↥ConjectureD.Analytic.cuspMeanZeroForm
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroForm_energy
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroResolvent.lean#L39)
+
+```lean
+∀ (u v : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  Eq.{1}
+    (ConjectureD.Analytic.Dirichlet.formEnergy.{0, 0} ConjectureD.Analytic.meanZeroCuspEmbedding u
+      v)
+    (Inner.inner.{0, 0} ℂ (ConjectureD.Analytic.cuspMeanZeroGradient u)
+      (ConjectureD.Analytic.cuspMeanZeroGradient v))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroForm_innerProductSpace
+
+[definition declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L34)
+
+```lean
+InnerProductSpace.{0, 0} ℂ ↥ConjectureD.Analytic.cuspMeanZeroForm
+```
+
+Definition:
+
+```lean
+Submodule.innerProductSpace.{0, 0} ConjectureD.Analytic.cuspMeanZeroForm
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroForm_isClosed
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L37)
+
+```lean
+IsClosed.{0} ↑ConjectureD.Analytic.cuspMeanZeroForm
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroForm_norm_sq
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroResolvent.lean#L22)
+
+```lean
+∀ (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (Norm.norm.{0} u) 2)
+    (HAdd.hAdd.{0, 0, 0}
+      (HPow.hPow.{0, 0, 0} (Norm.norm.{0} (ConjectureD.Analytic.meanZeroCuspEmbedding u)) 2)
+      (HPow.hPow.{0, 0, 0} (Norm.norm.{0} (ConjectureD.Analytic.cuspMeanZeroGradient u)) 2))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroForm_normedSpace
+
+[definition declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L31)
+
+```lean
+NormedSpace.{0, 0} ℂ ↥ConjectureD.Analytic.cuspMeanZeroForm
+```
+
+Definition:
+
+```lean
+Submodule.normedSpace.{0, 0, 0} ConjectureD.Analytic.cuspMeanZeroForm
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroGradient
+
+[definition declaration](../../ConjectureD/Analytic/CuspMeanZeroResolvent.lean#L18)
+
+```lean
+ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) (↥ConjectureD.Analytic.cuspMeanZeroForm)
+  ConjectureD.Analytic.ModularGradient.GradientSpace
+```
+
+Definition:
+
+```lean
+ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.formGradient
+  (Submodule.subtypeL.{0, 0} ConjectureD.Analytic.cuspMeanZeroForm)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroGradient_eq_zero_iff
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroKernel.lean#L39)
+
+```lean
+∀ (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  Eq.{1} (ConjectureD.Analytic.cuspMeanZeroGradient u) 0 ↔ Eq.{1} u 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroGradient_injective
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroKernel.lean#L46)
+
+```lean
+Function.Injective.{1, 1} ⇑ConjectureD.Analytic.cuspMeanZeroGradient
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroOneSubEquiv
+
+[definition declaration](../../ConjectureD/Analytic/CuspMeanZeroCoercive.lean#L95)
+
+```lean
+ContinuousLinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥ConjectureD.Analytic.ModularHilbert
+  ↥ConjectureD.Analytic.ModularHilbert
+```
+
+Definition:
+
+```lean
+(ContinuousLinearEquiv.unitsEquiv.{0, 0} ℂ ↥ConjectureD.Analytic.ModularHilbert)
+  (IsUnit.unit.{0} ConjectureD.Analytic.cuspMeanZero_one_sub_resolvent_isUnit)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroOneSubEquiv_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroCoercive.lean#L101)
+
+```lean
+∀ (f : ↥ConjectureD.Analytic.ModularHilbert),
+  Eq.{1} (ConjectureD.Analytic.cuspMeanZeroOneSubEquiv f)
+    (HSub.hSub.{0, 0, 0} f (ConjectureD.Analytic.cuspMeanZeroWeakResolvent f))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroSpectralEquiv
+
+[definition declaration](../../ConjectureD/Analytic/CompactFormSpectralCusp.lean#L19)
+
+```lean
+LinearIsometryEquiv.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥ConjectureD.Analytic.ModularHilbert
+  ↥(lp.{0, 0}
+      (fun (μ : ℂ) =>
+        ↥(Module.End.eigenspace.{0, 0} (↑ConjectureD.Analytic.cuspMeanZeroWeakResolvent) μ))
+      2)
+```
+
+Definition:
+
+```lean
+id.{1}
+  (have e :=
+    ConjectureD.Analytic.Dirichlet.formResolventSpectralEquiv.{0, 0}
+      ConjectureD.Analytic.meanZeroCuspEmbedding
+      ConjectureD.Analytic.isCompactOperator_meanZeroCuspEmbedding;
+  e)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroSpectralEquiv_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectralCusp.lean#L35)
+
+```lean
+∀ (μ : ℂ) (f : ↥ConjectureD.Analytic.ModularHilbert),
+  Eq.{1}
+    (↑(ConjectureD.Analytic.cuspMeanZeroSpectralEquiv
+          (ConjectureD.Analytic.cuspMeanZeroWeakResolvent f))
+      μ)
+    (HSMul.hSMul.{0, 0, 0} μ (↑(ConjectureD.Analytic.cuspMeanZeroSpectralEquiv f) μ))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroSpectralEquiv_hasSum
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectralCusp.lean#L27)
+
+```lean
+∀ (f : ↥ConjectureD.Analytic.ModularHilbert),
+  HasSum.{0, 0} (fun (μ : ℂ) => ↑(↑(ConjectureD.Analytic.cuspMeanZeroSpectralEquiv f) μ)) f
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakResolvent
+
+[definition declaration](../../ConjectureD/Analytic/CuspMeanZeroResolvent.lean#L50)
+
+```lean
+ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥ConjectureD.Analytic.ModularHilbert
+  ↥ConjectureD.Analytic.ModularHilbert
+```
+
+Definition:
+
+```lean
+ConjectureD.Analytic.Dirichlet.formResolvent.{0, 0} ConjectureD.Analytic.meanZeroCuspEmbedding
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakResolvent_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroResolvent.lean#L54)
+
+```lean
+∀ (f : ↥ConjectureD.Analytic.ModularHilbert),
+  Eq.{1} (ConjectureD.Analytic.cuspMeanZeroWeakResolvent f)
+    (ConjectureD.Analytic.meanZeroCuspEmbedding (ConjectureD.Analytic.cuspMeanZeroWeakSolution f))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakResolvent_eigenspace_finiteDimensional
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectralCusp.lean#L61)
+
+```lean
+∀ (μ : ℂ),
+  Ne.{1} μ 0 →
+    FiniteDimensional.{0, 0} ℂ
+      ↥(Module.End.eigenspace.{0, 0} (↑ConjectureD.Analytic.cuspMeanZeroWeakResolvent) μ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakResolvent_eigenspace_zero
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectralCusp.lean#L53)
+
+```lean
+Eq.{1} (Module.End.eigenspace.{0, 0} (↑ConjectureD.Analytic.cuspMeanZeroWeakResolvent) 0)
+  (Submodule.orthogonal.{0, 0}
+    (LinearMap.range.{0, 0, 0, 0} ↑ConjectureD.Analytic.meanZeroCuspEmbedding))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakResolvent_eigenvalue_bound
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectralCusp.lean#L70)
+
+```lean
+∀ {μ : ℂ},
+  Module.End.HasEigenvalue.{0, 0} (↑ConjectureD.Analytic.cuspMeanZeroWeakResolvent) μ →
+    Eq.{1} (↑μ.re) μ ∧ LE.le.{0} 0 μ.re ∧ LE.le.{0} μ.re 1
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakResolvent_eigenvalue_pos
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectralCusp.lean#L89)
+
+```lean
+∀ {μ : ℂ},
+  Module.End.HasEigenvalue.{0, 0} (↑ConjectureD.Analytic.cuspMeanZeroWeakResolvent) μ →
+    Ne.{1} μ 0 → LT.lt.{0} 0 μ.re
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakResolvent_eq_self_iff
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroKernel.lean#L52)
+
+```lean
+∀ (f : ↥ConjectureD.Analytic.ModularHilbert),
+  Eq.{1} (ConjectureD.Analytic.cuspMeanZeroWeakResolvent f) f ↔ Eq.{1} f 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakResolvent_hasEigenvalue_iff_mem_spectrum
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectralCusp.lean#L65)
+
+```lean
+∀ (μ : ℂ),
+  Ne.{1} μ 0 →
+    (Module.End.HasEigenvalue.{0, 0} (↑ConjectureD.Analytic.cuspMeanZeroWeakResolvent) μ ↔
+      Membership.mem.{0, 0} (spectrum.{0, 0} ℂ ConjectureD.Analytic.cuspMeanZeroWeakResolvent) μ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakResolvent_hasSum
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectralCusp.lean#L44)
+
+```lean
+∀ (f : ↥ConjectureD.Analytic.ModularHilbert),
+  HasSum.{0, 0}
+    (fun (μ : ℂ) =>
+      HSMul.hSMul.{0, 0, 0} μ ↑(↑(ConjectureD.Analytic.cuspMeanZeroSpectralEquiv f) μ))
+    (ConjectureD.Analytic.cuspMeanZeroWeakResolvent f)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakResolvent_isCompact
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroResolvent.lean#L57)
+
+```lean
+IsCompactOperator.{0, 0} ⇑ConjectureD.Analytic.cuspMeanZeroWeakResolvent
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakResolvent_isPositive
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroResolvent.lean#L60)
+
+```lean
+ContinuousLinearMap.IsPositive.{0, 0} ConjectureD.Analytic.cuspMeanZeroWeakResolvent
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakResolvent_isSelfAdjoint
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroResolvent.lean#L66)
+
+```lean
+IsSelfAdjoint.{0} ConjectureD.Analytic.cuspMeanZeroWeakResolvent
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakResolvent_norm_le_one
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroResolventBound.lean#L12)
+
+```lean
+LE.le.{0} (Norm.norm.{0} ConjectureD.Analytic.cuspMeanZeroWeakResolvent) 1
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakResolvent_norm_lt_one
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroCoercive.lean#L22)
+
+```lean
+LT.lt.{0} (Norm.norm.{0} ConjectureD.Analytic.cuspMeanZeroWeakResolvent) 1
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakSolution
+
+[definition declaration](../../ConjectureD/Analytic/CuspMeanZeroResolvent.lean#L46)
+
+```lean
+ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥ConjectureD.Analytic.ModularHilbert
+  ↥ConjectureD.Analytic.cuspMeanZeroForm
+```
+
+Definition:
+
+```lean
+ConjectureD.Analytic.Dirichlet.formSolution.{0, 0} ConjectureD.Analytic.meanZeroCuspEmbedding
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakSolution_equation
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroResolvent.lean#L69)
+
+```lean
+∀ (f : ↥ConjectureD.Analytic.ModularHilbert) (v : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  Eq.{1}
+    (HAdd.hAdd.{0, 0, 0}
+      (Inner.inner.{0, 0} ℂ
+        (ConjectureD.Analytic.cuspMeanZeroGradient
+          (ConjectureD.Analytic.cuspMeanZeroWeakSolution f))
+        (ConjectureD.Analytic.cuspMeanZeroGradient v))
+      (Inner.inner.{0, 0} ℂ (ConjectureD.Analytic.cuspMeanZeroWeakResolvent f)
+        (ConjectureD.Analytic.meanZeroCuspEmbedding v)))
+    (Inner.inner.{0, 0} ℂ f (ConjectureD.Analytic.meanZeroCuspEmbedding v))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakSolution_norm_sq_le
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroCoercive.lean#L29)
+
+```lean
+∀ (f : ↥ConjectureD.Analytic.ModularHilbert),
+  LE.le.{0}
+    (HPow.hPow.{0, 0, 0} (Norm.norm.{0} (ConjectureD.Analytic.cuspMeanZeroWeakSolution f)) 2)
+    (HMul.hMul.{0, 0, 0} (Norm.norm.{0} ConjectureD.Analytic.cuspMeanZeroWeakResolvent)
+      (HPow.hPow.{0, 0, 0} (Norm.norm.{0} f) 2))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZeroWeakSolution_unique
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroResolvent.lean#L79)
+
+```lean
+∀ (f : ↥ConjectureD.Analytic.ModularHilbert) (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  (∀ (v : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+      Eq.{1}
+        (HAdd.hAdd.{0, 0, 0}
+          (Inner.inner.{0, 0} ℂ (ConjectureD.Analytic.cuspMeanZeroGradient u)
+            (ConjectureD.Analytic.cuspMeanZeroGradient v))
+          (Inner.inner.{0, 0} ℂ (ConjectureD.Analytic.meanZeroCuspEmbedding u)
+            (ConjectureD.Analytic.meanZeroCuspEmbedding v)))
+        (Inner.inner.{0, 0} ℂ f (ConjectureD.Analytic.meanZeroCuspEmbedding v))) →
+    Eq.{1} u (ConjectureD.Analytic.cuspMeanZeroWeakSolution f)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZero_energy_coercive
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroCoercive.lean#L82)
+
+```lean
+∀ (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  LE.le.{0}
+    (HMul.hMul.{0, 0, 0} ConjectureD.Analytic.cuspMeanZeroCoercivity
+      (HPow.hPow.{0, 0, 0} (Norm.norm.{0} u) 2))
+    (HPow.hPow.{0, 0, 0} (Norm.norm.{0} (ConjectureD.Analytic.cuspMeanZeroGradient u)) 2)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspMeanZero_one_sub_resolvent_isUnit
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroCoercive.lean#L90)
+
+```lean
+IsUnit.{0} (HSub.hSub.{0, 0, 0} 1 ConjectureD.Analytic.cuspMeanZeroWeakResolvent)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.cuspMean_l2_norm_sq
 
 [theorem declaration](../../ConjectureD/Analytic/CuspHorizontalHilbertMean.lean#L111)
@@ -7056,6 +8901,39 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.cuspRestrict_modularConstant_ne_zero
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroConstant.lean#L70)
+
+```lean
+Ne.{1} ((ConjectureD.Analytic.cuspRestrict 1) ConjectureD.Analytic.modularConstant) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspRestrict_modularConstant_ne_zero_of_one_le
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroConstant.lean#L52)
+
+```lean
+∀ (H : ℝ),
+  LE.le.{0} 1 H →
+    Ne.{1} ((ConjectureD.Analytic.cuspRestrict H) ConjectureD.Analytic.modularConstant) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.cuspRestrict_modularLowCut
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L91)
+
+```lean
+∀ (H : ℝ) (f : ↥ConjectureD.Analytic.ModularHilbert),
+  Eq.{1} ((ConjectureD.Analytic.cuspRestrict H) ((ConjectureD.Analytic.modularLowCut H) f)) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.cuspRestrict_norm_le_one
 
 [theorem declaration](../../ConjectureD/Analytic/CuspHorizontalHilbertBasic.lean#L51)
@@ -7349,6 +9227,18 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.denseRange_cuspGreenCollar_continuousSource
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorDensity.lean#L9)
+
+```lean
+∀ (t₀ T : ℝ),
+  DenseRange.{0, 0}
+    ⇑(ContinuousMap.toLp.{0, 0, 0} 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T) ℂ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.derivWithin_cuspGreenBoundarySolution_boundary
 
 [theorem declaration](../../ConjectureD/Analytic/CuspGreenBoundaryData.lean#L77)
@@ -7363,6 +9253,23 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
             (Set.Ici.{0} t₀) t₀)
           (HSub.hSub.{0, 0, 0} (ConjectureD.Analytic.cuspGreenBoundaryTrace t₀ κ f)
             (HMul.hMul.{0, 0, 0} κ g))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.derivWithin_cuspGreenCollarResponse_boundary
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L226)
+
+```lean
+∀ (t₀ T : ℝ),
+  LE.le.{0} t₀ T →
+    ∀ (κ : ℂ)
+      (f : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T))),
+      Eq.{1}
+        (derivWithin.{0, 0} (ConjectureD.Analytic.cuspGreenCollarResponse t₀ T κ f) (Set.Ici.{0} t₀)
+          t₀)
+        ((ConjectureD.Analytic.cuspGreenCollarTraceOperator t₀ T κ) f)
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -7449,6 +9356,33 @@ Universe parameters: `u_1`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.deriv_deriv_besselK0
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODE.lean#L30)
+
+```lean
+∀ {t : ℝ},
+  LT.lt.{0} 0 t →
+    Eq.{1} (deriv.{0, 0} (deriv.{0, 0} ConjectureD.Analytic.besselK0) t)
+      (HSub.hSub.{0, 0, 0} (ConjectureD.Analytic.besselK0 t)
+        (HDiv.hDiv.{0, 0, 0} (deriv.{0, 0} ConjectureD.Analytic.besselK0 t) t))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.deriv_deriv_besselK0_eq_integral
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEDerivative.lean#L72)
+
+```lean
+∀ {t : ℝ},
+  LT.lt.{0} 0 t →
+    Eq.{1} (deriv.{0, 0} (deriv.{0, 0} ConjectureD.Analytic.besselK0) t)
+      (∫ (v : ℝ) in Set.Ioi.{0} 1, ConjectureD.Analytic.besselK0SecondMomentIntegrand t v)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.deriv_deriv_cuspLift
 
 [theorem declaration](../../ConjectureD/Analytic/CuspCoordinateDeriv.lean#L69)
@@ -7508,6 +9442,52 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
     (fun (s : ℂ) => ConjectureD.Analytic.complexPoincareEnergyDifference E J s z)
     (Set.ofPred.{0} fun (s : ℂ) => LT.lt.{0} 0 s.re)
 ```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.differentiableOn_deriv_besselK0
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEDerivative.lean#L76)
+
+```lean
+DifferentiableOn.{0, 0, 0} ℝ (deriv.{0, 0} ConjectureD.Analytic.besselK0) (Set.Ioi.{0} 0)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.differentiable_compactKernelL2OperatorMap
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorLinear.lean#L127)
+
+```lean
+∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_1} X]
+  [inst_2 : BorelSpace.{u_1} X] [inst_3 : CompactSpace.{u_1} X] [inst_4 : TopologicalSpace.{u_2} Y]
+  [inst_5 : CompactSpace.{u_2} Y] (μ : MeasureTheory.Measure.{u_1} X)
+  [inst_6 : MeasureTheory.IsFiniteMeasure.{u_1} μ] [inst_7 : MeasurableSpace.{u_2} Y]
+  [inst_8 : BorelSpace.{u_2} Y] (ν : MeasureTheory.Measure.{u_2} Y)
+  [inst_9 : MeasureTheory.IsFiniteMeasure.{u_2} ν],
+  Differentiable.{0, max u_1 u_2, max u_1 u_2} ℂ
+    ⇑(ConjectureD.Analytic.compactKernelL2OperatorMap.{u_1, u_2} μ ν)
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.differentiable_compactKernelOperatorMap
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorLinear.lean#L65)
+
+```lean
+∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_1} X]
+  [inst_2 : BorelSpace.{u_1} X] [inst_3 : CompactSpace.{u_1} X] [inst_4 : TopologicalSpace.{u_2} Y]
+  [inst_5 : CompactSpace.{u_2} Y] (μ : MeasureTheory.Measure.{u_1} X)
+  [inst_6 : MeasureTheory.IsFiniteMeasure.{u_1} μ],
+  Differentiable.{0, max u_1 u_2, max u_1 u_2} ℂ
+    ⇑(ConjectureD.Analytic.compactKernelOperatorMap.{u_1, u_2} μ)
+```
+
+Universe parameters: `u_1`, `u_2`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -7669,6 +9649,70 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.differentiable_cuspGreenCollarKernel
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorAnalytic.lean#L11)
+
+```lean
+∀ (t₀ T : ℝ), Differentiable.{0, 0, 0} ℂ (ConjectureD.Analytic.cuspGreenCollarKernel t₀ T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.differentiable_cuspGreenCollarL2Operator
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorAnalytic.lean#L38)
+
+```lean
+∀ (t₀ T : ℝ), Differentiable.{0, 0, 0} ℂ (ConjectureD.Analytic.cuspGreenCollarL2Operator t₀ T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.differentiable_cuspGreenCollarOperator
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorAnalytic.lean#L25)
+
+```lean
+∀ (t₀ T : ℝ), Differentiable.{0, 0, 0} ℂ (ConjectureD.Analytic.cuspGreenCollarOperator t₀ T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.differentiable_cuspGreenCollarTraceKernel
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTraceAnalytic.lean#L12)
+
+```lean
+∀ (t₀ T : ℝ), Differentiable.{0, 0, 0} ℂ (ConjectureD.Analytic.cuspGreenCollarTraceKernel t₀ T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.differentiable_cuspGreenCollarTraceOperator
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTraceAnalytic.lean#L28)
+
+```lean
+∀ (t₀ T : ℝ), Differentiable.{0, 0, 0} ℂ (ConjectureD.Analytic.cuspGreenCollarTraceOperator t₀ T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.differentiable_cuspGreenContinuousKernel
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorKernel.lean#L73)
+
+```lean
+∀ {X : Type u_1} [inst : TopologicalSpace.{u_1} X] [CompactSpace.{u_1} X] (t₀ : ℝ)
+  (t u : ContinuousMap.{u_1, 0} X ℝ),
+  Differentiable.{0, 0, u_1} ℂ (ConjectureD.Analytic.cuspGreenContinuousKernel.{u_1} t₀ t u)
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.differentiable_cuspGreenCutoffSolution_parameter
 
 [theorem declaration](../../ConjectureD/Analytic/CuspGreenThresholdCutoff.lean#L79)
@@ -7682,6 +9726,20 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
           Differentiable.{0, 0, 0} ℂ fun (κ : ℂ) =>
             ConjectureD.Analytic.cuspGreenCutoffSolution t₀ κ χ f t
 ```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.differentiable_cuspGreenKernelNumerator
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorKernel.lean#L48)
+
+```lean
+∀ {X : Type u_1} [inst : TopologicalSpace.{u_1} X] [inst_1 : CompactSpace.{u_1} X] (t₀ : ℝ)
+  (t u : ContinuousMap.{u_1, 0} X ℝ),
+  Differentiable.{0, 0, u_1} ℂ (ConjectureD.Analytic.cuspGreenKernelNumerator.{u_1} t₀ t u)
+```
+
+Universe parameters: `u_1`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -8541,6 +10599,127 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.eisensteinThresholdDxx
+
+[definition declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationHorizontal.lean#L46)
+
+```lean
+UpperHalfPlane → ℂ
+```
+
+Definition:
+
+```lean
+fun (z : UpperHalfPlane) =>
+  deriv.{0, 0} (deriv.{0, 0} (ConjectureD.Analytic.eisensteinThreshold (UpperHalfPlane.im_pos z)))
+    z.re
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThresholdDxxCoefficient
+
+[definition declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationBound.lean#L19)
+
+```lean
+ℝ → ℤ → ℂ
+```
+
+Definition:
+
+```lean
+fun (y : ℝ) (j : ℤ) =>
+  HMul.hMul.{0, 0, 0}
+    (Neg.neg.{0} (HPow.hPow.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑Real.pi) ↑j) 2))
+    (ConjectureD.Analytic.eisensteinThresholdCoefficient y j)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThresholdDxxCoefficient_eq_frequency_mul_Dx
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationBound.lean#L27)
+
+```lean
+∀ (y : ℝ) (j : ℤ),
+  Eq.{1} (ConjectureD.Analytic.eisensteinThresholdDxxCoefficient y j)
+    (HMul.hMul.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑Real.pi) Complex.I) ↑j)
+      (ConjectureD.Analytic.eisensteinThresholdDxCoefficient y j))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThresholdDxxCoefficient_uniform_majorant
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationBound.lean#L79)
+
+```lean
+∀ {Y : ℝ},
+  LT.lt.{0} 0 Y →
+    (Summable.{0, 0} fun (j : ℤ) =>
+        HMul.hMul.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 16 (HPow.hPow.{0, 0, 0} Real.pi 2))
+            (HPow.hPow.{0, 0, 0} (↑j.natAbs) 3))
+          (Real.exp
+            (Neg.neg.{0}
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) Y)
+                ↑j.natAbs)))) ∧
+      ∀ (y : ℝ),
+        LE.le.{0} Y y →
+          ∀ (j : ℤ),
+            LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdDxxCoefficient y j))
+              (HMul.hMul.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 16 (HPow.hPow.{0, 0, 0} Real.pi 2))
+                  (HPow.hPow.{0, 0, 0} (↑j.natAbs) 3))
+                (Real.exp
+                  (Neg.neg.{0}
+                    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) Y)
+                      ↑j.natAbs))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThresholdDxxCoefficient_zero
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationBound.lean#L23)
+
+```lean
+∀ (y : ℝ), Eq.{1} (ConjectureD.Analytic.eisensteinThresholdDxxCoefficient y 0) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThresholdDxxTerm
+
+[definition declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationHorizontal.lean#L50)
+
+```lean
+ℤ → UpperHalfPlane → ℂ
+```
+
+Definition:
+
+```lean
+fun (j : ℤ) (z : UpperHalfPlane) =>
+  HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.eisensteinThresholdDxxCoefficient z.im j)
+    (ConjectureD.Analytic.horizontalFourierPhase (Neg.neg.{0} j) z.re)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThresholdDxx_eq_tsum
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationHorizontal.lean#L53)
+
+```lean
+∀ (z : UpperHalfPlane),
+  Eq.{1} (ConjectureD.Analytic.eisensteinThresholdDxx z)
+    (∑' (j : ℤ), ConjectureD.Analytic.eisensteinThresholdDxxTerm j z)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.eisensteinThresholdDy
 
 [definition declaration](../../ConjectureD/Analytic/EisensteinThresholdDerivativeVertical.lean#L59)
@@ -8741,6 +10920,147 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.eisensteinThresholdDyy
+
+[definition declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVertical.lean#L45)
+
+```lean
+UpperHalfPlane → ℂ
+```
+
+Definition:
+
+```lean
+fun (z : UpperHalfPlane) =>
+  deriv.{0, 0} (deriv.{0, 0} (ConjectureD.Analytic.eisensteinThresholdCoordinates z.re)) z.im
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThresholdDyyCoefficient
+
+[definition declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationCoefficient.lean#L43)
+
+```lean
+ℝ → ℤ → ℂ
+```
+
+Definition:
+
+```lean
+fun (y : ℝ) (j : ℤ) =>
+  HMul.hMul.{0, 0, 0}
+    (HSub.hSub.{0, 0, 0}
+      (HPow.hPow.{0, 0, 0} (↑(HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) ↑j.natAbs)) 2)
+      (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} (↑y) 2))))
+    (ConjectureD.Analytic.eisensteinThresholdCoefficient y j)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThresholdDyyCoefficient_zero
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationCoefficient.lean#L48)
+
+```lean
+∀ (y : ℝ), Eq.{1} (ConjectureD.Analytic.eisensteinThresholdDyyCoefficient y 0) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThresholdDyyMajorant
+
+[definition declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVerticalBound.lean#L44)
+
+```lean
+ℝ → ℤ → ℝ
+```
+
+Definition:
+
+```lean
+fun (Y : ℝ) (j : ℤ) =>
+  HAdd.hAdd.{0, 0, 0}
+    (HMul.hMul.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 16 (HPow.hPow.{0, 0, 0} Real.pi 2))
+        (HPow.hPow.{0, 0, 0} (↑j.natAbs) 3))
+      (Real.exp
+        (Neg.neg.{0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) Y) ↑j.natAbs))))
+    (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} Y 2)))
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 ↑j.natAbs)
+        (Real.exp
+          (Neg.neg.{0}
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) Y)
+              ↑j.natAbs)))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThresholdDyyRemainder
+
+[definition declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVertical.lean#L49)
+
+```lean
+UpperHalfPlane → ℂ
+```
+
+Definition:
+
+```lean
+fun (z : UpperHalfPlane) =>
+  HAdd.hAdd.{0, 0, 0} (ConjectureD.Analytic.eisensteinThresholdDyy z)
+    (HDiv.hDiv.{0, 0, 0} (ConjectureD.Analytic.eisensteinThresholdConstant z.im)
+      (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} (↑z.im) 2)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThresholdDyyRemainder_eq_tsum
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVertical.lean#L61)
+
+```lean
+∀ (z : UpperHalfPlane),
+  Eq.{1} (ConjectureD.Analytic.eisensteinThresholdDyyRemainder z)
+    (∑' (j : ℤ), ConjectureD.Analytic.eisensteinThresholdDyyTerm j z)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThresholdDyyTerm
+
+[definition declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVertical.lean#L53)
+
+```lean
+ℤ → UpperHalfPlane → ℂ
+```
+
+Definition:
+
+```lean
+fun (j : ℤ) (z : UpperHalfPlane) =>
+  HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.eisensteinThresholdDyyCoefficient z.im j)
+    (ConjectureD.Analytic.horizontalFourierPhase (Neg.neg.{0} j) z.re)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThresholdDyy_eq_constant_add_tsum
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVertical.lean#L56)
+
+```lean
+∀ (z : UpperHalfPlane),
+  Eq.{1} (ConjectureD.Analytic.eisensteinThresholdDyy z)
+    (HAdd.hAdd.{0, 0, 0}
+      (HDiv.hDiv.{0, 0, 0} (Neg.neg.{0} (ConjectureD.Analytic.eisensteinThresholdConstant z.im))
+        (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} (↑z.im) 2)))
+      (∑' (j : ℤ), ConjectureD.Analytic.eisensteinThresholdDyyTerm j z))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.eisensteinThresholdFourierTerm
 
 [definition declaration](../../ConjectureD/Analytic/EisensteinThresholdFourier.lean#L29)
@@ -8785,6 +11105,87 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 ∀ (z : UpperHalfPlane),
   Eq.{1} (ConjectureD.Analytic.eisensteinThresholdRemainder z)
     (∑' (j : ℤ), ConjectureD.Analytic.eisensteinThresholdFourierTerm j z)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThreshold_laplace_eigenvalue
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquation.lean#L51)
+
+```lean
+∀ (z : UpperHalfPlane),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0} (Neg.neg.{0} (HPow.hPow.{0, 0, 0} (↑z.im) 2))
+      (HAdd.hAdd.{0, 0, 0} (ConjectureD.Analytic.eisensteinThresholdDxx z)
+        (ConjectureD.Analytic.eisensteinThresholdDyy z)))
+    (HMul.hMul.{0, 0, 0} (1 / 4) (deriv.{0, 0} (ConjectureD.Analytic.scalarEisenstein z) (1 / 2)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThreshold_laplace_eigenvalue_coordinates
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquation.lean#L60)
+
+```lean
+∀ (z : UpperHalfPlane),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0} (Neg.neg.{0} (HPow.hPow.{0, 0, 0} (↑z.im) 2))
+      (HAdd.hAdd.{0, 0, 0}
+        (deriv.{0, 0}
+          (deriv.{0, 0} (ConjectureD.Analytic.eisensteinThreshold (UpperHalfPlane.im_pos z))) z.re)
+        (deriv.{0, 0} (deriv.{0, 0} (ConjectureD.Analytic.eisensteinThresholdCoordinates z.re))
+          z.im)))
+    (HMul.hMul.{0, 0, 0} (1 / 4) (deriv.{0, 0} (ConjectureD.Analytic.scalarEisenstein z) (1 / 2)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThreshold_second_coefficients
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVerticalBound.lean#L22)
+
+```lean
+∀ (y : ℝ) (j : ℤ),
+  Eq.{1}
+    (HAdd.hAdd.{0, 0, 0} (ConjectureD.Analytic.eisensteinThresholdDxxCoefficient y j)
+      (ConjectureD.Analytic.eisensteinThresholdDyyCoefficient y j))
+    (HMul.hMul.{0, 0, 0}
+      (Neg.neg.{0} (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} (↑y) 2))))
+      (ConjectureD.Analytic.eisensteinThresholdCoefficient y j))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThreshold_second_derivatives
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquation.lean#L27)
+
+```lean
+∀ (z : UpperHalfPlane),
+  Eq.{1}
+    (HAdd.hAdd.{0, 0, 0} (ConjectureD.Analytic.eisensteinThresholdDxx z)
+      (ConjectureD.Analytic.eisensteinThresholdDyy z))
+    (HMul.hMul.{0, 0, 0}
+      (Neg.neg.{0} (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} (↑z.im) 2))))
+      (deriv.{0, 0} (ConjectureD.Analytic.scalarEisenstein z) (1 / 2)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.eisensteinThreshold_second_terms
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquation.lean#L19)
+
+```lean
+∀ (z : UpperHalfPlane) (j : ℤ),
+  Eq.{1}
+    (HAdd.hAdd.{0, 0, 0} (ConjectureD.Analytic.eisensteinThresholdDxxTerm j z)
+      (ConjectureD.Analytic.eisensteinThresholdDyyTerm j z))
+    (HMul.hMul.{0, 0, 0}
+      (Neg.neg.{0} (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} (↑z.im) 2))))
+      (ConjectureD.Analytic.eisensteinThresholdFourierTerm j z))
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -9201,6 +11602,61 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ```lean
 ∀ (z : UpperHalfPlane), LT.lt.{0} 0 (HPow.hPow.{0, 0, 0} (Norm.norm.{0} (ModularForm.eta ↑z)) 2)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.euclideanLaplacian
+
+[definition declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L22)
+
+```lean
+(ℂ → ℂ) → ℂ → ℂ
+```
+
+Definition:
+
+```lean
+fun (f : ℂ → ℂ) (z : ℂ) =>
+  HAdd.hAdd.{0, 0, 0} ((fderiv.{0, 0, 0} ℝ (fun (w : ℂ) => (fderiv.{0, 0, 0} ℝ f w) 1) z) 1)
+    ((fderiv.{0, 0, 0} ℝ (fun (w : ℂ) => (fderiv.{0, 0, 0} ℝ f w) Complex.I) z) Complex.I)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.euclideanTestLaplacian_contDiff
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L72)
+
+```lean
+∀ {η : ℂ → ℝ},
+  ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) η →
+    ContDiff.{0, 0, 0} ℝ (↑Top.top.{0})
+      (ConjectureD.Analytic.ModularGradient.euclideanTestLaplacian η)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.euclideanTestLaplacian_hasCompactSupport
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L77)
+
+```lean
+∀ {η : ℂ → ℝ},
+  HasCompactSupport.{0, 0} η →
+    HasCompactSupport.{0, 0} (ConjectureD.Analytic.ModularGradient.euclideanTestLaplacian η)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.euclideanTestLaplacian_tsupport_subset
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L82)
+
+```lean
+∀ (η : ℂ → ℝ),
+  tsupport.{0, 0} (ConjectureD.Analytic.ModularGradient.euclideanTestLaplacian η) ⊆
+    tsupport.{0, 0} η
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -10014,6 +12470,20 @@ ModularGroup.fd ⊆ ConjectureD.Analytic.cuspStrip (1 / 2)
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.fderiv_reflected_kernel
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L125)
+
+```lean
+∀ {η : ℂ → ℝ},
+  ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) η →
+    ∀ (y t v : ℂ),
+      Eq.{1} ((fderiv.{0, 0, 0} ℝ (fun (w : ℂ) => η (HSub.hSub.{0, 0, 0} y w)) t) v)
+        (Neg.neg.{0} ((fderiv.{0, 0, 0} ℝ η (HSub.hSub.{0, 0, 0} y t)) v))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.fdo_nonempty
 
 [theorem declaration](../../ConjectureD/Analytic/ModularVolume.lean#L116)
@@ -10206,6 +12676,18 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 ```
 
 Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.hasCompactSupport_reflected_kernel
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L119)
+
+```lean
+∀ {η : ℂ → ℝ},
+  HasCompactSupport.{0, 0} η →
+    ∀ (y : ℂ), HasCompactSupport.{0, 0} fun (t : ℂ) => η (HSub.hSub.{0, 0, 0} y t)
+```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -10649,6 +13131,52 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.hasDerivAt_eisensteinThresholdDxTerm_x
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationHorizontal.lean#L18)
+
+```lean
+∀ (y : ℝ) (j : ℤ) (x : ℝ),
+  HasDerivAt.{0, 0}
+    (fun (t : ℝ) =>
+      HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.eisensteinThresholdDxCoefficient y j)
+        (ConjectureD.Analytic.horizontalFourierPhase (Neg.neg.{0} j) t))
+    (HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.eisensteinThresholdDxxCoefficient y j)
+      (ConjectureD.Analytic.horizontalFourierPhase (Neg.neg.{0} j) x))
+    x
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.hasDerivAt_eisensteinThresholdDyCoefficient
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationCoefficient.lean#L52)
+
+```lean
+∀ {y : ℝ},
+  LT.lt.{0} 0 y →
+    ∀ (j : ℤ),
+      HasDerivAt.{0, 0} (fun (t : ℝ) => ConjectureD.Analytic.eisensteinThresholdDyCoefficient t j)
+        (ConjectureD.Analytic.eisensteinThresholdDyyCoefficient y j) y
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.hasDerivAt_eisensteinThresholdDyConstant
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationCoefficient.lean#L82)
+
+```lean
+∀ {y : ℝ},
+  LT.lt.{0} 0 y →
+    HasDerivAt.{0, 0} ConjectureD.Analytic.eisensteinThresholdDyConstant
+      (HDiv.hDiv.{0, 0, 0} (Neg.neg.{0} (ConjectureD.Analytic.eisensteinThresholdConstant y))
+        (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} (↑y) 2)))
+      y
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.hasDerivAt_eisensteinThresholdFourierTerm_x
 
 [theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdDerivativeHorizontal.lean#L35)
@@ -10662,6 +13190,40 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
     (HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.eisensteinThresholdDxCoefficient y j)
       (ConjectureD.Analytic.horizontalFourierPhase (Neg.neg.{0} j) x))
     x
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.hasDerivAt_eisensteinThreshold_dx
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationHorizontal.lean#L27)
+
+```lean
+∀ {y : ℝ} (hy : LT.lt.{0} 0 y) (x : ℝ),
+  HasDerivAt.{0, 0} (deriv.{0, 0} (ConjectureD.Analytic.eisensteinThreshold hy))
+    (∑' (j : ℤ),
+      HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.eisensteinThresholdDxxCoefficient y j)
+        (ConjectureD.Analytic.horizontalFourierPhase (Neg.neg.{0} j) x))
+    x
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.hasDerivAt_eisensteinThreshold_dy
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVertical.lean#L18)
+
+```lean
+∀ (x : ℝ) {y : ℝ},
+  LT.lt.{0} 0 y →
+    HasDerivAt.{0, 0} (deriv.{0, 0} (ConjectureD.Analytic.eisensteinThresholdCoordinates x))
+      (HAdd.hAdd.{0, 0, 0}
+        (HDiv.hDiv.{0, 0, 0} (Neg.neg.{0} (ConjectureD.Analytic.eisensteinThresholdConstant y))
+          (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} (↑y) 2)))
+        (∑' (j : ℤ),
+          HMul.hMul.{0, 0, 0} (ConjectureD.Analytic.eisensteinThresholdDyyCoefficient y j)
+            (ConjectureD.Analytic.horizontalFourierPhase (Neg.neg.{0} j) x)))
+      y
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -10753,6 +13315,21 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
           (HSub.hSub.{0, 0, 0} (ConjectureD.Analytic.cuspGreenBoundaryTrace t₀ κ f)
             (HMul.hMul.{0, 0, 0} κ g))
           (Set.Ici.{0} t₀) t₀
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.hasDerivWithinAt_cuspGreenCollarResponse_boundary
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L154)
+
+```lean
+∀ (t₀ T : ℝ),
+  LE.le.{0} t₀ T →
+    ∀ (κ : ℂ)
+      (f : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T))),
+      HasDerivWithinAt.{0, 0} (ConjectureD.Analytic.cuspGreenCollarResponse t₀ T κ f)
+        ((ConjectureD.Analytic.cuspGreenCollarTraceOperator t₀ T κ) f) (Set.Ici.{0} t₀) t₀
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -11065,6 +13642,27 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
                 (HMul.hMul.{0, 0, 0} (Neg.neg.{0} Real.pi) (ConjectureD.Analytic.latticeEnergy z v))
                 t)))
       (HSub.hSub.{0, 0, 0} (↑(ConjectureD.Analytic.latticeTheta z t)) 1)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.hasSum_natAbs_cube_mul_exp_neg
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationGeometric.lean#L25)
+
+```lean
+∀ {A : ℝ},
+  LT.lt.{0} 0 A →
+    HasSum.{0, 0}
+      (fun (j : ℤ) =>
+        HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑j.natAbs) 3)
+          (Real.exp (HMul.hMul.{0, 0, 0} (Neg.neg.{0} A) ↑j.natAbs)))
+      (HDiv.hDiv.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (Real.exp (Neg.neg.{0} A)))
+          (HAdd.hAdd.{0, 0, 0}
+            (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 4 (Real.exp (Neg.neg.{0} A))))
+            (HPow.hPow.{0, 0, 0} (Real.exp (Neg.neg.{0} A)) 2)))
+        (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (Real.exp (Neg.neg.{0} A))) 4))
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -14286,6 +16884,21 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.integral_besselK0ODEPrimitive
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEIntegral.lean#L86)
+
+```lean
+∀ {t : ℝ},
+  LT.lt.{0} 0 t →
+    Eq.{1} (∫ (v : ℝ) in Set.Ioi.{0} 1, ConjectureD.Analytic.besselK0ODEPrimitive t v)
+      (HSub.hSub.{0, 0, 0}
+        (∫ (v : ℝ) in Set.Ioi.{0} 1, ConjectureD.Analytic.besselK0SecondMomentIntegrand t v)
+        (ConjectureD.Analytic.besselK0 t))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.integral_complexPoincareSeries_nonconstant_eq_mellin
 
 [theorem declaration](../../ConjectureD/Analytic/EisensteinNonconstantCoefficient.lean#L64)
@@ -14907,6 +17520,22 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.integral_test_smul_indicator_eq_setIntegral
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L189)
+
+```lean
+∀ {U K : Set.{0} ℂ},
+  MeasurableSet.{0} U →
+    K ⊆ U →
+      ∀ (f : ℂ → ℂ) (ψ : ℂ → ℝ),
+        tsupport.{0, 0} ψ ⊆ K →
+          Eq.{1} (∫ (t : ℂ), HSMul.hSMul.{0, 0, 0} (ψ t) (Set.indicator.{0, 0} K f t))
+            (∫ (t : ℂ) in U, HSMul.hSMul.{0, 0, 0} (ψ t) (f t))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.integral_tsum_twistedGaussian
 
 [theorem declaration](../../ConjectureD/Analytic/EisensteinFourierTheta.lean#L72)
@@ -15311,6 +17940,64 @@ Universe parameters: `u_1`, `u_2`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.isCompactOperator_compactKernelL2OperatorMap_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorLinear.lean#L134)
+
+```lean
+∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_1} X]
+  [inst_2 : BorelSpace.{u_1} X] [inst_3 : CompactSpace.{u_1} X] [inst_4 : TopologicalSpace.{u_2} Y]
+  [inst_5 : CompactSpace.{u_2} Y] (μ : MeasureTheory.Measure.{u_1} X)
+  [inst_6 : MeasureTheory.IsFiniteMeasure.{u_1} μ] [inst_7 : MeasurableSpace.{u_2} Y]
+  [inst_8 : BorelSpace.{u_2} Y] (ν : MeasureTheory.Measure.{u_2} Y)
+  [inst_9 : MeasureTheory.IsFiniteMeasure.{u_2} ν]
+  (k : ContinuousMap.{max u_1 u_2, 0} (Prod.{u_2, u_1} Y X) ℂ),
+  IsCompactOperator.{u_1, u_2} ⇑((ConjectureD.Analytic.compactKernelL2OperatorMap.{u_1, u_2} μ ν) k)
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.isCompactOperator_compactKernelOperatorMap_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorLinear.lean#L72)
+
+```lean
+∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_1} X]
+  [inst_2 : BorelSpace.{u_1} X] [inst_3 : CompactSpace.{u_1} X] [inst_4 : TopologicalSpace.{u_2} Y]
+  [inst_5 : CompactSpace.{u_2} Y] (μ : MeasureTheory.Measure.{u_1} X)
+  [inst_6 : MeasureTheory.IsFiniteMeasure.{u_1} μ]
+  (k : ContinuousMap.{max u_1 u_2, 0} (Prod.{u_2, u_1} Y X) ℂ),
+  IsCompactOperator.{u_1, u_2} ⇑((ConjectureD.Analytic.compactKernelOperatorMap.{u_1, u_2} μ) k)
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.isCompactOperator_cuspGreenCollarL2Operator
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L114)
+
+```lean
+∀ (t₀ T : ℝ) (κ : ℂ),
+  IsCompactOperator.{0, 0} ⇑(ConjectureD.Analytic.cuspGreenCollarL2Operator t₀ T κ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.isCompactOperator_cuspGreenCollarOperator
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L93)
+
+```lean
+∀ (t₀ T : ℝ) (κ : ℂ),
+  IsCompactOperator.{0, 0} ⇑(ConjectureD.Analytic.cuspGreenCollarOperator t₀ T κ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.isCompactOperator_innerFieldOperator
 
 [theorem declaration](../../ConjectureD/Analytic/CompactKernelIntegralAscoli.lean#L91)
@@ -15323,6 +18010,16 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 ```
 
 Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.isCompactOperator_meanZeroCuspEmbedding
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroCompact.lean#L51)
+
+```lean
+IsCompactOperator.{0, 0} ⇑ConjectureD.Analytic.meanZeroCuspEmbedding
+```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -15534,6 +18231,175 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 ```
 
 Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.isUnit_one_sub_of_isCompact_isPositive_no_fixed
+
+[theorem declaration](../../ConjectureD/Analytic/CompactPositiveContraction.lean#L47)
+
+```lean
+∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℂ E]
+  [CompleteSpace.{u_1} E] (R : ContinuousLinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) E E),
+  IsCompactOperator.{u_1, u_1} ⇑R →
+    ContinuousLinearMap.IsPositive.{0, u_1} R →
+      LE.le.{0} (Norm.norm.{u_1} R) 1 →
+        (∀ (x : E), Eq.{u_1 + 1} (R x) x → Eq.{u_1 + 1} x 0) →
+          IsUnit.{u_1} (HSub.hSub.{u_1, u_1, u_1} 1 R)
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.kernelConvolution
+
+[definition declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L27)
+
+```lean
+(ℂ → ℝ) → (ℂ → ℂ) → ℂ → ℂ
+```
+
+Definition:
+
+```lean
+fun (η : ℂ → ℝ) (g : ℂ → ℂ) =>
+  MeasureTheory.convolution.{0, 0, 0, 0, 0} g η
+    (ContinuousLinearMap.flip.{0, 0, 0, 0, 0, 0} (ContinuousLinearMap.lsmul.{0, 0, 0} ℝ ℝ))
+    MeasureTheory.MeasureSpace.volume.{0}
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.kernelConvolution_contDiff
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L34)
+
+```lean
+∀ {η : ℂ → ℝ} {g : ℂ → ℂ},
+  ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) η →
+    HasCompactSupport.{0, 0} η →
+      MeasureTheory.LocallyIntegrable.{0, 0} g MeasureTheory.MeasureSpace.volume.{0} →
+        ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) (ConjectureD.Analytic.kernelConvolution η g)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.kernelConvolution_eq_integral
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L31)
+
+```lean
+∀ (η : ℂ → ℝ) (g : ℂ → ℂ) (y : ℂ),
+  Eq.{1} (ConjectureD.Analytic.kernelConvolution η g y)
+    (∫ (t : ℂ), HSMul.hSMul.{0, 0, 0} (η (HSub.hSub.{0, 0, 0} y t)) (g t))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.kernelConvolution_fderiv_apply
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L46)
+
+```lean
+∀ {η : ℂ → ℝ} {g : ℂ → ℂ},
+  ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) η →
+    HasCompactSupport.{0, 0} η →
+      MeasureTheory.LocallyIntegrable.{0, 0} g MeasureTheory.MeasureSpace.volume.{0} →
+        ∀ (y v : ℂ),
+          Eq.{1} ((fderiv.{0, 0, 0} ℝ (ConjectureD.Analytic.kernelConvolution η g) y) v)
+            (ConjectureD.Analytic.kernelConvolution (fun (z : ℂ) => (fderiv.{0, 0, 0} ℝ η z) v) g y)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.kernelConvolution_integrable
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L40)
+
+```lean
+∀ {η : ℂ → ℝ} {g : ℂ → ℂ},
+  Continuous.{0, 0} η →
+    HasCompactSupport.{0, 0} η →
+      MeasureTheory.LocallyIntegrable.{0, 0} g MeasureTheory.MeasureSpace.volume.{0} →
+        ∀ (y : ℂ),
+          MeasureTheory.Integrable.{0, 0}
+            (fun (t : ℂ) => HSMul.hSMul.{0, 0, 0} (η (HSub.hSub.{0, 0, 0} y t)) (g t))
+            MeasureTheory.MeasureSpace.volume.{0}
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.kernelConvolution_laplacian
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L89)
+
+```lean
+∀ {η : ℂ → ℝ} {g : ℂ → ℂ},
+  ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) η →
+    HasCompactSupport.{0, 0} η →
+      MeasureTheory.LocallyIntegrable.{0, 0} g MeasureTheory.MeasureSpace.volume.{0} →
+        ∀ (y : ℂ),
+          Eq.{1}
+            (ConjectureD.Analytic.euclideanLaplacian (ConjectureD.Analytic.kernelConvolution η g) y)
+            (ConjectureD.Analytic.kernelConvolution
+              (ConjectureD.Analytic.ModularGradient.euclideanTestLaplacian η) g y)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.kernelConvolution_laplacian_of_weak_identity
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L149)
+
+```lean
+∀ {g h : ℂ → ℂ},
+  MeasureTheory.LocallyIntegrable.{0, 0} g MeasureTheory.MeasureSpace.volume.{0} →
+    MeasureTheory.LocallyIntegrable.{0, 0} h MeasureTheory.MeasureSpace.volume.{0} →
+      ∀ {U : Set.{0} ℂ},
+        (∀ (ψ : ℂ → ℝ),
+            ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) ψ →
+              HasCompactSupport.{0, 0} ψ →
+                tsupport.{0, 0} ψ ⊆ U →
+                  Eq.{1} (∫ (t : ℂ), HSMul.hSMul.{0, 0, 0} (ψ t) (h t))
+                    (Neg.neg.{0}
+                      (∫ (t : ℂ),
+                        HSMul.hSMul.{0, 0, 0}
+                          (ConjectureD.Analytic.ModularGradient.euclideanTestLaplacian ψ t)
+                          (g t)))) →
+          ∀ {η : ℂ → ℝ},
+            ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) η →
+              HasCompactSupport.{0, 0} η →
+                ∀ (y : ℂ),
+                  (tsupport.{0, 0} fun (t : ℂ) => η (HSub.hSub.{0, 0, 0} y t)) ⊆ U →
+                    Eq.{1}
+                      (ConjectureD.Analytic.euclideanLaplacian
+                        (ConjectureD.Analytic.kernelConvolution η g) y)
+                      (Neg.neg.{0} (ConjectureD.Analytic.kernelConvolution η h y))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.kernelConvolution_second_fderiv_apply
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L59)
+
+```lean
+∀ {η : ℂ → ℝ} {g : ℂ → ℂ},
+  ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) η →
+    HasCompactSupport.{0, 0} η →
+      MeasureTheory.LocallyIntegrable.{0, 0} g MeasureTheory.MeasureSpace.volume.{0} →
+        ∀ (y v w : ℂ),
+          Eq.{1}
+            ((fderiv.{0, 0, 0} ℝ
+                (fun (z : ℂ) =>
+                  (fderiv.{0, 0, 0} ℝ (ConjectureD.Analytic.kernelConvolution η g) z) v)
+                y)
+              w)
+            (ConjectureD.Analytic.kernelConvolution
+              (fun (z : ℂ) => (fderiv.{0, 0, 0} ℝ (fun (t : ℂ) => (fderiv.{0, 0, 0} ℝ η t) v) z) w)
+              g y)
+```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -16685,6 +19551,48 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.laplacianReflectTranslate
+
+[definition declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L107)
+
+```lean
+ℂ → Homeomorph.{0, 0} ℂ ℂ
+```
+
+Definition:
+
+```lean
+fun (y : ℂ) => Homeomorph.trans.{0, 0, 0} (Homeomorph.neg.{0} ℂ) (Homeomorph.addLeft.{0} y)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.laplacianReflectTranslate_apply
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L111)
+
+```lean
+∀ (y t : ℂ), Eq.{1} ((ConjectureD.Analytic.laplacianReflectTranslate y) t) (HSub.hSub.{0, 0, 0} y t)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.laplacian_reflected_kernel
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L144)
+
+```lean
+∀ {η : ℂ → ℝ},
+  ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) η →
+    ∀ (y t : ℂ),
+      Eq.{1}
+        (ConjectureD.Analytic.ModularGradient.euclideanTestLaplacian
+          (fun (z : ℂ) => η (HSub.hSub.{0, 0, 0} y z)) t)
+        (ConjectureD.Analytic.ModularGradient.euclideanTestLaplacian η (HSub.hSub.{0, 0, 0} y t))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.latticeDirichletSeries
 
 [definition declaration](../../ConjectureD/Analytic/LatticeEisenstein.lean#L159)
@@ -17623,6 +20531,54 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
                                 (Set.indicator.{0, 0}
                                   (Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r)) f t))
                             0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.localized_weakLaplacian
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L202)
+
+```lean
+∀ {f h : ℂ → ℂ} {U : Set.{0} ℂ},
+  IsOpen.{0} U →
+    MeasureTheory.LocallyIntegrableOn.{0, 0} f U MeasureTheory.MeasureSpace.volume.{0} →
+      MeasureTheory.LocallyIntegrableOn.{0, 0} h U MeasureTheory.MeasureSpace.volume.{0} →
+        (∀ (ψ : ℂ → ℝ),
+            ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) ψ →
+              HasCompactSupport.{0, 0} ψ →
+                tsupport.{0, 0} ψ ⊆ U →
+                  Eq.{1} (∫ (t : ℂ) in U, HSMul.hSMul.{0, 0, 0} (ψ t) (h t))
+                    (Neg.neg.{0}
+                      (∫ (t : ℂ) in U,
+                        HSMul.hSMul.{0, 0, 0}
+                          (ConjectureD.Analytic.ModularGradient.euclideanTestLaplacian ψ t)
+                          (f t)))) →
+          ∀ (x : ℂ) {r : ℝ},
+            LT.lt.{0} 0 r →
+              Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r) ⊆ U →
+                MeasureTheory.Integrable.{0, 0}
+                    (Set.indicator.{0, 0} (Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r)) f)
+                    MeasureTheory.MeasureSpace.volume.{0} ∧
+                  MeasureTheory.Integrable.{0, 0}
+                      (Set.indicator.{0, 0} (Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r)) h)
+                      MeasureTheory.MeasureSpace.volume.{0} ∧
+                    ∀ (ψ : ℂ → ℝ),
+                      ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) ψ →
+                        HasCompactSupport.{0, 0} ψ →
+                          tsupport.{0, 0} ψ ⊆ Metric.ball.{0} x (HMul.hMul.{0, 0, 0} 2 r) →
+                            Eq.{1}
+                              (∫ (t : ℂ),
+                                HSMul.hSMul.{0, 0, 0} (ψ t)
+                                  (Set.indicator.{0, 0}
+                                    (Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r)) h t))
+                              (Neg.neg.{0}
+                                (∫ (t : ℂ),
+                                  HSMul.hSMul.{0, 0, 0}
+                                    (ConjectureD.Analytic.ModularGradient.euclideanTestLaplacian ψ
+                                      t)
+                                    (Set.indicator.{0, 0}
+                                      (Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r)) f t)))
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -18735,6 +21691,434 @@ Universe parameters: `u_1`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.meanZeroCuspEmbedding
+
+[definition declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L47)
+
+```lean
+ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥ConjectureD.Analytic.cuspMeanZeroForm
+  ↥ConjectureD.Analytic.ModularHilbert
+```
+
+Definition:
+
+```lean
+ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.formEmbedding
+  (Submodule.subtypeL.{0, 0} ConjectureD.Analytic.cuspMeanZeroForm)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspEmbedding_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L51)
+
+```lean
+∀ (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  Eq.{1} (ConjectureD.Analytic.meanZeroCuspEmbedding u)
+    (ConjectureD.Analytic.ModularGradient.formEmbedding ↑u)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspEmbedding_injective
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L54)
+
+```lean
+Function.Injective.{1, 1} ⇑ConjectureD.Analytic.meanZeroCuspEmbedding
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspEmbedding_isCompact_closure_image_closedBall
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroCompact.lean#L59)
+
+```lean
+∀ (R : ℝ),
+  IsCompact.{0}
+    (closure.{0}
+      (Set.image.{0, 0} (⇑ConjectureD.Analytic.meanZeroCuspEmbedding) (Metric.closedBall.{0} 0 R)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspEmbedding_lowCut_error
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroFormTruncation.lean#L46)
+
+```lean
+∀ (H : ℝ),
+  LE.le.{0} 1 H →
+    LE.le.{0}
+      (Norm.norm.{0}
+        (HSub.hSub.{0, 0, 0} ConjectureD.Analytic.meanZeroCuspEmbedding
+          (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} (ConjectureD.Analytic.modularLowCut H)
+            ConjectureD.Analytic.meanZeroCuspEmbedding)))
+      (HDiv.hDiv.{0, 0, 0} 1 H)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspEmbedding_norm_le
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroResolvent.lean#L26)
+
+```lean
+∀ (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.meanZeroCuspEmbedding u)) (Norm.norm.{0} u)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspEmbedding_norm_sq_le_response
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroCoercive.lean#L48)
+
+```lean
+∀ (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  LE.le.{0} (HPow.hPow.{0, 0, 0} (Norm.norm.{0} (ConjectureD.Analytic.meanZeroCuspEmbedding u)) 2)
+    (HMul.hMul.{0, 0, 0} (Norm.norm.{0} ConjectureD.Analytic.cuspMeanZeroWeakResolvent)
+      (HPow.hPow.{0, 0, 0} (Norm.norm.{0} u) 2))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspEmbedding_opNorm_le_one
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroResolvent.lean#L30)
+
+```lean
+LE.le.{0} (Norm.norm.{0} ConjectureD.Analytic.meanZeroCuspEmbedding) 1
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspEmbedding_sub_lowCut
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroFormTruncation.lean#L35)
+
+```lean
+∀ (H : ℝ) (hH : LE.le.{0} 1 H),
+  Eq.{1}
+    (HSub.hSub.{0, 0, 0} ConjectureD.Analytic.meanZeroCuspEmbedding
+      (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} (ConjectureD.Analytic.modularLowCut H)
+        ConjectureD.Analytic.meanZeroCuspEmbedding))
+    (ConjectureD.Analytic.meanZeroCuspTail H hH)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspEmbedding_sub_truncatedForm
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroFormTruncation.lean#L58)
+
+```lean
+∀ (H : ℝ) (hH : LE.le.{0} 1 H),
+  Eq.{1}
+    (HSub.hSub.{0, 0, 0} ConjectureD.Analytic.meanZeroCuspEmbedding
+      (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+        (ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding H)
+        (Submodule.subtypeL.{0, 0} ConjectureD.Analytic.cuspMeanZeroForm)))
+    (ConjectureD.Analytic.meanZeroCuspTail H hH)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspEmbedding_truncatedForm_error
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroFormTruncation.lean#L63)
+
+```lean
+∀ (H : ℝ),
+  LE.le.{0} 1 H →
+    LE.le.{0}
+      (Norm.norm.{0}
+        (HSub.hSub.{0, 0, 0} ConjectureD.Analytic.meanZeroCuspEmbedding
+          (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+            (ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding H)
+            (Submodule.subtypeL.{0, 0} ConjectureD.Analytic.cuspMeanZeroForm))))
+      (HDiv.hDiv.{0, 0, 0} 1 H)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspTail
+
+[definition declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L89)
+
+```lean
+(H : ℝ) →
+  LE.le.{0} 1 H →
+    ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥ConjectureD.Analytic.cuspMeanZeroForm
+      ↥ConjectureD.Analytic.ModularHilbert
+```
+
+Definition:
+
+```lean
+fun (H : ℝ) (_hH : LE.le.{0} 1 H) =>
+  ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+    (LinearIsometry.toContinuousLinearMap.{0, 0, 0, 0} (ConjectureD.Analytic.cuspZeroExtension H))
+    (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} (ConjectureD.Analytic.cuspRestrict H)
+      ConjectureD.Analytic.meanZeroCuspEmbedding)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspTail_ae
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroFormTruncation.lean#L23)
+
+```lean
+∀ (H : ℝ) (hH : LE.le.{0} 1 H) (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  ↑↑((ConjectureD.Analytic.meanZeroCuspTail H hH) u) =ᵐ[ConjectureD.Analytic.modularMeasure]
+    Set.indicator.{0, 0} (Set.ofPred.{0} fun (τ : UpperHalfPlane) => LT.lt.{0} H τ.im)
+      ↑↑(ConjectureD.Analytic.meanZeroCuspEmbedding u)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspTail_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L94)
+
+```lean
+∀ (H : ℝ) (hH : LE.le.{0} 1 H) (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  Eq.{1} ((ConjectureD.Analytic.meanZeroCuspTail H hH) u)
+    (ConjectureD.Analytic.cuspZeroExtend H
+      ((ConjectureD.Analytic.cuspRestrict H) (ConjectureD.Analytic.meanZeroCuspEmbedding u)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspTail_energy_bound
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L103)
+
+```lean
+∀ (H : ℝ) (hH : LE.le.{0} 1 H) (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  LE.le.{0} (HPow.hPow.{0, 0, 0} (Norm.norm.{0} ((ConjectureD.Analytic.meanZeroCuspTail H hH) u)) 2)
+    (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} H 2))
+      (HPow.hPow.{0, 0, 0} (Norm.norm.{0} (ConjectureD.Analytic.ModularGradient.formGradient ↑u))
+        2))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspTail_eq_highCut
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroFormTruncation.lean#L18)
+
+```lean
+∀ (H : ℝ) (hH : LE.le.{0} 1 H),
+  Eq.{1} (ConjectureD.Analytic.meanZeroCuspTail H hH)
+    (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} (ConjectureD.Analytic.modularHighCut H)
+      ConjectureD.Analytic.meanZeroCuspEmbedding)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspTail_norm
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L98)
+
+```lean
+∀ (H : ℝ) (hH : LE.le.{0} 1 H) (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  Eq.{1} (Norm.norm.{0} ((ConjectureD.Analytic.meanZeroCuspTail H hH) u))
+    (Norm.norm.{0}
+      ((ConjectureD.Analytic.cuspRestrict H) (ConjectureD.Analytic.meanZeroCuspEmbedding u)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspTail_norm_le
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L109)
+
+```lean
+∀ (H : ℝ) (hH : LE.le.{0} 1 H) (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  LE.le.{0} (Norm.norm.{0} ((ConjectureD.Analytic.meanZeroCuspTail H hH) u))
+    (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 H) (Norm.norm.{0} u))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspTail_opNorm_le
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L114)
+
+```lean
+∀ (H : ℝ) (hH : LE.le.{0} 1 H),
+  LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.meanZeroCuspTail H hH)) (HDiv.hDiv.{0, 0, 0} 1 H)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspTruncation
+
+[definition declaration](../../ConjectureD/Analytic/CuspMeanZeroCompact.lean#L21)
+
+```lean
+ℝ →
+  ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥ConjectureD.Analytic.cuspMeanZeroForm
+    ↥ConjectureD.Analytic.ModularHilbert
+```
+
+Definition:
+
+```lean
+fun (H : ℝ) =>
+  ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+    (ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding H)
+    (Submodule.subtypeL.{0, 0} ConjectureD.Analytic.cuspMeanZeroForm)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspTruncation_error
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroCompact.lean#L29)
+
+```lean
+∀ (H : ℝ),
+  LE.le.{0} 1 H →
+    LE.le.{0}
+      (Norm.norm.{0}
+        (HSub.hSub.{0, 0, 0} (ConjectureD.Analytic.meanZeroCuspTruncation H)
+          ConjectureD.Analytic.meanZeroCuspEmbedding))
+      (HDiv.hDiv.{0, 0, 0} 1 H)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspTruncation_isCompact
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroCompact.lean#L25)
+
+```lean
+∀ (H : ℝ), IsCompactOperator.{0, 0} ⇑(ConjectureD.Analytic.meanZeroCuspTruncation H)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCuspTruncation_tendsto
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroCompact.lean#L37)
+
+```lean
+Filter.Tendsto.{0, 0}
+  (fun (n : ℕ) => ConjectureD.Analytic.meanZeroCuspTruncation (HAdd.hAdd.{0, 0, 0} (↑n) 1))
+  Filter.atTop.{0} (nhds.{0} ConjectureD.Analytic.meanZeroCuspEmbedding)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCusp_average_eq_zero
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L57)
+
+```lean
+∀ (H : ℝ) (hH : LE.le.{0} 1 H) (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  Eq.{1}
+    ((ConjectureD.Analytic.cuspAverage H hH)
+      ((ConjectureD.Analytic.cuspRestrict H) (ConjectureD.Analytic.meanZeroCuspEmbedding u)))
+    0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCusp_formGradient_eq_zero
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroKernel.lean#L20)
+
+```lean
+∀ (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  Eq.{1} (ConjectureD.Analytic.ModularGradient.formGradient ↑u) 0 → Eq.{1} u 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCusp_lowCut_add_tail
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroFormTruncation.lean#L29)
+
+```lean
+∀ (H : ℝ) (hH : LE.le.{0} 1 H) (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  Eq.{1}
+    (HAdd.hAdd.{0, 0, 0}
+      ((ConjectureD.Analytic.modularLowCut H) (ConjectureD.Analytic.meanZeroCuspEmbedding u))
+      ((ConjectureD.Analytic.meanZeroCuspTail H hH) u))
+    (ConjectureD.Analytic.meanZeroCuspEmbedding u)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCusp_lowCut_eq_truncatedForm
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroFormTruncation.lean#L51)
+
+```lean
+∀ (H : ℝ),
+  Eq.{1}
+    (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} (ConjectureD.Analytic.modularLowCut H)
+      ConjectureD.Analytic.meanZeroCuspEmbedding)
+    (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+      (ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding H)
+      (Submodule.subtypeL.{0, 0} ConjectureD.Analytic.cuspMeanZeroForm))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCusp_restrict_energy_bound
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L75)
+
+```lean
+∀ (H : ℝ),
+  LE.le.{0} 1 H →
+    ∀ (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+      LE.le.{0}
+        (HPow.hPow.{0, 0, 0}
+          (Norm.norm.{0}
+            ((ConjectureD.Analytic.cuspRestrict H) (ConjectureD.Analytic.meanZeroCuspEmbedding u)))
+          2)
+        (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} H 2))
+          (HPow.hPow.{0, 0, 0}
+            (Norm.norm.{0} (ConjectureD.Analytic.ModularGradient.formGradient ↑u)) 2))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCusp_restrict_eq_formResidual
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L67)
+
+```lean
+∀ (H : ℝ) (hH : LE.le.{0} 1 H) (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+  Eq.{1} ((ConjectureD.Analytic.cuspRestrict H) (ConjectureD.Analytic.meanZeroCuspEmbedding u))
+    ((ConjectureD.Analytic.cuspFormResidual H hH) ↑u)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.meanZeroCusp_restrict_norm_le
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L83)
+
+```lean
+∀ (H : ℝ),
+  LE.le.{0} 1 H →
+    ∀ (u : ↥ConjectureD.Analytic.cuspMeanZeroForm),
+      LE.le.{0}
+        (Norm.norm.{0}
+          ((ConjectureD.Analytic.cuspRestrict H) (ConjectureD.Analytic.meanZeroCuspEmbedding u)))
+        (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 H) (Norm.norm.{0} u))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.measurableEmbedding_energyExpMap
 
 [theorem declaration](../../ConjectureD/Analytic/LaplaceDensity.lean#L94)
@@ -18772,6 +22156,16 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ```lean
 ∀ (H : ℝ), MeasurableSet.{0} (Set.ofPred.{0} fun (τ : UpperHalfPlane) => LT.lt.{0} H τ.im)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.measurableSet_lowCusp
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L18)
+
+```lean
+∀ (H : ℝ), MeasurableSet.{0} (Set.ofPred.{0} fun (τ : UpperHalfPlane) => LE.le.{0} τ.im H)
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -18969,6 +22363,22 @@ Universe parameters: `u_1`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.memLp_mul_continuousOn_compact
+
+[theorem declaration](../../ConjectureD/Analytic/ModularEllipticLocalL2.lean#L38)
+
+```lean
+∀ {f c : ℂ → ℂ} {K : Set.{0} ℂ},
+  IsCompact.{0} K →
+    MeasureTheory.MemLp.{0, 0} f 2
+        (MeasureTheory.Measure.restrict.{0} MeasureTheory.MeasureSpace.volume.{0} K) →
+      ContinuousOn.{0, 0} c K →
+        MeasureTheory.MemLp.{0, 0} (fun (z : ℂ) => HMul.hMul.{0, 0, 0} (f z) (c z)) 2
+          (MeasureTheory.Measure.restrict.{0} MeasureTheory.MeasureSpace.volume.{0} K)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.memLp_referenceMeasure_of_energySpace
 
 [theorem declaration](../../ConjectureD/Analytic/IdentityFormContinuity.lean#L31)
@@ -19019,6 +22429,22 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 ```
 
 Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.mem_cuspMeanZeroForm
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroForm.lean#L43)
+
+```lean
+∀ (u : ↥ConjectureD.Analytic.ModularGradient.FormDomain),
+  Membership.mem.{0, 0} ConjectureD.Analytic.cuspMeanZeroForm u ↔
+    Eq.{1}
+      ((ConjectureD.Analytic.cuspAverage 1 le_rfl.{0})
+        ((ConjectureD.Analytic.cuspRestrict 1)
+          (ConjectureD.Analytic.ModularGradient.formEmbedding u)))
+      0
+```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -19427,6 +22853,52 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.modularCoordinateFromVolume
+
+[definition declaration](../../ConjectureD/Analytic/ModularTruncatedTransportWeight.lean#L47)
+
+```lean
+ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ)
+  ↥(MeasureTheory.Lp.{0, 0} ℂ 2 MeasureTheory.MeasureSpace.volume.{0})
+  ↥ConjectureD.Analytic.ModularCoordinateHilbert
+```
+
+Definition:
+
+```lean
+ContinuousLinearMap.mk.{0, 0, 0, 0}
+  (LinearMap.mk.{0, 0, 0, 0}
+    (AddHom.mk.{0, 0} (⇑ConjectureD.Analytic.modularCoordinateFromVolumeReal✝)
+      ConjectureD.Analytic.modularCoordinateFromVolume._proof_8)
+    ConjectureD.Analytic.modularCoordinateFromVolume._proof_9)
+  ConjectureD.Analytic.modularCoordinateFromVolume._proof_10
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularCoordinateFromVolume_ae
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportWeight.lean#L62)
+
+```lean
+∀ (f : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 MeasureTheory.MeasureSpace.volume.{0})),
+  ↑↑(ConjectureD.Analytic.modularCoordinateFromVolume
+          f) =ᵐ[ConjectureD.Analytic.modularCoordinateMeasure]
+    ↑↑f
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularCoordinateFromVolume_norm_le_two
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportWeight.lean#L66)
+
+```lean
+LE.le.{0} (Norm.norm.{0} ConjectureD.Analytic.modularCoordinateFromVolume) 2
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.modularCoordinateMeasure
 
 [definition declaration](../../ConjectureD/Analytic/ModularCoordinate.lean#L34)
@@ -19439,6 +22911,28 @@ Definition:
 
 ```lean
 ConjectureD.Analytic.Dirichlet.localHyperbolicMeasure ConjectureD.Analytic.modularInterior
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularCoordinateMeasure_absolutelyContinuous_volume
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportWeight.lean#L35)
+
+```lean
+MeasureTheory.Measure.AbsolutelyContinuous.{0} ConjectureD.Analytic.modularCoordinateMeasure
+  MeasureTheory.MeasureSpace.volume.{0}
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularCoordinateMeasure_le_four_volume
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportWeight.lean#L18)
+
+```lean
+LE.le.{0} ConjectureD.Analytic.modularCoordinateMeasure
+  (HSMul.hSMul.{0, 0, 0} 4 MeasureTheory.MeasureSpace.volume.{0})
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -19495,6 +22989,21 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.modularCoordinate_div_im_pow_memLp_on_compact
+
+[theorem declaration](../../ConjectureD/Analytic/ModularEllipticLocalL2.lean#L50)
+
+```lean
+∀ (f : ↥ConjectureD.Analytic.ModularCoordinateHilbert) (n : ℕ) {K : Set.{0} ℂ},
+  IsCompact.{0} K →
+    K ⊆ ConjectureD.Analytic.modularInterior →
+      MeasureTheory.MemLp.{0, 0}
+        (fun (z : ℂ) => HDiv.hDiv.{0, 0, 0} (↑↑f z) (HPow.hPow.{0, 0, 0} (↑z.im) n)) 2
+        (MeasureTheory.Measure.restrict.{0} MeasureTheory.MeasureSpace.volume.{0} K)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.modularCoordinate_integrableOn_compact
 
 [theorem declaration](../../ConjectureD/Analytic/ModularCoordinateLocal.lean#L27)
@@ -19517,6 +23026,20 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 ∀ (f : ↥ConjectureD.Analytic.ModularCoordinateHilbert),
   MeasureTheory.LocallyIntegrableOn.{0, 0} (fun (z : ℂ) => ↑↑f z)
     ConjectureD.Analytic.modularInterior MeasureTheory.MeasureSpace.volume.{0}
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularCoordinate_memLp_on_compact
+
+[theorem declaration](../../ConjectureD/Analytic/ModularEllipticLocalL2.lean#L17)
+
+```lean
+∀ (f : ↥ConjectureD.Analytic.ModularCoordinateHilbert) {K : Set.{0} ℂ},
+  IsCompact.{0} K →
+    K ⊆ ConjectureD.Analytic.modularInterior →
+      MeasureTheory.MemLp.{0, 0} (fun (z : ℂ) => ↑↑f z) 2
+        (MeasureTheory.Measure.restrict.{0} MeasureTheory.MeasureSpace.volume.{0} K)
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -19550,6 +23073,84 @@ ProperlyDiscontinuousSMul.{0, 0} (Matrix.SpecialLinearGroup.{0, 0} (Fin 2) ℤ) 
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.modularHighCut
+
+[definition declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L22)
+
+```lean
+ℝ →
+  ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥ConjectureD.Analytic.ModularHilbert
+    ↥ConjectureD.Analytic.ModularHilbert
+```
+
+Definition:
+
+```lean
+fun (H : ℝ) =>
+  ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+    (LinearIsometry.toContinuousLinearMap.{0, 0, 0, 0} (ConjectureD.Analytic.cuspZeroExtension H))
+    (ConjectureD.Analytic.cuspRestrict H)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularHighCut_ae
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L29)
+
+```lean
+∀ (H : ℝ) (f : ↥ConjectureD.Analytic.ModularHilbert),
+  ↑↑((ConjectureD.Analytic.modularHighCut H) f) =ᵐ[ConjectureD.Analytic.modularMeasure]
+    Set.indicator.{0, 0} (Set.ofPred.{0} fun (τ : UpperHalfPlane) => LT.lt.{0} H τ.im) ↑↑f
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularHighCut_apply
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L26)
+
+```lean
+∀ (H : ℝ) (f : ↥ConjectureD.Analytic.ModularHilbert),
+  Eq.{1} ((ConjectureD.Analytic.modularHighCut H) f)
+    (ConjectureD.Analytic.cuspZeroExtend H ((ConjectureD.Analytic.cuspRestrict H) f))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularHighCut_idempotent
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L101)
+
+```lean
+∀ (H : ℝ) (f : ↥ConjectureD.Analytic.ModularHilbert),
+  Eq.{1} ((ConjectureD.Analytic.modularHighCut H) ((ConjectureD.Analytic.modularHighCut H) f))
+    ((ConjectureD.Analytic.modularHighCut H) f)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularHighCut_lowCut
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L107)
+
+```lean
+∀ (H : ℝ) (f : ↥ConjectureD.Analytic.ModularHilbert),
+  Eq.{1} ((ConjectureD.Analytic.modularHighCut H) ((ConjectureD.Analytic.modularLowCut H) f)) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularHighCut_norm_le_one
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L45)
+
+```lean
+∀ (H : ℝ), LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.modularHighCut H)) 1
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.modularInterior
 
 [definition declaration](../../ConjectureD/Analytic/ModularCoordinate.lean#L21)
@@ -19577,6 +23178,111 @@ Dense.{0}
       Continuous.{0, 0} g ∧
         HasCompactSupport.{0, 0} g ∧
           tsupport.{0, 0} g ⊆ ModularGroup.fdo ∧ ↑↑f =ᵐ[ConjectureD.Analytic.modularMeasure] g)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularLowCut
+
+[definition declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L50)
+
+```lean
+ℝ →
+  ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥ConjectureD.Analytic.ModularHilbert
+    ↥ConjectureD.Analytic.ModularHilbert
+```
+
+Definition:
+
+```lean
+fun (H : ℝ) =>
+  HSub.hSub.{0, 0, 0} (ContinuousLinearMap.id.{0, 0} ℂ ↥ConjectureD.Analytic.ModularHilbert)
+    (ConjectureD.Analytic.modularHighCut H)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularLowCut_add_highCut
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L80)
+
+```lean
+∀ (H : ℝ) (f : ↥ConjectureD.Analytic.ModularHilbert),
+  Eq.{1}
+    (HAdd.hAdd.{0, 0, 0} ((ConjectureD.Analytic.modularLowCut H) f)
+      ((ConjectureD.Analytic.modularHighCut H) f))
+    f
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularLowCut_add_highCut_eq_id
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L85)
+
+```lean
+∀ (H : ℝ),
+  Eq.{1}
+    (HAdd.hAdd.{0, 0, 0} (ConjectureD.Analytic.modularLowCut H)
+      (ConjectureD.Analytic.modularHighCut H))
+    (ContinuousLinearMap.id.{0, 0} ℂ ↥ConjectureD.Analytic.ModularHilbert)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularLowCut_ae
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L57)
+
+```lean
+∀ (H : ℝ) (f : ↥ConjectureD.Analytic.ModularHilbert),
+  ↑↑((ConjectureD.Analytic.modularLowCut H) f) =ᵐ[ConjectureD.Analytic.modularMeasure]
+    Set.indicator.{0, 0} (Set.ofPred.{0} fun (τ : UpperHalfPlane) => LE.le.{0} τ.im H) ↑↑f
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularLowCut_apply
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L54)
+
+```lean
+∀ (H : ℝ) (f : ↥ConjectureD.Analytic.ModularHilbert),
+  Eq.{1} ((ConjectureD.Analytic.modularLowCut H) f)
+    (HSub.hSub.{0, 0, 0} f ((ConjectureD.Analytic.modularHighCut H) f))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularLowCut_cuspZeroExtend
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L96)
+
+```lean
+∀ (H : ℝ) (f : ↥(ConjectureD.Analytic.cuspHilbert H)),
+  Eq.{1} ((ConjectureD.Analytic.modularLowCut H) (ConjectureD.Analytic.cuspZeroExtend H f)) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularLowCut_idempotent
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L112)
+
+```lean
+∀ (H : ℝ) (f : ↥ConjectureD.Analytic.ModularHilbert),
+  Eq.{1} ((ConjectureD.Analytic.modularLowCut H) ((ConjectureD.Analytic.modularLowCut H) f))
+    ((ConjectureD.Analytic.modularLowCut H) f)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularLowCut_norm_le_one
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L75)
+
+```lean
+∀ (H : ℝ), LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.modularLowCut H)) 1
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -19715,6 +23421,20 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ```lean
 Eq.{1} (ConjectureD.Analytic.modularMeasure (frontier.{0} ModularGroup.fd)) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.modularMeasure_highCusp_pos
+
+[theorem declaration](../../ConjectureD/Analytic/CuspMeanZeroConstant.lean#L32)
+
+```lean
+∀ (H : ℝ),
+  LE.le.{0} 1 H →
+    LT.lt.{0} 0
+      (ConjectureD.Analytic.modularMeasure
+        (Set.ofPred.{0} fun (τ : UpperHalfPlane) => LT.lt.{0} H τ.im))
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -20117,6 +23837,19 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.neg_besselK0FirstMomentIntegrand_hasDerivAt
+
+[theorem declaration](../../ConjectureD/Analytic/BesselODEDerivative.lean#L19)
+
+```lean
+∀ (t v : ℝ),
+  HasDerivAt.{0, 0}
+    (fun (s : ℝ) => Neg.neg.{0} (ConjectureD.Analytic.besselK0FirstMomentIntegrand s v))
+    (ConjectureD.Analytic.besselK0SecondMomentIntegrand t v) t
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.nonconstantFactorPairs
 
 [definition declaration](../../ConjectureD/Analytic/EisensteinNonconstantDivisor.lean#L19)
@@ -20299,6 +24032,68 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
     (Norm.norm.{max u_1 u_2} (ConjectureD.Analytic.compactKernelIntegralOperator.{u_1, u_2} μ k))
     (HMul.hMul.{0, 0, 0} (√(MeasureTheory.Measure.real.{u_1} μ Set.univ.{u_1}))
       (Norm.norm.{max u_1 u_2} k))
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_compactKernelL2OperatorMap_apply_le
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorLinear.lean#L108)
+
+```lean
+∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_1} X]
+  [inst_2 : BorelSpace.{u_1} X] [inst_3 : CompactSpace.{u_1} X] [inst_4 : TopologicalSpace.{u_2} Y]
+  [inst_5 : CompactSpace.{u_2} Y] (μ : MeasureTheory.Measure.{u_1} X)
+  [inst_6 : MeasureTheory.IsFiniteMeasure.{u_1} μ] [inst_7 : MeasurableSpace.{u_2} Y]
+  [inst_8 : BorelSpace.{u_2} Y] (ν : MeasureTheory.Measure.{u_2} Y)
+  [inst_9 : MeasureTheory.IsFiniteMeasure.{u_2} ν]
+  (k : ContinuousMap.{max u_1 u_2, 0} (Prod.{u_2, u_1} Y X) ℂ),
+  LE.le.{0}
+    (Norm.norm.{max u_1 u_2} ((ConjectureD.Analytic.compactKernelL2OperatorMap.{u_1, u_2} μ ν) k))
+    (HMul.hMul.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} √(MeasureTheory.Measure.real.{u_2} ν Set.univ.{u_2})
+        √(MeasureTheory.Measure.real.{u_1} μ Set.univ.{u_1}))
+      (Norm.norm.{max u_1 u_2} k))
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_compactKernelL2OperatorMap_le
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorLinear.lean#L121)
+
+```lean
+∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_1} X]
+  [inst_2 : BorelSpace.{u_1} X] [inst_3 : CompactSpace.{u_1} X] [inst_4 : TopologicalSpace.{u_2} Y]
+  [inst_5 : CompactSpace.{u_2} Y] (μ : MeasureTheory.Measure.{u_1} X)
+  [inst_6 : MeasureTheory.IsFiniteMeasure.{u_1} μ] [inst_7 : MeasurableSpace.{u_2} Y]
+  [inst_8 : BorelSpace.{u_2} Y] (ν : MeasureTheory.Measure.{u_2} Y)
+  [inst_9 : MeasureTheory.IsFiniteMeasure.{u_2} ν],
+  LE.le.{0}
+    (Norm.norm.{max u_1 u_2} (ConjectureD.Analytic.compactKernelL2OperatorMap.{u_1, u_2} μ ν))
+    (HMul.hMul.{0, 0, 0} √(MeasureTheory.Measure.real.{u_2} ν Set.univ.{u_2})
+      √(MeasureTheory.Measure.real.{u_1} μ Set.univ.{u_1}))
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_compactKernelOperatorMap_le
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorLinear.lean#L59)
+
+```lean
+∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace.{u_1} X] [inst_1 : MeasurableSpace.{u_1} X]
+  [inst_2 : BorelSpace.{u_1} X] [inst_3 : CompactSpace.{u_1} X] [inst_4 : TopologicalSpace.{u_2} Y]
+  [inst_5 : CompactSpace.{u_2} Y] (μ : MeasureTheory.Measure.{u_1} X)
+  [inst_6 : MeasureTheory.IsFiniteMeasure.{u_1} μ],
+  LE.le.{0} (Norm.norm.{max u_1 u_2} (ConjectureD.Analytic.compactKernelOperatorMap.{u_1, u_2} μ))
+    √(MeasureTheory.Measure.real.{u_1} μ Set.univ.{u_1})
 ```
 
 Universe parameters: `u_1`, `u_2`.
@@ -20646,6 +24441,135 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.norm_cuspGreenCollarKernel_le
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L65)
+
+```lean
+∀ (t₀ T R : ℝ),
+  LE.le.{0} t₀ T →
+    ∀ (κ : ℂ),
+      LE.le.{0} (Norm.norm.{0} κ) R →
+        LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.cuspGreenCollarKernel t₀ T κ))
+          (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} T t₀)
+            (Real.exp
+              (HMul.hMul.{0, 0, 0} R
+                (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} T T) (HMul.hMul.{0, 0, 0} 2 t₀)))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_cuspGreenCollarL2Operator_le
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L140)
+
+```lean
+∀ (t₀ T R : ℝ),
+  LE.le.{0} t₀ T →
+    ∀ (κ : ℂ),
+      LE.le.{0} (Norm.norm.{0} κ) R →
+        LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.cuspGreenCollarL2Operator t₀ T κ))
+          (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} T t₀) 2)
+            (Real.exp
+              (HMul.hMul.{0, 0, 0} R
+                (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} T T) (HMul.hMul.{0, 0, 0} 2 t₀)))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_cuspGreenCollarOperator_le
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L97)
+
+```lean
+∀ (t₀ T R : ℝ),
+  LE.le.{0} t₀ T →
+    ∀ (κ : ℂ),
+      LE.le.{0} (Norm.norm.{0} κ) R →
+        LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.cuspGreenCollarOperator t₀ T κ))
+          (HMul.hMul.{0, 0, 0} (√(HSub.hSub.{0, 0, 0} T t₀))
+            (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} T t₀)
+              (Real.exp
+                (HMul.hMul.{0, 0, 0} R
+                  (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} T T) (HMul.hMul.{0, 0, 0} 2 t₀))))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_cuspGreenCollarTraceKernel_le
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L47)
+
+```lean
+∀ (t₀ T R : ℝ) (κ : ℂ),
+  LE.le.{0} (Norm.norm.{0} κ) R →
+    LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.cuspGreenCollarTraceKernel t₀ T κ))
+      (Real.exp (HMul.hMul.{0, 0, 0} R (HSub.hSub.{0, 0, 0} T t₀)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_cuspGreenCollarTraceOperator_halfplane_le
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L76)
+
+```lean
+∀ (t₀ T : ℝ),
+  LE.le.{0} t₀ T →
+    ∀ {κ : ℂ},
+      LE.le.{0} 0 κ.re →
+        LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.cuspGreenCollarTraceOperator t₀ T κ))
+          √(HSub.hSub.{0, 0, 0} T t₀)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_cuspGreenCollarTraceOperator_le
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L67)
+
+```lean
+∀ (t₀ T R : ℝ),
+  LE.le.{0} t₀ T →
+    ∀ (κ : ℂ),
+      LE.le.{0} (Norm.norm.{0} κ) R →
+        LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.cuspGreenCollarTraceOperator t₀ T κ))
+          (HMul.hMul.{0, 0, 0} (√(HSub.hSub.{0, 0, 0} T t₀))
+            (Real.exp (HMul.hMul.{0, 0, 0} R (HSub.hSub.{0, 0, 0} T t₀))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_cuspGreenCollarTraceOperator_le_kernel
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorTrace.lean#L53)
+
+```lean
+∀ (t₀ T : ℝ),
+  LE.le.{0} t₀ T →
+    ∀ (κ : ℂ),
+      LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.cuspGreenCollarTraceOperator t₀ T κ))
+        (HMul.hMul.{0, 0, 0} (√(HSub.hSub.{0, 0, 0} T t₀))
+          (Norm.norm.{0} (ConjectureD.Analytic.cuspGreenCollarTraceKernel t₀ T κ)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_cuspGreenCollar_toL2_le
+
+[theorem declaration](../../ConjectureD/Analytic/CuspGreenOperatorBasic.lean#L128)
+
+```lean
+∀ (t₀ T : ℝ),
+  LE.le.{0} t₀ T →
+    LE.le.{0}
+      (Norm.norm.{0}
+        (ContinuousMap.toLp.{0, 0, 0} 2 (ConjectureD.Analytic.cuspGreenCollarMeasure t₀ T) ℂ))
+      √(HSub.hSub.{0, 0, 0} T t₀)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.norm_cuspGreenSolution_on_collar_le
 
 [theorem declaration](../../ConjectureD/Analytic/CuspGreenSolutionAnalyticBound.lean#L57)
@@ -20986,6 +24910,61 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.norm_eisensteinThresholdDxxCoefficient_le
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationBound.lean#L35)
+
+```lean
+∀ {y : ℝ},
+  LT.lt.{0} 0 y →
+    ∀ (j : ℤ),
+      LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdDxxCoefficient y j))
+        (HMul.hMul.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 16 (HPow.hPow.{0, 0, 0} Real.pi 2))
+            (HPow.hPow.{0, 0, 0} (↑j.natAbs) 3))
+          (Real.exp
+            (Neg.neg.{0}
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) y)
+                ↑j.natAbs))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_eisensteinThresholdDxxCoefficient_le_of_le
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationBound.lean#L51)
+
+```lean
+∀ {Y y : ℝ},
+  LT.lt.{0} 0 Y →
+    LE.le.{0} Y y →
+      ∀ (j : ℤ),
+        LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdDxxCoefficient y j))
+          (HMul.hMul.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 16 (HPow.hPow.{0, 0, 0} Real.pi 2))
+              (HPow.hPow.{0, 0, 0} (↑j.natAbs) 3))
+            (Real.exp
+              (Neg.neg.{0}
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) Y)
+                  ↑j.natAbs))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_eisensteinThresholdDxx_le
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationHorizontal.lean#L74)
+
+```lean
+∀ {z : UpperHalfPlane},
+  LE.le.{0} 1 z.im →
+    LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdDxx z))
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 1664 (HPow.hPow.{0, 0, 0} Real.pi 2))
+        (Real.exp (Neg.neg.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) z.im))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.norm_eisensteinThresholdDyCoefficient_le
 
 [theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdDerivativeVerticalBound.lean#L99)
@@ -21037,6 +25016,54 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
     LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdDyRemainder z))
       (HMul.hMul.{0, 0, 0}
         (HMul.hMul.{0, 0, 0} 24 (ConjectureD.Analytic.eisensteinThresholdDyMajorantConstant 1))
+        (Real.exp (Neg.neg.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) z.im))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_eisensteinThresholdDyyCoefficient_le
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVerticalBound.lean#L31)
+
+```lean
+∀ {y : ℝ},
+  LT.lt.{0} 0 y →
+    ∀ (j : ℤ),
+      LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdDyyCoefficient y j))
+        (HAdd.hAdd.{0, 0, 0}
+          (Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdDxxCoefficient y j))
+          (HMul.hMul.{0, 0, 0}
+            (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} y 2)))
+            (Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdCoefficient y j))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_eisensteinThresholdDyyCoefficient_le_of_le
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVerticalBound.lean#L50)
+
+```lean
+∀ {Y y : ℝ},
+  LT.lt.{0} 0 Y →
+    LE.le.{0} Y y →
+      ∀ (j : ℤ),
+        LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdDyyCoefficient y j))
+          (ConjectureD.Analytic.eisensteinThresholdDyyMajorant Y j)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_eisensteinThresholdDyyRemainder_le
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVertical.lean#L83)
+
+```lean
+∀ {z : UpperHalfPlane},
+  LE.le.{0} 1 z.im →
+    LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdDyyRemainder z))
+      (HMul.hMul.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 1664 (HPow.hPow.{0, 0, 0} Real.pi 2)) 8)
         (Real.exp (Neg.neg.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) z.im))))
 ```
 
@@ -21958,6 +25985,57 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 ```
 
 Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_lt_one_of_isCompact_isPositive_no_fixed
+
+[theorem declaration](../../ConjectureD/Analytic/CompactPositiveContraction.lean#L20)
+
+```lean
+∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℂ E]
+  [CompleteSpace.{u_1} E] (R : ContinuousLinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) E E),
+  IsCompactOperator.{u_1, u_1} ⇑R →
+    ContinuousLinearMap.IsPositive.{0, u_1} R →
+      LE.le.{0} (Norm.norm.{u_1} R) 1 →
+        (∀ (x : E), Eq.{u_1 + 1} (R x) x → Eq.{u_1 + 1} x 0) → LT.lt.{0} (Norm.norm.{u_1} R) 1
+```
+
+Universe parameters: `u_1`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_modularHighCut
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L36)
+
+```lean
+∀ (H : ℝ) (f : ↥ConjectureD.Analytic.ModularHilbert),
+  Eq.{1} (Norm.norm.{0} ((ConjectureD.Analytic.modularHighCut H) f))
+    (Norm.norm.{0} ((ConjectureD.Analytic.cuspRestrict H) f))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_modularHighCut_le
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L40)
+
+```lean
+∀ (H : ℝ) (f : ↥ConjectureD.Analytic.ModularHilbert),
+  LE.le.{0} (Norm.norm.{0} ((ConjectureD.Analytic.modularHighCut H) f)) (Norm.norm.{0} f)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.norm_modularLowCut_le
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedIndicator.lean#L68)
+
+```lean
+∀ (H : ℝ) (f : ↥ConjectureD.Analytic.ModularHilbert),
+  LE.le.{0} (Norm.norm.{0} ((ConjectureD.Analytic.modularLowCut H) f)) (Norm.norm.{0} f)
+```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -22995,6 +27073,97 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
                       (ContDiffBump.normed.{0} φ MeasureTheory.MeasureSpace.volume.{0}) g
                       (ContinuousLinearMap.lsmul.{0, 0, 0} ℝ ℝ)
                       MeasureTheory.MeasureSpace.volume.{0} x)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.normed_kernelConvolution_laplacian_on_ball
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L234)
+
+```lean
+∀ {f h : ℂ → ℂ} {U : Set.{0} ℂ},
+  IsOpen.{0} U →
+    MeasureTheory.LocallyIntegrableOn.{0, 0} f U MeasureTheory.MeasureSpace.volume.{0} →
+      MeasureTheory.LocallyIntegrableOn.{0, 0} h U MeasureTheory.MeasureSpace.volume.{0} →
+        (∀ (ψ : ℂ → ℝ),
+            ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) ψ →
+              HasCompactSupport.{0, 0} ψ →
+                tsupport.{0, 0} ψ ⊆ U →
+                  Eq.{1} (∫ (t : ℂ) in U, HSMul.hSMul.{0, 0, 0} (ψ t) (h t))
+                    (Neg.neg.{0}
+                      (∫ (t : ℂ) in U,
+                        HSMul.hSMul.{0, 0, 0}
+                          (ConjectureD.Analytic.ModularGradient.euclideanTestLaplacian ψ t)
+                          (f t)))) →
+          ∀ (x : ℂ) {r : ℝ},
+            LT.lt.{0} 0 r →
+              Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r) ⊆ U →
+                ∀ (φ : ContDiffBump.{0} 0),
+                  LT.lt.{0} (ContDiffBump.rOut.{0} φ) r →
+                    ContDiff.{0, 0, 0} ℝ (↑Top.top.{0})
+                        (ConjectureD.Analytic.kernelConvolution
+                          (ContDiffBump.normed.{0} φ MeasureTheory.MeasureSpace.volume.{0})
+                          (Set.indicator.{0, 0} (Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r))
+                            f)) ∧
+                      ContDiff.{0, 0, 0} ℝ (↑Top.top.{0})
+                          (ConjectureD.Analytic.kernelConvolution
+                            (ContDiffBump.normed.{0} φ MeasureTheory.MeasureSpace.volume.{0})
+                            (Set.indicator.{0, 0}
+                              (Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r)) h)) ∧
+                        ∀ (y : ℂ),
+                          Membership.mem.{0, 0} (Metric.ball.{0} x r) y →
+                            MeasureTheory.Integrable.{0, 0}
+                                (fun (t : ℂ) =>
+                                  HSMul.hSMul.{0, 0, 0}
+                                    (ContDiffBump.normed.{0} φ MeasureTheory.MeasureSpace.volume.{0}
+                                      (HSub.hSub.{0, 0, 0} y t))
+                                    (Set.indicator.{0, 0}
+                                      (Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r)) f t))
+                                MeasureTheory.MeasureSpace.volume.{0} ∧
+                              MeasureTheory.Integrable.{0, 0}
+                                  (fun (t : ℂ) =>
+                                    HSMul.hSMul.{0, 0, 0}
+                                      (ContDiffBump.normed.{0} φ
+                                        MeasureTheory.MeasureSpace.volume.{0}
+                                        (HSub.hSub.{0, 0, 0} y t))
+                                      (Set.indicator.{0, 0}
+                                        (Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r)) h t))
+                                  MeasureTheory.MeasureSpace.volume.{0} ∧
+                                Eq.{1}
+                                  (ConjectureD.Analytic.euclideanLaplacian
+                                    (ConjectureD.Analytic.kernelConvolution
+                                      (ContDiffBump.normed.{0} φ
+                                        MeasureTheory.MeasureSpace.volume.{0})
+                                      (Set.indicator.{0, 0}
+                                        (Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r)) f))
+                                    y)
+                                  (Neg.neg.{0}
+                                    (ConjectureD.Analytic.kernelConvolution
+                                      (ContDiffBump.normed.{0} φ
+                                        MeasureTheory.MeasureSpace.volume.{0})
+                                      (Set.indicator.{0, 0}
+                                        (Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r)) h)
+                                      y))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.normed_reflected_kernel_tsupport_subset_ball
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L167)
+
+```lean
+∀ (x : ℂ) {r : ℝ},
+  LT.lt.{0} 0 r →
+    ∀ (φ : ContDiffBump.{0} 0),
+      LT.lt.{0} (ContDiffBump.rOut.{0} φ) r →
+        ∀ {y : ℂ},
+          Membership.mem.{0, 0} (Metric.ball.{0} x r) y →
+            (tsupport.{0, 0} fun (t : ℂ) =>
+                ContDiffBump.normed.{0} φ MeasureTheory.MeasureSpace.volume.{0}
+                  (HSub.hSub.{0, 0, 0} y t)) ⊆
+              Metric.ball.{0} x (HMul.hMul.{0, 0, 0} 2 r)
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -25374,6 +29543,25 @@ MeasureTheory.IntegrableOn.{0, 0}
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.second_fderiv_reflected_kernel
+
+[theorem declaration](../../ConjectureD/Analytic/WeakLaplacianMollifier.lean#L132)
+
+```lean
+∀ {η : ℂ → ℝ},
+  ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) η →
+    ∀ (y t v w : ℂ),
+      Eq.{1}
+        ((fderiv.{0, 0, 0} ℝ
+            (fun (z : ℂ) => (fderiv.{0, 0, 0} ℝ (fun (a : ℂ) => η (HSub.hSub.{0, 0, 0} y a)) z) v)
+            t)
+          w)
+        ((fderiv.{0, 0, 0} ℝ (fun (z : ℂ) => (fderiv.{0, 0, 0} ℝ η z) v) (HSub.hSub.{0, 0, 0} y t))
+          w)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.selbergUnitPairEquiv
 
 [definition declaration](../../ConjectureD/Analytic/Selberg.lean#L47)
@@ -26924,6 +31112,36 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.summable_eisensteinThresholdDxxCoefficient
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationBound.lean#L69)
+
+```lean
+∀ {y : ℝ},
+  LT.lt.{0} 0 y → Summable.{0, 0} (ConjectureD.Analytic.eisensteinThresholdDxxCoefficient y)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.summable_eisensteinThresholdDxxMajorant
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationBound.lean#L59)
+
+```lean
+∀ {Y : ℝ},
+  LT.lt.{0} 0 Y →
+    Summable.{0, 0} fun (j : ℤ) =>
+      HMul.hMul.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 16 (HPow.hPow.{0, 0, 0} Real.pi 2))
+          (HPow.hPow.{0, 0, 0} (↑j.natAbs) 3))
+        (Real.exp
+          (Neg.neg.{0}
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) Y)
+              ↑j.natAbs)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.summable_eisensteinThresholdDyCoefficient
 
 [theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdDerivativeVerticalBound.lean#L113)
@@ -26949,6 +31167,27 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
           (Neg.neg.{0}
             (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) Y)
               ↑j.natAbs)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.summable_eisensteinThresholdDyyCoefficient
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVerticalBound.lean#L65)
+
+```lean
+∀ {y : ℝ},
+  LT.lt.{0} 0 y → Summable.{0, 0} (ConjectureD.Analytic.eisensteinThresholdDyyCoefficient y)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.summable_eisensteinThresholdDyyMajorant
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVerticalBound.lean#L60)
+
+```lean
+∀ {Y : ℝ}, LT.lt.{0} 0 Y → Summable.{0, 0} (ConjectureD.Analytic.eisensteinThresholdDyyMajorant Y)
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -27139,6 +31378,20 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.summable_natAbs_cube_mul_exp_neg
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationGeometric.lean#L58)
+
+```lean
+∀ {A : ℝ},
+  LT.lt.{0} 0 A →
+    Summable.{0, 0} fun (j : ℤ) =>
+      HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑j.natAbs) 3)
+        (Real.exp (HMul.hMul.{0, 0, 0} (Neg.neg.{0} A) ↑j.natAbs))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.summable_natAbs_mul_exp_neg
 
 [theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdFourierGeometric.lean#L45)
@@ -27231,6 +31484,30 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.summable_norm_eisensteinThresholdDxxCoefficient
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationBound.lean#L75)
+
+```lean
+∀ {y : ℝ},
+  LT.lt.{0} 0 y →
+    Summable.{0, 0} fun (j : ℤ) =>
+      Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdDxxCoefficient y j)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.summable_norm_eisensteinThresholdDxxTerm
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationHorizontal.lean#L57)
+
+```lean
+∀ (z : UpperHalfPlane),
+  Summable.{0, 0} fun (j : ℤ) => Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdDxxTerm j z)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.summable_norm_eisensteinThresholdDyCoefficient
 
 [theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdDerivativeVerticalBound.lean#L119)
@@ -27251,6 +31528,30 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 ```lean
 ∀ (z : UpperHalfPlane),
   Summable.{0, 0} fun (j : ℤ) => Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdDyTerm j z)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.summable_norm_eisensteinThresholdDyyCoefficient
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVerticalBound.lean#L70)
+
+```lean
+∀ {y : ℝ},
+  LT.lt.{0} 0 y →
+    Summable.{0, 0} fun (j : ℤ) =>
+      Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdDyyCoefficient y j)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.summable_norm_eisensteinThresholdDyyTerm
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVertical.lean#L66)
+
+```lean
+∀ (z : UpperHalfPlane),
+  Summable.{0, 0} fun (j : ℤ) => Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdDyyTerm j z)
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -27651,6 +31952,22 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.tendstoUniformlyOn_eisensteinThresholdDxx
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationHorizontal.lean#L62)
+
+```lean
+∀ {Y : ℝ},
+  LT.lt.{0} 0 Y →
+    TendstoUniformlyOn.{0, 0, 0}
+      (fun (S : Finset.{0} ℤ) (z : UpperHalfPlane) =>
+        ∑ j ∈ S, ConjectureD.Analytic.eisensteinThresholdDxxTerm j z)
+      ConjectureD.Analytic.eisensteinThresholdDxx Filter.atTop.{0}
+      (Set.ofPred.{0} fun (z : UpperHalfPlane) => LE.le.{0} Y z.im)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.tendstoUniformlyOn_eisensteinThresholdDy
 
 [theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdDerivativeVertical.lean#L85)
@@ -27662,6 +31979,22 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
       (fun (S : Finset.{0} ℤ) (z : UpperHalfPlane) =>
         ∑ j ∈ S, ConjectureD.Analytic.eisensteinThresholdDyTerm j z)
       ConjectureD.Analytic.eisensteinThresholdDyRemainder Filter.atTop.{0}
+      (Set.ofPred.{0} fun (z : UpperHalfPlane) => LE.le.{0} Y z.im)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.tendstoUniformlyOn_eisensteinThresholdDyy
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVertical.lean#L71)
+
+```lean
+∀ {Y : ℝ},
+  LT.lt.{0} 0 Y →
+    TendstoUniformlyOn.{0, 0, 0}
+      (fun (S : Finset.{0} ℤ) (z : UpperHalfPlane) =>
+        ∑ j ∈ S, ConjectureD.Analytic.eisensteinThresholdDyyTerm j z)
+      ConjectureD.Analytic.eisensteinThresholdDyyRemainder Filter.atTop.{0}
       (Set.ofPred.{0} fun (z : UpperHalfPlane) => LE.le.{0} Y z.im)
 ```
 
@@ -27873,6 +32206,62 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.tsum_natAbs_cube_mul_exp_neg
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationGeometric.lean#L63)
+
+```lean
+∀ {A : ℝ},
+  LT.lt.{0} 0 A →
+    Eq.{1}
+      (∑' (j : ℤ),
+        HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑j.natAbs) 3)
+          (Real.exp (HMul.hMul.{0, 0, 0} (Neg.neg.{0} A) ↑j.natAbs)))
+      (HDiv.hDiv.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (Real.exp (Neg.neg.{0} A)))
+          (HAdd.hAdd.{0, 0, 0}
+            (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 4 (Real.exp (Neg.neg.{0} A))))
+            (HPow.hPow.{0, 0, 0} (Real.exp (Neg.neg.{0} A)) 2)))
+        (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (Real.exp (Neg.neg.{0} A))) 4))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.tsum_natAbs_cube_mul_exp_neg_height_le
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationGeometric.lean#L95)
+
+```lean
+∀ {y : ℝ},
+  LE.le.{0} 1 y →
+    LE.le.{0}
+      (∑' (j : ℤ),
+        HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑j.natAbs) 3)
+          (Real.exp
+            (HMul.hMul.{0, 0, 0}
+              (Neg.neg.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) y)) ↑j.natAbs)))
+      (HMul.hMul.{0, 0, 0} 104
+        (Real.exp (Neg.neg.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) y))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.tsum_natAbs_cube_mul_exp_neg_le
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationGeometric.lean#L70)
+
+```lean
+∀ {A : ℝ},
+  LE.le.{0} 1 A →
+    LE.le.{0}
+      (∑' (j : ℤ),
+        HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑j.natAbs) 3)
+          (Real.exp (HMul.hMul.{0, 0, 0} (Neg.neg.{0} A) ↑j.natAbs)))
+      (HMul.hMul.{0, 0, 0} 104 (Real.exp (Neg.neg.{0} A)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.tsum_natAbs_mul_exp_neg
 
 [theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdFourierGeometric.lean#L50)
@@ -28006,6 +32395,21 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.tsum_norm_eisensteinThresholdDxxCoefficient_le
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationBound.lean#L90)
+
+```lean
+∀ {y : ℝ},
+  LE.le.{0} 1 y →
+    LE.le.{0}
+      (∑' (j : ℤ), Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdDxxCoefficient y j))
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 1664 (HPow.hPow.{0, 0, 0} Real.pi 2))
+        (Real.exp (Neg.neg.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) y))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.tsum_norm_eisensteinThresholdDyCoefficient_le
 
 [theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdDerivativeVerticalBound.lean#L134)
@@ -28020,6 +32424,22 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
           (HAdd.hAdd.{0, 0, 0} 2
             (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 8 Real.pi) √Real.pi)
               (HAdd.hAdd.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} 1 Real.pi)))))
+        (Real.exp (Neg.neg.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) y))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.tsum_norm_eisensteinThresholdDyyCoefficient_le
+
+[theorem declaration](../../ConjectureD/Analytic/EisensteinThresholdEquationVerticalBound.lean#L74)
+
+```lean
+∀ {y : ℝ},
+  LE.le.{0} 1 y →
+    LE.le.{0}
+      (∑' (j : ℤ), Norm.norm.{0} (ConjectureD.Analytic.eisensteinThresholdDyyCoefficient y j))
+      (HMul.hMul.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 1664 (HPow.hPow.{0, 0, 0} Real.pi 2)) 8)
         (Real.exp (Neg.neg.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) y))))
 ```
 
@@ -29478,6 +33898,51 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Construction.HasTailCell
+
+[definition declaration](../../ConjectureD/Construction/CellReserve.lean#L23)
+
+```lean
+ℤ → ℝ → ℕ → (ℝ → ℝ) → Prop
+```
+
+Definition:
+
+```lean
+fun (j : ℤ) (L : ℝ) (k : ℕ) (q : ℝ → ℝ) =>
+  ∃ (V : ℝ),
+    Membership.mem.{0, 0} (Set.Icc.{0} (HAdd.hAdd.{0, 0, 0} L (1 / 2)) (HAdd.hAdd.{0, 0, 0} L 1))
+        V ∧
+      ∃ (N : ℕ),
+        LT.lt.{0} 0 N ∧
+          ∃ (node : Fin N → ℝ),
+            (∀ (i : Fin N), Membership.mem.{0, 0} (Set.Icc.{0} L V) (node i)) ∧
+              Eq.{1} (∫ (E : ℝ) in Set.Ioo.{0} L V, q E ∂ConjectureD.Analytic.referenceMeasure j)
+                  ↑N ∧
+                Eq.{1} ((ConjectureD.Construction.cellResidualMeasure j L V q node) Set.univ.{0})
+                    0 ∧
+                  Eq.{1}
+                      ((MeasureTheory.VectorMeasure.variation.{0, 0}
+                          (ConjectureD.Construction.cellResidualMeasure j L V q node))
+                        (Compl.compl.{0} (Set.Icc.{0} L V)))
+                      0 ∧
+                    ∀ (p : Polynomial.{0} ℝ),
+                      LE.le.{0} (Polynomial.natDegree.{0} p) k →
+                        (MeasureTheory.VectorMeasure.Integrable.{0, 0, 0}
+                            (ConjectureD.Construction.cellResidualMeasure j L V q node)
+                            fun (E : ℝ) =>
+                            Polynomial.eval.{0} (ConjectureD.Construction.rootCoord (abs.{0} ↑j) E)
+                              p) ∧
+                          Eq.{1}
+                            (∫ᵛ (E : ℝ),
+                              Polynomial.eval.{0}
+                                (ConjectureD.Construction.rootCoord (abs.{0} ↑j) E)
+                                p ∂<•ConjectureD.Construction.cellResidualMeasure j L V q node)
+                            0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Construction.cellCoordinateDensity
 
 [definition declaration](../../ConjectureD/Construction/CellCoordinateIntegral.lean#L21)
@@ -29972,6 +34437,35 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Construction.cell_reserve_algebra_lower_bound
+
+[theorem declaration](../../ConjectureD/Construction/CellReserveBound.lean#L16)
+
+```lean
+∀ {S H t R d : ℝ},
+  LE.le.{0} 0 S →
+    LT.lt.{0} 0 t →
+      LT.lt.{0} 0 R →
+        LE.le.{0} (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 8 t)) d →
+          LE.le.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 1048576 R) H) S →
+            LE.le.{0}
+              (HDiv.hDiv.{0, 0, 0} S
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 268435456 (HPow.hPow.{0, 0, 0} t 2))
+                  (HPow.hPow.{0, 0, 0} R 2)))
+              (HDiv.hDiv.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0}
+                  (HSub.hSub.{0, 0, 0}
+                    (HDiv.hDiv.{0, 0, 0}
+                      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 S) t)
+                        (HPow.hPow.{0, 0, 0} d 2))
+                      (HMul.hMul.{0, 0, 0} 8192 R))
+                    (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 H) t))
+                  d)
+                (HMul.hMul.{0, 0, 0} 64 R))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Construction.continuous_cellCoordinate_polynomial
 
 [theorem declaration](../../ConjectureD/Construction/CellCoordinateMeasure.lean#L137)
@@ -30122,6 +34616,116 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Construction.eventually_hasTailCell
+
+[theorem declaration](../../ConjectureD/Construction/CellReserve.lean#L37)
+
+```lean
+∀ {t D : ℝ},
+  LT.lt.{0} 0 t →
+    LT.lt.{0} 0 D →
+      ∀ᶠ (a : ℝ) in Filter.atTop.{0},
+        ∀ (L : ℝ),
+          LE.le.{0} (HMul.hMul.{0, 0, 0} t a) L →
+            ∀ (j : ℤ),
+              LE.le.{0} (abs.{0} ↑j) L →
+                ∀ (k : ℕ),
+                  LE.le.{0} (HAdd.hAdd.{0, 0, 0} (↑k) 1)
+                      (HMul.hMul.{0, 0, 0} D (HAdd.hAdd.{0, 0, 0} a L)) →
+                    ∀ (q : ℝ → ℝ),
+                      MeasureTheory.IntegrableOn.{0, 0} q (Set.Ioo.{0} L (HAdd.hAdd.{0, 0, 0} L 1))
+                          (ConjectureD.Analytic.referenceMeasure j) →
+                        (∀ (E : ℝ),
+                            Membership.mem.{0, 0} (Set.Icc.{0} L (HAdd.hAdd.{0, 0, 0} L 1)) E →
+                              LE.le.{0}
+                                (abs.{0}
+                                  (HSub.hSub.{0, 0, 0} (q E)
+                                    (ConjectureD.Analytic.vacuumLeading a E j)))
+                                (Real.exp (HMul.hMul.{0, 0, 0} 7 √(HMul.hMul.{0, 0, 0} a E)))) →
+                          ConjectureD.Construction.HasTailCell j L k q
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Construction.eventually_on_scheduleCharge
+
+[theorem declaration](../../ConjectureD/Construction/CellScheduleDegree.lean#L73)
+
+```lean
+∀ (M : ℕ),
+  LT.lt.{0} 0 M →
+    ∀ {P : ℝ → Prop},
+      (∀ᶠ (a : ℝ) in Filter.atTop.{0}, P a) →
+        ∀ᶠ (n : ℕ) in Filter.atTop.{0}, P ↑(HMul.hMul.{0, 0, 0} M n)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Construction.eventually_scheduleCharge_ge
+
+[theorem declaration](../../ConjectureD/Construction/CellScheduleDegree.lean#L68)
+
+```lean
+∀ (M : ℕ),
+  LT.lt.{0} 0 M → ∀ (A : ℝ), ∀ᶠ (n : ℕ) in Filter.atTop.{0}, LE.le.{0} A ↑(HMul.hMul.{0, 0, 0} M n)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Construction.eventually_schedule_uniform_tail
+
+[theorem declaration](../../ConjectureD/Construction/CellScheduleDegree.lean#L79)
+
+```lean
+∀ (R₀ M : ℕ),
+  LT.lt.{0} 0 M →
+    ∀ {P : ℝ → ℝ → Prop},
+      (∀ᶠ (a : ℝ) in Filter.atTop.{0},
+          ∀ (L : ℝ), LE.le.{0} (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} ↑R₀ ↑M) a) L → P a L) →
+        ∀ᶠ (n : ℕ) in Filter.atTop.{0},
+          ∀ (m : ℕ),
+            LE.le.{0} (HMul.hMul.{0, 0, 0} R₀ n) m →
+              ∀ (L : ℝ), LE.le.{0} (↑m) L → P (↑(HMul.hMul.{0, 0, 0} M n)) L
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Construction.eventually_scheduled_hasTailCell
+
+[theorem declaration](../../ConjectureD/Construction/CellReserve.lean#L59)
+
+```lean
+∀ {R₀ M : ℕ} (K : ℕ),
+  LT.lt.{0} 0 R₀ →
+    LT.lt.{0} 0 M →
+      ∀ᶠ (n : ℕ) in Filter.atTop.{0},
+        ∀ (m : ℕ),
+          LE.le.{0} (HMul.hMul.{0, 0, 0} R₀ n) m →
+            ∀ (L : ℝ),
+              LE.le.{0} (↑m) L →
+                ∀ (j : ℤ),
+                  LE.le.{0} (abs.{0} ↑j) L →
+                    ∀ (q : ℝ → ℝ),
+                      MeasureTheory.IntegrableOn.{0, 0} q (Set.Ioo.{0} L (HAdd.hAdd.{0, 0, 0} L 1))
+                          (ConjectureD.Analytic.referenceMeasure j) →
+                        (∀ (E : ℝ),
+                            Membership.mem.{0, 0} (Set.Icc.{0} L (HAdd.hAdd.{0, 0, 0} L 1)) E →
+                              LE.le.{0}
+                                (abs.{0}
+                                  (HSub.hSub.{0, 0, 0} (q E)
+                                    (ConjectureD.Analytic.vacuumLeading (↑(HMul.hMul.{0, 0, 0} M n))
+                                      E j)))
+                                (Real.exp
+                                  (HMul.hMul.{0, 0, 0} 7
+                                    √(HMul.hMul.{0, 0, 0} (↑(HMul.hMul.{0, 0, 0} M n)) E)))) →
+                          ConjectureD.Construction.HasTailCell j L
+                            (ConjectureD.Construction.tailMomentDegree K (HMul.hMul.{0, 0, 0} M n)
+                              m)
+                            q
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Construction.eventually_tail_exponent_margin_ge_uniform
 
 [theorem declaration](../../ConjectureD/Construction/TailReserve.lean#L125)
@@ -30196,6 +34800,116 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
               (HDiv.hDiv.{0, 0, 0} (Real.exp (HMul.hMul.{0, 0, 0} 8 √(HMul.hMul.{0, 0, 0} a L)))
                 (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} L 1)
                   (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a L) 12)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Construction.eventually_tail_shortest_cell_reserve_gt_half
+
+[theorem declaration](../../ConjectureD/Construction/CellReserveUniform.lean#L54)
+
+```lean
+∀ {t c D : ℝ},
+  LT.lt.{0} 0 t →
+    LT.lt.{0} 0 c →
+      LT.lt.{0} 0 D →
+        ∀ᶠ (a : ℝ) in Filter.atTop.{0},
+          ∀ (L : ℝ),
+            LE.le.{0} (HMul.hMul.{0, 0, 0} t a) L →
+              ∀ (r : ℝ),
+                LE.le.{0} 0 r →
+                  LE.le.{0} r L →
+                    ∀ (k : ℕ),
+                      LE.le.{0} (HAdd.hAdd.{0, 0, 0} (↑k) 1)
+                          (HMul.hMul.{0, 0, 0} D (HAdd.hAdd.{0, 0, 0} a L)) →
+                        LT.lt.{0} (1 / 2)
+                          (HDiv.hDiv.{0, 0, 0}
+                            (HMul.hMul.{0, 0, 0}
+                              (HSub.hSub.{0, 0, 0}
+                                (HDiv.hDiv.{0, 0, 0}
+                                  (HMul.hMul.{0, 0, 0}
+                                    (HMul.hMul.{0, 0, 0}
+                                      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 c)
+                                        (Real.exp
+                                          (HMul.hMul.{0, 0, 0} 8 √(HMul.hMul.{0, 0, 0} a L))))
+                                      √L)
+                                    (HPow.hPow.{0, 0, 0}
+                                      (ConjectureD.Construction.cellCoordinateLength r L
+                                        (HAdd.hAdd.{0, 0, 0} L (1 / 2)))
+                                      2))
+                                  (HMul.hMul.{0, 0, 0} 8192
+                                    (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑k) 1) 6)))
+                                (HDiv.hDiv.{0, 0, 0}
+                                  (HMul.hMul.{0, 0, 0} 2
+                                    (Real.exp
+                                      (HMul.hMul.{0, 0, 0} 7
+                                        √(HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} L 1)))))
+                                  √L))
+                              (ConjectureD.Construction.cellCoordinateLength r L
+                                (HAdd.hAdd.{0, 0, 0} L (1 / 2))))
+                            (HMul.hMul.{0, 0, 0} 64
+                              (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑k) 1) 6)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Construction.eventually_tail_terminal_conditions
+
+[theorem declaration](../../ConjectureD/Construction/CellReserveTerminal.lean#L54)
+
+```lean
+∀ {c t : ℝ},
+  LT.lt.{0} 0 c →
+    LT.lt.{0} 0 t →
+      ∀ᶠ (a : ℝ) in Filter.atTop.{0},
+        ∀ (L : ℝ),
+          LE.le.{0} (HMul.hMul.{0, 0, 0} t a) L →
+            LE.le.{0} 1 L ∧
+              LE.le.{0}
+                  (HMul.hMul.{0, 0, 0} 4
+                    (Real.exp
+                      (HMul.hMul.{0, 0, 0} 7 √(HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} L 1)))))
+                  (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} c L)
+                    (Real.exp (HMul.hMul.{0, 0, 0} 8 √(HMul.hMul.{0, 0, 0} a L)))) ∧
+                LT.lt.{0} 16
+                  (HMul.hMul.{0, 0, 0} c
+                    (Real.exp (HMul.hMul.{0, 0, 0} 8 √(HMul.hMul.{0, 0, 0} a L))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Construction.eventually_tail_terminal_mass_gt_one
+
+[theorem declaration](../../ConjectureD/Construction/CellReserveTerminal.lean#L98)
+
+```lean
+∀ {c t : ℝ},
+  LT.lt.{0} 0 c →
+    LT.lt.{0} 0 t →
+      ∀ᶠ (a : ℝ) in Filter.atTop.{0},
+        ∀ (L : ℝ),
+          LE.le.{0} (HMul.hMul.{0, 0, 0} t a) L →
+            ∀ (r : ℝ),
+              LE.le.{0} 0 r →
+                LE.le.{0} r L →
+                  LT.lt.{0} 1
+                    (HMul.hMul.{0, 0, 0}
+                      (HSub.hSub.{0, 0, 0}
+                        (HMul.hMul.{0, 0, 0}
+                          (HMul.hMul.{0, 0, 0}
+                            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 c)
+                              (Real.exp (HMul.hMul.{0, 0, 0} 8 √(HMul.hMul.{0, 0, 0} a L))))
+                            √L)
+                          (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} L (1 / 2)) r))
+                        (HDiv.hDiv.{0, 0, 0}
+                          (HMul.hMul.{0, 0, 0} 2
+                            (Real.exp
+                              (HMul.hMul.{0, 0, 0} 7
+                                √(HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} L 1)))))
+                          √L))
+                      (HSub.hSub.{0, 0, 0}
+                        (ConjectureD.Construction.rootCoord r (HAdd.hAdd.{0, 0, 0} L 1))
+                        (ConjectureD.Construction.rootCoord r (HAdd.hAdd.{0, 0, 0} L (1 / 2)))))
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -30655,6 +35369,65 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Construction.exists_threshold_scheduled_tail_cell
+
+[theorem declaration](../../ConjectureD/Construction/CellReserve.lean#L78)
+
+```lean
+∀ {R₀ R K s : ℕ},
+  LT.lt.{0} 0 R₀ →
+    LT.lt.{0} 0 R →
+      LT.lt.{0} 0 K →
+        LT.lt.{0} 0 s →
+          ∃ (n₀ : ℕ),
+            ∀ (n : ℕ),
+              GE.ge.{0} n n₀ →
+                ∀ (m : ℕ),
+                  LE.le.{0} (HMul.hMul.{0, 0, 0} R₀ n) m →
+                    ∀ (L : ℝ),
+                      LE.le.{0} (↑m) L →
+                        LT.lt.{0} L (HAdd.hAdd.{0, 0, 0} (↑m) 1) →
+                          ∀ (j : ℤ),
+                            LE.le.{0} (abs.{0} ↑j) L →
+                              ∀ (q : ℝ → ℝ),
+                                MeasureTheory.IntegrableOn.{0, 0} q
+                                    (Set.Ioo.{0} L (HAdd.hAdd.{0, 0, 0} L 1))
+                                    (ConjectureD.Analytic.referenceMeasure j) →
+                                  (∀ (E : ℝ),
+                                      Membership.mem.{0, 0}
+                                          (Set.Icc.{0} L (HAdd.hAdd.{0, 0, 0} L 1)) E →
+                                        LE.le.{0}
+                                          (abs.{0}
+                                            (HSub.hSub.{0, 0, 0} (q E)
+                                              (ConjectureD.Analytic.vacuumLeading
+                                                (↑(HMul.hMul.{0, 0, 0}
+                                                    (HMul.hMul.{0, 0, 0} R
+                                                      (HPow.hPow.{0, 0, 0} s 2))
+                                                    n))
+                                                E j)))
+                                          (Real.exp
+                                            (HMul.hMul.{0, 0, 0} 7
+                                              √(HMul.hMul.{0, 0, 0}
+                                                  (↑(HMul.hMul.{0, 0, 0}
+                                                      (HMul.hMul.{0, 0, 0} R
+                                                        (HPow.hPow.{0, 0, 0} s 2))
+                                                      n))
+                                                  E)))) →
+                                    LE.le.{0} 1
+                                        (ConjectureD.Construction.tailMomentDegree K
+                                          (HMul.hMul.{0, 0, 0}
+                                            (HMul.hMul.{0, 0, 0} R (HPow.hPow.{0, 0, 0} s 2)) n)
+                                          m) ∧
+                                      ConjectureD.Construction.HasTailCell j L
+                                        (ConjectureD.Construction.tailMomentDegree K
+                                          (HMul.hMul.{0, 0, 0}
+                                            (HMul.hMul.{0, 0, 0} R (HPow.hPow.{0, 0, 0} s 2)) n)
+                                          m)
+                                        q
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Construction.image_energyCoord_Icc
 
 [theorem declaration](../../ConjectureD/Construction/CellCoordinateGeometry.lean#L79)
@@ -31054,6 +35827,148 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Construction.schedule_cutoff_eq_ray
+
+[theorem declaration](../../ConjectureD/Construction/CellScheduleDegree.lean#L50)
+
+```lean
+∀ (R₀ M n : ℕ),
+  LT.lt.{0} 0 M →
+    Eq.{1} (↑(HMul.hMul.{0, 0, 0} R₀ n))
+      (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} ↑R₀ ↑M) ↑(HMul.hMul.{0, 0, 0} M n))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Construction.schedule_cutoff_ray_pos
+
+[theorem declaration](../../ConjectureD/Construction/CellScheduleDegree.lean#L57)
+
+```lean
+∀ {R₀ M : ℕ}, LT.lt.{0} 0 R₀ → LT.lt.{0} 0 M → LT.lt.{0} 0 (HDiv.hDiv.{0, 0, 0} ↑R₀ ↑M)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Construction.schedule_multiplier_pos
+
+[theorem declaration](../../ConjectureD/Construction/CellScheduleDegree.lean#L47)
+
+```lean
+∀ {R s : ℕ},
+  LT.lt.{0} 0 R → LT.lt.{0} 0 s → LT.lt.{0} 0 (HMul.hMul.{0, 0, 0} R (HPow.hPow.{0, 0, 0} s 2))
+```
+
+Transitive axioms: `propext`.
+
+## ConjectureD.Construction.shortest_cell_coordinate_length_lower
+
+[theorem declaration](../../ConjectureD/Construction/CellReserveBound.lean#L37)
+
+```lean
+∀ {r L : ℝ},
+  LE.le.{0} 0 r →
+    LE.le.{0} r L →
+      LE.le.{0} 1 L →
+        LE.le.{0} (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 8 √L))
+          (ConjectureD.Construction.cellCoordinateLength r L (HAdd.hAdd.{0, 0, 0} L (1 / 2)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Construction.shortest_cell_reserve_ge_one_of_growth
+
+[theorem declaration](../../ConjectureD/Construction/CellReserveUniform.lean#L15)
+
+```lean
+∀ {a L r c D P H : ℝ} {k : ℕ},
+  LE.le.{0} 1 a →
+    LE.le.{0} 1 L →
+      LE.le.{0} 0 r →
+        LE.le.{0} r L →
+          LT.lt.{0} 0 c →
+            LT.lt.{0} 0 D →
+              LE.le.{0} 0 P →
+                LE.le.{0} 0 H →
+                  LE.le.{0} (HAdd.hAdd.{0, 0, 0} (↑k) 1)
+                      (HMul.hMul.{0, 0, 0} D (HAdd.hAdd.{0, 0, 0} a L)) →
+                    LE.le.{0}
+                        (HMul.hMul.{0, 0, 0}
+                          (HMul.hMul.{0, 0, 0}
+                            (HDiv.hDiv.{0, 0, 0}
+                              (HMul.hMul.{0, 0, 0} 1048576 (HPow.hPow.{0, 0, 0} D 6)) c)
+                            (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a L) 6))
+                          H)
+                        P →
+                      LE.le.{0}
+                          (HDiv.hDiv.{0, 0, 0}
+                            (HMul.hMul.{0, 0, 0} 268435456 (HPow.hPow.{0, 0, 0} D 12)) c)
+                          (HDiv.hDiv.{0, 0, 0} P
+                            (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} L 1)
+                              (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a L) 12))) →
+                        LE.le.{0} 1
+                          (HDiv.hDiv.{0, 0, 0}
+                            (HMul.hMul.{0, 0, 0}
+                              (HSub.hSub.{0, 0, 0}
+                                (HDiv.hDiv.{0, 0, 0}
+                                  (HMul.hMul.{0, 0, 0}
+                                    (HMul.hMul.{0, 0, 0}
+                                      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 c) P) √L)
+                                    (HPow.hPow.{0, 0, 0}
+                                      (ConjectureD.Construction.cellCoordinateLength r L
+                                        (HAdd.hAdd.{0, 0, 0} L (1 / 2)))
+                                      2))
+                                  (HMul.hMul.{0, 0, 0} 8192
+                                    (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑k) 1) 6)))
+                                (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 H) √L))
+                              (ConjectureD.Construction.cellCoordinateLength r L
+                                (HAdd.hAdd.{0, 0, 0} L (1 / 2))))
+                            (HMul.hMul.{0, 0, 0} 64
+                              (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑k) 1) 6)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Construction.shortest_cell_reserve_lower_bound
+
+[theorem declaration](../../ConjectureD/Construction/CellReserveBound.lean#L52)
+
+```lean
+∀ {r L c P H : ℝ} {k : ℕ},
+  LE.le.{0} 0 r →
+    LE.le.{0} r L →
+      LE.le.{0} 1 L →
+        LE.le.{0} 0 c →
+          LE.le.{0} 0 P →
+            LE.le.{0}
+                (HMul.hMul.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} 1048576 (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑k) 1) 6))
+                  H)
+                (HMul.hMul.{0, 0, 0} c P) →
+              LE.le.{0}
+                (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} c P)
+                  (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 268435456 L)
+                    (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑k) 1) 12)))
+                (HDiv.hDiv.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0}
+                    (HSub.hSub.{0, 0, 0}
+                      (HDiv.hDiv.{0, 0, 0}
+                        (HMul.hMul.{0, 0, 0}
+                          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 c) P) √L)
+                          (HPow.hPow.{0, 0, 0}
+                            (ConjectureD.Construction.cellCoordinateLength r L
+                              (HAdd.hAdd.{0, 0, 0} L (1 / 2)))
+                            2))
+                        (HMul.hMul.{0, 0, 0} 8192
+                          (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑k) 1) 6)))
+                      (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 H) √L))
+                    (ConjectureD.Construction.cellCoordinateLength r L
+                      (HAdd.hAdd.{0, 0, 0} L (1 / 2))))
+                  (HMul.hMul.{0, 0, 0} 64 (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑k) 1) 6)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Construction.signedDensity_integral_of_norm_bdd
 
 [theorem declaration](../../ConjectureD/Construction/CellCoordinateSignedDensity.lean#L25)
@@ -31106,6 +36021,80 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
                   B)
                 (HSub.hSub.{0, 0, 0} V a))
               (HMul.hMul.{0, 0, 0} 64 (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑k) 1) 6)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Construction.tailMomentDegree
+
+[definition declaration](../../ConjectureD/Construction/CellScheduleDegree.lean#L16)
+
+```lean
+ℕ → ℕ → ℕ → ℕ
+```
+
+Definition:
+
+```lean
+fun (K a m : ℕ) => HMul.hMul.{0, 0, 0} K (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a m) 1)
+```
+
+Transitive axioms: none.
+
+## ConjectureD.Construction.tailMomentDegree_add_one_le
+
+[theorem declaration](../../ConjectureD/Construction/CellScheduleDegree.lean#L31)
+
+```lean
+∀ {K a m : ℕ} {L : ℝ},
+  LE.le.{0} 1 a →
+    LE.le.{0} (↑m) L →
+      LE.le.{0} (HAdd.hAdd.{0, 0, 0} (↑(ConjectureD.Construction.tailMomentDegree K a m)) 1)
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} (↑K) 1))
+          (HAdd.hAdd.{0, 0, 0} (↑a) L))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Construction.tailMomentDegree_cast
+
+[theorem declaration](../../ConjectureD/Construction/CellScheduleDegree.lean#L19)
+
+```lean
+∀ (K a m : ℕ),
+  Eq.{1} (↑(ConjectureD.Construction.tailMomentDegree K a m))
+    (HMul.hMul.{0, 0, 0} (↑K) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑a ↑m) 1))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Construction.tailMomentDegree_layer_bounds
+
+[theorem declaration](../../ConjectureD/Construction/CellScheduleDegree.lean#L39)
+
+```lean
+∀ {K a m : ℕ} {L : ℝ},
+  LE.le.{0} 1 a →
+    LE.le.{0} (↑m) L →
+      LT.lt.{0} L (HAdd.hAdd.{0, 0, 0} (↑m) 1) →
+        LE.le.{0} (HMul.hMul.{0, 0, 0} (↑K) (HAdd.hAdd.{0, 0, 0} (↑a) L))
+            ↑(ConjectureD.Construction.tailMomentDegree K a m) ∧
+          LE.le.{0} (HAdd.hAdd.{0, 0, 0} (↑(ConjectureD.Construction.tailMomentDegree K a m)) 1)
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} (↑K) 1))
+              (HAdd.hAdd.{0, 0, 0} (↑a) L))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Construction.tailMomentDegree_lower
+
+[theorem declaration](../../ConjectureD/Construction/CellScheduleDegree.lean#L25)
+
+```lean
+∀ {K a m : ℕ} {L : ℝ},
+  LT.lt.{0} L (HAdd.hAdd.{0, 0, 0} (↑m) 1) →
+    LE.le.{0} (HMul.hMul.{0, 0, 0} (↑K) (HAdd.hAdd.{0, 0, 0} (↑a) L))
+      ↑(ConjectureD.Construction.tailMomentDegree K a m)
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -31174,6 +36163,19 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Construction.tendsto_scheduleCharge_atTop
+
+[theorem declaration](../../ConjectureD/Construction/CellScheduleDegree.lean#L61)
+
+```lean
+∀ (M : ℕ),
+  LT.lt.{0} 0 M →
+    Filter.Tendsto.{0, 0} (fun (n : ℕ) => ↑(HMul.hMul.{0, 0, 0} M n)) Filter.atTop.{0}
+      Filter.atTop.{0}
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Construction.tendsto_tailLogMargin_ray
 
 [theorem declaration](../../ConjectureD/Construction/TailReserve.lean#L77)
@@ -31187,6 +36189,32 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
           (HDiv.hDiv.{0, 0, 0} (√(HMul.hMul.{0, 0, 0} a (HMul.hMul.{0, 0, 0} t a))) 2)
           (HMul.hMul.{0, 0, 0} 6 (Real.log (HAdd.hAdd.{0, 0, 0} a (HMul.hMul.{0, 0, 0} t a)))))
       Filter.atTop.{0} Filter.atTop.{0}
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Construction.terminal_cell_mass_lower_bound
+
+[theorem declaration](../../ConjectureD/Construction/CellReserveTerminal.lean#L13)
+
+```lean
+∀ {r L c P H : ℝ},
+  LE.le.{0} 0 r →
+    LE.le.{0} r L →
+      LE.le.{0} 1 L →
+        LE.le.{0} 0 c →
+          LE.le.{0} 0 P →
+            LE.le.{0} (HMul.hMul.{0, 0, 0} 4 H) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} c L) P) →
+              LE.le.{0} (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} c P) 16)
+                (HMul.hMul.{0, 0, 0}
+                  (HSub.hSub.{0, 0, 0}
+                    (HMul.hMul.{0, 0, 0}
+                      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 c) P) √L)
+                      (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} L (1 / 2)) r))
+                    (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 H) √L))
+                  (HSub.hSub.{0, 0, 0}
+                    (ConjectureD.Construction.rootCoord r (HAdd.hAdd.{0, 0, 0} L 1))
+                    (ConjectureD.Construction.rootCoord r (HAdd.hAdd.{0, 0, 0} L (1 / 2)))))
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -35898,6 +40926,31 @@ Universe parameters: `u_1`, `u_2`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.Dirichlet.formOperator_apply_eigenvector
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L172)
+
+```lean
+∀ {V : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : InnerProductSpace.{0, u_1} ℂ V] [inst_2 : CompleteSpace.{u_1} V]
+  [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℂ H]
+  [inst_5 : CompleteSpace.{u_2} H] (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H)
+  (hi : DenseRange.{u_2, u_1} ⇑i) (μ : ℂ) (hμ : Ne.{1} μ 0) (f : H)
+  (hf :
+    Eq.{u_2 + 1} ((ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i) f)
+      (HSMul.hSMul.{0, u_2, u_2} μ f)),
+  Eq.{u_2 + 1}
+    (↑(ConjectureD.Analytic.Dirichlet.formOperator.{u_1, u_2} i hi)
+      (Subtype.mk.{u_2 + 1} f
+        (ConjectureD.Analytic.Dirichlet.formOperator_mem_domain_of_eigenvector.{u_1, u_2} i hi μ hμ
+          f hf)))
+    (HSMul.hSMul.{0, u_2, u_2} (HSub.hSub.{0, 0, 0} (Inv.inv.{0} μ) 1) f)
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.Dirichlet.formOperator_apply_resolvent
 
 [theorem declaration](../../ConjectureD/Analytic/DirichletForm.lean#L147)
@@ -36021,6 +41074,30 @@ Universe parameters: `u_1`, `u_2`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.Dirichlet.formOperator_mem_domain_of_eigenvector
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L163)
+
+```lean
+∀ {V : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : InnerProductSpace.{0, u_1} ℂ V] [inst_2 : CompleteSpace.{u_1} V]
+  [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℂ H]
+  [inst_5 : CompleteSpace.{u_2} H] (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H)
+  (hi : DenseRange.{u_2, u_1} ⇑i) (μ : ℂ),
+  Ne.{1} μ 0 →
+    ∀ (f : H),
+      Eq.{u_2 + 1} ((ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i) f)
+          (HSMul.hSMul.{0, u_2, u_2} μ f) →
+        Membership.mem.{u_2, u_2}
+          (LinearPMap.domain.{0, 0, u_2, u_2}
+            (ConjectureD.Analytic.Dirichlet.formOperator.{u_1, u_2} i hi))
+          f
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.Dirichlet.formOperator_nonnegative
 
 [theorem declaration](../../ConjectureD/Analytic/DirichletForm.lean#L174)
@@ -36126,6 +41203,131 @@ fun {V : Type u_1} {H : Type u_2} [NormedAddCommGroup.{u_1} V] [InnerProductSpac
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.Dirichlet.formResolventSpectralEquiv
+
+[definition declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L113)
+
+```lean
+{V : Type u_1} →
+  {H : Type u_2} →
+    [inst : NormedAddCommGroup.{u_1} V] →
+      [inst_1 : InnerProductSpace.{0, u_1} ℂ V] →
+        [inst_2 : CompleteSpace.{u_1} V] →
+          [inst_3 : NormedAddCommGroup.{u_2} H] →
+            [inst_4 : InnerProductSpace.{0, u_2} ℂ H] →
+              [inst_5 : CompleteSpace.{u_2} H] →
+                (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H) →
+                  IsCompactOperator.{u_1, u_2} ⇑i →
+                    LinearIsometryEquiv.{0, 0, u_2, u_2} (RingHom.id.{0} ℂ) H
+                      ↥(lp.{0, u_2}
+                          (fun (μ : ℂ) =>
+                            ↥(Module.End.eigenspace.{0, u_2}
+                                (↑(ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i)) μ))
+                          2)
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Definition:
+
+```lean
+fun {V : Type u_1} {H : Type u_2} [NormedAddCommGroup.{u_1} V] [InnerProductSpace.{0, u_1} ℂ V]
+    [CompleteSpace.{u_1} V] [NormedAddCommGroup.{u_2} H] [InnerProductSpace.{0, u_2} ℂ H]
+    [CompleteSpace.{u_2} H] (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H)
+    (hi : IsCompactOperator.{u_1, u_2} ⇑i) =>
+  IsHilbertSum.linearIsometryEquiv.{0, 0, u_2, u_2}
+    (ConjectureD.Analytic.Dirichlet.formResolvent_spectralSum.{u_1, u_2} i hi)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.Dirichlet.formResolventSpectralEquiv_apply
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L140)
+
+```lean
+∀ {V : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : InnerProductSpace.{0, u_1} ℂ V] [inst_2 : CompleteSpace.{u_1} V]
+  [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℂ H]
+  [inst_5 : CompleteSpace.{u_2} H] (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H)
+  (hi : IsCompactOperator.{u_1, u_2} ⇑i) (μ : ℂ) (f : H),
+  Eq.{u_2 + 1}
+    (↑((ConjectureD.Analytic.Dirichlet.formResolventSpectralEquiv.{u_1, u_2} i hi)
+          ((ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i) f))
+      μ)
+    (HSMul.hSMul.{0, u_2, u_2} μ
+      (↑((ConjectureD.Analytic.Dirichlet.formResolventSpectralEquiv.{u_1, u_2} i hi) f) μ))
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.Dirichlet.formResolventSpectralEquiv_hasSum
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L118)
+
+```lean
+∀ {V : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : InnerProductSpace.{0, u_1} ℂ V] [inst_2 : CompleteSpace.{u_1} V]
+  [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℂ H]
+  [inst_5 : CompleteSpace.{u_2} H] (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H)
+  (hi : IsCompactOperator.{u_1, u_2} ⇑i) (f : H),
+  HasSum.{u_2, 0}
+    (fun (μ : ℂ) =>
+      ↑(↑((ConjectureD.Analytic.Dirichlet.formResolventSpectralEquiv.{u_1, u_2} i hi) f) μ))
+    f
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.Dirichlet.formResolventSpectralEquiv_inner
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L128)
+
+```lean
+∀ {V : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : InnerProductSpace.{0, u_1} ℂ V] [inst_2 : CompleteSpace.{u_1} V]
+  [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℂ H]
+  [inst_5 : CompleteSpace.{u_2} H] (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H)
+  (hi : IsCompactOperator.{u_1, u_2} ⇑i) (μ : ℂ)
+  (a :
+    ↥(Module.End.eigenspace.{0, u_2} (↑(ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i))
+        μ))
+  (f : H),
+  Eq.{1}
+    (Inner.inner.{0, u_2} ℂ a
+      (↑((ConjectureD.Analytic.Dirichlet.formResolventSpectralEquiv.{u_1, u_2} i hi) f) μ))
+    (Inner.inner.{0, u_2} ℂ (↑a) f)
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.Dirichlet.formResolventSpectralEquiv_resolvent_hasSum
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L156)
+
+```lean
+∀ {V : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : InnerProductSpace.{0, u_1} ℂ V] [inst_2 : CompleteSpace.{u_1} V]
+  [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℂ H]
+  [inst_5 : CompleteSpace.{u_2} H] (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H)
+  (hi : IsCompactOperator.{u_1, u_2} ⇑i) (f : H),
+  HasSum.{u_2, 0}
+    (fun (μ : ℂ) =>
+      HSMul.hSMul.{0, u_2, u_2} μ
+        ↑(↑((ConjectureD.Analytic.Dirichlet.formResolventSpectralEquiv.{u_1, u_2} i hi) f) μ))
+    ((ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i) f)
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.Dirichlet.formResolvent_apply
 
 [theorem declaration](../../ConjectureD/Analytic/DirichletForm.lean#L72)
@@ -36162,6 +41364,155 @@ Universe parameters: `u_1`, `u_2`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.Dirichlet.formResolvent_eigenspace_finiteDimensional
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L40)
+
+```lean
+∀ {V : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : InnerProductSpace.{0, u_1} ℂ V] [inst_2 : CompleteSpace.{u_1} V]
+  [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℂ H]
+  [inst_5 : CompleteSpace.{u_2} H]
+  (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H),
+  IsCompactOperator.{u_1, u_2} ⇑i →
+    ∀ (μ : ℂ),
+      Ne.{1} μ 0 →
+        FiniteDimensional.{0, u_2} ℂ
+          ↥(Module.End.eigenspace.{0, u_2}
+              (↑(ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i)) μ)
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.Dirichlet.formResolvent_eigenspace_zero
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L52)
+
+```lean
+∀ {V : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : InnerProductSpace.{0, u_1} ℂ V] [inst_2 : CompleteSpace.{u_1} V]
+  [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℂ H]
+  [inst_5 : CompleteSpace.{u_2} H]
+  (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H),
+  DenseRange.{u_2, u_1} ⇑i →
+    Eq.{u_2 + 1}
+      (Module.End.eigenspace.{0, u_2} (↑(ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i))
+        0)
+      Bot.bot.{u_2}
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.Dirichlet.formResolvent_eigenspace_zero_eq_orthogonal_range
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L46)
+
+```lean
+∀ {V : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : InnerProductSpace.{0, u_1} ℂ V] [inst_2 : CompleteSpace.{u_1} V]
+  [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℂ H]
+  [inst_5 : CompleteSpace.{u_2} H]
+  (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H),
+  Eq.{u_2 + 1}
+    (Module.End.eigenspace.{0, u_2} (↑(ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i))
+      0)
+    (Submodule.orthogonal.{0, u_2} (LinearMap.range.{0, 0, u_1, u_2} ↑i))
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.Dirichlet.formResolvent_eigenspaces_dense
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L31)
+
+```lean
+∀ {V : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : InnerProductSpace.{0, u_1} ℂ V] [inst_2 : CompleteSpace.{u_1} V]
+  [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℂ H]
+  [inst_5 : CompleteSpace.{u_2} H]
+  (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H),
+  IsCompactOperator.{u_1, u_2} ⇑i →
+    Dense.{u_2}
+      ↑(⨆ (μ : ℂ),
+          Module.End.eigenspace.{0, u_2}
+            (↑(ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i)) μ)
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.Dirichlet.formResolvent_eigenvalue_bound
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L70)
+
+```lean
+∀ {V : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : InnerProductSpace.{0, u_1} ℂ V] [inst_2 : CompleteSpace.{u_1} V]
+  [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℂ H]
+  [inst_5 : CompleteSpace.{u_2} H]
+  (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H),
+  LE.le.{0} (Norm.norm.{max u_1 u_2} i) 1 →
+    ∀ {μ : ℂ},
+      Module.End.HasEigenvalue.{0, u_2}
+          (↑(ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i)) μ →
+        Eq.{1} (↑μ.re) μ ∧ LE.le.{0} 0 μ.re ∧ LE.le.{0} μ.re 1
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.Dirichlet.formResolvent_eigenvalue_pos
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L89)
+
+```lean
+∀ {V : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : InnerProductSpace.{0, u_1} ℂ V] [inst_2 : CompleteSpace.{u_1} V]
+  [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℂ H]
+  [inst_5 : CompleteSpace.{u_2} H]
+  (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H),
+  LE.le.{0} (Norm.norm.{max u_1 u_2} i) 1 →
+    ∀ {μ : ℂ},
+      Module.End.HasEigenvalue.{0, u_2}
+          (↑(ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i)) μ →
+        Ne.{1} μ 0 → LT.lt.{0} 0 μ.re
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.Dirichlet.formResolvent_hasEigenvalue_iff_mem_spectrum
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L58)
+
+```lean
+∀ {V : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : InnerProductSpace.{0, u_1} ℂ V] [inst_2 : CompleteSpace.{u_1} V]
+  [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℂ H]
+  [inst_5 : CompleteSpace.{u_2} H]
+  (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H),
+  IsCompactOperator.{u_1, u_2} ⇑i →
+    ∀ (μ : ℂ),
+      Ne.{1} μ 0 →
+        (Module.End.HasEigenvalue.{0, u_2}
+            (↑(ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i)) μ ↔
+          Membership.mem.{0, 0}
+            (spectrum.{0, u_2} ℂ (ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i)) μ)
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.Dirichlet.formResolvent_injective
 
 [theorem declaration](../../ConjectureD/Analytic/DirichletForm.lean#L109)
@@ -36175,6 +41526,24 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
   DenseRange.{u_2, u_1} ⇑i →
     Function.Injective.{u_2 + 1, u_2 + 1}
       ⇑(ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i)
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.Dirichlet.formResolvent_isCompact
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L26)
+
+```lean
+∀ {V : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : InnerProductSpace.{0, u_1} ℂ V] [inst_2 : CompleteSpace.{u_1} V]
+  [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℂ H]
+  [inst_5 : CompleteSpace.{u_2} H]
+  (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H),
+  IsCompactOperator.{u_1, u_2} ⇑i →
+    IsCompactOperator.{u_2, u_2} ⇑(ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i)
 ```
 
 Universe parameters: `u_1`, `u_2`.
@@ -36216,6 +41585,29 @@ Universe parameters: `u_1`, `u_2`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.Dirichlet.formResolvent_mem_resolventSet
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L64)
+
+```lean
+∀ {V : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : InnerProductSpace.{0, u_1} ℂ V] [inst_2 : CompleteSpace.{u_1} V]
+  [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℂ H]
+  [inst_5 : CompleteSpace.{u_2} H]
+  (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H),
+  IsCompactOperator.{u_1, u_2} ⇑i →
+    ∀ (μ : ℂ),
+      Ne.{1} μ 0 →
+        ¬Module.End.HasEigenvalue.{0, u_2}
+              (↑(ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i)) μ →
+          Membership.mem.{0, 0}
+            (resolventSet.{0, u_2} ℂ (ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i)) μ
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.Dirichlet.formResolvent_norm_le_one
 
 [theorem declaration](../../ConjectureD/Analytic/DirichletForm.lean#L121)
@@ -36228,6 +41620,31 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
   (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H),
   LE.le.{0} (Norm.norm.{max u_1 u_2} i) 1 →
     LE.le.{0} (Norm.norm.{u_2} (ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i)) 1
+```
+
+Universe parameters: `u_1`, `u_2`.
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.Dirichlet.formResolvent_spectralSum
+
+[theorem declaration](../../ConjectureD/Analytic/CompactFormSpectral.lean#L99)
+
+```lean
+∀ {V : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} V]
+  [inst_1 : InnerProductSpace.{0, u_1} ℂ V] [inst_2 : CompleteSpace.{u_1} V]
+  [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℂ H]
+  [inst_5 : CompleteSpace.{u_2} H]
+  (i : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) V H),
+  IsCompactOperator.{u_1, u_2} ⇑i →
+    IsHilbertSum.{0, 0, u_2, u_2} ℂ
+      (fun (μ : ℂ) =>
+        ↥(Module.End.eigenspace.{0, u_2}
+            (↑(ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i)) μ))
+      fun (μ : ℂ) =>
+      Submodule.subtypeₗᵢ.{u_2, 0}
+        (Module.End.eigenspace.{0, u_2}
+          (↑(ConjectureD.Analytic.Dirichlet.formResolvent.{u_1, u_2} i)) μ)
 ```
 
 Universe parameters: `u_1`, `u_2`.
@@ -38027,6 +43444,188 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.LocalSobolev.zeroExtendFun
+
+[definition declaration](../../ConjectureD/Analytic/ModularTruncatedTransportZero.lean#L17)
+
+```lean
+(T : Set.{0} ℂ) → (↑T → ℂ) → ℂ → ℂ
+```
+
+Definition:
+
+```lean
+fun (T : Set.{0} ℂ) (u : ↑T → ℂ) => Function.extend.{1, 1, 1} Subtype.val.{1} u 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.LocalSobolev.zeroExtendFun_add
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportZero.lean#L81)
+
+```lean
+∀ (T : Set.{0} ℂ) (u v : ↑T → ℂ),
+  Eq.{1} (ConjectureD.Analytic.LocalSobolev.zeroExtendFun T (HAdd.hAdd.{0, 0, 0} u v))
+    (HAdd.hAdd.{0, 0, 0} (ConjectureD.Analytic.LocalSobolev.zeroExtendFun T u)
+      (ConjectureD.Analytic.LocalSobolev.zeroExtendFun T v))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.LocalSobolev.zeroExtendFun_ae_congr
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportZero.lean#L59)
+
+```lean
+∀ (T : Set.{0} ℂ) [CompactSpace.{0} ↑T] {u v : ↑T → ℂ},
+  u =ᵐ[ConjectureD.Analytic.LocalSobolev.restrictedVolume T] v →
+    ConjectureD.Analytic.LocalSobolev.zeroExtendFun T u =ᵐ[MeasureTheory.MeasureSpace.volume.{0}]
+      ConjectureD.Analytic.LocalSobolev.zeroExtendFun T v
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.LocalSobolev.zeroExtendFun_coe
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportZero.lean#L21)
+
+```lean
+∀ (T : Set.{0} ℂ) (u : ↑T → ℂ) (z : ↑T),
+  Eq.{1} (ConjectureD.Analytic.LocalSobolev.zeroExtendFun T u ↑z) (u z)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.LocalSobolev.zeroExtendFun_eLpNorm
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportZero.lean#L39)
+
+```lean
+∀ (T : Set.{0} ℂ) [CompactSpace.{0} ↑T]
+  (u : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.LocalSobolev.restrictedVolume T))),
+  Eq.{1}
+    (MeasureTheory.eLpNorm.{0, 0} (ConjectureD.Analytic.LocalSobolev.zeroExtendFun T ↑↑u) 2
+      MeasureTheory.MeasureSpace.volume.{0})
+    (MeasureTheory.eLpNorm.{0, 0} (↑↑u) 2 (ConjectureD.Analytic.LocalSobolev.restrictedVolume T))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.LocalSobolev.zeroExtendFun_eq_indicator
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportZero.lean#L72)
+
+```lean
+∀ (T : Set.{0} ℂ) (f : ℂ → ℂ),
+  Eq.{1} (ConjectureD.Analytic.LocalSobolev.zeroExtendFun T fun (z : ↑T) => f ↑z)
+    (Set.indicator.{0, 0} T f)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.LocalSobolev.zeroExtendFun_memLp
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportZero.lean#L54)
+
+```lean
+∀ (T : Set.{0} ℂ) [CompactSpace.{0} ↑T]
+  (u : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.LocalSobolev.restrictedVolume T))),
+  MeasureTheory.MemLp.{0, 0} (ConjectureD.Analytic.LocalSobolev.zeroExtendFun T ↑↑u) 2
+    MeasureTheory.MeasureSpace.volume.{0}
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.LocalSobolev.zeroExtendFun_notMem
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportZero.lean#L25)
+
+```lean
+∀ (T : Set.{0} ℂ) (u : ↑T → ℂ) {z : ℂ},
+  z ∉ T → Eq.{1} (ConjectureD.Analytic.LocalSobolev.zeroExtendFun T u z) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.LocalSobolev.zeroExtendFun_smul
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportZero.lean#L92)
+
+```lean
+∀ (T : Set.{0} ℂ) (c : ℂ) (u : ↑T → ℂ),
+  Eq.{1} (ConjectureD.Analytic.LocalSobolev.zeroExtendFun T (HSMul.hSMul.{0, 0, 0} c u))
+    (HSMul.hSMul.{0, 0, 0} c (ConjectureD.Analytic.LocalSobolev.zeroExtendFun T u))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.LocalSobolev.zeroExtendFun_stronglyMeasurable
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportZero.lean#L34)
+
+```lean
+∀ (T : Set.{0} ℂ) [CompactSpace.{0} ↑T]
+  (u : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.LocalSobolev.restrictedVolume T))),
+  MeasureTheory.StronglyMeasurable.{0, 0} (ConjectureD.Analytic.LocalSobolev.zeroExtendFun T ↑↑u)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.LocalSobolev.zeroExtension
+
+[definition declaration](../../ConjectureD/Analytic/ModularTruncatedTransportZero.lean#L111)
+
+```lean
+(T : Set.{0} ℂ) →
+  [CompactSpace.{0} ↑T] →
+    LinearIsometry.{0, 0, 0, 0} (RingHom.id.{0} ℂ)
+      ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.LocalSobolev.restrictedVolume T))
+      ↥(MeasureTheory.Lp.{0, 0} ℂ 2 MeasureTheory.MeasureSpace.volume.{0})
+```
+
+Definition:
+
+```lean
+fun (T : Set.{0} ℂ) [CompactSpace.{0} ↑T] =>
+  LinearIsometry.mk.{0, 0, 0, 0}
+    (LinearMap.mk.{0, 0, 0, 0}
+      (AddHom.mk.{0, 0} (ConjectureD.Analytic.LocalSobolev.zeroExtensionLp✝ T)
+        (ConjectureD.Analytic.LocalSobolev.zeroExtension._proof_2 T))
+      (ConjectureD.Analytic.LocalSobolev.zeroExtension._proof_3 T))
+    (ConjectureD.Analytic.LocalSobolev.zeroExtension._proof_4 T)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.LocalSobolev.zeroExtension_ae
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportZero.lean#L135)
+
+```lean
+∀ (T : Set.{0} ℂ) [inst : CompactSpace.{0} ↑T]
+  (u : ↥(MeasureTheory.Lp.{0, 0} ℂ 2 (ConjectureD.Analytic.LocalSobolev.restrictedVolume T))),
+  ↑↑((ConjectureD.Analytic.LocalSobolev.zeroExtension T)
+          u) =ᵐ[MeasureTheory.MeasureSpace.volume.{0}]
+    Function.extend.{1, 1, 1} Subtype.val.{1} (↑↑u) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.LocalSobolev.zeroExtension_restrictedLp_ae
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportZero.lean#L141)
+
+```lean
+∀ (T : Set.{0} ℂ) [inst : CompactSpace.{0} ↑T] (f : ℂ → ℂ) (hf : Continuous.{0, 0} f),
+  ↑↑((ConjectureD.Analytic.LocalSobolev.zeroExtension T)
+          (ConjectureD.Analytic.LocalSobolev.restrictedLp T f
+            hf)) =ᵐ[MeasureTheory.MeasureSpace.volume.{0}]
+    Set.indicator.{0, 0} T f
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.ModularGradient.FormDomain
 
 [definition declaration](../../ConjectureD/Analytic/ModularResolvent.lean#L19)
@@ -38059,6 +43658,29 @@ Definition:
 
 ```lean
 WithLp.{0} 2 (Prod.{0, 0} ↥ConjectureD.Analytic.ModularHilbert ↥ConjectureD.Analytic.ModularHilbert)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.ModularTruncatedSource
+
+[definition declaration](../../ConjectureD/Analytic/ModularTruncatedTransportBasic.lean#L40)
+
+```lean
+(H : ℝ) →
+  AddSubgroup.{0}
+    (MeasureTheory.AEEqFun.{0, 0} ↑(ConjectureD.Analytic.ModularGradient.modularTruncatedTarget H) ℂ
+      (ConjectureD.Analytic.LocalSobolev.restrictedVolume
+        (ConjectureD.Analytic.ModularGradient.modularTruncatedTarget H)))
+```
+
+Definition:
+
+```lean
+fun (H : ℝ) =>
+  MeasureTheory.Lp.{0, 0} ℂ 2
+    (ConjectureD.Analytic.LocalSobolev.restrictedVolume
+      (ConjectureD.Analytic.ModularGradient.modularTruncatedTarget H))
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -38236,6 +43858,28 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
       (fun (z : ℂ) => (fderiv.{0, 0, 0} ℝ φ z) Complex.I)
       (ConjectureD.Analytic.ModularGradient.contDiff_testDerivative φ hφ Complex.I)
       (HasCompactSupport.fderiv_apply.{0, 0, 0} ℝ hc Complex.I))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.coe_mem_modularTruncatedTarget_iff
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportBasic.lean#L31)
+
+```lean
+∀ (H : ℝ) (τ : UpperHalfPlane),
+  Membership.mem.{0, 0} (ConjectureD.Analytic.ModularGradient.modularTruncatedTarget H) ↑τ ↔
+    Membership.mem.{0, 0} ModularGroup.fd τ ∧ LE.le.{0} τ.im H
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.compactSpace_modularTruncatedTarget
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportBasic.lean#L23)
+
+```lean
+∀ (H : ℝ), CompactSpace.{0} ↑(ConjectureD.Analytic.ModularGradient.modularTruncatedTarget H)
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -39724,6 +45368,236 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.ModularGradient.ellipticLocalSource
+
+[definition declaration](../../ConjectureD/Analytic/ModularEllipticMollifier.lean#L26)
+
+```lean
+↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian) → ℂ → ℝ → ℂ → ℂ
+```
+
+Definition:
+
+```lean
+fun (u : ↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian)) (x : ℂ)
+    (r : ℝ) =>
+  Set.indicator.{0, 0} (Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r))
+    (ConjectureD.Analytic.ModularGradient.coordinateSource u)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.ellipticLocalSource_integrable
+
+[theorem declaration](../../ConjectureD/Analytic/ModularEllipticMollifier.lean#L47)
+
+```lean
+∀ (u : ↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian)) (x : ℂ)
+  {r : ℝ},
+  Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r) ⊆ ConjectureD.Analytic.modularInterior →
+    MeasureTheory.Integrable.{0, 0} (ConjectureD.Analytic.ModularGradient.ellipticLocalSource u x r)
+      MeasureTheory.MeasureSpace.volume.{0}
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.ellipticLocalValue
+
+[definition declaration](../../ConjectureD/Analytic/ModularEllipticMollifier.lean#L21)
+
+```lean
+↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian) → ℂ → ℝ → ℂ → ℂ
+```
+
+Definition:
+
+```lean
+fun (u : ↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian)) (x : ℂ)
+    (r : ℝ) =>
+  Set.indicator.{0, 0} (Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r)) fun (z : ℂ) =>
+    ↑↑(ConjectureD.Analytic.ModularGradient.coordinateValue
+            (Subtype.mk.{1} (↑u)
+              (ConjectureD.Analytic.ModularGradient.ellipticLocalValue._proof_6 u)))
+      z
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.ellipticLocalValue_integrable
+
+[theorem declaration](../../ConjectureD/Analytic/ModularEllipticMollifier.lean#L40)
+
+```lean
+∀ (u : ↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian)) (x : ℂ)
+  {r : ℝ},
+  Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r) ⊆ ConjectureD.Analytic.modularInterior →
+    MeasureTheory.Integrable.{0, 0} (ConjectureD.Analytic.ModularGradient.ellipticLocalValue u x r)
+      MeasureTheory.MeasureSpace.volume.{0}
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.ellipticShrinkingBump
+
+[definition declaration](../../ConjectureD/Analytic/ModularEllipticMollifier.lean#L127)
+
+```lean
+(r : ℝ) → LT.lt.{0} 0 r → ℕ → ContDiffBump.{0} 0
+```
+
+Definition:
+
+```lean
+fun (r : ℝ) (hr : LT.lt.{0} 0 r) (n : ℕ) =>
+  ContDiffBump.mk.{0} (HDiv.hDiv.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} r (HAdd.hAdd.{0, 0, 0} (↑n) 2)) 2)
+    (HDiv.hDiv.{0, 0, 0} r (HAdd.hAdd.{0, 0, 0} (↑n) 2))
+    (ConjectureD.Analytic.ModularGradient.ellipticShrinkingBump._proof_2 r hr n)
+    (ConjectureD.Analytic.ModularGradient.ellipticShrinkingBump._proof_3 r hr n)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.ellipticShrinkingBump_rOut_lt
+
+[theorem declaration](../../ConjectureD/Analytic/ModularEllipticMollifier.lean#L136)
+
+```lean
+∀ (r : ℝ) (hr : LT.lt.{0} 0 r) (n : ℕ),
+  LT.lt.{0}
+    (ContDiffBump.rOut.{0} (ConjectureD.Analytic.ModularGradient.ellipticShrinkingBump r hr n)) r
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.ellipticShrinkingBump_ratio
+
+[theorem declaration](../../ConjectureD/Analytic/ModularEllipticMollifier.lean#L143)
+
+```lean
+∀ (r : ℝ) (hr : LT.lt.{0} 0 r) (n : ℕ),
+  LE.le.{0}
+    (ContDiffBump.rOut.{0} (ConjectureD.Analytic.ModularGradient.ellipticShrinkingBump r hr n))
+    (HMul.hMul.{0, 0, 0} 2
+      (ContDiffBump.rIn.{0} (ConjectureD.Analytic.ModularGradient.ellipticShrinkingBump r hr n)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.ellipticShrinkingBump_tendsto
+
+[theorem declaration](../../ConjectureD/Analytic/ModularEllipticMollifier.lean#L148)
+
+```lean
+∀ (r : ℝ) (hr : LT.lt.{0} 0 r),
+  Filter.Tendsto.{0, 0}
+    (fun (n : ℕ) =>
+      ContDiffBump.rOut.{0} (ConjectureD.Analytic.ModularGradient.ellipticShrinkingBump r hr n))
+    Filter.atTop.{0} (nhds.{0} 0)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.ellipticSourceMollifier
+
+[definition declaration](../../ConjectureD/Analytic/ModularEllipticMollifier.lean#L35)
+
+```lean
+↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian) →
+  ℂ → ℝ → ContDiffBump.{0} 0 → ℂ → ℂ
+```
+
+Definition:
+
+```lean
+fun (u : ↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian)) (x : ℂ)
+    (r : ℝ) (φ : ContDiffBump.{0} 0) =>
+  ConjectureD.Analytic.kernelConvolution
+    (ContDiffBump.normed.{0} φ MeasureTheory.MeasureSpace.volume.{0})
+    (ConjectureD.Analytic.ModularGradient.ellipticLocalSource u x r)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.ellipticSourceMollifier_ae_tendsto
+
+[theorem declaration](../../ConjectureD/Analytic/ModularEllipticMollifier.lean#L96)
+
+```lean
+∀ (u : ↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian)) (x : ℂ)
+  {r : ℝ},
+  LT.lt.{0} 0 r →
+    Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r) ⊆ ConjectureD.Analytic.modularInterior →
+      ∀ {φ : ℕ → ContDiffBump.{0} 0},
+        Filter.Tendsto.{0, 0} (fun (n : ℕ) => ContDiffBump.rOut.{0} (φ n)) Filter.atTop.{0}
+            (nhds.{0} 0) →
+          (∀ᶠ (n : ℕ) in Filter.atTop.{0},
+              LE.le.{0} (ContDiffBump.rOut.{0} (φ n))
+                (HMul.hMul.{0, 0, 0} 2 (ContDiffBump.rIn.{0} (φ n)))) →
+            ∀ᵐ (y :
+              ℂ) ∂MeasureTheory.Measure.restrict.{0} MeasureTheory.MeasureSpace.volume.{0}
+                (Metric.ball.{0} x r),
+              Filter.Tendsto.{0, 0}
+                (fun (n : ℕ) =>
+                  ConjectureD.Analytic.ModularGradient.ellipticSourceMollifier u x r (φ n) y)
+                Filter.atTop.{0}
+                (nhds.{0} (ConjectureD.Analytic.ModularGradient.coordinateSource u y))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.ellipticValueMollifier
+
+[definition declaration](../../ConjectureD/Analytic/ModularEllipticMollifier.lean#L30)
+
+```lean
+↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian) →
+  ℂ → ℝ → ContDiffBump.{0} 0 → ℂ → ℂ
+```
+
+Definition:
+
+```lean
+fun (u : ↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian)) (x : ℂ)
+    (r : ℝ) (φ : ContDiffBump.{0} 0) =>
+  ConjectureD.Analytic.kernelConvolution
+    (ContDiffBump.normed.{0} φ MeasureTheory.MeasureSpace.volume.{0})
+    (ConjectureD.Analytic.ModularGradient.ellipticLocalValue u x r)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.ellipticValueMollifier_ae_tendsto
+
+[theorem declaration](../../ConjectureD/Analytic/ModularEllipticMollifier.lean#L75)
+
+```lean
+∀ (u : ↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian)) (x : ℂ)
+  {r : ℝ},
+  LT.lt.{0} 0 r →
+    Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r) ⊆ ConjectureD.Analytic.modularInterior →
+      ∀ {φ : ℕ → ContDiffBump.{0} 0},
+        Filter.Tendsto.{0, 0} (fun (n : ℕ) => ContDiffBump.rOut.{0} (φ n)) Filter.atTop.{0}
+            (nhds.{0} 0) →
+          (∀ᶠ (n : ℕ) in Filter.atTop.{0},
+              LE.le.{0} (ContDiffBump.rOut.{0} (φ n))
+                (HMul.hMul.{0, 0, 0} 2 (ContDiffBump.rIn.{0} (φ n)))) →
+            ∀ᵐ (y :
+              ℂ) ∂MeasureTheory.Measure.restrict.{0} MeasureTheory.MeasureSpace.volume.{0}
+                (Metric.ball.{0} x r),
+              Filter.Tendsto.{0, 0}
+                (fun (n : ℕ) =>
+                  ConjectureD.Analytic.ModularGradient.ellipticValueMollifier u x r (φ n) y)
+                Filter.atTop.{0}
+                (nhds.{0}
+                  (↑↑(ConjectureD.Analytic.ModularGradient.coordinateValue
+                          (Subtype.mk.{1} (↑u)
+                            (ConjectureD.Analytic.ModularGradient.laplacian_domain_le
+                              (Subtype.property.{1} u))))
+                    y))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.ModularGradient.eq_smul_modularConstant_of_coordinateValue_ae_eq_const
 
 [theorem declaration](../../ConjectureD/Analytic/ModularGradientKernelClosed.lean#L64)
@@ -39975,6 +45849,22 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.ModularGradient.exists_complexCutoff_eq_one
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedCutoff.lean#L21)
+
+```lean
+∀ {T U : Set.{0} ℂ},
+  IsCompact.{0} T →
+    IsOpen.{0} U →
+      T ⊆ U →
+        ∃ (χ : ℂ → ℂ),
+          ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) χ ∧
+            HasCompactSupport.{0, 0} χ ∧ tsupport.{0, 0} χ ⊆ U ∧ Set.EqOn.{0, 0} χ 1 T
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.ModularGradient.exists_coreForm_tendsto
 
 [theorem declaration](../../ConjectureD/Analytic/ModularInteriorCompactCore.lean#L68)
@@ -40112,6 +46002,56 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.ModularGradient.exists_elliptic_chart_radius
+
+[theorem declaration](../../ConjectureD/Analytic/ModularEllipticMollifier.lean#L116)
+
+```lean
+∀ {x : ℂ},
+  Membership.mem.{0, 0} ConjectureD.Analytic.modularInterior x →
+    ∃ (r : ℝ),
+      LT.lt.{0} 0 r ∧
+        Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r) ⊆ ConjectureD.Analytic.modularInterior
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.exists_laplacian_smooth_local_approximation
+
+[theorem declaration](../../ConjectureD/Analytic/ModularEllipticMollifier.lean#L153)
+
+```lean
+∀ (u : ↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian)) {x : ℂ},
+  Membership.mem.{0, 0} ConjectureD.Analytic.modularInterior x →
+    ∃ (r : ℝ),
+      LT.lt.{0} 0 r ∧
+        ∃ (f : ℕ → ℂ → ℂ) (h : ℕ → ℂ → ℂ),
+          (∀ (n : ℕ),
+              ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) (f n) ∧
+                ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) (h n) ∧
+                  ∀ (y : ℂ),
+                    Membership.mem.{0, 0} (Metric.ball.{0} x r) y →
+                      Eq.{1} (ConjectureD.Analytic.euclideanLaplacian (f n) y)
+                        (Neg.neg.{0} (h n y))) ∧
+            (∀ᵐ (y :
+                ℂ) ∂MeasureTheory.Measure.restrict.{0} MeasureTheory.MeasureSpace.volume.{0}
+                  (Metric.ball.{0} x r),
+                Filter.Tendsto.{0, 0} (fun (n : ℕ) => f n y) Filter.atTop.{0}
+                  (nhds.{0}
+                    (↑↑(ConjectureD.Analytic.ModularGradient.coordinateValue
+                            (Subtype.mk.{1} (↑u)
+                              (ConjectureD.Analytic.ModularGradient.laplacian_domain_le
+                                (Subtype.property.{1} u))))
+                      y))) ∧
+              ∀ᵐ (y :
+                ℂ) ∂MeasureTheory.Measure.restrict.{0} MeasureTheory.MeasureSpace.volume.{0}
+                  (Metric.ball.{0} x r),
+                Filter.Tendsto.{0, 0} (fun (n : ℕ) => h n y) Filter.atTop.{0}
+                  (nhds.{0} (ConjectureD.Analytic.ModularGradient.coordinateSource u y))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.ModularGradient.exists_smoothCore_graph_approximation
 
 [theorem declaration](../../ConjectureD/Analytic/ModularInteriorCompactCore.lean#L123)
@@ -40223,6 +46163,22 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
                         (Norm.norm.{0} (ConjectureD.Analytic.ModularGradient.value F)) 2)
                       (HPow.hPow.{0, 0, 0}
                         (Norm.norm.{0} (ConjectureD.Analytic.ModularGradient.coreGradient F)) 2)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.exists_upperCutoff_eq_one
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedCutoff.lean#L43)
+
+```lean
+∀ {T : Set.{0} ℂ},
+  IsCompact.{0} T →
+    T ⊆ UpperHalfPlane.upperHalfPlaneSet →
+      ∃ (χ : ℂ → ℂ),
+        ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) χ ∧
+          HasCompactSupport.{0, 0} χ ∧
+            tsupport.{0, 0} χ ⊆ UpperHalfPlane.upperHalfPlaneSet ∧ Set.EqOn.{0, 0} χ 1 T
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -40972,6 +46928,16 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+## ConjectureD.Analytic.ModularGradient.isCompactOperator_truncatedFormEmbedding
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedCompact.lean#L65)
+
+```lean
+∀ (H : ℝ), IsCompactOperator.{0, 0} ⇑(ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding H)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
 ## ConjectureD.Analytic.ModularGradient.isCompactOperator_upperCutoffOperator
 
 [theorem declaration](../../ConjectureD/Analytic/ModularInteriorCompactUpper.lean#L19)
@@ -40993,6 +46959,16 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 ∀ {K : Set.{0} ℂ},
   IsCompact.{0} K →
     K ⊆ UpperHalfPlane.upperHalfPlaneSet → IsCompact.{0} (Set.preimage.{0, 0} UpperHalfPlane.coe K)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.isCompact_modularTruncatedTarget
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportBasic.lean#L20)
+
+```lean
+∀ (H : ℝ), IsCompact.{0} (ConjectureD.Analytic.ModularGradient.modularTruncatedTarget H)
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -41028,6 +47004,41 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
       (Subtype.mk.{1} (ConjectureD.Analytic.modularConstantProjection f)
         (ConjectureD.Analytic.ModularGradient.constantProjection_mem_laplacian_domain f)))
     0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.laplacian_coordinate_fields_memLp_on_compact
+
+[theorem declaration](../../ConjectureD/Analytic/ModularEllipticLocalL2.lean#L65)
+
+```lean
+∀ (u : ↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian))
+  {K : Set.{0} ℂ},
+  IsCompact.{0} K →
+    K ⊆ ConjectureD.Analytic.modularInterior →
+      MeasureTheory.MemLp.{0, 0}
+          (fun (z : ℂ) =>
+            ↑↑(ConjectureD.Analytic.ModularGradient.coordinateValue
+                    (Subtype.mk.{1} (↑u)
+                      (ConjectureD.Analytic.ModularGradient.laplacian_domain_le
+                        (Subtype.property.{1} u))))
+              z)
+          2 (MeasureTheory.Measure.restrict.{0} MeasureTheory.MeasureSpace.volume.{0} K) ∧
+        MeasureTheory.MemLp.{0, 0}
+            (ConjectureD.Analytic.ModularGradient.coordinateDx
+              (Subtype.mk.{1} (↑u)
+                (ConjectureD.Analytic.ModularGradient.laplacian_domain_le
+                  (Subtype.property.{1} u))))
+            2 (MeasureTheory.Measure.restrict.{0} MeasureTheory.MeasureSpace.volume.{0} K) ∧
+          MeasureTheory.MemLp.{0, 0}
+              (ConjectureD.Analytic.ModularGradient.coordinateDy
+                (Subtype.mk.{1} (↑u)
+                  (ConjectureD.Analytic.ModularGradient.laplacian_domain_le
+                    (Subtype.property.{1} u))))
+              2 (MeasureTheory.Measure.restrict.{0} MeasureTheory.MeasureSpace.volume.{0} K) ∧
+            MeasureTheory.MemLp.{0, 0} (ConjectureD.Analytic.ModularGradient.coordinateSource u) 2
+              (MeasureTheory.Measure.restrict.{0} MeasureTheory.MeasureSpace.volume.{0} K)
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -41100,6 +47111,72 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
 ∀ (u : ↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian)),
   Membership.mem.{0, 0} ConjectureD.Analytic.modularMeanZero ↑u →
     Eq.{1} (↑ConjectureD.Analytic.ModularGradient.laplacian u) 0 → Eq.{1} (↑u) 0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.laplacian_first_order_test_integrable
+
+[theorem declaration](../../ConjectureD/Analytic/ModularEllipticWeakPoisson.lean#L51)
+
+```lean
+∀ (u : ↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian))
+  (φ : ℂ → ℝ),
+  ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) φ →
+    HasCompactSupport.{0, 0} φ →
+      MeasureTheory.IntegrableOn.{0, 0}
+          (fun (z : ℂ) =>
+            HAdd.hAdd.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (↑((fderiv.{0, 0, 0} ℝ φ z) 1))
+                (ConjectureD.Analytic.ModularGradient.coordinateDx
+                  (Subtype.mk.{1} (↑u)
+                    (ConjectureD.Analytic.ModularGradient.laplacian_domain_le
+                      (Subtype.property.{1} u)))
+                  z))
+              (HMul.hMul.{0, 0, 0} (↑((fderiv.{0, 0, 0} ℝ φ z) Complex.I))
+                (ConjectureD.Analytic.ModularGradient.coordinateDy
+                  (Subtype.mk.{1} (↑u)
+                    (ConjectureD.Analytic.ModularGradient.laplacian_domain_le
+                      (Subtype.property.{1} u)))
+                  z)))
+          ConjectureD.Analytic.modularInterior MeasureTheory.MeasureSpace.volume.{0} ∧
+        MeasureTheory.IntegrableOn.{0, 0}
+          (fun (z : ℂ) =>
+            HMul.hMul.{0, 0, 0} (↑(φ z))
+              (ConjectureD.Analytic.ModularGradient.coordinateSource u z))
+          ConjectureD.Analytic.modularInterior MeasureTheory.MeasureSpace.volume.{0}
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.laplacian_first_order_weak_identity
+
+[theorem declaration](../../ConjectureD/Analytic/ModularEllipticWeakPoisson.lean#L18)
+
+```lean
+∀ (u : ↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian))
+  (φ : ℂ → ℝ),
+  ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) φ →
+    HasCompactSupport.{0, 0} φ →
+      tsupport.{0, 0} φ ⊆ ConjectureD.Analytic.modularInterior →
+        Eq.{1}
+          (∫ (z : ℂ) in ConjectureD.Analytic.modularInterior,
+            HAdd.hAdd.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (↑((fderiv.{0, 0, 0} ℝ φ z) 1))
+                (ConjectureD.Analytic.ModularGradient.coordinateDx
+                  (Subtype.mk.{1} (↑u)
+                    (ConjectureD.Analytic.ModularGradient.laplacian_domain_le
+                      (Subtype.property.{1} u)))
+                  z))
+              (HMul.hMul.{0, 0, 0} (↑((fderiv.{0, 0, 0} ℝ φ z) Complex.I))
+                (ConjectureD.Analytic.ModularGradient.coordinateDy
+                  (Subtype.mk.{1} (↑u)
+                    (ConjectureD.Analytic.ModularGradient.laplacian_domain_le
+                      (Subtype.property.{1} u)))
+                  z)))
+          (∫ (z : ℂ) in ConjectureD.Analytic.modularInterior,
+            HMul.hMul.{0, 0, 0} (↑(φ z))
+              (ConjectureD.Analytic.ModularGradient.coordinateSource u z))
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -41225,6 +47302,48 @@ Eq.{1}
     (Subtype.mk.{1} ConjectureD.Analytic.modularConstant
       ConjectureD.Analytic.ModularGradient.modularConstant_mem_laplacian_domain))
   0
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.laplacian_mollified_weak_equation
+
+[theorem declaration](../../ConjectureD/Analytic/ModularEllipticMollifier.lean#L54)
+
+```lean
+∀ (u : ↥(LinearPMap.domain.{0, 0, 0, 0} ConjectureD.Analytic.ModularGradient.laplacian)) (x : ℂ)
+  {r : ℝ},
+  LT.lt.{0} 0 r →
+    Metric.closedBall.{0} x (HMul.hMul.{0, 0, 0} 3 r) ⊆ ConjectureD.Analytic.modularInterior →
+      ∀ (φ : ContDiffBump.{0} 0),
+        LT.lt.{0} (ContDiffBump.rOut.{0} φ) r →
+          Eq.{1} (∫ (t : ℂ), ContDiffBump.normed.{0} φ MeasureTheory.MeasureSpace.volume.{0} t) 1 ∧
+            ContDiff.{0, 0, 0} ℝ (↑Top.top.{0})
+                (ConjectureD.Analytic.ModularGradient.ellipticValueMollifier u x r φ) ∧
+              ContDiff.{0, 0, 0} ℝ (↑Top.top.{0})
+                  (ConjectureD.Analytic.ModularGradient.ellipticSourceMollifier u x r φ) ∧
+                ∀ (y : ℂ),
+                  Membership.mem.{0, 0} (Metric.ball.{0} x r) y →
+                    MeasureTheory.Integrable.{0, 0}
+                        (fun (t : ℂ) =>
+                          HSMul.hSMul.{0, 0, 0}
+                            (ContDiffBump.normed.{0} φ MeasureTheory.MeasureSpace.volume.{0}
+                              (HSub.hSub.{0, 0, 0} y t))
+                            (ConjectureD.Analytic.ModularGradient.ellipticLocalValue u x r t))
+                        MeasureTheory.MeasureSpace.volume.{0} ∧
+                      MeasureTheory.Integrable.{0, 0}
+                          (fun (t : ℂ) =>
+                            HSMul.hSMul.{0, 0, 0}
+                              (ContDiffBump.normed.{0} φ MeasureTheory.MeasureSpace.volume.{0}
+                                (HSub.hSub.{0, 0, 0} y t))
+                              (ConjectureD.Analytic.ModularGradient.ellipticLocalSource u x r t))
+                          MeasureTheory.MeasureSpace.volume.{0} ∧
+                        Eq.{1}
+                          (ConjectureD.Analytic.euclideanLaplacian
+                            (ConjectureD.Analytic.ModularGradient.ellipticValueMollifier u x r φ) y)
+                          (Neg.neg.{0}
+                            (ConjectureD.Analytic.ModularGradient.ellipticSourceMollifier u x r φ
+                              y))
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -41544,6 +47663,130 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
       tsupport.{0, 0} φ ⊆ ConjectureD.Analytic.modularInterior →
         Membership.mem.{0, 0} ConjectureD.Analytic.ModularGradient.smoothCore
           (ConjectureD.Analytic.modularPeriodization φ)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.modularTruncatedTarget
+
+[definition declaration](../../ConjectureD/Analytic/ModularTruncatedTransportBasic.lean#L17)
+
+```lean
+ℝ → Set.{0} ℂ
+```
+
+Definition:
+
+```lean
+fun (H : ℝ) => Set.image.{0, 0} UpperHalfPlane.coe (ModularGroup.truncatedFundamentalDomain H)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.modularTruncatedTarget_subset_upperHalfPlane
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransportBasic.lean#L26)
+
+```lean
+∀ (H : ℝ),
+  ConjectureD.Analytic.ModularGradient.modularTruncatedTarget H ⊆ UpperHalfPlane.upperHalfPlaneSet
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.modularTruncatedTransport
+
+[definition declaration](../../ConjectureD/Analytic/ModularTruncatedTransport.lean#L20)
+
+```lean
+(H : ℝ) →
+  ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ)
+    ↥(ConjectureD.Analytic.ModularGradient.ModularTruncatedSource H)
+    ↥ConjectureD.Analytic.ModularHilbert
+```
+
+Definition:
+
+```lean
+fun (H : ℝ) =>
+  ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} (↑↑ConjectureD.Analytic.modularCoordinateEquiv)
+    (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} ConjectureD.Analytic.modularCoordinateFromVolume
+      (LinearIsometry.toContinuousLinearMap.{0, 0, 0, 0}
+        (ConjectureD.Analytic.LocalSobolev.zeroExtension
+          (ConjectureD.Analytic.ModularGradient.modularTruncatedTarget H))))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.modularTruncatedTransport_ae
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransport.lean#L42)
+
+```lean
+∀ (H : ℝ) (f : ↥(ConjectureD.Analytic.ModularGradient.ModularTruncatedSource H)),
+  ↑↑((ConjectureD.Analytic.ModularGradient.modularTruncatedTransport H)
+          f) =ᵐ[ConjectureD.Analytic.modularMeasure]
+    fun (τ : UpperHalfPlane) =>
+    ConjectureD.Analytic.LocalSobolev.zeroExtendFun
+      (ConjectureD.Analytic.ModularGradient.modularTruncatedTarget H) ↑↑f ↑τ
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.modularTruncatedTransport_norm_le_two
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransport.lean#L26)
+
+```lean
+∀ (H : ℝ),
+  LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.ModularGradient.modularTruncatedTransport H)) 2
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.modularTruncatedTransport_restrictedLp_ae
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedTransport.lean#L53)
+
+```lean
+∀ (H : ℝ) (f : ℂ → ℂ) (hf : Continuous.{0, 0} f),
+  ↑↑((ConjectureD.Analytic.ModularGradient.modularTruncatedTransport H)
+          (ConjectureD.Analytic.LocalSobolev.restrictedLp
+            (ConjectureD.Analytic.ModularGradient.modularTruncatedTarget H) f
+            hf)) =ᵐ[ConjectureD.Analytic.modularMeasure]
+    Set.indicator.{0, 0} (Set.ofPred.{0} fun (τ : UpperHalfPlane) => LE.le.{0} τ.im H)
+      fun (τ : UpperHalfPlane) => f ↑τ
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.modularTruncatedTransport_upperCutoffOperator_coreForm
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedCompact.lean#L23)
+
+```lean
+∀ (H : ℝ) (χ : ℂ → ℂ) (hχ : ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) χ) (hc : HasCompactSupport.{0, 0} χ)
+  (hs : tsupport.{0, 0} χ ⊆ UpperHalfPlane.upperHalfPlaneSet),
+  Set.EqOn.{0, 0} χ 1 (ConjectureD.Analytic.ModularGradient.modularTruncatedTarget H) →
+    ∀ (F : ↥ConjectureD.Analytic.ModularGradient.smoothCore),
+      Eq.{1}
+        ((ConjectureD.Analytic.ModularGradient.modularTruncatedTransport H)
+          ((ConjectureD.Analytic.ModularGradient.upperCutoffOperator χ hχ hc hs
+              (ConjectureD.Analytic.ModularGradient.modularTruncatedTarget H))
+            (ConjectureD.Analytic.ModularGradient.coreForm F)))
+        ((ConjectureD.Analytic.modularLowCut H) (ConjectureD.Analytic.ModularGradient.value F))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.norm_truncatedFormEmbedding_le
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedForm.lean#L30)
+
+```lean
+∀ (H : ℝ) (u : ↥ConjectureD.Analytic.ModularGradient.FormDomain),
+  LE.le.{0} (Norm.norm.{0} ((ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding H) u))
+    (Norm.norm.{0} u)
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -41905,6 +48148,96 @@ Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
               (fun (z : ℂ) => HMul.hMul.{0, 0, 0} (χ z) (↑↑F z))
               (ContDiff.continuous.{0, 0, 0}
                 (ConjectureD.Analytic.ModularGradient.upperCutoff_contDiff hχ hs ↑F)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding
+
+[definition declaration](../../ConjectureD/Analytic/ModularTruncatedForm.lean#L18)
+
+```lean
+ℝ →
+  ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ)
+    ↥ConjectureD.Analytic.ModularGradient.FormDomain ↥ConjectureD.Analytic.ModularHilbert
+```
+
+Definition:
+
+```lean
+fun (H : ℝ) =>
+  ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} (ConjectureD.Analytic.modularLowCut H)
+    ConjectureD.Analytic.ModularGradient.formEmbedding
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding_ae
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedForm.lean#L22)
+
+```lean
+∀ (H : ℝ) (u : ↥ConjectureD.Analytic.ModularGradient.FormDomain),
+  ↑↑((ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding H)
+          u) =ᵐ[ConjectureD.Analytic.modularMeasure]
+    Set.indicator.{0, 0} (Set.ofPred.{0} fun (τ : UpperHalfPlane) => LE.le.{0} τ.im H)
+      ↑↑(ConjectureD.Analytic.ModularGradient.formEmbedding u)
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding_coreForm
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedForm.lean#L27)
+
+```lean
+∀ (H : ℝ) (F : ↥ConjectureD.Analytic.ModularGradient.smoothCore),
+  Eq.{1}
+    ((ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding H)
+      (ConjectureD.Analytic.ModularGradient.coreForm F))
+    ((ConjectureD.Analytic.modularLowCut H) (ConjectureD.Analytic.ModularGradient.value F))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding_eq_cutoffTransport
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedCompact.lean#L48)
+
+```lean
+∀ (H : ℝ) (χ : ℂ → ℂ) (hχ : ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) χ) (hc : HasCompactSupport.{0, 0} χ)
+  (hs : tsupport.{0, 0} χ ⊆ UpperHalfPlane.upperHalfPlaneSet),
+  Set.EqOn.{0, 0} χ 1 (ConjectureD.Analytic.ModularGradient.modularTruncatedTarget H) →
+    Eq.{1} (ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding H)
+      (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+        (ConjectureD.Analytic.ModularGradient.modularTruncatedTransport H)
+        (ConjectureD.Analytic.ModularGradient.upperCutoffOperator χ hχ hc hs
+          (ConjectureD.Analytic.ModularGradient.modularTruncatedTarget H)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding_isCompact_closure_image_closedBall
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedCompact.lean#L75)
+
+```lean
+∀ (H R : ℝ),
+  IsCompact.{0}
+    (closure.{0}
+      (Set.image.{0, 0} (⇑(ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding H))
+        (Metric.closedBall.{0} 0 R)))
+```
+
+Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+## ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding_norm_le_one
+
+[theorem declaration](../../ConjectureD/Analytic/ModularTruncatedForm.lean#L35)
+
+```lean
+∀ (H : ℝ),
+  LE.le.{0} (Norm.norm.{0} (ConjectureD.Analytic.ModularGradient.truncatedFormEmbedding H)) 1
 ```
 
 Transitive axioms: `propext`, `Classical.choice`, `Quot.sound`.

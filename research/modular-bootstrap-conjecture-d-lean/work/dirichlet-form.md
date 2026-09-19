@@ -1,14 +1,14 @@
 # Dirichlet form realization
 
-The new form infrastructure constructs an actual nonnegative self-adjoint operator from a complete form embedding, and then derives that embedding from the graph of a densely defined closed gradient. For a closed gradient `D`, the resulting operator has exactly the domain and value of `D.adjoint ∘ D`. A further wrapper starts with a genuinely closable gradient core and applies the construction to its graph closure. This does not yet define or prove closability of the modular gradient.
+The new form infrastructure constructs an actual nonnegative self-adjoint operator from a complete form embedding, and then derives that embedding from the graph of a densely defined closed gradient. For a closed gradient `D`, the resulting operator has exactly the domain and value of `D.adjoint ∘ D`. A further wrapper starts with a genuinely closable gradient core and applies the construction to its graph closure. The [concrete modular implementation](modular-laplacian.md) now discharges these gradient, closability and density hypotheses and constructs its actual operator.
 
-The source is X, `app:spectral-resolution`, at pinned commit `09655955244e982cae6344d1ccfdc423b6e14277`, TeX blob `5604c7c0aa916a4d6fbd91502ec3a73fb5736b9d`. Its variational construction completes the automorphic Dirichlet domain in the energy-plus-mass norm, minimizes the shifted quadratic, and defines the Laplacian from the inverse weak resolvent. The checked infrastructure implements those functional-analytic steps; the actual automorphic form domain remains an application obligation.
+The source is X, `app:spectral-resolution`, at pinned commit `09655955244e982cae6344d1ccfdc423b6e14277`, TeX blob `5604c7c0aa916a4d6fbd91502ec3a73fb5736b9d`. Its variational construction completes the automorphic Dirichlet domain in the energy-plus-mass norm, minimizes the shifted quadratic, and defines the Laplacian from the inverse weak resolvent. The checked infrastructure implements those functional-analytic steps; the actual automorphic form domain is now supplied by the modular implementation.
 
 ## Library boundary
 
 Pinned mathlib's `Mathlib.Analysis.InnerProductSpace.LaxMilgram` treats real bilinear forms. Searches of the pinned inner-product, operator, and topology modules found no existing representation theorem from a closed nonnegative complex form to an unbounded self-adjoint operator. The implementation instead uses the Hilbert adjoint of the actual complete form embedding. It reuses the checked `ContinuousLinearMap.adjoint`, positive-operator, `LinearPMap.adjoint`, closed-graph, and Hilbert product APIs.
 
-The external Spectra candidate described in [spectral-route.md](spectral-route.md) constructs bounded inverses from already self-adjoint operators. Its inspected declarations did not supply the missing form realization. No Spectra code or new external dependency is imported here. The constructed operator can eventually serve as input to that resolvent machinery once the modular gradient itself has been supplied.
+The external Spectra candidate described in [spectral-route.md](spectral-route.md) constructs bounded inverses from already self-adjoint operators. Its inspected declarations did not supply the missing form realization. No Spectra code or new external dependency is imported here. The actual modular operator can now serve as input to that resolvent machinery; no external library has been adopted for this purpose.
 
 ## Inverse construction
 
@@ -65,7 +65,7 @@ The first-coordinate map `gradientEmbedding D` is proved injective, has range ex
 
 ## Remaining modular scope
 
-The construction does not choose the zero operator or assume a `SelfAdjointLaplacian` record. It applies to a supplied genuine first-order gradient and proves its second-order realization. The actual modular application still requires a well-defined gradient on automorphic equivalence classes in the hyperbolic `L²` space, density of the smooth core, and a proof of closability or a dense formal divergence domain with integration by parts. The weight converting the Euclidean Dirichlet energy into the hyperbolic ambient measure must be handled in that definition.
+The construction does not choose the zero operator or assume a `SelfAdjointLaplacian` record. It applies to a supplied genuine first-order gradient and proves its second-order realization. The [actual modular application](modular-laplacian.md) now proves a well-defined gradient on automorphic equivalence classes, ambient smooth-core density and closability. Its coordinate transfer and scaled gradient explicitly handle the hyperbolic weight. These application results do not alter the explicit hypotheses of the reusable generic theorems above.
 
 The compact core/cusp embedding, elliptic regularity, boundary trace, scalar-channel gluing, meromorphic continuation through continuous spectrum, Eisenstein spectral normalization, and pointwise pretrace estimates from X remain separate unresolved stages. Generic self-adjoint realization alone does not prove them.
 

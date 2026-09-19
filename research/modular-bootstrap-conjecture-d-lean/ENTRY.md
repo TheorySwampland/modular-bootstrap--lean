@@ -2,7 +2,7 @@
 
 ## Mission
 
-Act as the executor, Astra Ultra, and deliver a Lean formalization of a counterexample to the original Conjecture D. The design-reviewer is Astra Max; the designer is Astra Pro. This package specifies the task, not an executed proof.
+Deliver a Lean formalization of a counterexample to the original Conjecture D.
 
 Preserve the [statement contract](input/statement.md): a fixed positive gap margin, unbounded chiral central charges, and spectra satisfying all original conditions, including positive integer multiplicities, local finiteness, convergence at every positive temperature, full S/T invariance, and the finite-charge pure threshold at every spin. The default construction has `cₙ = 12Mn + 1` and `Δ₁ = (M + 1)n` for one fixed integer `M > 100`. That particular sequence and exact gap are optional strengthenings; a simpler genuine counterexample is equally acceptable.
 
@@ -16,7 +16,7 @@ Use available multiagent capabilities, web search, and external Lean libraries. 
 
 Work in `research/modular-bootstrap-conjecture-d-lean/` and isolated temporary space, following the repository guide. Preserve other units, source repositories, issue comments, and the human-maintained root status. Compute and compile locally; do not use GitHub Actions for computation. Deliver to `main` with ordinary commits, preserving concurrent work. Temporary branches or worktrees are allowed and should be cleaned up after safe integration.
 
-The primary target is `kernel_complete`. External software may search for calculations and produce certificates without its algorithm being formalized. A separately labelled result relative to a small, explicit set of computational inputs is permitted under [the trust policy](input/computation.md); it is not an unconditional Lean counterexample. No such input is adopted by this initialization.
+The primary target is `kernel_complete`. External software may search for calculations and produce certificates without its algorithm being formalized. A separately labelled result relative to a small, explicit set of computational inputs is permitted under [the trust policy](input/computation.md); it is not an unconditional Lean counterexample. No external computational inputs are currently adopted.
 
 ## Delivery
 

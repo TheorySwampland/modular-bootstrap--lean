@@ -1,16 +1,10 @@
 # Conjecture D: Lean formalization task
 
-The handoff follows **design-reviewer (Astra Max) → designer (Astra Pro) → executor (Astra Ultra)**. This directory is a task design and mathematical reference package. Formalization has not started here.
+Formalize a counterexample to Conjecture D using the statement contract and pinned mathematical sources in this unit.
 
-## Launch
+## Start
 
-Select the intended executor in the available runtime and supply repository access. Then use:
-
-```text
-@GitHub In ACACIA0047/modular-bootstrap, read research/modular-bootstrap-conjecture-d-lean/ENTRY.md and execute the Conjecture D Lean formalization task. Use available multiagent capabilities, search for reusable formal results before building major infrastructure, and adjust the construction where useful. Deliver the result and Owner review packet under the acceptance contract to main.
-```
-
-The prompt does not configure a model or grant account permissions. No previous conversation or sandbox attachment is needed.
+Read [ENTRY.md](ENTRY.md), then follow the [current execution state](work/STATE.md).
 
 ## Navigation
 
@@ -28,6 +22,4 @@ The prompt does not configure a model or grant account permissions. No previous 
 | [input/source-manifest.json](input/source-manifest.json) | Source identities, snapshot integrity, and candidate-library scope |
 | [work/STATE.md](work/STATE.md) | Actual execution state and next resumable work |
 
-New handoff prose is English. The Chinese source snapshot is preserved verbatim, not translated or silently repaired. The English manuscript is used at its original pinned source; whole repositories are not duplicated.
-
-Design provenance: [Astra Max feedback](https://github.com/ACACIA0047/research-task/blob/ed88939cb5845b878e79a738c57d1524655a7815/output/conjecture-d-lean-design-review.md). This revision implements that feedback; it does not claim a subsequent reviewer approval or a Lean certificate.
+Use English for task instructions and documentation. Preserve the Chinese source snapshot verbatim and use the English manuscript at its pinned source.

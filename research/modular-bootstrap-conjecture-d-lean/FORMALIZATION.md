@@ -1,12 +1,12 @@
 # Engineering notes for the executor
 
-The [entry](ENTRY.md) fixes the task; [acceptance](ACCEPTANCE.md) fixes what counts as delivery. Everything below is implementation guidance. Astra Ultra chooses representations, proof routes, collaborators, sequencing and integration.
+The [entry](ENTRY.md) fixes the task; [acceptance](ACCEPTANCE.md) fixes what counts as delivery. Everything below is implementation guidance. Choose representations, proof routes, collaborators, sequencing and integration autonomously.
 
 ## Search before building
 
 Before investing in substantial infrastructure, search existing Lean libraries and formalization projects. Inspect the exact declaration, domain, normalization, version, licence and transitive assumptions, then test its import in the chosen environment. Keep a brief record of the selected dependency or the specific missing interface; there is no requirement for an exhaustive search report.
 
-These candidates were source-inspected, **not compiled or transitively audited** by this design:
+These candidates were source-inspected, **not yet compiled or transitively audited** for this project:
 
 | Candidate | Pinned source and actual interface | Scope limit |
 |---|---|---|
@@ -32,8 +32,8 @@ Use the available multiagent runtime where it helps; divide work and handle shar
 
 Follow the root guide: elan-managed toolchains and, where useful, Lake overrides for shared large dependencies. Lock the source identities underlying those overrides so a fresh environment can reproduce the build. Deliver ordinary commits to main after safe integration; intermediate branches/worktrees are allowed. Keep only enough state for another executor to resume without reconstructing the chat.
 
-## Calculation and cost
+## Calculation
 
 Use the [calculation policy](input/computation.md) to compare a kernel-replayed certificate with a narrowly stated external input. No CAS search algorithm needs to be reimplemented merely to check its output.
 
-Optimize completed mathematical work and Owner review burden, not generated line count. Owner's 94%–98% cache-read rate is an optimistic, input-token-weighted planning assumption, not measured usage. When usage is available, include subagents, reasoning output, retries and cache writes; otherwise leave cost unknown. No mandatory per-call ledger or dollar budget is introduced. Stable reusable context, incremental builds and targeted source retrieval are preferable to repeatedly passing the entire manuscript.
+Keep context reusable, build incrementally, and retrieve source material as needed.

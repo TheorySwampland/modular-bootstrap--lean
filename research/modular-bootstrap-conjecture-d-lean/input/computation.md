@@ -1,10 +1,10 @@
 # Computational inputs and the trust boundary
 
-## Design decision
+## Trust policy
 
 The default objective remains a complete Lean counterexample. Prefer an external search or symbolic computation whose result has a small **Lean-checkable certificate**. The generating program, CAS simplifier, numerical search and its optimization strategy need not be formalized. Only the certificate checker, the certificate's mathematical interpretation and its application to the actual theorem must be justified.
 
-A second, explicitly labelled relative result can be useful when a few precisely stated computational inputs are substantially cheaper to trust than to certify. It does not complete the unconditional target. This design selects **no** such axioms and imposes no new intermediate Owner approval steps. The executor may compare or develop this alternative, exposing the final trust choice in the Owner packet rather than silently changing what “proved” means.
+A second, explicitly labelled relative result can be useful when a few precisely stated computational inputs are substantially cheaper to trust than to certify. It does not complete the unconditional target. No external computational inputs are currently adopted. The executor may compare or develop this alternative and expose the final trust choice in the Owner packet; no intermediate Owner approval is required.
 
 ## Task-specific comparison
 

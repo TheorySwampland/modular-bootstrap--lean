@@ -39,10 +39,10 @@ The implementation of this checker is the executor's choice. Lean already expose
 
 **`incomplete` / `not_started`.** Use these when necessary proofs, integrations, builds or audits are absent. Do not classify a scaffold as `relative_complete` by putting the entire analytic construction into an assumption record. Native execution or any nonstandard trusted mechanism must be disclosed; it cannot appear in the primary certificate under the guise of a kernel-replayed calculation.
 
-No computational axioms are selected by the designer in this package. The comparison policy permits a useful alternative without silently weakening the objective.
+No external computational inputs are currently adopted.
 
 ## 5. Repository delivery
 
 Deliver the Lean sources, locked dependencies, public review packet, verification entry point and results, and an accurate resumable state. Use local computation, not GitHub Actions. Integrate safely to `main`; preserve unrelated work.
 
-There is no requirement to compute a decimal M, optimize the gap, enumerate enormous node arrays, reproduce unrelated numerical spectra, or formalize OPE/higher-genus data. An incomplete delivery identifies the strongest checked result and the precise first unclosed obligation. Design-only validation is never reported as Lean execution.
+There is no requirement to compute a decimal M, optimize the gap, enumerate enormous node arrays, reproduce unrelated numerical spectra, or formalize OPE/higher-genus data. An incomplete delivery identifies the strongest checked result and the precise first unclosed obligation. Source-integrity checks do not constitute proof verification.

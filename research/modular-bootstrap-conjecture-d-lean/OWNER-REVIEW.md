@@ -44,7 +44,7 @@ The executor replaces this table with the generated summary, its source revision
 
 ## External trust, if any
 
-No computational inputs have been adopted by this design. The final packet must either state that the endpoint has no extra mathematical axioms, or list **every** external input with its exact statement, domain, evidence, reproduction command and hashes, and explain which endpoint depends on it. For a relative result, Owner's remaining judgment is whether to accept these identified inputs; Lean checks their consequences, not their truth.
+No external computational inputs are currently adopted. The final packet must either state that the endpoint has no extra mathematical axioms, or list **every** external input with its exact statement, domain, evidence, reproduction command and hashes, and explain which endpoint depends on it. For a relative result, Owner's remaining judgment is whether to accept these identified inputs; Lean checks their consequences, not their truth.
 
 ## Remaining limitation
 

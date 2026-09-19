@@ -1,21 +1,19 @@
 {
   "schema_version": 2,
-  "design_date": "2026-09-19",
-  "purpose": "Initialization and mathematical handoff for a new Astra Ultra session to complete Lean formalization of a Conjecture D counterexample.",
+  "prepared_on": "2026-09-19",
+  "purpose": "Mathematical sources and execution references for Lean formalization of a Conjecture D counterexample.",
   "execution_state": "not_started",
   "target": {
     "repository": "ACACIA0047/modular-bootstrap",
     "branch": "main",
     "unit_path": "research/modular-bootstrap-conjecture-d-lean",
-    "design_base_commit": "774ead1027cfbf780b8b85275ae4c09ab82f0123",
-    "design_base_tree": "923e2a333c22e52b7b5862331197159277fc35b1",
     "entry": "ENTRY.md",
     "acceptance": "ACCEPTANCE.md",
     "owner_review": "OWNER-REVIEW.md"
   },
   "provenance_policy": {
-    "repository_sources": "Thirteen existing Git source entries retained unchanged; pinned originals remain remote rather than copying entire repositories.",
-    "mutable_issue": "Default comment body frozen locally with original metadata and SHA-256. A later live edit is not silently substituted for this design baseline.",
+    "repository_sources": "Git source entries are pinned by commit and blob identity; originals remain remote rather than copying entire repositories.",
+    "mutable_issue": "Default comment body frozen locally with original metadata and SHA-256. A later live edit is not silently substituted for this source baseline.",
     "mathematical_status": "Research sources are the construction baseline. This manifest is not independent proof verification or a Lean certificate."
   },
   "repository_sources": [
@@ -115,24 +113,6 @@
       "role": "kernel_and_joint_arithmetic_bound_not_C_positivity_as_D_input"
     },
     {
-      "id": "initialization-reference",
-      "repository": "ACACIA0047/modular-bootstrap",
-      "commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
-      "path": "workflow/research-unit-initialization.md",
-      "git_blob_sha1": "1bbd50e33efbd4ad6b18d259ceb76bab89ac6277",
-      "url": "https://github.com/ACACIA0047/modular-bootstrap/blob/ef00b7c00b5108527a731ea43a7b8406b0685d71/workflow/research-unit-initialization.md",
-      "role": "reference_workflow_not_executor_mission"
-    },
-    {
-      "id": "root-status",
-      "repository": "ACACIA0047/modular-bootstrap",
-      "commit": "ef00b7c00b5108527a731ea43a7b8406b0685d71",
-      "path": "STATUS.md",
-      "git_blob_sha1": "cec5529614bad24db67de74f97d72887d02d34b9",
-      "url": "https://github.com/ACACIA0047/modular-bootstrap/blob/ef00b7c00b5108527a731ea43a7b8406b0685d71/STATUS.md",
-      "role": "human_maintained_read_only_research_status"
-    },
-    {
       "id": "numerical-scope",
       "repository": "yuriever/modular-bootstrap",
       "commit": "09655955244e982cae6344d1ccfdc423b6e14277",
@@ -189,29 +169,6 @@
     "url": "https://leanprover-community.github.io/mathlib4_docs/",
     "status": "search_entry_not_pinned_dependency",
     "instruction": "Executor selects and pins compatible Lean/mathlib/third-party commits after real compile tests."
-  },
-  "cost_assumptions": {
-    "input_cache_read_hit_rate_optimistic": [
-      0.94,
-      0.98
-    ],
-    "weighting": "input_tokens_not_requests",
-    "source": "Owner instruction",
-    "not_an_observed_project_rate": true,
-    "dollar_budget_authorized_by_this_template": null,
-    "prices": "Recheck official rates only when pricing actual measured usage; no fixed rate or completion-cost claim here."
-  },
-  "roles": {
-    "design_reviewer": "Astra Max",
-    "designer": "Astra Pro",
-    "executor": "Astra Ultra"
-  },
-  "review_source": {
-    "repository": "ACACIA0047/research-task",
-    "commit": "ed88939cb5845b878e79a738c57d1524655a7815",
-    "path": "output/conjecture-d-lean-design-review.md",
-    "git_blob_sha1": "2725171d250c76841dbac36586f3d6be451f58e2",
-    "url": "https://github.com/ACACIA0047/research-task/blob/ed88939cb5845b878e79a738c57d1524655a7815/output/conjecture-d-lean-design-review.md"
   },
   "formal_library_candidates": [
     {

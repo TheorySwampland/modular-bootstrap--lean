@@ -1,6 +1,8 @@
 # Execution state
 
-Lean formalization has not started. No toolchain has been selected, and no Lean declarations, build, or transitive axiom audit are available. Library candidates have only been source-inspected; no external computational inputs have been adopted.
+Lean 4.34.0 and mathlib are configured. The Dedekind eta and Lax–Milgram modules can be imported using the shared dependencies.
+
+The counterexample's definitions and proofs have not been implemented, and no external computational inputs have been adopted.
 
 Begin implementation from [ENTRY.md](../ENTRY.md).
 

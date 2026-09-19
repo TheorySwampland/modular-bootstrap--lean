@@ -14,6 +14,29 @@
     "mutable_issue": "Default comment body frozen locally with original metadata and SHA-256. A later live edit is not silently substituted for this source baseline.",
     "mathematical_status": "Research sources are the construction baseline. This manifest is not independent proof verification or a Lean certificate."
   },
+  "local_access": {
+    "checked_on": "2026-09-19",
+    "repository_roots": {
+      "ACACIA0047/modular-bootstrap": "$HOME/Project/Research/modular-bootstrap",
+      "yuriever/modular-bootstrap": "$HOME/Project/Research/reference/modular-bootstrap"
+    },
+    "history_only_sources": [
+      "S"
+    ],
+    "library_checkouts": [
+      {
+        "repository": "leanprover-community/mathlib4",
+        "root": "$HOME/.local/share/lean/mathlib/v4.34.0",
+        "commit": "5ed2965256430c3649e86755f9576b54eca72435",
+        "lean_toolchain": "leanprover/lean4:v4.34.0",
+        "matching_candidate_declarations": [
+          "eta_ne_zero",
+          "IsCoercive.continuousLinearEquivOfBilin"
+        ],
+        "matching_candidate_modules_compiled": true
+      }
+    ]
+  },
   "repository_sources": [
     {
       "id": "S",

@@ -2,9 +2,15 @@
 
 Optional engineering guidance for the [task](ENTRY.md).
 
-## Library candidate
+## Local tool
 
-These candidates were source-inspected, **not yet compiled or transitively audited** for this project. They do not prescribe the final toolchain.
+| Tool | Local entry | Use in this task |
+|---|---|---|
+| Lean / Lake | `$HOME/.elan/bin/lean`, `$HOME/.elan/bin/lake` | Proofs, declaration inspection, builds, and dependencies |
+| Wolfram Language | `$HOME/Project/Home/LocalEnv/bin/WolframKernel -script <file.wl>` | Optional symbolic calculations, exact identities, and certificate generation |
+| SageMath | `/usr/local/bin/sage` | Optional exact polynomial and rational-matrix calculations and certificate generation |
+
+## Library candidate
 
 | Candidate | Pinned source and actual interface | Scope limit |
 |---|---|---|

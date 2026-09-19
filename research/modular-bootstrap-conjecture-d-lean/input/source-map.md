@@ -10,6 +10,10 @@
 
 **C — common foundations.** The [C-unit entry](../../modular-bootstrap-conjecture-c/README.md) and [result](../../modular-bootstrap-conjecture-c/output/counterexample.md) locate the shared work. Exact sources at `ef00b7c00b5108527a731ea43a7b8406b0685d71` are listed in the [manifest](source-manifest.json). Research completion and internal review labels are not Lean certificates.
 
+## Local access
+
+Local repository paths are in the manifest's `local_access` section. S is in Git history, not the current working tree. Read sources at their recorded commits and verify their blob hashes; the remote URLs remain fallbacks.
+
 To verify the comment's local integrity, run `uv run python script/check-source.py` from the unit root. The check compares the snapshot with its recorded metadata; it does not verify mathematics or compile Lean.
 
 ## Proof cross-reference

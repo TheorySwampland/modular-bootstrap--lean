@@ -91,6 +91,17 @@ import ConjectureD.Analytic.CuspFourierProfileMeanZero
 import ConjectureD.Analytic.CuspLocalSchurPositive
 import ConjectureD.Analytic.CuspLocalSchurEvaluation
 import ConjectureD.Analytic.ModularMeanZeroForm
+import ConjectureD.Analytic.CuspHalfLineSource
+import ConjectureD.Analytic.CuspHalfLineSourceLimit
+import ConjectureD.Analytic.CuspHeightWeightedNormal
+import ConjectureD.Analytic.CuspLocalSchurHeightCoherence
+import ConjectureD.Analytic.CuspLocalSchurLocalBound
+import ConjectureD.Analytic.CuspLocalSchurRestriction
+import ConjectureD.Analytic.CuspPoincareResidualResponse
+import ConjectureD.Analytic.CuspWeightedSchurBound
+import ConjectureD.Analytic.ModularUpperEvaluationCoherence
+import ConjectureD.Analytic.ModularUpperGradientRecovery
+import ConjectureD.Analytic.ModularUpperValueHeight
 import ConjectureD.Construction.CellEndpoint
 import ConjectureD.Construction.CellCoordinateResidual
 import ConjectureD.Construction.CellCoordinateVacuum

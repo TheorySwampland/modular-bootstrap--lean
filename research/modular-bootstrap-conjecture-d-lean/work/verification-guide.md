@@ -57,6 +57,26 @@ uv run python script/verification_artifact.py check work/verification
 
 `export` also reads the older single-array format in retained reports. `check` requires the new schema 2 report, which records the declaration-index hash and each log's storage metadata. The verifier itself performs the same artifact integrity check before returning its final status; storage corruption fails verification.
 
+For a few complete declarations, use the optional read-only query instead of reconstructing the full export:
+
+```sh
+uv run python script/verification_query.py REPORT_DIRECTORY \
+  --module ConjectureD.Analytic.ModularEllipticContinuous \
+  --name ConjectureD.Analytic.ModularGradient.laplacian_exists_local_continuousRepresentative \
+  --report-sha256 KNOWN_REPORT_SHA256
+```
+
+Supply the report hash recorded for the chosen completed run, and its actual report directory; during a new audit, use the retained snapshot directory. The hash is an external snapshot anchor, not a value the query derives and trusts from the file under inspection. Omit `--name` to return every declaration in the exact exported module. Module ownership is Lean's recorded `module` field, not the declaration's namespace.
+
+The query checks the report/index hash, count and reconstructed-hash anchors, all index offsets and path metadata, and every selected shard's complete bytes and record metadata. It returns every field, including complete types, definitions and transitive axioms, in original order, together with the concrete report/index/shard anchors and selection scope. It reads only shards listing the requested module, without a new Lean export or a persistent cache.
+
+Its result explicitly says `whole_archive_revalidated: false`. Unselected payloads, command logs and the complete reconstructed-array hash are not freshly checked; their earlier full validation remains part of the pinned report's evidence. The query preserves the report's original status and makes no claim that edited current sources match it. Missing or ambiguous names, mismatched anchors, and selected-shard corruption fail. This optional inspection command does not replace `check`, `export`, or any full-audit/acceptance gate; those remain unchanged.
+
+Run its focused selection, tamper and read-only regressions separately with:
+
+```sh
+uv run python -m unittest discover -s script -p test_verification_query.py -v
+```
 The pretty-printer has an increased step budget. Exported types and semantic definitions are checked for omission markers such as `⋯`, `…`, and `...`; any such marker fails the export check instead of being presented as a complete expression.
 
 [The axiom export](verification/axiom.json) uses `Lean.collectAxioms`, the same transitive inspection facility as `#print axioms`, including imported declarations. Only `propext`, `Classical.choice`, and `Quot.sound` are permitted. Every other axiom, including `sorryAx` and native-evaluation axioms, fails the check; unsafe or partial project declarations also fail. Complete theorem types are exported separately because theorem premises can carry assumptions without adding an axiom.

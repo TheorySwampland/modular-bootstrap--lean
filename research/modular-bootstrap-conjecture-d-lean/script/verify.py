@@ -26,9 +26,23 @@ from verification_artifact import check_report_artifacts, write_command_log, wri
 
 
 ROOT = Path(__file__).resolve().parents[1]
+VENDORED_LIBRARIES = {
+    "FixedPointTheorems": {
+        "root": "vendor/fixed-point",
+        "repository": "harfe/fixed-point-theorems-lean4",
+        "check": "vendored_fixed_point_source",
+        "log_prefix": "vendor",
+    },
+    "Homogenization": {
+        "root": "vendor/elliptic",
+        "repository": "scottnarmstrong/CoarseGraining",
+        "check": "vendored_elliptic_source",
+        "log_prefix": "vendor-elliptic",
+    },
+}
 LOCAL_MODULE_ROOTS = {
     "ConjectureD": ROOT,
-    "FixedPointTheorems": ROOT / "vendor/fixed-point",
+    **{prefix: ROOT / vendor["root"] for prefix, vendor in VENDORED_LIBRARIES.items()},
 }
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 # Deliberately empty: a conditional refutation lemma is not a constructed family.
@@ -147,11 +161,12 @@ def source_manifest(modules: list[str]) -> dict[str, str]:
     for directory in ("script", "input"):
         paths += [p for p in (ROOT / directory).rglob("*")
                   if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"]
-    vendor = ROOT / "vendor/fixed-point"
-    if vendor.exists():
-        paths += [p for p in vendor.rglob("*") if p.is_file() and p.suffix != ".lean"]
-        provenance = json.loads((vendor / "PROVENANCE.json").read_text())
-        paths.append(contained_file(ROOT, provenance["patch"]["path"]))
+    for descriptor in VENDORED_LIBRARIES.values():
+        vendor = ROOT / descriptor["root"]
+        if vendor.exists():
+            paths += [p for p in vendor.rglob("*") if p.is_file() and p.suffix != ".lean"]
+            provenance = json.loads((vendor / "PROVENANCE.json").read_text())
+            paths.append(contained_file(ROOT, provenance["patch"]["path"]))
     return {str(p.relative_to(ROOT)): sha256(p.read_bytes()) for p in sorted(set(paths))}
 
 
@@ -228,10 +243,17 @@ class Verification:
         self.vendored_sources()
 
     def vendored_sources(self) -> None:
-        vendor = ROOT / "vendor/fixed-point"
+        for prefix, descriptor in VENDORED_LIBRARIES.items():
+            self.vendored_source(prefix, descriptor)
+
+    def vendored_source(self, prefix: str, descriptor: dict[str, str]) -> None:
+        """Check each adopted library against its own pinned original and exact patch."""
+        vendor = ROOT / descriptor["root"]
+        check_name = descriptor["check"]
+        log_prefix = descriptor["log_prefix"]
         if not vendor.exists():
-            self.checks["vendored_fixed_point_source"] = {
-                "status": "not_applicable", "reason": "No vendored fixed-point source is present."
+            self.checks[check_name] = {
+                "status": "not_applicable", "reason": f"No vendored {prefix} source is present."
             }
             return
         provenance_path = vendor / "PROVENANCE.json"
@@ -249,7 +271,7 @@ class Verification:
         source_map = json.loads((ROOT / "input/source-manifest.json").read_text())
         candidates = source_map["formal_library_candidates"]
         candidate = next(entry for entry in candidates if
-                         entry["repository"] == "harfe/fixed-point-theorems-lean4")
+                         entry["repository"] == descriptor["repository"])
         pin_ok = provenance["commit"] == candidate["commit"]
         repository_ok = provenance["repository"].removesuffix(".git").removeprefix("https://github.com/") == candidate["repository"]
         file_results = []
@@ -259,9 +281,9 @@ class Verification:
                 current = contained_file(vendor, entry["path"])
                 original_path = contained_file(original_tree, entry["path"])
                 object_name = provenance["commit"] + ":" + entry["path"]
-                identity = self.run("vendor-identity-" + current.stem,
+                identity = self.run(log_prefix + "-identity-" + current.stem,
                                     ["git", "-C", str(upstream), "rev-parse", object_name])
-                content = self.run("vendor-content-" + current.stem,
+                content = self.run(log_prefix + "-content-" + current.stem,
                                    ["git", "-C", str(upstream), "cat-file", "blob", object_name])
                 actual_git_blob = hashlib.sha1(b"blob " + str(len(content.stdout)).encode() + b"\0" + content.stdout).hexdigest()
                 original_ok = identity.returncode == content.returncode == 0 and (
@@ -284,7 +306,7 @@ class Verification:
             patch_hash_ok = patch_hash == provenance["patch"]["sha256"]
             patch_status = "not_run"
             if originals_ok and patch_hash_ok and layout_ok:
-                applied = self.run("vendor-apply-compatibility-patch", ["git", "apply", str(patch)], cwd=original_tree)
+                applied = self.run(log_prefix + "-apply-compatibility-patch", ["git", "apply", str(patch)], cwd=original_tree)
                 patch_status = "passed" if applied.returncode == 0 else "failed"
                 for item in file_results:
                     reconstructed = contained_file(original_tree, item["path"])
@@ -295,9 +317,9 @@ class Verification:
                 if reconstructed_paths != listed:
                     patch_status = "failed"
             patched_ok = patch_status == "passed" and all(item.get("patch_reconstruction_status") == "passed" for item in file_results)
-        self.check("vendored_fixed_point_source", pin_ok and repository_ok and layout_ok and patch_hash_ok and
+        self.check(check_name, pin_ok and repository_ok and layout_ok and patch_hash_ok and
                    patched_ok and all(item["vendored_identity_status"] == "passed" for item in file_results),
-                   repository=provenance["repository"], commit=provenance["commit"], upstream_repository=str(upstream),
+                   module_prefix=prefix, repository=provenance["repository"], commit=provenance["commit"], upstream_repository=str(upstream),
                    provenance_sha256=sha256(provenance_path.read_bytes()), files=file_results,
                    pin_matches_source_map=pin_ok and repository_ok,
                    missing_manifest_entries=sorted(observed - listed), extra_manifest_entries=sorted(listed - observed),
@@ -347,7 +369,7 @@ class Verification:
         self.before_sources = source_manifest(modules)
         self.report["source_content_sha256"] = self.before_sources
         self.report["source_snapshot_time"] = "Before frozen-source preflight, dependency validation, clean build and declaration inspection."
-        self.report["source_manifest_scope"] = "Lean sources in the selected import closure, scripts, frozen input, entry and acceptance contract, formalization guidance, and toolchain/dependency locks. Generated reports, Owner review and execution-state prose are excluded. Other project modules are explicitly listed as not built."
+        self.report["source_manifest_scope"] = "Lean sources in the selected import closure, scripts, frozen input, entry and acceptance contract, formalization guidance, toolchain/dependency locks, and every adopted library's provenance, license, compatibility patch and other non-Lean metadata. Generated reports, Owner review and execution-state prose are excluded. Other project modules are explicitly listed as not built."
         self.report["project_sources_not_built"] = {
             str(p.relative_to(ROOT)): "not_run" for p in sorted((ROOT / "ConjectureD").rglob("*.lean"))
             if str(p.relative_to(ROOT)) not in self.before_sources
@@ -458,11 +480,15 @@ class Verification:
             self.check("transitive_axiom_closure", audit.returncode == 0 and bool(declarations) and not forbidden and not unsafe,
                        standard_axioms=sorted({a for d in declarations for a in d["axioms"]} & STANDARD_AXIOMS),
                        additional_axioms=forbidden, unsafe_or_partial_project_declarations=unsafe,
-                       report="axiom.json", scope="All declarations in built ConjectureD and vendored FixedPointTheorems modules; imported transitive axiom closures included.")
+                       report="axiom.json", scope="All declarations in built ConjectureD and vendored FixedPointTheorems/Homogenization modules, regardless of declaration namespace; imported transitive axiom closures included.")
             self.report["vendored_declaration_names"] = [
                 d["name"] for d in declarations
-                if d["module"].split(".", 1)[0] == "FixedPointTheorems"
+                if d["module"].split(".", 1)[0] in VENDORED_LIBRARIES
             ]
+            self.report["vendored_declaration_names_by_library"] = {
+                prefix: [d["name"] for d in declarations if d["module"].split(".", 1)[0] == prefix]
+                for prefix in VENDORED_LIBRARIES
+            }
             self.review(declarations)
 
     def imported_source_coverage(self) -> None:
@@ -626,6 +652,11 @@ def main() -> int:
             "-p", "test_verification_artifact.py", "-v",
         ])
         verification.check("verification_artifact_regression", storage_test.returncode == 0)
+        vendor_test = verification.run("vendored-source-regression", [
+            sys.executable, "-m", "unittest", "discover", "-s", "script",
+            "-p", "test_vendor_verification.py", "-v",
+        ])
+        verification.check("vendored_source_regression", vendor_test.returncode == 0)
         verification.sources()
         lake = verification.dependencies()
         if not modules:

@@ -1,0 +1,854 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/scottnarmstrong/CoarseGraining.git",
+  "commit": "28ca42c02fd286c8f63a45be3344f6f82d026db3",
+  "upstream_local_repository": ".lake/vendor-source/elliptic",
+  "license": "Apache-2.0",
+  "scope": "Exact 139-module dependency closure of the general-forcing interior weak-Hessian theorem, with actual modular-domain application. Main target statement unchanged; one auxiliary measurability premise added and proved at its sole caller under Lean/mathlib 4.34. Descendant layers use explicit primitive recursion with the same definitional equations, avoiding a compiler-generated partial helper.",
+  "patch": {
+    "path": "vendor/elliptic/lean434.patch",
+    "sha256": "8b29bd7aae6d305aa50c2a7a1ab4c599e03a14ca5413cde353ba973c41e1084c"
+  },
+  "files": [
+    {
+      "path": "Homogenization/Ambient/Basic.lean",
+      "upstream_git_blob_sha1": "7ee20a544049e065d9d783291645842bd50a13a6",
+      "upstream_sha256": "7d2eae7ea2c94d5af6bc3f22f1233894ef8262642e737c4dafac382022120adf",
+      "sha256": "7d2eae7ea2c94d5af6bc3f22f1233894ef8262642e737c4dafac382022120adf"
+    },
+    {
+      "path": "Homogenization/Ambient/BlockMatrix.lean",
+      "upstream_git_blob_sha1": "978a7295285af9a279ac9b8c1c97dacc140d57ad",
+      "upstream_sha256": "20772e038f0a6a266bb88ebe4cf656a5794aecf0c488bf877bd5f572612bdfd7",
+      "sha256": "20772e038f0a6a266bb88ebe4cf656a5794aecf0c488bf877bd5f572612bdfd7"
+    },
+    {
+      "path": "Homogenization/Ambient/Euclidean.lean",
+      "upstream_git_blob_sha1": "9e650335098c99c1f0949e853e417b7618773e70",
+      "upstream_sha256": "c8e7486c79b221f1025ed2b982101ed7548b3d43e03bed2b225ba4d83f73a18d",
+      "sha256": "c8e7486c79b221f1025ed2b982101ed7548b3d43e03bed2b225ba4d83f73a18d"
+    },
+    {
+      "path": "Homogenization/Ambient/HilbertFinite.lean",
+      "upstream_git_blob_sha1": "d1315c448fb1d6b30a62ebc768b1d17ec1f49f1e",
+      "upstream_sha256": "e0a38203e2bb009831652f854cc876152723ea2b0b3639d491a4c59e8a455df6",
+      "sha256": "e0a38203e2bb009831652f854cc876152723ea2b0b3639d491a4c59e8a455df6"
+    },
+    {
+      "path": "Homogenization/Besov/Basic.lean",
+      "upstream_git_blob_sha1": "d28757ec3d2ad2cc3b10009521ac5086fad7be2f",
+      "upstream_sha256": "9a25bdba3b4c010df163e3343e8f2b5768a8118aca5f058b554d6670b7f0d9bf",
+      "sha256": "9a25bdba3b4c010df163e3343e8f2b5768a8118aca5f058b554d6670b7f0d9bf"
+    },
+    {
+      "path": "Homogenization/Besov/Duality/CaccioppoliBridge.lean",
+      "upstream_git_blob_sha1": "50c5db44d3bcdca794b38e4bcf6578906e9d914d",
+      "upstream_sha256": "f5d7228bc7d63e912b4764cb8322dcdea8d9b7bf7136adb49823fba05ab496e0",
+      "sha256": "f5d7228bc7d63e912b4764cb8322dcdea8d9b7bf7136adb49823fba05ab496e0"
+    },
+    {
+      "path": "Homogenization/Besov/Duality/CaccioppoliVectorization.lean",
+      "upstream_git_blob_sha1": "cd0074586a4275f6fd938a9f420a4505fad12785",
+      "upstream_sha256": "6f5f04dc3d8b1db46dae9d7bf16710f3f629ca0f47ea5d30e968e23d60954c72",
+      "sha256": "6f5f04dc3d8b1db46dae9d7bf16710f3f629ca0f47ea5d30e968e23d60954c72"
+    },
+    {
+      "path": "Homogenization/Besov/Duality/Definitions.lean",
+      "upstream_git_blob_sha1": "d1e26e68d18028efa6502a1876fb92e297d5674c",
+      "upstream_sha256": "d1f52d9a29015c5036686be5fb4b08dc2235a3fa61f9ab13ed0a7a39a4424023",
+      "sha256": "d1f52d9a29015c5036686be5fb4b08dc2235a3fa61f9ab13ed0a7a39a4424023"
+    },
+    {
+      "path": "Homogenization/Besov/Duality/Elementary.lean",
+      "upstream_git_blob_sha1": "c44af2fffcea1e7707993eb94396d60acb70607f",
+      "upstream_sha256": "726968cfffa5891351ee5527b38bdeb856457e9379e4c70c49f7a93296944685",
+      "sha256": "726968cfffa5891351ee5527b38bdeb856457e9379e4c70c49f7a93296944685"
+    },
+    {
+      "path": "Homogenization/Besov/Duality/Full.lean",
+      "upstream_git_blob_sha1": "470ad2769df83f6eb0f1c719acb724f7189f2008",
+      "upstream_sha256": "a1c2d1cb51357b55fd5f3f6ad6128f8aa31fd4d8a0f0b49c0d001d69cd821079",
+      "sha256": "a1c2d1cb51357b55fd5f3f6ad6128f8aa31fd4d8a0f0b49c0d001d69cd821079"
+    },
+    {
+      "path": "Homogenization/Besov/Duality/GlobalComparison.lean",
+      "upstream_git_blob_sha1": "df29564c5068424b8ba7d6fa60023d2d4026757f",
+      "upstream_sha256": "8acfa39b3feb4070a5bc98976a97844ee5f2afa5f4ed2153b2eda49ed5ee635f",
+      "sha256": "8acfa39b3feb4070a5bc98976a97844ee5f2afa5f4ed2153b2eda49ed5ee635f"
+    },
+    {
+      "path": "Homogenization/Besov/Duality/ProjectedPairing.lean",
+      "upstream_git_blob_sha1": "180c92e8909aa4027e44e46cbd26631fa0124234",
+      "upstream_sha256": "49f5a8306b6c1ac08fa38220bf5d6780c4d625edd2d487e5f13d1a1008994957",
+      "sha256": "49f5a8306b6c1ac08fa38220bf5d6780c4d625edd2d487e5f13d1a1008994957"
+    },
+    {
+      "path": "Homogenization/Besov/Duality/ProjectedPairing/Averages.lean",
+      "upstream_git_blob_sha1": "f14297be8f1152deabf1251ab028c7ca9511925c",
+      "upstream_sha256": "5743a1a5eb1ed2b2e47704463c73a4a677efcb2ca26353a921076c71d179a255",
+      "sha256": "5743a1a5eb1ed2b2e47704463c73a4a677efcb2ca26353a921076c71d179a255"
+    },
+    {
+      "path": "Homogenization/Besov/Duality/ProjectedPairing/Integrability.lean",
+      "upstream_git_blob_sha1": "48e247fde80e508bf27070bb322da1d7db526aed",
+      "upstream_sha256": "ef4ad2df1a305aff9b9a33cdf84f4ed0be14855f2bad361bf86b31f4de8913b2",
+      "sha256": "ef4ad2df1a305aff9b9a33cdf84f4ed0be14855f2bad361bf86b31f4de8913b2"
+    },
+    {
+      "path": "Homogenization/Besov/Duality/ProjectedPairing/MainBounds.lean",
+      "upstream_git_blob_sha1": "12a7efdd62ede219cdd2f0274a4c3f2bce1e5ac8",
+      "upstream_sha256": "3f7156400a98c043ce64a4a399e46c55ad7463352244271c6e528259be2e0596",
+      "sha256": "3f7156400a98c043ce64a4a399e46c55ad7463352244271c6e528259be2e0596"
+    },
+    {
+      "path": "Homogenization/Besov/Duality/ProjectedPairing/Projections.lean",
+      "upstream_git_blob_sha1": "c6c4e511d18dc8de88222ce52e6e8a18076c4cc8",
+      "upstream_sha256": "867593609c97862904d537f29187316c3ee39cbbfdd9ecc9440fd92fbae49def",
+      "sha256": "786f1c019d3d7822f84b061e8ee9e47b88942e2e0ed50d7dd61efcc78e99040f"
+    },
+    {
+      "path": "Homogenization/Besov/Duality/ProjectionLimit.lean",
+      "upstream_git_blob_sha1": "debbd63f90132610c1fc215e8a7feccd87811ec5",
+      "upstream_sha256": "b769efe29992334ad58cb2ec302f960929876739a8d18139a551e31734ea7924",
+      "sha256": "b769efe29992334ad58cb2ec302f960929876739a8d18139a551e31734ea7924"
+    },
+    {
+      "path": "Homogenization/Besov/Duality/WrapperComparison.lean",
+      "upstream_git_blob_sha1": "34d9b0f61923b061a4d1d754b5309f569f2829a2",
+      "upstream_sha256": "b6cc5027052db2bcc272c1e6ce40811988704305935bac7acf5d950d2944fe84",
+      "sha256": "b6cc5027052db2bcc272c1e6ce40811988704305935bac7acf5d950d2944fe84"
+    },
+    {
+      "path": "Homogenization/Besov/Localization.lean",
+      "upstream_git_blob_sha1": "9bb89635216545218ae9768e9b98770a740ca8aa",
+      "upstream_sha256": "b08a0d189bfa05ccc477b4a4f7ed9f9c5ea2f864eb62ba6c6cfa8f309d59b300",
+      "sha256": "0e70ab5aa99fe68bb0525f234d8222d4aefbfe15d5489cb687e83156a69f91cb"
+    },
+    {
+      "path": "Homogenization/Besov/Negative.lean",
+      "upstream_git_blob_sha1": "e0399bf8b399c0b6256537b7124957e4c7f5b910",
+      "upstream_sha256": "fcfcdff88f953d54b1a7e493ff9295e87e0142f810467930dc54d2601d37a868",
+      "sha256": "fcfcdff88f953d54b1a7e493ff9295e87e0142f810467930dc54d2601d37a868"
+    },
+    {
+      "path": "Homogenization/Besov/Poincare/Bounds.lean",
+      "upstream_git_blob_sha1": "6a16f9f9c0609e7823c425d339a4e0b910cda3b6",
+      "upstream_sha256": "f8e7f7d677635ed5231006237d6cd97cac56af6c53756e21120f235871acda89",
+      "sha256": "f8e7f7d677635ed5231006237d6cd97cac56af6c53756e21120f235871acda89"
+    },
+    {
+      "path": "Homogenization/Besov/Poincare/Descendants.lean",
+      "upstream_git_blob_sha1": "53e0724eaaf4f229078022da78564b37c58ca4de",
+      "upstream_sha256": "b086969c72c4bc82fa5d21cd91582aca12a2857d046b5fec5796125423daaaee",
+      "sha256": "b086969c72c4bc82fa5d21cd91582aca12a2857d046b5fec5796125423daaaee"
+    },
+    {
+      "path": "Homogenization/Besov/Poincare/HarmonicGradient/Definitions.lean",
+      "upstream_git_blob_sha1": "10c89be665a669597565b8990d2a7f9b5a9f9942",
+      "upstream_sha256": "5d6057c075e27ac399cf025e60934c80420ee5ee39817444e018acf954fae5c4",
+      "sha256": "5d6057c075e27ac399cf025e60934c80420ee5ee39817444e018acf954fae5c4"
+    },
+    {
+      "path": "Homogenization/Besov/Poincare/Projection.lean",
+      "upstream_git_blob_sha1": "8e2a1def867332e6ae805a24c0bd772087aae64b",
+      "upstream_sha256": "1258061a920ba8c5252f9e8dd95688537e0dce5f33f92f485f0a00857bd8903f",
+      "sha256": "1258061a920ba8c5252f9e8dd95688537e0dce5f33f92f485f0a00857bd8903f"
+    },
+    {
+      "path": "Homogenization/Besov/Poincare/Structures.lean",
+      "upstream_git_blob_sha1": "454244b31a5c3e97d552ed9c76566a26cc07aabc",
+      "upstream_sha256": "acf1432716aa01dff2cf7bb5d513d8f72e82b5813badbd0a7390a17a977186e9",
+      "sha256": "acf1432716aa01dff2cf7bb5d513d8f72e82b5813badbd0a7390a17a977186e9"
+    },
+    {
+      "path": "Homogenization/Besov/Positive.lean",
+      "upstream_git_blob_sha1": "c81d420cb9afe30a305880fb49abc39616b91095",
+      "upstream_sha256": "872f6a2bc05825068893d90ede961825c04f1228d3482a6630472bfaeac62f58",
+      "sha256": "872f6a2bc05825068893d90ede961825c04f1228d3482a6630472bfaeac62f58"
+    },
+    {
+      "path": "Homogenization/Besov/ProjectionCharacterization.lean",
+      "upstream_git_blob_sha1": "22d1d33a9a2189d656dca48191c0dd0cf44e67ac",
+      "upstream_sha256": "167aa899aa001452b8a8b6e2d5027db2f410e54b7741d1b30b1b10eb2ac1e01c",
+      "sha256": "167aa899aa001452b8a8b6e2d5027db2f410e54b7741d1b30b1b10eb2ac1e01c"
+    },
+    {
+      "path": "Homogenization/Geometry/BoundaryLayer.lean",
+      "upstream_git_blob_sha1": "78a61df2f767ec9f7a2d83a21f81b87588d256f1",
+      "upstream_sha256": "b2e9c3bbffdf1f8b29aec9efff7a76138f791b989622817ace50a1a2eae698e4",
+      "sha256": "b2e9c3bbffdf1f8b29aec9efff7a76138f791b989622817ace50a1a2eae698e4"
+    },
+    {
+      "path": "Homogenization/Geometry/ConvexDomain.lean",
+      "upstream_git_blob_sha1": "e66e71a39f88137468fe000fd588dcc1ece7c2f8",
+      "upstream_sha256": "950db95db3572b98edfe95bc1a33b9bb562bfb3ca1873cea523ad3b7d25102f7",
+      "sha256": "950db95db3572b98edfe95bc1a33b9bb562bfb3ca1873cea523ad3b7d25102f7"
+    },
+    {
+      "path": "Homogenization/Geometry/CubeMeasure.lean",
+      "upstream_git_blob_sha1": "5610e9c8c8f8d00a2f0623cdf52df2f3dee380ad",
+      "upstream_sha256": "d043d281e70a825bfdbda5572f87e508895c05aee99ee7383d66c69fd19b0ab2",
+      "sha256": "d043d281e70a825bfdbda5572f87e508895c05aee99ee7383d66c69fd19b0ab2"
+    },
+    {
+      "path": "Homogenization/Geometry/CubeMetric.lean",
+      "upstream_git_blob_sha1": "1257143b152218a5f631a6a5455e11d558a5c733",
+      "upstream_sha256": "62f82f9a47d54e43a676574349b0846c6362b78d6bc4db89b9e2af5d8b47ebcf",
+      "sha256": "62f82f9a47d54e43a676574349b0846c6362b78d6bc4db89b9e2af5d8b47ebcf"
+    },
+    {
+      "path": "Homogenization/Geometry/Domain.lean",
+      "upstream_git_blob_sha1": "c84a074c6f4d6e8603f7c22d4b0c228295c10d50",
+      "upstream_sha256": "27b10d154634097c8576c36fe2a92be162e5991a08ad687c6a0f72592b4d2f6f",
+      "sha256": "27b10d154634097c8576c36fe2a92be162e5991a08ad687c6a0f72592b4d2f6f"
+    },
+    {
+      "path": "Homogenization/Geometry/OriginCubeBoundaryPush.lean",
+      "upstream_git_blob_sha1": "6a9fc4fb131492939d2b88714b457c9927099505",
+      "upstream_sha256": "ec133a4aeaa042491012e593e93f1d6ee776e0734708dbbebb003dae214c90c4",
+      "sha256": "ec133a4aeaa042491012e593e93f1d6ee776e0734708dbbebb003dae214c90c4"
+    },
+    {
+      "path": "Homogenization/Geometry/Translation.lean",
+      "upstream_git_blob_sha1": "e84cd3b601aad172c2118aebace2975334908959",
+      "upstream_sha256": "988184a73266ada7de2ea9152e2ba122666555ebb540f0e3c817b6d49a128e3e",
+      "sha256": "988184a73266ada7de2ea9152e2ba122666555ebb540f0e3c817b6d49a128e3e"
+    },
+    {
+      "path": "Homogenization/Geometry/TriadicCube.lean",
+      "upstream_git_blob_sha1": "d51891738b234faf97c2b89fb5480c6cf7b7335a",
+      "upstream_sha256": "28a7047bb4e9cf5953869b3364d7b7e455af83dcfa22de17a922010d38f90d0f",
+      "sha256": "af2b22024fd12f62d06e7662ac80654595302405d42984dcaa1ec826082c7ff6"
+    },
+    {
+      "path": "Homogenization/Geometry/TriadicCubeTranslation.lean",
+      "upstream_git_blob_sha1": "475f473a2079aa2893e5e20ae0d79e4d42c3426a",
+      "upstream_sha256": "a9a8fea0f2a1aec90266b83bce2c350afa8b9dfeca71b07360e644b4dc11776f",
+      "sha256": "a9a8fea0f2a1aec90266b83bce2c350afa8b9dfeca71b07360e644b4dc11776f"
+    },
+    {
+      "path": "Homogenization/Geometry/TriadicPartition.lean",
+      "upstream_git_blob_sha1": "04d5571e344acf5928d22b25dfbaf31ea11cc043",
+      "upstream_sha256": "be5bc461302fc80f9ecc66bccc26b4471b49d72b65d53d4cfd586ae57373de7d",
+      "sha256": "be5bc461302fc80f9ecc66bccc26b4471b49d72b65d53d4cfd586ae57373de7d"
+    },
+    {
+      "path": "Homogenization/Multiscale/CubeAverage.lean",
+      "upstream_git_blob_sha1": "74ef36fa6b9d8f97ec41061ca2d24ebfac4b32c3",
+      "upstream_sha256": "9c16e3e67e69c39376647484d2d6d5fcd4d1afa881629d23b74460ff44012ce7",
+      "sha256": "9c16e3e67e69c39376647484d2d6d5fcd4d1afa881629d23b74460ff44012ce7"
+    },
+    {
+      "path": "Homogenization/Multiscale/NormalizedNorms.lean",
+      "upstream_git_blob_sha1": "19a80ad0f3c3e20c02f19f1d4d65355c9c63ec6e",
+      "upstream_sha256": "72635c92bee7aad21d2014f69c30b9f664fd6cdd8210b9d005af9a375af1e66c",
+      "sha256": "bad6484a28202c8e76fac905a887134148d216eeaca9869cae91a1cb46425258"
+    },
+    {
+      "path": "Homogenization/Multiscale/Projection.lean",
+      "upstream_git_blob_sha1": "7a067612754671a983fb9a2f3525ddc1cff5bcbe",
+      "upstream_sha256": "9611f1d6e16c0a8833031ac6e6af9046db043cde9ce8cc60157e71bcf13c9b71",
+      "sha256": "9611f1d6e16c0a8833031ac6e6af9046db043cde9ce8cc60157e71bcf13c9b71"
+    },
+    {
+      "path": "Homogenization/Multiscale/ProjectionConvergence.lean",
+      "upstream_git_blob_sha1": "74ea70a0f1b7986af20c69cc727126392bee597e",
+      "upstream_sha256": "5f5eee58c5514e220f044c9ebf3e368129242d71ab39f02d32f041565bcfdfdb",
+      "sha256": "5f5eee58c5514e220f044c9ebf3e368129242d71ab39f02d32f041565bcfdfdb"
+    },
+    {
+      "path": "Homogenization/Multiscale/ProjectionLp.lean",
+      "upstream_git_blob_sha1": "1abc127a1801dafe2583cc4468f135e59b62087a",
+      "upstream_sha256": "7e68c449308cc46ae3fff4e87d665d533822b8949a54d4d5f95b97fc3a97aaf6",
+      "sha256": "7e68c449308cc46ae3fff4e87d665d533822b8949a54d4d5f95b97fc3a97aaf6"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CoerciveH1.lean",
+      "upstream_git_blob_sha1": "d471bc89ab77e8c559cf7ab57f00485977418d76",
+      "upstream_sha256": "dd2859b511cf4dade87e4a5427681bfc05e39db56b2575f769a4b47c8682d312",
+      "sha256": "dd2859b511cf4dade87e4a5427681bfc05e39db56b2575f769a4b47c8682d312"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CoerciveH1Dilation.lean",
+      "upstream_git_blob_sha1": "3673ca678505216a4edeb2235973e651ecd7bca6",
+      "upstream_sha256": "f6712470faed1fb798797b5a0474a50dc32db93aaf3490f864126a1c6385b5cf",
+      "sha256": "f6712470faed1fb798797b5a0474a50dc32db93aaf3490f864126a1c6385b5cf"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CoerciveH1Translation.lean",
+      "upstream_git_blob_sha1": "9a0de2ad646d056ab996a46b0afe594473826084",
+      "upstream_sha256": "29d403a1bd9500c1a044f39cedc9baf301556c25e8c13fca4da7b8be7985c5f3",
+      "sha256": "29d403a1bd9500c1a044f39cedc9baf301556c25e8c13fca4da7b8be7985c5f3"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeCoerciveH1.lean",
+      "upstream_git_blob_sha1": "0aa90dd3b395cfe2be8557f093e45668ca89e143",
+      "upstream_sha256": "1328afa6031eb6ba49d2514cf86da5f3da67807e1d0e6ca163e7e10cfa3c28f2",
+      "sha256": "1328afa6031eb6ba49d2514cf86da5f3da67807e1d0e6ca163e7e10cfa3c28f2"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/Definitions.lean",
+      "upstream_git_blob_sha1": "42985901459b05ea1c41948a7aa1b020d29b79ea",
+      "upstream_sha256": "7adf6d3e80810afa9e0606a95eaf2713655a750f1215403809449eeb6f099927",
+      "sha256": "7adf6d3e80810afa9e0606a95eaf2713655a750f1215403809449eeb6f099927"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/FoldedAndWeakScalar.lean",
+      "upstream_git_blob_sha1": "ac6f1fc6a0a41b5d5221eeee9d62726951342227",
+      "upstream_sha256": "9e71e6c068c60ae76ba9f99646f9a35e47921df781ddf1ccafced36e4244ad6a",
+      "sha256": "9e71e6c068c60ae76ba9f99646f9a35e47921df781ddf1ccafced36e4244ad6a"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/MemL2AndPairings.lean",
+      "upstream_git_blob_sha1": "02fbda81d7fb70381d26e1c0bf08755927f4ed3b",
+      "upstream_sha256": "62fd1b83bd65fcf478501a2394fa7fc61d2e8f112245e5f0944ce1a335ac0d38",
+      "sha256": "62fd1b83bd65fcf478501a2394fa7fc61d2e8f112245e5f0944ce1a335ac0d38"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/VectorFieldAndApex.lean",
+      "upstream_git_blob_sha1": "fdb36543c33e84a801dee79fb77af925bbcd9d62",
+      "upstream_sha256": "335502e9ab815cf5c32d35fd8c3b9ffeeb5f6addf37e8fccd36204f36726a9be",
+      "sha256": "335502e9ab815cf5c32d35fd8c3b9ffeeb5f6addf37e8fccd36204f36726a9be"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/VectorFieldAndApex/BlockFold.lean",
+      "upstream_git_blob_sha1": "8e7e0a0cfb06cb37b9ef4cbf29f5000b2ec3ebe6",
+      "upstream_sha256": "55082b5d5cc81c66f63fe795b642a3339585f9a505e18b450025b2545f72475b",
+      "sha256": "55082b5d5cc81c66f63fe795b642a3339585f9a505e18b450025b2545f72475b"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/VectorFieldAndApex/BlockGlobalAndApex.lean",
+      "upstream_git_blob_sha1": "17daf40361cb19e803211d920efc1771d1f31b56",
+      "upstream_sha256": "4a74aec5da786d86a48511f480e1b06a0c9bf8684f8bb6c1cdf4de82ad07041a",
+      "sha256": "4a74aec5da786d86a48511f480e1b06a0c9bf8684f8bb6c1cdf4de82ad07041a"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/VectorFieldAndApex/ReflectedEqCellSlab.lean",
+      "upstream_git_blob_sha1": "36e08a393dffffa267695b7228df8881cf70aa06",
+      "upstream_sha256": "8459569bd1101864d766aad6427fc2260ea0d85c2f03c920c26a5deb90c8691a",
+      "sha256": "8459569bd1101864d766aad6427fc2260ea0d85c2f03c920c26a5deb90c8691a"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/VectorFieldAndApex/WeakEquationHelpers.lean",
+      "upstream_git_blob_sha1": "46aeff95ffc0d34bfed68a88d0bb9bf8c053a2ed",
+      "upstream_sha256": "739db02638ef23e83981550bad69e13bdfd743d606abef8734e352a0db0c90a9",
+      "sha256": "acc06da5364d97a42d6a5ac0ad9b24869fd0919403ba6464a9610eb6fe8f8429"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInterior.lean",
+      "upstream_git_blob_sha1": "73970345ad1ad256e771605c760d858cab967ce1",
+      "upstream_sha256": "52f30da994a927bc0692ab2e2f89d31d816ce01a8ae5ca2f3b9a288cb9906a8a",
+      "sha256": "52f30da994a927bc0692ab2e2f89d31d816ce01a8ae5ca2f3b9a288cb9906a8a"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/DiffQuotientLp.lean",
+      "upstream_git_blob_sha1": "fe400026f7e88bfd4c6e0b546601c6feb53b61ad",
+      "upstream_sha256": "83e348f1995ccba6862a68e9e8b59920b18f277e0747d6bebe603ee4174c2f41",
+      "sha256": "cfe2a2bd8aa415f4923e453f0382af0f6cdf7eb011655c221d89827792bf0533"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/EnergyHalf.lean",
+      "upstream_git_blob_sha1": "ec210052783a3389bd880879e7d5cc33375e7a9e",
+      "upstream_sha256": "614159e4bc50b314e956da3dbb655482c1a6b4414a7307f131f982149fe9c589",
+      "sha256": "614159e4bc50b314e956da3dbb655482c1a6b4414a7307f131f982149fe9c589"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/EnergyIntegrand.lean",
+      "upstream_git_blob_sha1": "db30dbb59332822ce3905ec5f40ff2bbde0a3669",
+      "upstream_sha256": "f20ff86449d5db32c6e2155f1c9132e2a8bc0e2b9fe58829d445b81b4863536f",
+      "sha256": "dee521d2f8f75ddde41a7541090c5d4904ef8b5108d8e62d8e9c6afc768405ec"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/InnerCubeAndHessian.lean",
+      "upstream_git_blob_sha1": "44df197a010620e4223d87b275fba47c4f340eda",
+      "upstream_sha256": "6b54ae9c1d9ca73b8f1e714d67dc8023ac19f6b194ca448e1a914ade1503f5f6",
+      "sha256": "6b54ae9c1d9ca73b8f1e714d67dc8023ac19f6b194ca448e1a914ade1503f5f6"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/IntegralIdentity.lean",
+      "upstream_git_blob_sha1": "208bf0598112cc3d71152749b11655fceff41456",
+      "upstream_sha256": "34ed500c6707c107f1db8868c911e1004c910f6bbe0d44bdc917528f0a506a27",
+      "sha256": "34ed500c6707c107f1db8868c911e1004c910f6bbe0d44bdc917528f0a506a27"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/LimitHessian.lean",
+      "upstream_git_blob_sha1": "e3803a180d67980ab707e277fca354f5413c298f",
+      "upstream_sha256": "8ec484e6b6273feef7930c898dd0ddcd483964b44267a63e67629f1a59ba549e",
+      "sha256": "8ec484e6b6273feef7930c898dd0ddcd483964b44267a63e67629f1a59ba549e"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/LimitHessianPointwise.lean",
+      "upstream_git_blob_sha1": "e2bf520d0631ca32f51493ec041f55026fb78f95",
+      "upstream_sha256": "28374b24d1836e82c0911c7a9c80d6a2f1201027ab1726e4584d1ead9a6aa720",
+      "sha256": "28374b24d1836e82c0911c7a9c80d6a2f1201027ab1726e4584d1ead9a6aa720"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/LimitPairing.lean",
+      "upstream_git_blob_sha1": "25ebbda1b65878649c859a497a3dbb04d6b69fb0",
+      "upstream_sha256": "a2c5666359ee56db398bf38e917ab395cb3758778529854cf1c4bc58cdb7d5aa",
+      "sha256": "a2c5666359ee56db398bf38e917ab395cb3758778529854cf1c4bc58cdb7d5aa"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/Localizations.lean",
+      "upstream_git_blob_sha1": "bef05e6616bf38dcab28b6464204ac51ad259e82",
+      "upstream_sha256": "3d26ef3b5e9a909f44045ce6be79bc90b0fb7a8917baf38ed8f7f2ed60138b01",
+      "sha256": "9248e84251d42a2c574ad4b8ce62d201f1d511ed2074c51a06e82d2ef627c247"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/OpenInnerFunctional.lean",
+      "upstream_git_blob_sha1": "8e41b9dc569ca45a4ebff204124ca43adfed5358",
+      "upstream_sha256": "ff0b67da477a2f98369e0fdf3fbff9c4b84d0c03726d91fee050c56b1665135c",
+      "sha256": "ff0b67da477a2f98369e0fdf3fbff9c4b84d0c03726d91fee050c56b1665135c"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/QuantCutoffLowerH1.lean",
+      "upstream_git_blob_sha1": "f7b2f9a5f33ba5b131335ff00543f49c37c57e55",
+      "upstream_sha256": "670ff27d3d7d95afc57a5e501e50144d8c993b4cb80602972af91b61722ce1fd",
+      "sha256": "670ff27d3d7d95afc57a5e501e50144d8c993b4cb80602972af91b61722ce1fd"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/QuotientHessianRiesz.lean",
+      "upstream_git_blob_sha1": "c2142cc8926610f9047453b2348efd919b191858",
+      "upstream_sha256": "581d6bb4d3a2e7e27293f59a47b907386eeee5269116d6ce8fcf7ca4de8c60fa",
+      "sha256": "581d6bb4d3a2e7e27293f59a47b907386eeee5269116d6ce8fcf7ca4de8c60fa"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/SmoothLimit.lean",
+      "upstream_git_blob_sha1": "1af0e5278d44cf81a6358def09b19e510bc1adce",
+      "upstream_sha256": "807cc4ead0cda1349b9a43e34eda5da841057c1645a90fd0afe7eaa507020f2b",
+      "sha256": "8c24bb21546141e5e196c59d33a5a0a1aea80856eb690ac8fe9cf68b96c834fc"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/SmoothPointwise.lean",
+      "upstream_git_blob_sha1": "4cd3515b95b88a91ecebefc73d1de09b56b88611",
+      "upstream_sha256": "25418943d8fff408e3d6e5a5f82909cb6c5adb6117b8974c9625aca9e80e6a33",
+      "sha256": "25418943d8fff408e3d6e5a5f82909cb6c5adb6117b8974c9625aca9e80e6a33"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/SqCutoffH10.lean",
+      "upstream_git_blob_sha1": "53267156b82b14503810ff03c0ab2b47979f8a56",
+      "upstream_sha256": "c5ca1cb3fd77eee598ba0e8e497fb06d032426db1f89a67b41731636010d52ed",
+      "sha256": "c5ca1cb3fd77eee598ba0e8e497fb06d032426db1f89a67b41731636010d52ed"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/SummationByParts.lean",
+      "upstream_git_blob_sha1": "6c1ce1be889b49d19f9dcc66d731df03f3baa69a",
+      "upstream_sha256": "49ac933232bd8da5faead7eb29f2eba30eac3c0e2b4be82fa60bdfe568ac943a",
+      "sha256": "49ac933232bd8da5faead7eb29f2eba30eac3c0e2b4be82fa60bdfe568ac943a"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/TestSubmodule.lean",
+      "upstream_git_blob_sha1": "63e3ae5143b58797303aafcd99f0cedd8ca0df9f",
+      "upstream_sha256": "d7205f750c6bb4c1d79e2a719927de933dfec29ab3e61f417141c304158669e3",
+      "sha256": "b3b0c2d34087e219566093e6d54120a3e2c58b9a0d1b4bcf148f7633150ef207"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubePoisson.lean",
+      "upstream_git_blob_sha1": "41f214f54e2da4ec5a7996cec101b25a79209c1c",
+      "upstream_sha256": "d7e477ca3c07da5084b6308361e4a950126b0ed0144e1abeff1553b43d29a88c",
+      "sha256": "d7e477ca3c07da5084b6308361e4a950126b0ed0144e1abeff1553b43d29a88c"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubePoisson/AnalyticInput.lean",
+      "upstream_git_blob_sha1": "509881e8d22659392afcce68f682aa2286401284",
+      "upstream_sha256": "d92f8caa871fa1924e7b396addb6969da48231ffe533b2282242e0426f158ca7",
+      "sha256": "d92f8caa871fa1924e7b396addb6969da48231ffe533b2282242e0426f158ca7"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubePoisson/BesovEstimate.lean",
+      "upstream_git_blob_sha1": "fc591051f9a2082827c3a18197f854bc638d956a",
+      "upstream_sha256": "c0549a1b6478b341fabcc0aace69868b83ba34917808f9d3b90a60aef6a86f1b",
+      "sha256": "c0549a1b6478b341fabcc0aace69868b83ba34917808f9d3b90a60aef6a86f1b"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubePoisson/DualTestNorm.lean",
+      "upstream_git_blob_sha1": "2e306c3a1a790fdcb803367ad9513261b9e52890",
+      "upstream_sha256": "ab5e64203b153d05b29497ef2a3269b46bd2efeddff369d6e66a211150c917b6",
+      "sha256": "ab5e64203b153d05b29497ef2a3269b46bd2efeddff369d6e66a211150c917b6"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubePoisson/EndpointDuality.lean",
+      "upstream_git_blob_sha1": "161294b6a89e312d36f25fc58225a23043e7b278",
+      "upstream_sha256": "1130a67ff5fc7310496415580d2c04b7cfdfa80f4a8433ca92400e53b33e701f",
+      "sha256": "1130a67ff5fc7310496415580d2c04b7cfdfa80f4a8433ca92400e53b33e701f"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubePoisson/FullVectorPoincare.lean",
+      "upstream_git_blob_sha1": "e55e3c054263ef415f5279680ca0ed7f3f99584d",
+      "upstream_sha256": "6940ab82d0c3772e04a02c88cf96489ae007b5652f7c204442bd47f27ea24943",
+      "sha256": "6940ab82d0c3772e04a02c88cf96489ae007b5652f7c204442bd47f27ea24943"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubePoisson/FullVectorPoincareL2.lean",
+      "upstream_git_blob_sha1": "509db1d18c11188edd8990f6b61a346aab15b75a",
+      "upstream_sha256": "917916ae8ec8d0c24e36ec0eb141f6be413f9f45b6964cd0dc16fa1570039fd7",
+      "sha256": "917916ae8ec8d0c24e36ec0eb141f6be413f9f45b6964cd0dc16fa1570039fd7"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubePoisson/ProjectedVectorPoincare.lean",
+      "upstream_git_blob_sha1": "b07fab94a8d2027bb77196ef85d389fc48694b12",
+      "upstream_sha256": "23e804965f62c0c93bb540a5de9a9baf7139e7a4cd3e67e241a6d4e1603805df",
+      "sha256": "23e804965f62c0c93bb540a5de9a9baf7139e7a4cd3e67e241a6d4e1603805df"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubePoisson/Solver.lean",
+      "upstream_git_blob_sha1": "85435142bfb31b8adcf0bece85d9913c121c960c",
+      "upstream_sha256": "3824bbb6e7d586d0cb5ff10851be91c9003fbd3046de58decc8cdd6f1030b223",
+      "sha256": "6f5f71deff48982fa326fe27710bcae9086f3ffe37155eb972da84bd6f3486dc"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeReflection.lean",
+      "upstream_git_blob_sha1": "ba3cb22b125cc5995b35620ca579efd3e498ee31",
+      "upstream_sha256": "fd9c33ceea93e2ddc1092bfe9b361cc09441b5d6fcd7e1f0686847ffa608272f",
+      "sha256": "fd9c33ceea93e2ddc1092bfe9b361cc09441b5d6fcd7e1f0686847ffa608272f"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeReflection/CubePairings.lean",
+      "upstream_git_blob_sha1": "14d4f4fc7b114ae9a6855d4c08c5a6254905f22f",
+      "upstream_sha256": "678406fdc6184a8bb2ab11e24a425e445189865099887e5ff939d83962a950b2",
+      "sha256": "678406fdc6184a8bb2ab11e24a425e445189865099887e5ff939d83962a950b2"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeReflection/Derivatives.lean",
+      "upstream_git_blob_sha1": "4196df1b84126a0e559498cda6db79efedbca5d0",
+      "upstream_sha256": "d91238f61d9503b3392e01f3f67ff07ed77a39d2aa39507efe0ac6870ce1f041",
+      "sha256": "d91238f61d9503b3392e01f3f67ff07ed77a39d2aa39507efe0ac6870ce1f041"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeReflection/Folding.lean",
+      "upstream_git_blob_sha1": "f64ed76230671d5aafc7901723e9faf4efe09726",
+      "upstream_sha256": "9945e58ae7b8ef73decaa152a6d26d84e1fd65f3084f55d2c13e2981e981a24e",
+      "sha256": "9945e58ae7b8ef73decaa152a6d26d84e1fd65f3084f55d2c13e2981e981a24e"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeReflection/Folding/BlockDecomposition.lean",
+      "upstream_git_blob_sha1": "84789b3d0373479ff665f75d0efc557971c120a4",
+      "upstream_sha256": "f2d857831eacf3e25b7ffcbc0934e0d8ceb1cf5420aae65c272617c0e13eea6f",
+      "sha256": "f2d857831eacf3e25b7ffcbc0934e0d8ceb1cf5420aae65c272617c0e13eea6f"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeReflection/Folding/BlockIntegrals.lean",
+      "upstream_git_blob_sha1": "795f0a4459400be8667bd7cd88a55c242120b628",
+      "upstream_sha256": "0fdd7634dfba2f3c45de5fb80c05607dc46324c3ca7dd81c05f213defd2d93a0",
+      "sha256": "0fdd7634dfba2f3c45de5fb80c05607dc46324c3ca7dd81c05f213defd2d93a0"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeReflection/Folding/Geometry.lean",
+      "upstream_git_blob_sha1": "b4f0c6e962969697739b02257d37244f295a4c79",
+      "upstream_sha256": "98fae4b577e6423f534870dc00da6b4713c6dc45bd92dfd79da43bd065261ecd",
+      "sha256": "98fae4b577e6423f534870dc00da6b4713c6dc45bd92dfd79da43bd065261ecd"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeReflection/Homeomorphism.lean",
+      "upstream_git_blob_sha1": "d365038291f312c641c5e1e07185790006a0551e",
+      "upstream_sha256": "2c90fd5fe82c251c9fcdeef4b22d373477e1ac2956d367b224f4fab5882bc11f",
+      "sha256": "2c90fd5fe82c251c9fcdeef4b22d373477e1ac2956d367b224f4fab5882bc11f"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/CubeReflection/Reflections.lean",
+      "upstream_git_blob_sha1": "69bf228fb1761fff5f0ef408eab947b07045ad2d",
+      "upstream_sha256": "6193a1a7b109b732560dac105aea19e6870a2404ff232447cac0ece3ddd68d78",
+      "sha256": "6193a1a7b109b732560dac105aea19e6870a2404ff232447cac0ece3ddd68d78"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/Cutoff/Ball.lean",
+      "upstream_git_blob_sha1": "0420689c5f719b26e54eccc51d114649bfd62378",
+      "upstream_sha256": "531d6697b8ce27142329d89b29ae9d7038881e09beb94887e3c084c9d991b92c",
+      "sha256": "531d6697b8ce27142329d89b29ae9d7038881e09beb94887e3c084c9d991b92c"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/Cutoff/Cube.lean",
+      "upstream_git_blob_sha1": "8c0f34ea9c2ea969d8ae2c0525e45eed064fd45f",
+      "upstream_sha256": "dde3dd57c858aaf1d457a060c17d9d523b0ae103d39f0ba4f49b5c2a8fd00843",
+      "sha256": "2e1ad7b37de799f1d9d7efe84d5426c614bb3812389e77f39c7f360f20b7b053"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/Cutoff/DerivativeBounds.lean",
+      "upstream_git_blob_sha1": "ce2eb9480b0c3adf66df8e3072fc446f11c9c455",
+      "upstream_sha256": "390285370609faa990a0031e425d71bac1c395f6b7bcaf695bb389baaa10e4cc",
+      "sha256": "390285370609faa990a0031e425d71bac1c395f6b7bcaf695bb389baaa10e4cc"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/Cutoff/Euclidean.lean",
+      "upstream_git_blob_sha1": "cb6d9948a8c016ebe98bfe2baf5d7446dca51332",
+      "upstream_sha256": "d63a6cee19f00def70cbd1403d68307bae1255a5e3c2d96384f77816c5e510b1",
+      "sha256": "d63a6cee19f00def70cbd1403d68307bae1255a5e3c2d96384f77816c5e510b1"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/Cutoff/Profile.lean",
+      "upstream_git_blob_sha1": "4644479644d62a56a959b6589887a6ecd857fbf6",
+      "upstream_sha256": "22320ea836aaae2640f6594a2ca8c2f2ea0fc0a2b3c63c1fe624e84c3bd8f618",
+      "sha256": "22320ea836aaae2640f6594a2ca8c2f2ea0fc0a2b3c63c1fe624e84c3bd8f618"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/DifferenceQuotient.lean",
+      "upstream_git_blob_sha1": "7ccc9114d33b5e6bec690645d3537c76e68580ba",
+      "upstream_sha256": "e0f75ab6de9df1a71ac8fdbb9492bf5ffa3f42f8151d1ba5674355555cd95f3a",
+      "sha256": "e0f75ab6de9df1a71ac8fdbb9492bf5ffa3f42f8151d1ba5674355555cd95f3a"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/DifferenceQuotientH1.lean",
+      "upstream_git_blob_sha1": "6ef6e055a7b3356c8c693401682351aadd686741",
+      "upstream_sha256": "bf0ef05f2fe8b2043340b8846c4007feab271f5faa9c4cbd374cbcc352ca2500",
+      "sha256": "bf0ef05f2fe8b2043340b8846c4007feab271f5faa9c4cbd374cbcc352ca2500"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/EuclideanL2CZ.lean",
+      "upstream_git_blob_sha1": "30e36311a5ffff5b5a5f10dca4f8ccdda3716134",
+      "upstream_sha256": "26e87b114877b2d986bd09584f3b9f65bad9042e76fdfaf0c3377f23ce409f1e",
+      "sha256": "26e87b114877b2d986bd09584f3b9f65bad9042e76fdfaf0c3377f23ce409f1e"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/H1Graph.lean",
+      "upstream_git_blob_sha1": "4c36603c6a33e193f6c162770b12ac956ea69cc3",
+      "upstream_sha256": "f84f35a22fa3916361d65ce55710bea106442957ff7ce3867ea3f1cdc612cdb6",
+      "sha256": "f84f35a22fa3916361d65ce55710bea106442957ff7ce3867ea3f1cdc612cdb6"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/H1Graph/CoerciveHilbert.lean",
+      "upstream_git_blob_sha1": "38be323593b06593ca46519e1d5164ccc40b514d",
+      "upstream_sha256": "9a61aae40b039f47ed4a13c49f11a54626ee8fb3424e67551ecba5919259333b",
+      "sha256": "9a61aae40b039f47ed4a13c49f11a54626ee8fb3424e67551ecba5919259333b"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/H1Graph/Graph.lean",
+      "upstream_git_blob_sha1": "74c8a71183b2917eeda5513e8db27d72a81a2183",
+      "upstream_sha256": "e40fc0b7a32df4938dfea409ae63ceb9dc4cc63292447b9061756b8fa55ea888",
+      "sha256": "e40fc0b7a32df4938dfea409ae63ceb9dc4cc63292447b9061756b8fa55ea888"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/H1Graph/Preliminaries.lean",
+      "upstream_git_blob_sha1": "328def5b6464e897d9d1b76aeedfa87102bf06e6",
+      "upstream_sha256": "f290a7b84fc8f1d1ff091b1b99c1832745b56ed7914a87113342bc3e5f74c940",
+      "sha256": "f290a7b84fc8f1d1ff091b1b99c1832745b56ed7914a87113342bc3e5f74c940"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/MeanZero.lean",
+      "upstream_git_blob_sha1": "f1e2104149c26f70dad4ee1f454f230b25759930",
+      "upstream_sha256": "a142452497e9c891ca93850c90335c1739b3ce845ea510290f6c7aa6488428fd",
+      "sha256": "a142452497e9c891ca93850c90335c1739b3ce845ea510290f6c7aa6488428fd"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/PoincareLp.lean",
+      "upstream_git_blob_sha1": "ecb2aef9817c0e730a2c29e9f7e688c9fa1be2fd",
+      "upstream_sha256": "eb85362429dbc658e0fd505d48acef82d694a0b1f1da926c6ca854be8d8e1d86",
+      "sha256": "eb85362429dbc658e0fd505d48acef82d694a0b1f1da926c6ca854be8d8e1d86"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/PoincareLpIntegral.lean",
+      "upstream_git_blob_sha1": "97a9a05f062e1d617ababd0fa5401ba8782931cc",
+      "upstream_sha256": "62649c74a8de6b298270041d4928dda0154f9d88d3252555d1c63f439ea9f6a3",
+      "sha256": "62649c74a8de6b298270041d4928dda0154f9d88d3252555d1c63f439ea9f6a3"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/PoincareLpKernel.lean",
+      "upstream_git_blob_sha1": "cd1edf58208590bd20d1e75c87795ba4a1186d78",
+      "upstream_sha256": "eaaea077a003f3f437a65802a6759d59e1d3573f86ab7116ff9b6046dbf4b5c1",
+      "sha256": "eaaea077a003f3f437a65802a6759d59e1d3573f86ab7116ff9b6046dbf4b5c1"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/PoincareLpKernel/Basic.lean",
+      "upstream_git_blob_sha1": "ecd84e6bb3ecc65604572755c5846c38d2a2ffe6",
+      "upstream_sha256": "1a2024fe62f5bba255e37d117c7e4ffc4218e9e518862f5d84a945667cc71b22",
+      "sha256": "1a2024fe62f5bba255e37d117c7e4ffc4218e9e518862f5d84a945667cc71b22"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/PoincareLpKernel/RieszPowerMean.lean",
+      "upstream_git_blob_sha1": "5835c368d01dabd6ebb5227c042464fe7411e334",
+      "upstream_sha256": "28178ee469e8c2aab5664c98413a308d62743a99ff05e450a10593a2d7e2371e",
+      "sha256": "28178ee469e8c2aab5664c98413a308d62743a99ff05e450a10593a2d7e2371e"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/PoincareLpKernel/SegmentChangeOfVariables.lean",
+      "upstream_git_blob_sha1": "73362e333e7c22f7f4f540881f320d7215917b22",
+      "upstream_sha256": "c6b0c8b516ebcaf3adf2f0c9d5a426dd31d4d1286e7be31bcb2cc7cc1beb225b",
+      "sha256": "c6b0c8b516ebcaf3adf2f0c9d5a426dd31d4d1286e7be31bcb2cc7cc1beb225b"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/PoincareLpKernel/TimeCollapse.lean",
+      "upstream_git_blob_sha1": "717671699973f5ed5d7705b2de7e3ba7c54023eb",
+      "upstream_sha256": "d5ea64afd40d32660a5efd33a88df3b0fbeddb0b6d4b07dddfdd75823e686c30",
+      "sha256": "d5ea64afd40d32660a5efd33a88df3b0fbeddb0b6d4b07dddfdd75823e686c30"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/PoincareLpSmooth.lean",
+      "upstream_git_blob_sha1": "df54c7c930036987f13bf973198ae9b1c945d31d",
+      "upstream_sha256": "91412c5734125d26708568faa3240b930edb8c7d0e0ec480c4166a6ccb472f07",
+      "sha256": "91412c5734125d26708568faa3240b930edb8c7d0e0ec480c4166a6ccb472f07"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/PoincareMeanZero.lean",
+      "upstream_git_blob_sha1": "928d1ac1f9bca607651d84846def0ff7c2e8a903",
+      "upstream_sha256": "61c71b8dc83f3c2d11bae58bf913dff5df706ca8cf7134befeb6ddd903c9e1c1",
+      "sha256": "c2870690eb0d95be598720340aebb1beff31bf9b0f83079f038334dcf4036fad"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/PoincareSegment.lean",
+      "upstream_git_blob_sha1": "7aebf9d7cad8304fbc83fb0d43cd78c82b352a01",
+      "upstream_sha256": "a8a695f2839af35861698da6f8db26b571146cdb5a71d70c342b7a3b2d9a5075",
+      "sha256": "a8a695f2839af35861698da6f8db26b571146cdb5a71d70c342b7a3b2d9a5075"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/QuantitativeCutoff.lean",
+      "upstream_git_blob_sha1": "83bdba6c0c491ce57641e1c792f9fe1f299fca4d",
+      "upstream_sha256": "d7a7b5ebfef8042cbb1ac23ea48d2332f7ce77bf6b4d7bd47cd0f35c3894b52c",
+      "sha256": "d7a7b5ebfef8042cbb1ac23ea48d2332f7ce77bf6b4d7bd47cd0f35c3894b52c"
+    },
+    {
+      "path": "Homogenization/Sobolev/Foundations/ZeroTraceAverages.lean",
+      "upstream_git_blob_sha1": "cc9fa619cac8db73d49fa0a4588846a13846194a",
+      "upstream_sha256": "35bf65ca1a68e64dc6305b9e1ee069c4fd01b98615762571f7a175d9d4fba35c",
+      "sha256": "dfa08f471e032be17eb8a2670a95df47b8a266092819b898d16e2d8072ae379c"
+    },
+    {
+      "path": "Homogenization/Sobolev/H1.lean",
+      "upstream_git_blob_sha1": "d17a80729090f737ffc929a1916085f9cc900633",
+      "upstream_sha256": "eaeab992928baa52fd529a2170558c23bfff34b87c46e2ab1c58d9b50737fa38",
+      "sha256": "eaeab992928baa52fd529a2170558c23bfff34b87c46e2ab1c58d9b50737fa38"
+    },
+    {
+      "path": "Homogenization/Sobolev/H1/Algebra.lean",
+      "upstream_git_blob_sha1": "65792513fe2f7422a960d96a048f27fe9fb8035f",
+      "upstream_sha256": "13aa87479ecc9520b484dcb07339108c4950c67c4313d32c78b14bb3322068d6",
+      "sha256": "13aa87479ecc9520b484dcb07339108c4950c67c4313d32c78b14bb3322068d6"
+    },
+    {
+      "path": "Homogenization/Sobolev/H1/Algebra/H10Function.lean",
+      "upstream_git_blob_sha1": "e49e1854e5966a1b2a488ce3a60b584a785f5ce1",
+      "upstream_sha256": "a07af6bd830babe55ef73ee1caa707777c4176cac4c297f19f50eda02e5914dc",
+      "sha256": "b596c7a701aff806d571efad64ea22d9ae3bcb9b59832fde28cd1fa1cd06a381"
+    },
+    {
+      "path": "Homogenization/Sobolev/H1/Algebra/H1Function.lean",
+      "upstream_git_blob_sha1": "343c2c57bb4b5c678885f8b15268741180cb324a",
+      "upstream_sha256": "677d2e3a30f3945a27dbc773b4e94b6521849f99887337e26e9d5da9b8604305",
+      "sha256": "d9e513c84502c68c77fac20c2d200392ee50e9825e28f2d80da900bc66a385fa"
+    },
+    {
+      "path": "Homogenization/Sobolev/H1/Algebra/Membership.lean",
+      "upstream_git_blob_sha1": "e12891fd4b478da6475c0f000fd93e16d902d111",
+      "upstream_sha256": "7fe2fe235733e3259761b4ac7c98569456e3ea7345f856091184f2f1feca9ce6",
+      "sha256": "36ffe44061c05aec024db49e375c7049fda371c421b0b31f08a94090d1d08365"
+    },
+    {
+      "path": "Homogenization/Sobolev/H1/BasicLemmas.lean",
+      "upstream_git_blob_sha1": "dfeedf70310e04cf3c38341f897dac0e78d7584b",
+      "upstream_sha256": "57e241fe2397c6ddcace37b278a251692376ca41f3fa80010b4ad197b6f39494",
+      "sha256": "57e241fe2397c6ddcace37b278a251692376ca41f3fa80010b4ad197b6f39494"
+    },
+    {
+      "path": "Homogenization/Sobolev/H1/Definitions.lean",
+      "upstream_git_blob_sha1": "be6a3c1c6676581afbdd3805cb73001c08ef1956",
+      "upstream_sha256": "361b6a629affa6f35acadf24e151cc66c7b91f965260beb61075e37ecfc09078",
+      "sha256": "361b6a629affa6f35acadf24e151cc66c7b91f965260beb61075e37ecfc09078"
+    },
+    {
+      "path": "Homogenization/Sobolev/H1/Translation.lean",
+      "upstream_git_blob_sha1": "13c1896d0787663d281bb009f774d24903b768e9",
+      "upstream_sha256": "db14432d9ed7105d8e6a21d31daf2f848dcd3e69d32ee44a35c153a1cf294ac7",
+      "sha256": "db14432d9ed7105d8e6a21d31daf2f848dcd3e69d32ee44a35c153a1cf294ac7"
+    },
+    {
+      "path": "Homogenization/Sobolev/L2Ambient.lean",
+      "upstream_git_blob_sha1": "e956ef6cf11b6f9419fe250d0863308ce98e18bc",
+      "upstream_sha256": "720a9ca3e92e53e9bd118dea5decab2b1a714cf5b06a1c4298dcf2bb18373927",
+      "sha256": "720a9ca3e92e53e9bd118dea5decab2b1a714cf5b06a1c4298dcf2bb18373927"
+    },
+    {
+      "path": "Homogenization/Sobolev/PotentialSolenoidal.lean",
+      "upstream_git_blob_sha1": "6b9bcfe75ad2ede65e2606c9bde7a8a1776c51ff",
+      "upstream_sha256": "8371c0e724950a0a16e2609f8ee587569dc337249fbdf51b986492f3819d1687",
+      "sha256": "8371c0e724950a0a16e2609f8ee587569dc337249fbdf51b986492f3819d1687"
+    },
+    {
+      "path": "Homogenization/Sobolev/PotentialSolenoidalL2.lean",
+      "upstream_git_blob_sha1": "8c5d107c30865c349af2c834bc60ca08478a1c43",
+      "upstream_sha256": "6642702d72d20a871ac8f31fbac33b122ec18db63d997d4dd52127525129bc79",
+      "sha256": "6642702d72d20a871ac8f31fbac33b122ec18db63d997d4dd52127525129bc79"
+    },
+    {
+      "path": "Homogenization/Sobolev/W1p/BasicLemmas.lean",
+      "upstream_git_blob_sha1": "3f134366cde85edcb51d8b86d41bf6d629406114",
+      "upstream_sha256": "748f14ceac3332d56dedf51fd4ebce5dd399c57341c3a707ac445a6ef0cfc80a",
+      "sha256": "748f14ceac3332d56dedf51fd4ebce5dd399c57341c3a707ac445a6ef0cfc80a"
+    },
+    {
+      "path": "Homogenization/Sobolev/W1p/ConvexApproxGeometry.lean",
+      "upstream_git_blob_sha1": "15eceb6393c2202910650ca9fec9cfe611c34318",
+      "upstream_sha256": "402dbec30a44be3806ea812f2799604f0861d409269eab43d43023b0e01ad232",
+      "sha256": "402dbec30a44be3806ea812f2799604f0861d409269eab43d43023b0e01ad232"
+    },
+    {
+      "path": "Homogenization/Sobolev/W1p/ConvexApproxSmoothing.lean",
+      "upstream_git_blob_sha1": "5d2c2a15f41f5b19169dbfe846e3790e3c12efda",
+      "upstream_sha256": "47158947feac1231c042a7d3cbda19471974eccaa5d7f691ee329fe0e2249de4",
+      "sha256": "47158947feac1231c042a7d3cbda19471974eccaa5d7f691ee329fe0e2249de4"
+    },
+    {
+      "path": "Homogenization/Sobolev/W1p/ConvexApproxSmoothing/Continuity.lean",
+      "upstream_git_blob_sha1": "4beacb2093e929a92703db88ca7e021f6d8e20b6",
+      "upstream_sha256": "6de40c003389dc5fb2195b7bbd990229ae865c6c7640d0df7c046345c370e362",
+      "sha256": "6de40c003389dc5fb2195b7bbd990229ae865c6c7640d0df7c046345c370e362"
+    },
+    {
+      "path": "Homogenization/Sobolev/W1p/ConvexApproxSmoothing/Convergence.lean",
+      "upstream_git_blob_sha1": "27ac6bb318b7b6c64bd530a44083a1a08b3da793",
+      "upstream_sha256": "fa803f7e161121eb5d0358d664e90e320b624f0b87e7b85a89f88cab7705b3aa",
+      "sha256": "2e7fbd262ed5af900f92018eefd1a05b6c582a425301ed972f9d29daa9828912"
+    },
+    {
+      "path": "Homogenization/Sobolev/W1p/ConvexApproxSmoothing/Kernel.lean",
+      "upstream_git_blob_sha1": "4bfd6521968b7c23084b1736f9941278084c801c",
+      "upstream_sha256": "540b71b83b118a970c098d6de867e7d786a707985dde0a93efe278b9d612b1b5",
+      "sha256": "540b71b83b118a970c098d6de867e7d786a707985dde0a93efe278b9d612b1b5"
+    },
+    {
+      "path": "Homogenization/Sobolev/W1p/ConvexApproxSmoothing/PointwiseBounds.lean",
+      "upstream_git_blob_sha1": "73ea691ca71482bba661f0f4a0dfc8d5edf61d3b",
+      "upstream_sha256": "34dd66c530357bc9828b6b72c158566e99876e78d31c5aa665be76b0b7f148d6",
+      "sha256": "34dd66c530357bc9828b6b72c158566e99876e78d31c5aa665be76b0b7f148d6"
+    },
+    {
+      "path": "Homogenization/Sobolev/W1p/ConvexApproxSmoothing/SmoothRepresentative.lean",
+      "upstream_git_blob_sha1": "69510c03118ff52de8d40712879bda1c9390e330",
+      "upstream_sha256": "514094014a871ae15c74c83106e0b244cb44530f73fdd99224cb46a0ddadf8e0",
+      "sha256": "a5037dfb0fd1e6c45de751f631ddbd925d2806c3b1cd977263fde44ece7f5e9f"
+    },
+    {
+      "path": "Homogenization/Sobolev/W1p/ConvexApproxSmoothing/WeakDerivComp.lean",
+      "upstream_git_blob_sha1": "4820189ec3c2ac14653cdc375e5d32483f2daf5e",
+      "upstream_sha256": "099ae893ec413c16e9f300ef5b47475fdb7e6e3d76e90d026d82cdf6acdf89cc",
+      "sha256": "099ae893ec413c16e9f300ef5b47475fdb7e6e3d76e90d026d82cdf6acdf89cc"
+    },
+    {
+      "path": "Homogenization/Sobolev/W1p/ConvexApproxSmoothing/WeakDerivSmoothing.lean",
+      "upstream_git_blob_sha1": "78ec49ef31f233596312c7d199ad3f767ac332b2",
+      "upstream_sha256": "abb54e7415ce72450b8148fdfa994b108f6a64f652c9bf7a54f1119271394f3b",
+      "sha256": "abb54e7415ce72450b8148fdfa994b108f6a64f652c9bf7a54f1119271394f3b"
+    },
+    {
+      "path": "Homogenization/Sobolev/W1p/ConvolutionLp.lean",
+      "upstream_git_blob_sha1": "6af097b1a58ed5db5033078df4e6393dac96a111",
+      "upstream_sha256": "bdd23bfdd082863949f90628c76728214b4fb24ba574ae957666c921633a6eef",
+      "sha256": "8bc06daeaf4816754b83074e472b2dfc77ef101e9a150a95be73bc35e392944c"
+    },
+    {
+      "path": "Homogenization/Sobolev/W1p/Definitions.lean",
+      "upstream_git_blob_sha1": "166e66fff1f250296acf2d526b9df300312ed4c2",
+      "upstream_sha256": "51efff945a2b1a701404bdc04784a4a9ab8ee0e31b0bbb748f0e57deabaa4746",
+      "sha256": "51efff945a2b1a701404bdc04784a4a9ab8ee0e31b0bbb748f0e57deabaa4746"
+    },
+    {
+      "path": "Homogenization/Sobolev/WeakDerivatives.lean",
+      "upstream_git_blob_sha1": "20201df83b0350679ba9a49bab104945cb478bcd",
+      "upstream_sha256": "c294dca0541387a38f68962086f1f30573e2afdac8620474e5ae048ad080cf81",
+      "sha256": "c294dca0541387a38f68962086f1f30573e2afdac8620474e5ae048ad080cf81"
+    },
+    {
+      "path": "LICENSE",
+      "upstream_git_blob_sha1": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "upstream_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    }
+  ]
+}

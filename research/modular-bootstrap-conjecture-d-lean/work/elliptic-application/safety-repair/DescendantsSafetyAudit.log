@@ -1,0 +1,82 @@
+def Homogenization.descendantsAtDepth : {d : Nat} →
+  (Q : Homogenization.TriadicCube d) → Nat → Finset.{0} (Homogenization.TriadicCube d) :=
+fun {d : Nat} (Q : Homogenization.TriadicCube d) (t : Nat) =>
+  @Nat.rec.{1} (fun (x : Nat) => Finset.{0} (Homogenization.TriadicCube d))
+    (@Singleton.singleton.{0, 0} (Homogenization.TriadicCube d) (Finset.{0} (Homogenization.TriadicCube d))
+      (@Finset.instSingleton.{0} (Homogenization.TriadicCube d)) Q)
+    (fun (x : Nat) (previous : Finset.{0} (Homogenization.TriadicCube d)) =>
+      @Finset.biUnion.{0, 0} (Homogenization.TriadicCube d) (Homogenization.TriadicCube d)
+        (@Homogenization.instDecidableEqTriadicCube d) previous (@Homogenization.childCubes d))
+    t
+'Homogenization.descendantsAtDepth' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@Homogenization.descendantsAtDepth_zero : ∀ {d : Nat} (Q : Homogenization.TriadicCube d),
+  @Eq.{1} (Finset.{0} (Homogenization.TriadicCube d))
+    (@Homogenization.descendantsAtDepth d Q (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+    (@Singleton.singleton.{0, 0} (Homogenization.TriadicCube d) (Finset.{0} (Homogenization.TriadicCube d))
+      (@Finset.instSingleton.{0} (Homogenization.TriadicCube d)) Q)
+@Homogenization.descendantsAtDepth_succ : ∀ {d : Nat} (Q : Homogenization.TriadicCube d) (n : Nat),
+  @Eq.{1} (Finset.{0} (Homogenization.TriadicCube d))
+    (@Homogenization.descendantsAtDepth d Q
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (@Finset.biUnion.{0, 0} (Homogenization.TriadicCube d) (Homogenization.TriadicCube d)
+      (@Homogenization.instDecidableEqTriadicCube d) (@Homogenization.descendantsAtDepth d Q n)
+      (@Homogenization.childCubes d))
+'Homogenization.descendantsAtDepth_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Homogenization.descendantsAtDepth_succ' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SAFETY	{"name":"Homogenization.TriadicCube","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.childCubes","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.cubeScaleFactor","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.cubeScaleFactor_originCube","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.cubeScaleFactor_translateCube","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.cubeSet","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.cubeVolume","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.descendantsAtDepth","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.descendantsAtScale","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.instCountableTriadicCube","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.instDecidableEqTriadicCube","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.instReprTriadicCube","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.isBounded_cubeSet","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.isBounded_openCubeSet","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.mem_cubeSet_originCube_iff","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.mem_cubeSet_translateCube_iff","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.mem_openCubeSet_originCube_iff","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.mem_openCubeSet_translateCube_iff","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.openCubeSet","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.originCube","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.parentCube","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.translateCube","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.TriadicCube._sizeOf_1","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.TriadicCube._sizeOf_inst","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.TriadicCube.casesOn","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.TriadicCube.ctorIdx","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.TriadicCube.index","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.TriadicCube.mk","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.TriadicCube.noConfusion","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.TriadicCube.noConfusionType","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.TriadicCube.rec","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.TriadicCube.recOn","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.TriadicCube.scale","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.cubeScaleFactor._proof_1","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.cubeScaleFactor.eq_1","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.cubeSet._proof_1","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.cubeSet.eq_1","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.instDecidableEqTriadicCube.decEq","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.instReprTriadicCube.repr","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.mem_cubeSet_originCube_iff._simp_1","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.mem_cubeSet_translateCube_iff._simp_1","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.mem_openCubeSet_originCube_iff._simp_1","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.mem_openCubeSet_translateCube_iff._simp_1","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.openCubeSet.eq_1","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.originCube.eq_1","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.translateCube.eq_1","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.TriadicCube.mk._flat_ctor","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.TriadicCube.mk.inj","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.TriadicCube.mk.injEq","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.TriadicCube.mk.noConfusion","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.TriadicCube.mk.sizeOf_spec","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.instDecidableEqTriadicCube.decEq._proof_1","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.instDecidableEqTriadicCube.decEq._proof_2","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.instDecidableEqTriadicCube.decEq._proof_3","partial":false,"unsafe":false}
+SAFETY	{"name":"Homogenization.instDecidableEqTriadicCube.decEq.match_1","partial":false,"unsafe":false}
+SAFETY_COUNT	55

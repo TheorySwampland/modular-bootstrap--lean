@@ -56702,6 +56702,27 @@
     "status": "passed"
   },
   {
+    "module": "ConjectureD.Analytic.CompactSelfAdjointPencilBasic",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CompactSelfAdjointPencilBasic.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CompactSelfAdjointPencilBasic.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspMeanZeroPencilBasic",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspMeanZeroPencilBasic.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspMeanZeroPencilBasic.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspMeanZeroPencilWeak",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspMeanZeroPencilWeak.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspMeanZeroPencilWeak.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
     "module": "ConjectureD.Analytic.CompactFormSpectral",
     "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CompactFormSpectral.olean",
     "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CompactFormSpectral.lean",
@@ -56712,6 +56733,153 @@
     "module": "ConjectureD.Analytic.CompactFormSpectralCusp",
     "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CompactFormSpectralCusp.olean",
     "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CompactFormSpectralCusp.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspMeanZeroPencilNull",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspMeanZeroPencilNull.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspMeanZeroPencilNull.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspMeanZeroPencilRegular",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspMeanZeroPencilRegular.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspMeanZeroPencilRegular.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CompactSelfAdjointPencilRegular",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CompactSelfAdjointPencilRegular.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CompactSelfAdjointPencilRegular.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspMeanZeroPencilAnalytic",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspMeanZeroPencilAnalytic.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspMeanZeroPencilAnalytic.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CompactSelfAdjointPencilProjection",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CompactSelfAdjointPencilProjection.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CompactSelfAdjointPencilProjection.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CompactSelfAdjointPencilAlgebra",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CompactSelfAdjointPencilAlgebra.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CompactSelfAdjointPencilAlgebra.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CompactSelfAdjointPencil",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CompactSelfAdjointPencil.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CompactSelfAdjointPencil.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspMeanZeroMeromorphic",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspMeanZeroMeromorphic.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspMeanZeroMeromorphic.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.IntervalTrace",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/IntervalTrace.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/IntervalTrace.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspAverageTraceSlice",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspAverageTraceSlice.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspAverageTraceSlice.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspAverageTraceIntegral",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspAverageTraceIntegral.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspAverageTraceIntegral.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspCollarEnergy",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspCollarEnergy.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspCollarEnergy.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspCollarIntegral",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspCollarIntegral.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspCollarIntegral.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspAverageTraceCore",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspAverageTraceCore.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspAverageTraceCore.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspAverageTrace",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspAverageTrace.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspAverageTrace.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspCollarMeanTest",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspCollarMeanTest.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspCollarMeanTest.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspHorizontalProjectionPairingMeasure",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspHorizontalProjectionPairingMeasure.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalProjectionPairingMeasure.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspHorizontalProjectionPairing",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspHorizontalProjectionPairing.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalProjectionPairing.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspHorizontalProjection",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspHorizontalProjection.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalProjection.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspCollarMean",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspCollarMean.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspCollarMean.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspAverageTraceZero",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspAverageTraceZero.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspAverageTraceZero.lean",
     "kind": "project",
     "status": "passed"
   },
@@ -56740,6 +56908,1211 @@
     "module": "ConjectureD.Analytic.ModularEllipticWeakPoisson",
     "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ModularEllipticWeakPoisson.olean",
     "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticWeakPoisson.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ModularEllipticScalar",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ModularEllipticScalar.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticScalar.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ModularEllipticChart",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ModularEllipticChart.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticChart.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Field.GeomSum",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Algebra/Order/Field/GeomSum.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Algebra/Order/Field/GeomSum.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Algebra/Order/Field/GeomSum.lean",
+    "locked_git_blob_sha1": "ddf09c546347daee7afbea70a3caee7bdc51282a",
+    "actual_git_blob_sha1": "ddf09c546347daee7afbea70a3caee7bdc51282a",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Data.Real.Basic",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Data/Real/Basic.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Data/Real/Basic.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Data/Real/Basic.lean",
+    "locked_git_blob_sha1": "2e49bf536624f5b9e423f06fe332a345a0d8b6d0",
+    "actual_git_blob_sha1": "2e49bf536624f5b9e423f06fe332a345a0d8b6d0",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Ambient.Basic",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Ambient/Basic.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Ambient/Basic.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Geometry.Domain",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Geometry/Domain.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Geometry/Domain.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Geometry.TriadicCube",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Geometry/TriadicCube.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Geometry/TriadicCube.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Geometry.TriadicPartition",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Geometry/TriadicPartition.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Geometry/TriadicPartition.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Geometry.BoundaryLayer",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Geometry/BoundaryLayer.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Geometry/BoundaryLayer.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Geometry.CubeMeasure",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Geometry/CubeMeasure.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Geometry/CubeMeasure.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Multiscale.CubeAverage",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Multiscale/CubeAverage.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Multiscale/CubeAverage.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Multiscale.Projection",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Multiscale/Projection.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Multiscale/Projection.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Multiscale.NormalizedNorms",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Multiscale/NormalizedNorms.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Multiscale/NormalizedNorms.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Measure.MeasureSpace",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/MeasureSpace.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/Measure/MeasureSpace.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/Measure/MeasureSpace.lean",
+    "locked_git_blob_sha1": "2ad618ed78b4d7d43bb39467d1001eb42e90673d",
+    "actual_git_blob_sha1": "2ad618ed78b4d7d43bb39467d1001eb42e90673d",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Multiscale.ProjectionLp",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Multiscale/ProjectionLp.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Multiscale/ProjectionLp.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Basic",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Basic.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Basic.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Positive",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Positive.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Positive.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.ProjectionCharacterization",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/ProjectionCharacterization.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/ProjectionCharacterization.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Localization",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Localization.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Localization.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Negative",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Negative.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Negative.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Data.Real.ConjExponents",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Data/Real/ConjExponents.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Data/Real/ConjExponents.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Data/Real/ConjExponents.lean",
+    "locked_git_blob_sha1": "b8765f4021e96574f12d5a53cf945dfdbcf12c1c",
+    "actual_git_blob_sha1": "b8765f4021e96574f12d5a53cf945dfdbcf12c1c",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Duality.Definitions",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Duality/Definitions.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Duality/Definitions.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Duality.Elementary",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Duality/Elementary.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Duality/Elementary.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Duality.Full",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Duality/Full.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Duality/Full.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Duality.ProjectedPairing.Projections",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Duality/ProjectedPairing/Projections.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Duality/ProjectedPairing/Projections.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Duality.ProjectedPairing.Integrability",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Duality/ProjectedPairing/Integrability.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Duality/ProjectedPairing/Integrability.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Duality.ProjectedPairing.Averages",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Duality/ProjectedPairing/Averages.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Duality/ProjectedPairing/Averages.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Duality.ProjectedPairing.MainBounds",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Duality/ProjectedPairing/MainBounds.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Duality/ProjectedPairing/MainBounds.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Duality.ProjectedPairing",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Duality/ProjectedPairing.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Duality/ProjectedPairing.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Duality.WrapperComparison",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Duality/WrapperComparison.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Duality/WrapperComparison.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Geometry.CubeMetric",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Geometry/CubeMetric.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Geometry/CubeMetric.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Covering.Vitali",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/Covering/Vitali.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/Covering/Vitali.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/Covering/Vitali.lean",
+    "locked_git_blob_sha1": "fa438251fc24f805b56ab7d7a14de64c98c7ee4f",
+    "actual_git_blob_sha1": "fa438251fc24f805b56ab7d7a14de64c98c7ee4f",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Covering.DensityTheorem",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/Covering/DensityTheorem.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/Covering/DensityTheorem.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/Covering/DensityTheorem.lean",
+    "locked_git_blob_sha1": "38041655206d9b599fc5f68a159c6d38394c1e79",
+    "actual_git_blob_sha1": "38041655206d9b599fc5f68a159c6d38394c1e79",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Multiscale.ProjectionConvergence",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Multiscale/ProjectionConvergence.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Multiscale/ProjectionConvergence.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Duality.ProjectionLimit",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Duality/ProjectionLimit.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Duality/ProjectionLimit.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Duality.GlobalComparison",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Duality/GlobalComparison.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Duality/GlobalComparison.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Geometry.OriginCubeBoundaryPush",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Geometry/OriginCubeBoundaryPush.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Geometry/OriginCubeBoundaryPush.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Geometry.Translation",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Geometry/Translation.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Geometry/Translation.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Geometry.ConvexDomain",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Geometry/ConvexDomain.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Geometry/ConvexDomain.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.WeakDerivatives",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/WeakDerivatives.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/WeakDerivatives.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.H1.Definitions",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/H1/Definitions.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/H1/Definitions.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Ambient.BlockMatrix",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Ambient/BlockMatrix.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Ambient/BlockMatrix.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Ambient.HilbertFinite",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Ambient/HilbertFinite.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Ambient/HilbertFinite.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.L2Ambient",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/L2Ambient.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/L2Ambient.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.SpecificCodomains.Pi",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/SpecificCodomains/Pi.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/SpecificCodomains/Pi.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/SpecificCodomains/Pi.lean",
+    "locked_git_blob_sha1": "701f9e22728e3252fe29584de3629f0b55db66fc",
+    "actual_git_blob_sha1": "701f9e22728e3252fe29584de3629f0b55db66fc",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.H1.BasicLemmas",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/H1/BasicLemmas.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/H1/BasicLemmas.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.Definitions",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/W1p/Definitions.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/W1p/Definitions.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.BasicLemmas",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/W1p/BasicLemmas.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/W1p/BasicLemmas.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvolutionLp",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/W1p/ConvolutionLp.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/W1p/ConvolutionLp.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareSegment",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/PoincareSegment.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/PoincareSegment.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxGeometry",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/W1p/ConvexApproxGeometry.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/W1p/ConvexApproxGeometry.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.Kernel",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/W1p/ConvexApproxSmoothing/Kernel.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/W1p/ConvexApproxSmoothing/Kernel.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.SmoothRepresentative",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/W1p/ConvexApproxSmoothing/SmoothRepresentative.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/W1p/ConvexApproxSmoothing/SmoothRepresentative.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.WeakDerivComp",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/W1p/ConvexApproxSmoothing/WeakDerivComp.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/W1p/ConvexApproxSmoothing/WeakDerivComp.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.WeakDerivSmoothing",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/W1p/ConvexApproxSmoothing/WeakDerivSmoothing.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/W1p/ConvexApproxSmoothing/WeakDerivSmoothing.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.Continuity",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/W1p/ConvexApproxSmoothing/Continuity.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/W1p/ConvexApproxSmoothing/Continuity.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.PointwiseBounds",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/W1p/ConvexApproxSmoothing/PointwiseBounds.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/W1p/ConvexApproxSmoothing/PointwiseBounds.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing.Convergence",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/W1p/ConvexApproxSmoothing/Convergence.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/W1p/ConvexApproxSmoothing/Convergence.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.W1p.ConvexApproxSmoothing",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/W1p/ConvexApproxSmoothing.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/W1p/ConvexApproxSmoothing.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.H1.Algebra.H1Function",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/H1/Algebra/H1Function.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/H1/Algebra/H1Function.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.H1.Algebra.H10Function",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/H1/Algebra/H10Function.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/H1/Algebra/H10Function.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.H1.Algebra.Membership",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/H1/Algebra/Membership.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/H1/Algebra/Membership.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.H1.Algebra",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/H1/Algebra.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/H1/Algebra.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.MeanZero",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/MeanZero.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/MeanZero.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CoerciveH1",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CoerciveH1.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CoerciveH1.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Geometry.TriadicCubeTranslation",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Geometry/TriadicCubeTranslation.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Geometry/TriadicCubeTranslation.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CoerciveH1Dilation",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CoerciveH1Dilation.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CoerciveH1Dilation.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.H1.Translation",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/H1/Translation.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/H1/Translation.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CoerciveH1Translation",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CoerciveH1Translation.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CoerciveH1Translation.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.InnerProductSpace.LaxMilgram",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/LaxMilgram.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean",
+    "locked_git_blob_sha1": "0e205e31afdde4e23cd7f99b9dd44da3d553e95d",
+    "actual_git_blob_sha1": "0e205e31afdde4e23cd7f99b9dd44da3d553e95d",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.H1Graph.Preliminaries",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/H1Graph/Preliminaries.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/H1Graph/Preliminaries.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.H1Graph.Graph",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/H1Graph/Graph.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/H1Graph/Graph.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.H1Graph.CoerciveHilbert",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/H1Graph/CoerciveHilbert.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/H1Graph/CoerciveHilbert.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.H1Graph",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/H1Graph.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/H1Graph.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareLpIntegral",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/PoincareLpIntegral.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/PoincareLpIntegral.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Field.Pointwise",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Algebra/Order/Field/Pointwise.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Algebra/Order/Field/Pointwise.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Algebra/Order/Field/Pointwise.lean",
+    "locked_git_blob_sha1": "8faa927528423b00b31e914c41f360c48c5f4bca",
+    "actual_git_blob_sha1": "8faa927528423b00b31e914c41f360c48c5f4bca",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.Normed.Module.Ball.RadialEquiv",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/RadialEquiv.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/Normed/Module/Ball/RadialEquiv.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/Normed/Module/Ball/RadialEquiv.lean",
+    "locked_git_blob_sha1": "ed56d4371dcff9855f2963659c960885e57178a9",
+    "actual_git_blob_sha1": "ed56d4371dcff9855f2963659c960885e57178a9",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Constructions.HaarToSphere",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/Constructions/HaarToSphere.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/Constructions/HaarToSphere.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/Constructions/HaarToSphere.lean",
+    "locked_git_blob_sha1": "88741fd12812cff20a57d1168cccbcf4ed5e0901",
+    "actual_git_blob_sha1": "88741fd12812cff20a57d1168cccbcf4ed5e0901",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareLpKernel.Basic",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/PoincareLpKernel/Basic.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/PoincareLpKernel/Basic.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareLpKernel.SegmentChangeOfVariables",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/PoincareLpKernel/SegmentChangeOfVariables.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/PoincareLpKernel/SegmentChangeOfVariables.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareLpKernel.TimeCollapse",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/PoincareLpKernel/TimeCollapse.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/PoincareLpKernel/TimeCollapse.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareLpKernel.RieszPowerMean",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/PoincareLpKernel/RieszPowerMean.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/PoincareLpKernel/RieszPowerMean.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareLpKernel",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/PoincareLpKernel.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/PoincareLpKernel.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareLpSmooth",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/PoincareLpSmooth.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/PoincareLpSmooth.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareLp",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/PoincareLp.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/PoincareLp.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.PoincareMeanZero",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/PoincareMeanZero.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/PoincareMeanZero.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeCoerciveH1",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeCoerciveH1.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeCoerciveH1.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.H1",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/H1.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/H1.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.PotentialSolenoidal",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/PotentialSolenoidal.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/PotentialSolenoidal.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.ZeroTraceAverages",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/ZeroTraceAverages.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/ZeroTraceAverages.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.PotentialSolenoidalL2",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/PotentialSolenoidalL2.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/PotentialSolenoidalL2.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson.Solver",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubePoisson/Solver.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubePoisson/Solver.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson.BesovEstimate",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubePoisson/BesovEstimate.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubePoisson/BesovEstimate.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson.DualTestNorm",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubePoisson/DualTestNorm.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubePoisson/DualTestNorm.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Duality.CaccioppoliBridge",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Duality/CaccioppoliBridge.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Duality/CaccioppoliBridge.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Duality.CaccioppoliVectorization",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Duality/CaccioppoliVectorization.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Duality/CaccioppoliVectorization.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson.EndpointDuality",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubePoisson/EndpointDuality.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubePoisson/EndpointDuality.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson.AnalyticInput",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubePoisson/AnalyticInput.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubePoisson/AnalyticInput.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Poincare.Structures",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Poincare/Structures.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Poincare/Structures.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Poincare.Projection",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Poincare/Projection.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Poincare/Projection.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Poincare.Descendants",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Poincare/Descendants.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Poincare/Descendants.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Poincare.Bounds",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Poincare/Bounds.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Poincare/Bounds.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Besov.Poincare.HarmonicGradient.Definitions",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Besov/Poincare/HarmonicGradient/Definitions.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Besov/Poincare/HarmonicGradient/Definitions.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson.FullVectorPoincare",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubePoisson/FullVectorPoincare.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubePoisson/FullVectorPoincare.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson.FullVectorPoincareL2",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubePoisson/FullVectorPoincareL2.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubePoisson/FullVectorPoincareL2.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson.ProjectedVectorPoincare",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubePoisson/ProjectedVectorPoincare.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubePoisson/ProjectedVectorPoincare.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubePoisson",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubePoisson.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubePoisson.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.Analytic.IteratedFDeriv",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/Analytic/IteratedFDeriv.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/Analytic/IteratedFDeriv.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/Analytic/IteratedFDeriv.lean",
+    "locked_git_blob_sha1": "e21e14a41788a93d11646e12f927a60befc218b0",
+    "actual_git_blob_sha1": "e21e14a41788a93d11646e12f927a60befc218b0",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Analysis.Calculus.FDeriv.Symmetric",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/Symmetric.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/Calculus/FDeriv/Symmetric.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Analysis/Calculus/FDeriv/Symmetric.lean",
+    "locked_git_blob_sha1": "8efcc2b74466cfd3603f72cf3d5216b86825713e",
+    "actual_git_blob_sha1": "8efcc2b74466cfd3603f72cf3d5216b86825713e",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.EuclideanL2CZ",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/EuclideanL2CZ.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/EuclideanL2CZ.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection.Reflections",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeReflection/Reflections.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeReflection/Reflections.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection.Folding.Geometry",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeReflection/Folding/Geometry.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeReflection/Folding/Geometry.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection.Folding.BlockDecomposition",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeReflection/Folding/BlockDecomposition.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeReflection/Folding/BlockDecomposition.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection.Folding.BlockIntegrals",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeReflection/Folding/BlockIntegrals.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeReflection/Folding/BlockIntegrals.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection.Folding",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeReflection/Folding.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeReflection/Folding.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection.Homeomorphism",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeReflection/Homeomorphism.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeReflection/Homeomorphism.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection.Derivatives",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeReflection/Derivatives.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeReflection/Derivatives.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection.CubePairings",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeReflection/CubePairings.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeReflection/CubePairings.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeReflection",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeReflection.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeReflection.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.Definitions",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/Definitions.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/Definitions.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.WeakEquationHelpers",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/VectorFieldAndApex/WeakEquationHelpers.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/VectorFieldAndApex/WeakEquationHelpers.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.MemL2AndPairings",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/MemL2AndPairings.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/MemL2AndPairings.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.BlockFold",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/VectorFieldAndApex/BlockFold.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/VectorFieldAndApex/BlockFold.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.FoldedAndWeakScalar",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/FoldedAndWeakScalar.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/FoldedAndWeakScalar.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.ReflectedEqCellSlab",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/VectorFieldAndApex/ReflectedEqCellSlab.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/VectorFieldAndApex/ReflectedEqCellSlab.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex.BlockGlobalAndApex",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/VectorFieldAndApex/BlockGlobalAndApex.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/VectorFieldAndApex/BlockGlobalAndApex.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.VectorFieldAndApex",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/VectorFieldAndApex.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/VectorFieldAndApex.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInterior",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInterior.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInterior.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ModularEllipticH1",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ModularEllipticH1.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticH1.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Integral.IntervalAverage",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalAverage.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/Integral/IntervalAverage.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/Integral/IntervalAverage.lean",
+    "locked_git_blob_sha1": "455b155d94887cc9e0639631abb4aaa72331e5c8",
+    "actual_git_blob_sha1": "455b155d94887cc9e0639631abb4aaa72331e5c8",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.DifferenceQuotient",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/DifferenceQuotient.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/DifferenceQuotient.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.DifferenceQuotientH1",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/DifferenceQuotientH1.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/DifferenceQuotientH1.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Ambient.Euclidean",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Ambient/Euclidean.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Ambient/Euclidean.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.Data.Real.Pointwise",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/Data/Real/Pointwise.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Data/Real/Pointwise.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/Data/Real/Pointwise.lean",
+    "locked_git_blob_sha1": "17847ed39c954ab1c301fab6f33e76b48933d897",
+    "actual_git_blob_sha1": "17847ed39c954ab1c301fab6f33e76b48933d897",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.Cutoff.Euclidean",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/Cutoff/Euclidean.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/Cutoff/Euclidean.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.Cutoff.Profile",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/Cutoff/Profile.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/Cutoff/Profile.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.Cutoff.DerivativeBounds",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/Cutoff/DerivativeBounds.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/Cutoff/DerivativeBounds.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.Cutoff.Ball",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/Cutoff/Ball.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/Cutoff/Ball.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.Cutoff.Cube",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/Cutoff/Cube.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/Cutoff/Cube.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.QuantitativeCutoff",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/QuantitativeCutoff.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/QuantitativeCutoff.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.UniformIntegrable",
+    "olean": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/UniformIntegrable.olean",
+    "source": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/MeasureTheory/Function/UniformIntegrable.lean",
+    "kind": "dependency",
+    "dependency": "mathlib",
+    "source_relative_to_dependency": "Mathlib/MeasureTheory/Function/UniformIntegrable.lean",
+    "locked_git_blob_sha1": "1fad813cfaa2d00abe57bfca784cc2b341f1b04f",
+    "actual_git_blob_sha1": "1fad813cfaa2d00abe57bfca784cc2b341f1b04f",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.TestSubmodule",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/TestSubmodule.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/TestSubmodule.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.EnergyIntegrand",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/EnergyIntegrand.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/EnergyIntegrand.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.DiffQuotientLp",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/DiffQuotientLp.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/DiffQuotientLp.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.Localizations",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/Localizations.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/Localizations.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SqCutoffH10",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/SqCutoffH10.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/SqCutoffH10.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.IntegralIdentity",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/IntegralIdentity.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/IntegralIdentity.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.EnergyHalf",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/EnergyHalf.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/EnergyHalf.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.QuantCutoffLowerH1",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/QuantCutoffLowerH1.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/QuantCutoffLowerH1.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.InnerCubeAndHessian",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/InnerCubeAndHessian.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/InnerCubeAndHessian.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.OpenInnerFunctional",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/OpenInnerFunctional.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/OpenInnerFunctional.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.QuotientHessianRiesz",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/QuotientHessianRiesz.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/QuotientHessianRiesz.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.LimitHessian",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/LimitHessian.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/LimitHessian.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SummationByParts",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/SummationByParts.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/SummationByParts.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.LimitPairing",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/LimitPairing.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/LimitPairing.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SmoothLimit",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/SmoothLimit.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/SmoothLimit.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.SmoothPointwise",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/SmoothPointwise.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/SmoothPointwise.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.LimitHessianPointwise",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/LimitHessianPointwise.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/LimitHessianPointwise.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ModularEllipticCubeSelection",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ModularEllipticCubeSelection.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticCubeSelection.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ModularEllipticCube",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ModularEllipticCube.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticCube.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ModularEllipticHessianComplex",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ModularEllipticHessianComplex.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticHessianComplex.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ModularEllipticChartWeak",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ModularEllipticChartWeak.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticChartWeak.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.ModularEllipticHessian",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/ModularEllipticHessian.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticHessian.lean",
     "kind": "project",
     "status": "passed"
   },
@@ -56821,6 +58194,55 @@
     "status": "passed"
   },
   {
+    "module": "ConjectureD.Analytic.EisensteinThresholdSmoothTerm",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/EisensteinThresholdSmoothTerm.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdSmoothTerm.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.EisensteinThresholdSmoothBound",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/EisensteinThresholdSmoothBound.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdSmoothBound.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.EisensteinThresholdSmoothNormal",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/EisensteinThresholdSmoothNormal.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdSmoothNormal.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.EisensteinThresholdSmoothSeries",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/EisensteinThresholdSmoothSeries.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdSmoothSeries.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.EisensteinThresholdSmoothRecursion",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/EisensteinThresholdSmoothRecursion.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdSmoothRecursion.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.BesselSmooth",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/BesselSmooth.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/BesselSmooth.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.EisensteinThresholdSmooth",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/EisensteinThresholdSmooth.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdSmooth.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
     "module": "ConjectureD.Analytic.CuspGreenOperatorBasic",
     "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspGreenOperatorBasic.olean",
     "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenOperatorBasic.lean",
@@ -56866,6 +58288,55 @@
     "module": "ConjectureD.Analytic.CuspGreenOperatorTraceAnalytic",
     "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspGreenOperatorTraceAnalytic.olean",
     "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenOperatorTraceAnalytic.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspGreenOperatorWeakKernel",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspGreenOperatorWeakKernel.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenOperatorWeakKernel.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspGreenOperatorWeakPairing",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspGreenOperatorWeakPairing.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenOperatorWeakPairing.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspGreenOperatorWeakEquation",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspGreenOperatorWeakEquation.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenOperatorWeakEquation.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspGreenOperatorWeakSecond",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspGreenOperatorWeakSecond.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenOperatorWeakSecond.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspGreenOperatorWeakExterior",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspGreenOperatorWeakExterior.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenOperatorWeakExterior.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspGreenOperatorWeakHalfline",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspGreenOperatorWeakHalfline.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenOperatorWeakHalfline.lean",
+    "kind": "project",
+    "status": "passed"
+  },
+  {
+    "module": "ConjectureD.Analytic.CuspGreenOperatorWeak",
+    "olean": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean/ConjectureD/Analytic/CuspGreenOperatorWeak.olean",
+    "source": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenOperatorWeak.lean",
     "kind": "project",
     "status": "passed"
   },

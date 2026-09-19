@@ -1,0 +1,17 @@
+import ConjectureD.Analytic.ModularEllipticHessian
+
+set_option pp.all true
+
+#check @ConjectureD.Analytic.ModularGradient.laplacian_exists_local_weakHessian
+#print ConjectureD.Analytic.ModularGradient.ellipticCoordinateGradient
+#print ConjectureD.Analytic.ModularGradient.coordinateValue
+#print ConjectureD.Analytic.ModularGradient.coordinateDx
+#print ConjectureD.Analytic.ModularGradient.coordinateDy
+#print axioms ConjectureD.Analytic.ModularGradient.laplacian_exists_local_weakHessian
+#print axioms ConjectureD.Analytic.ModularGradient.ellipticCoordinateGradient
+#check @ConjectureD.Analytic.fderiv_comp_ellipticChart_basis
+#check @ConjectureD.Analytic.memLp_ellipticChart_symm_image
+#check @ConjectureD.Analytic.weakPartial_ellipticChart_image
+#print axioms ConjectureD.Analytic.fderiv_comp_ellipticChart_basis
+#print axioms ConjectureD.Analytic.memLp_ellipticChart_symm_image
+#print axioms ConjectureD.Analytic.weakPartial_ellipticChart_image

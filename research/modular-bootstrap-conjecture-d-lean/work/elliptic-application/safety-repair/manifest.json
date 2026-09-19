@@ -1,0 +1,10 @@
+{
+  "scope": "Historical failed audit and targeted safe recursion repair evidence",
+  "sha256": {
+    "DescendantsSafetyAudit.lean": "7281766dfd8e0559d3b5abc67d0a52874cbb020374039414084fd17b4ac73171",
+    "DescendantsSafetyAudit.log": "1e29fb6292722487e84000189eebae61a839828d923fff2079ef1245e98ced4f",
+    "failed-axiom.json": "6e72192e30a63c8e09edeb95ca885d52c76a3ceb619a30dcc36a5c38d5f40409",
+    "failed-declaration.json": "77c3486ee6f41903da393f82e83c0be243935e8c73862cfa466fd6cb15e74756",
+    "failed-report.json": "c9b1429eab69aa8c102b551c817cc7d01821cb3e96584c4a1276d394c150deed"
+  }
+}

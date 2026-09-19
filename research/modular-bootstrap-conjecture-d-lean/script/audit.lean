@@ -27,7 +27,8 @@ run_cmd liftTermElabM do
   let names := env.constants.fold (init := #[]) fun names name _ =>
     match moduleOf name with
     | some moduleName =>
-      if (`ConjectureD).isPrefixOf moduleName || (`FixedPointTheorems).isPrefixOf moduleName then
+      if (`ConjectureD).isPrefixOf moduleName || (`FixedPointTheorems).isPrefixOf moduleName ||
+          (`Homogenization).isPrefixOf moduleName then
         names.push name
       else names
     | none => names

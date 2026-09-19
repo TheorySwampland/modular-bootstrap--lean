@@ -1,6 +1,6 @@
 # Constrained meromorphic solution route
 
-**Status: proposed proof route, not yet formalized.** This note was prepared read-only during the clean audit; no Lean source or build was changed. The external spectral-isolation candidate remains optional.
+**Status:** the generic pencil argument below is now formalized in [compact-selfadjoint-pencil.md](compact-selfadjoint-pencil.md), including all-parameter meromorphy and the finite-rank operator-norm residue limit. This note originally recorded the read-only proof plan. The actual cusp specialization is implemented separately in `CuspMeanZeroMeromorphic.lean`; the gluing obligations below remain. No external spectral-isolation dependency was needed.
 
 ## Actual input
 

@@ -1,0 +1,17 @@
+[
+  {
+    "complete_type": "∀ {a b : Prop}, Iff a b → @Eq.{1} Prop a b",
+    "module": "Init.Core",
+    "name": "propext"
+  },
+  {
+    "complete_type": "{α : Sort u} → Nonempty.{u} α → α",
+    "module": "Init.Prelude",
+    "name": "Classical.choice"
+  },
+  {
+    "complete_type": "∀ {α : Sort u} {r : α → α → Prop} {a b : α},\n  r a b → @Eq.{u} (@Quot.{u} α r) (@Quot.mk.{u} α r a) (@Quot.mk.{u} α r b)",
+    "module": "Init.Prelude",
+    "name": "Quot.sound"
+  }
+]

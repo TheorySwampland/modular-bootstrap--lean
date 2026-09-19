@@ -1,0 +1,99 @@
+{
+  "status": "compiled_and_audited_scratch_application_before_adoption",
+  "upstream_commit": "28ca42c02fd286c8f63a45be3344f6f82d026db3",
+  "upstream_archive_sha256": "193633b4937ea5ac45500b984aa23b261f89ccb7f8a113be5931e9c344da11ca",
+  "candidate_patch_sha256": "eacdb93e187d3f16fab5c3c0aba9e67984df636c74f1510bd98977629a429590",
+  "sources": [
+    {
+      "module": "ConjectureD.Analytic.ModularEllipticChart",
+      "path": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticChart.lean",
+      "sha256": "fb70c91cafc48d5c1d6e775e1678ebd53b201341e8520bb852d4196784ad728f",
+      "bytes": 8812,
+      "lines": 199
+    },
+    {
+      "module": "ConjectureD.Analytic.ModularEllipticChartWeak",
+      "path": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularEllipticChartWeak.lean",
+      "sha256": "70f336f2e3ce2bf27f8bf4f5b5aeb15fca0549f8a2c802e989c58763f31e4460",
+      "bytes": 3056,
+      "lines": 61
+    },
+    {
+      "module": "ConjectureD.Analytic.ModularEllipticScalar",
+      "path": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/modular-application/ConjectureD/Analytic/ModularEllipticScalar.lean",
+      "sha256": "f36c2ec56f878478ab6e6f126d0ae74225d812f9a87916f6a181873c1e735451",
+      "bytes": 2776,
+      "lines": 55
+    },
+    {
+      "module": "ConjectureD.Analytic.ModularEllipticH1",
+      "path": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/modular-application/ConjectureD/Analytic/ModularEllipticH1.lean",
+      "sha256": "c8557aa30d4b189030edd12a5f1e0953358bd65e6ba375529884831bd020d4eb",
+      "bytes": 11159,
+      "lines": 222
+    },
+    {
+      "module": "ConjectureD.Analytic.ModularEllipticCubeSelection",
+      "path": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/modular-application/ConjectureD/Analytic/ModularEllipticCubeSelection.lean",
+      "sha256": "51318178397c33a7faa8139d18f7907e7993097506e45e7bf49cf442957076e3",
+      "bytes": 2303,
+      "lines": 55
+    },
+    {
+      "module": "ConjectureD.Analytic.ModularEllipticCube",
+      "path": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/modular-application/ConjectureD/Analytic/ModularEllipticCube.lean",
+      "sha256": "95b315c8ac122549fa30372185dd7a84059c338fa89e3013aa77f6d92b37a3a5",
+      "bytes": 4350,
+      "lines": 85
+    },
+    {
+      "module": "ConjectureD.Analytic.ModularEllipticHessianComplex",
+      "path": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/modular-application/ConjectureD/Analytic/ModularEllipticHessianComplex.lean",
+      "sha256": "e72c30cab19b75aa46fd0e9427dd6648c13d910237f7decbf546f8370ce79e9f",
+      "bytes": 3988,
+      "lines": 78
+    },
+    {
+      "module": "ConjectureD.Analytic.ModularEllipticHessian",
+      "path": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/modular-application/ConjectureD/Analytic/ModularEllipticHessian.lean",
+      "sha256": "319d02bd9eb14f33b99f52d61fd1f04a06723c36d2a61c3e2a8cb819ee74cd63",
+      "bytes": 7119,
+      "lines": 138
+    }
+  ],
+  "main_endpoint": "ConjectureD.Analytic.ModularGradient.laplacian_exists_local_weakHessian",
+  "main_endpoint_inputs": [
+    "u : laplacian.domain",
+    "z : ℂ",
+    "hz : z ∈ modularInterior"
+  ],
+  "main_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "build": {
+    "command": [
+      "/Users/Reiko/.elan/bin/lean",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "-o",
+      ".lake/build/lib/lean/ConjectureD/Analytic/ModularEllipticHessian.olean",
+      "ConjectureD/Analytic/ModularEllipticHessian.lean"
+    ],
+    "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/modular-application",
+    "LEAN_PATH": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/modular-application/.lake/build/lib/lean:/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/elliptic-inventory/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/Cli/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/batteries/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/Qq/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/aesop/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/importGraph/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/plausible/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean:/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean:/Users/Reiko/.elan/toolchains/leanprover--lean4---v4.34.0/lib/lean",
+    "exit": 0,
+    "combined_stdout_stderr": ""
+  },
+  "independent_review": "Passed without concrete findings; exact actual fields, geometry, signs, ordinary integrability and weak-only scope reviewed.",
+  "audit": {
+    "path": "HessianAudit.log.gz",
+    "encoding": "gzip",
+    "compressed_bytes": 35160,
+    "compressed_sha256": "74dd25a998a4b5ad653a21152410e7d3533e4c3acf0afe1a41e57e1a97c0fe0e",
+    "uncompressed_bytes": 1702587,
+    "uncompressed_sha256": "128c3686ba44cf4f4a64bc8861433acb21b639f1e7722f177d66a3645378f37a",
+    "roundtrip": "byte-for-byte verified"
+  }
+}

@@ -214,6 +214,16 @@
       "scope": "Continuous self-maps of nonempty compact convex subsets of finite-dimensional real normed spaces; not quadrature itself.",
       "status": "source_inspected_not_compiled_or_transitively_audited",
       "checked_on": "2026-09-19"
+    },
+    {
+      "repository": "scottnarmstrong/CoarseGraining",
+      "commit": "28ca42c02fd286c8f63a45be3344f6f82d026db3",
+      "path": "Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/LimitHessianPointwise.lean",
+      "git_blob_sha1": "e2bf520d0631ca32f51493ec041f55026fb78f95",
+      "declaration": "Homogenization.WeakPoissonEquationOn.exists_hasWeakHessianOn_restrict_hessianCoordL2NormSum_le_of_strict_inner_margin",
+      "scope": "Interior weak H² from actual H¹ fields, L² forcing and weak Poisson equation. Actual modular operator-field application is separately proved.",
+      "status": "vendored_with_checked_compatibility_patch_and_actual_modular_application",
+      "checked_on": "2026-09-19"
     }
   ]
 }

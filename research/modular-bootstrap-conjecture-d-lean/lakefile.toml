@@ -11,6 +11,13 @@ srcDir = "vendor/fixed-point"
 globs = ["FixedPointTheorems.*"]
 leanOptions.autoImplicit = false
 
+[[lean_lib]]
+name = "Homogenization"
+srcDir = "vendor/elliptic"
+globs = ["Homogenization.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

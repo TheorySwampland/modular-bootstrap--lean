@@ -22,6 +22,8 @@ import tempfile
 import time
 import uuid
 
+from verification_artifact import check_report_artifacts, write_command_log, write_declarations
+
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL_MODULE_ROOTS = {
@@ -82,7 +84,7 @@ def archive_previous_report(output: Path) -> Path | None:
     """Preserve prior generated output without moving arbitrary user directories."""
     if not output.exists() or not any(output.iterdir()):
         return None
-    allowed = {"log", "report.json", "audit-driver.lean", "declaration.json", "declaration.md",
+    allowed = {"log", "report.json", "audit-driver.lean", "declaration", "declaration.json", "declaration.md",
                "axiom.json", "imported-module.json", "imported-source.json", ".verification-output.json"}
     if any(path.name not in allowed for path in output.iterdir()):
         raise ValueError(f"Refusing to archive a directory containing non-verification files: {output}")
@@ -168,7 +170,7 @@ class Verification:
         self.imported_sources: list[dict] | None = None
         self.dependency_trees: dict[str, dict] = {}
         self.report: dict = {
-            "schema_version": 1,
+            "schema_version": 2,
             "started_at": datetime.now(timezone.utc).isoformat(),
             "status": "incomplete", "unit_root": str(ROOT),
             "standard_axiom_allowlist": sorted(STANDARD_AXIOMS),
@@ -184,12 +186,11 @@ class Verification:
         started = time.monotonic()
         result = subprocess.run(args, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         relative_log = Path("log") / f"{index:03d}-{label}.log"
-        (self.output / relative_log).write_bytes(result.stdout + b"\n--- stderr ---\n" + result.stderr)
+        log_metadata = write_command_log(self.output, str(relative_log), result.stdout, result.stderr)
         self.commands.append({
             "label": label, "argv": args, "cwd": str(cwd),
             "exit_status": result.returncode, "duration_seconds": round(time.monotonic() - started, 3),
-            "stdout_sha256": sha256(result.stdout), "stderr_sha256": sha256(result.stderr),
-            "log": str(relative_log),
+            **log_metadata,
         })
         return result
 
@@ -419,7 +420,13 @@ class Verification:
                     imported_modules = json.loads(line.split("\t", 1)[1])
                 elif line.startswith("MODULE_SOURCE\t"):
                     imported_sources.append(json.loads(line.split("\t", 1)[1]))
-            write_json(self.output / "declaration.json", declarations)
+            declaration_index = write_declarations(self.output, declarations)
+            self.checks["declaration_export"] = {
+                "status": "not_run", "declaration_count": len(declarations), "report": "declaration.json",
+                "format": declaration_index["format"], "shard_count": len(declaration_index["shards"]),
+                "index_sha256": sha256((self.output / "declaration.json").read_bytes()),
+                "reconstructed_json_sha256": declaration_index["reconstructed_json_sha256"],
+            }
             write_json(self.output / "axiom.json", axioms)
             write_json(self.output / "imported-module.json", imported_modules)
             write_json(self.output / "imported-source.json", imported_sources)
@@ -442,7 +449,10 @@ class Verification:
             omissions = export_omissions(declarations, axioms)
             self.check("complete_printed_expression", not omissions and bool(declarations), omissions=omissions)
             self.check("declaration_export", audit.returncode == 0 and bool(declarations) and not omissions,
-                       declaration_count=len(declarations), report="declaration.json")
+                       declaration_count=len(declarations), report="declaration.json",
+                       format=declaration_index["format"], shard_count=len(declaration_index["shards"]),
+                       index_sha256=sha256((self.output / "declaration.json").read_bytes()),
+                       reconstructed_json_sha256=declaration_index["reconstructed_json_sha256"])
             forbidden = sorted({a for d in declarations for a in d["axioms"]} - STANDARD_AXIOMS)
             unsafe = [d["name"] for d in declarations if d["unsafe"] or d["partial"]]
             self.check("transitive_axiom_closure", audit.returncode == 0 and bool(declarations) and not forbidden and not unsafe,
@@ -546,7 +556,7 @@ class Verification:
         names += [name for name in ACTUAL_ENDPOINTS.values() if name not in names]
         lines = ["# Verification declaration view", "", "Generated from the cleanly rebuilt Lean environment. The complete JSON export also includes generated declaration and dependency records.", "",
                  "**Construction status: incomplete.** The implemented theorem types below expose their hypotheses. No closed construction endpoint is silently inferred from a conditional theorem.", "",
-                 "Each custom semantic definition is printed with its actual value; standard concepts resolve in the pinned dependencies. All explicit, implicit, instance and universe parameters are retained in the exported complete types. This compact view uses ordinary application notation; [the JSON export](declaration.json) also prints every implicit application argument and proof term explicitly.", ""]
+                 "Each custom semantic definition is printed with its actual value; standard concepts resolve in the pinned dependencies. All explicit, implicit, instance and universe parameters are retained in the exported complete types. This compact view uses ordinary application notation; [the complete JSON export index](declaration.json) links lossless shards that also print every implicit application argument and proof term explicitly. [The verification guide](../verification-guide.md#declaration-inspection) explains reconstruction and hash checking.", ""]
         for name in names:
             if name not in by_name:
                 continue
@@ -567,6 +577,12 @@ class Verification:
                      "dependency_unchanged_during_verification", "source_unchanged_during_verification",
                      "transitive_axiom_closure", "actual_construction_endpoints"):
             self.checks.setdefault(name, {"status": "not_run"})
+        try:
+            detail = check_report_artifacts(self.output, self.report)
+            self.check("serialized_artifact_integrity", True, **detail,
+                       scope="Every saved command stream and the complete ordered declaration export are reread and checked against their original byte counts and SHA-256 hashes.")
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            self.check("serialized_artifact_integrity", False, error=repr(error))
         failed = any(c["status"] == "failed" for c in self.checks.values())
         incomplete = self.checks["actual_construction_endpoints"]["status"] != "passed"
         self.report["status"] = "failed" if failed else "incomplete" if incomplete else "mechanical_checks_passed"
@@ -605,6 +621,11 @@ def main() -> int:
         status = verification.run("repository-status", ["git", "status", "--porcelain"])
         verification.report["base_commit"] = commit.stdout.decode().strip()
         verification.report["working_tree_status_at_start"] = status.stdout.decode()
+        storage_test = verification.run("verification-artifact-regression", [
+            sys.executable, "-m", "unittest", "discover", "-s", "script",
+            "-p", "test_verification_artifact.py", "-v",
+        ])
+        verification.check("verification_artifact_regression", storage_test.returncode == 0)
         verification.sources()
         lake = verification.dependencies()
         if not modules:

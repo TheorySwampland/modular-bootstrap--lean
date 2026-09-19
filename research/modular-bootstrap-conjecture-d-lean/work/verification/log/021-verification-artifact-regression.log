@@ -1,0 +1,21 @@
+
+--- stderr ---
+test_archive_recognizes_shards_but_rejects_unrelated_files (test_verification_artifact.ArtifactTest.test_archive_recognizes_shards_but_rejects_unrelated_files) ... ok
+test_changed_shard_bytes_are_rejected (test_verification_artifact.ArtifactTest.test_changed_shard_bytes_are_rejected) ... ok
+test_cli_export_rejects_legacy_array_substitution_in_schema2_report (test_verification_artifact.ArtifactTest.test_cli_export_rejects_legacy_array_substitution_in_schema2_report) ... ok
+test_complete_report_integrity_and_index_hash (test_verification_artifact.ArtifactTest.test_complete_report_integrity_and_index_hash) ... ok
+test_empty_and_legacy_export (test_verification_artifact.ArtifactTest.test_empty_and_legacy_export) ... ok
+test_escaping_or_symlinked_payload_is_rejected (test_verification_artifact.ArtifactTest.test_escaping_or_symlinked_payload_is_rejected) ... ok
+test_failed_export_with_unanchored_saved_artifact_is_rejected (test_verification_artifact.ArtifactTest.test_failed_export_with_unanchored_saved_artifact_is_rejected) ... ok
+test_log_recovery_preserves_binary_streams_and_embedded_separator (test_verification_artifact.ArtifactTest.test_log_recovery_preserves_binary_streams_and_embedded_separator) ... ok
+test_log_stream_hash_and_decoded_hash_are_checked (test_verification_artifact.ArtifactTest.test_log_stream_hash_and_decoded_hash_are_checked) ... ok
+test_lossless_order_fields_unicode_and_reconstruction (test_verification_artifact.ArtifactTest.test_lossless_order_fields_unicode_and_reconstruction) ... ok
+test_missing_shard_is_rejected (test_verification_artifact.ArtifactTest.test_missing_shard_is_rejected) ... ok
+test_omitted_shard_and_changed_metadata_are_rejected (test_verification_artifact.ArtifactTest.test_omitted_shard_and_changed_metadata_are_rejected) ... ok
+test_oversized_declaration_stays_complete_and_gzip_is_deterministic (test_verification_artifact.ArtifactTest.test_oversized_declaration_stays_complete_and_gzip_is_deterministic) ... ok
+test_reordered_or_duplicated_shard_is_rejected (test_verification_artifact.ArtifactTest.test_reordered_or_duplicated_shard_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.017s
+
+OK

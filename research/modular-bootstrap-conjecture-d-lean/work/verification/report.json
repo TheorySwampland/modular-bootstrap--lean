@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "started_at": "2026-09-19T10:05:32.556022+00:00",
+  "schema_version": 2,
+  "started_at": "2026-09-19T10:43:23.500024+00:00",
   "status": "incomplete",
   "unit_root": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
   "standard_axiom_allowlist": [
@@ -10,6 +10,9 @@
   ],
   "additional_axiom_allowlist": [],
   "checks": {
+    "verification_artifact_regression": {
+      "status": "passed"
+    },
     "frozen_comment": {
       "status": "passed"
     },
@@ -360,10 +363,19 @@
         "ConjectureD"
       ]
     },
+    "declaration_export": {
+      "status": "passed",
+      "declaration_count": 4022,
+      "report": "declaration.json",
+      "format": "lean-declaration-shard-v1",
+      "shard_count": 22,
+      "index_sha256": "5c7041e5770894558f9f731651bda3e7051e7008a7a74cff75ff9a247c1a39c6",
+      "reconstructed_json_sha256": "0fd9eb1e6c57c80f7dd84b7ffcfca77afd2616b9c0ff6410eb021c9c5b618c62"
+    },
     "import_source_export": {
       "status": "passed",
-      "imported_module_count": 6562,
-      "resolved_source_count": 6562
+      "imported_module_count": 6617,
+      "resolved_source_count": 6617
     },
     "imported_local_source_coverage": {
       "status": "passed",
@@ -373,11 +385,6 @@
     "complete_printed_expression": {
       "status": "passed",
       "omissions": []
-    },
-    "declaration_export": {
-      "status": "passed",
-      "declaration_count": 3470,
-      "report": "declaration.json"
     },
     "transitive_axiom_closure": {
       "status": "passed",
@@ -405,14 +412,20 @@
     },
     "imported_dependency_source_coverage": {
       "status": "passed",
-      "imported_source_count": 6562,
-      "dependency_source_count": 4009,
+      "imported_source_count": 6617,
+      "dependency_source_count": 4012,
       "failures": [],
       "report": "imported-source.json"
     },
     "source_unchanged_during_verification": {
       "status": "passed",
       "changed_paths": []
+    },
+    "serialized_artifact_integrity": {
+      "status": "passed",
+      "command_log_count": 89,
+      "declaration_count": 4022,
+      "scope": "Every saved command stream and the complete ordered declaration export are reread and checked against their original byte counts and SHA-256 hashes."
     }
   },
   "commands": [
@@ -427,10 +440,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.012,
+      "log": "log/001-dependency-before-head-mathlib.log",
+      "log_artifact": {
+        "path": "log/001-dependency-before-head-mathlib.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "3e481b654dbe72f458885c99c771d01a6456935533970e22b545f4f6d811843c",
+        "decoded_bytes": 57,
+        "decoded_sha256": "3e481b654dbe72f458885c99c771d01a6456935533970e22b545f4f6d811843c"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "32cdc265134a1c8d482764d3fe02900f0f1f7f7899895ef0691000865651df5f",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/001-dependency-before-head-mathlib.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-status-mathlib",
@@ -444,10 +467,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.02,
+      "duration_seconds": 0.021,
+      "log": "log/002-dependency-before-status-mathlib.log",
+      "log_artifact": {
+        "path": "log/002-dependency-before-status-mathlib.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/002-dependency-before-status-mathlib.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-head-plausible",
@@ -460,10 +493,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.01,
+      "log": "log/003-dependency-before-head-plausible.log",
+      "log_artifact": {
+        "path": "log/003-dependency-before-head-plausible.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "d82b41fc838c12dac00ba99d7259d4986c262c324760516f84e34c712073e91b",
+        "decoded_bytes": 57,
+        "decoded_sha256": "d82b41fc838c12dac00ba99d7259d4986c262c324760516f84e34c712073e91b"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "8e19735519205e6e1b0a59824699f406af5b5ce84a32d2a6c583717ce045b900",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/003-dependency-before-head-plausible.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-status-plausible",
@@ -477,10 +520,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.012,
+      "duration_seconds": 0.011,
+      "log": "log/004-dependency-before-status-plausible.log",
+      "log_artifact": {
+        "path": "log/004-dependency-before-status-plausible.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/004-dependency-before-status-plausible.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-head-LeanSearchClient",
@@ -494,9 +547,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.009,
+      "log": "log/005-dependency-before-head-LeanSearchClient.log",
+      "log_artifact": {
+        "path": "log/005-dependency-before-head-LeanSearchClient.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "49c29681ef3a652d3097b641d19c2565ae8b5e052ee6b5c7dc1a4e3347c481a5",
+        "decoded_bytes": 57,
+        "decoded_sha256": "49c29681ef3a652d3097b641d19c2565ae8b5e052ee6b5c7dc1a4e3347c481a5"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "969f2fabfb7ffe3973dce9836aa523b36b30aba71950f358c0148f7daf1909cd",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/005-dependency-before-head-LeanSearchClient.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-status-LeanSearchClient",
@@ -510,10 +573,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.01,
+      "log": "log/006-dependency-before-status-LeanSearchClient.log",
+      "log_artifact": {
+        "path": "log/006-dependency-before-status-LeanSearchClient.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/006-dependency-before-status-LeanSearchClient.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-head-importGraph",
@@ -527,9 +600,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.009,
+      "log": "log/007-dependency-before-head-importGraph.log",
+      "log_artifact": {
+        "path": "log/007-dependency-before-head-importGraph.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "a5d7887b860cc39fc865fbb7f215a5ad5c40d5d28648254543751b9338b35ff0",
+        "decoded_bytes": 57,
+        "decoded_sha256": "a5d7887b860cc39fc865fbb7f215a5ad5c40d5d28648254543751b9338b35ff0"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "b7befbf415605485d009aa7b002b346adb7ee3ce028e97b697fe5f259d320274",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/007-dependency-before-head-importGraph.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-status-importGraph",
@@ -543,10 +626,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.011,
+      "log": "log/008-dependency-before-status-importGraph.log",
+      "log_artifact": {
+        "path": "log/008-dependency-before-status-importGraph.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/008-dependency-before-status-importGraph.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-head-proofwidgets",
@@ -560,9 +653,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.009,
+      "log": "log/009-dependency-before-head-proofwidgets.log",
+      "log_artifact": {
+        "path": "log/009-dependency-before-head-proofwidgets.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "b1edd51f07d58d9d1d8673601bf2ba7f18e87ee12380c799e66a8dd977e82adb",
+        "decoded_bytes": 57,
+        "decoded_sha256": "b1edd51f07d58d9d1d8673601bf2ba7f18e87ee12380c799e66a8dd977e82adb"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "5c6fde3e5ec3bc7c00fcedc25e51a7d1d68b2dd0ba1057f4cd3a742f780cfc1d",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/009-dependency-before-head-proofwidgets.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-status-proofwidgets",
@@ -577,9 +680,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.011,
+      "log": "log/010-dependency-before-status-proofwidgets.log",
+      "log_artifact": {
+        "path": "log/010-dependency-before-status-proofwidgets.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/010-dependency-before-status-proofwidgets.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-head-aesop",
@@ -593,9 +706,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.009,
+      "log": "log/011-dependency-before-head-aesop.log",
+      "log_artifact": {
+        "path": "log/011-dependency-before-head-aesop.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "6b945a1d778ae5036479f5cc3487782c31d6dc1a702934546eea8dbc645a4acf",
+        "decoded_bytes": 57,
+        "decoded_sha256": "6b945a1d778ae5036479f5cc3487782c31d6dc1a702934546eea8dbc645a4acf"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "e2f238dae0ad15ad802261fd5664fbb7264ca23028ec463653ee359dedad69b1",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/011-dependency-before-head-aesop.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-status-aesop",
@@ -609,10 +732,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.012,
+      "log": "log/012-dependency-before-status-aesop.log",
+      "log_artifact": {
+        "path": "log/012-dependency-before-status-aesop.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/012-dependency-before-status-aesop.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-head-Qq",
@@ -625,10 +758,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.01,
+      "log": "log/013-dependency-before-head-Qq.log",
+      "log_artifact": {
+        "path": "log/013-dependency-before-head-Qq.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "1d60691a0b8eb36dc20095541c951d5d0e05637eb761cd4eee53982ba3f6ace9",
+        "decoded_bytes": 57,
+        "decoded_sha256": "1d60691a0b8eb36dc20095541c951d5d0e05637eb761cd4eee53982ba3f6ace9"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "6ea0e5d827cd28719f0f8303c77c64ffd115d117fb873c61dcc064c789b49021",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/013-dependency-before-head-Qq.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-status-Qq",
@@ -642,10 +785,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.012,
+      "log": "log/014-dependency-before-status-Qq.log",
+      "log_artifact": {
+        "path": "log/014-dependency-before-status-Qq.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/014-dependency-before-status-Qq.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-head-batteries",
@@ -658,10 +811,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.011,
+      "log": "log/015-dependency-before-head-batteries.log",
+      "log_artifact": {
+        "path": "log/015-dependency-before-head-batteries.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "c69461774a1967899e4af56e43d96be0bde9af40f56dd10299c366c84acd8636",
+        "decoded_bytes": 57,
+        "decoded_sha256": "c69461774a1967899e4af56e43d96be0bde9af40f56dd10299c366c84acd8636"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "a10c5cc1562c7e05002879cbb387405d1e84dfb2b052e4a9da3d7b0915278e17",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/015-dependency-before-head-batteries.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-status-batteries",
@@ -675,10 +838,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.012,
+      "duration_seconds": 0.014,
+      "log": "log/016-dependency-before-status-batteries.log",
+      "log_artifact": {
+        "path": "log/016-dependency-before-status-batteries.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/016-dependency-before-status-batteries.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-head-Cli",
@@ -691,10 +864,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.011,
+      "log": "log/017-dependency-before-head-Cli.log",
+      "log_artifact": {
+        "path": "log/017-dependency-before-head-Cli.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "6223e844ccc36cddf35676a5b85929cd27641cfb3203376927d2be85bf904e55",
+        "decoded_bytes": 57,
+        "decoded_sha256": "6223e844ccc36cddf35676a5b85929cd27641cfb3203376927d2be85bf904e55"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "2e20e2a649dd57be51b7d287730d045342813e1fa6e2e7de3e2a6c249e2c51c1",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/017-dependency-before-head-Cli.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-before-status-Cli",
@@ -708,10 +891,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.012,
+      "log": "log/018-dependency-before-status-Cli.log",
+      "log_artifact": {
+        "path": "log/018-dependency-before-status-Cli.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/018-dependency-before-status-Cli.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "repository-head",
@@ -722,10 +915,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.008,
-      "stdout_sha256": "d240af45ba812d7540f9086f1f4249af748530e64787c36da005d9c0219c6b47",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/019-repository-head.log"
+      "duration_seconds": 0.009,
+      "log": "log/019-repository-head.log",
+      "log_artifact": {
+        "path": "log/019-repository-head.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "bb387f4e37f5283bdf5cf7b5804b2b0bd624ffe82ef85f8bc09229dad3c44323",
+        "decoded_bytes": 57,
+        "decoded_sha256": "bb387f4e37f5283bdf5cf7b5804b2b0bd624ffe82ef85f8bc09229dad3c44323"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
+      "stdout_sha256": "a32f60bca973a8267039eec69a19e1da868d1e2b18168377ccba0b78ede249eb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "repository-status",
@@ -736,10 +939,50 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.013,
-      "stdout_sha256": "ff8935e852cd62c65abfa61796dac72032b99c079881a74b26b2d1f4aa6c4979",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/020-repository-status.log"
+      "duration_seconds": 0.015,
+      "log": "log/020-repository-status.log",
+      "log_artifact": {
+        "path": "log/020-repository-status.log",
+        "encoding": "identity",
+        "stored_bytes": 14537,
+        "sha256": "ca182d0abb85cb3f11b385c97a6edcef20c83a8d13af8950f031014f0735ee9b",
+        "decoded_bytes": 14537,
+        "decoded_sha256": "ca182d0abb85cb3f11b385c97a6edcef20c83a8d13af8950f031014f0735ee9b"
+      },
+      "stdout_bytes": 14521,
+      "stderr_bytes": 0,
+      "stdout_sha256": "a222b0eb411e6f3b5d89d4f10156f8fc43af5ae14013412e15f329a4ddb7e3cc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "verification-artifact-regression",
+      "argv": [
+        "/Users/Reiko/.local/share/uv/python/cpython-3.14-macos-aarch64-none/bin/python3.14",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "script",
+        "-p",
+        "test_verification_artifact.py",
+        "-v"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 0.08,
+      "log": "log/021-verification-artifact-regression.log",
+      "log_artifact": {
+        "path": "log/021-verification-artifact-regression.log",
+        "encoding": "identity",
+        "stored_bytes": 2237,
+        "sha256": "a7c800bfd8bcd58ceea4756cdf31263a94899dff29dea3c99dc81ae727d50aa2",
+        "decoded_bytes": 2237,
+        "decoded_sha256": "a7c800bfd8bcd58ceea4756cdf31263a94899dff29dea3c99dc81ae727d50aa2"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 2221,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7609aa29d3376fd3e40d50c1b95b00d3b75cbc4dcfc8178fbb54817e38c1ea1d"
     },
     {
       "label": "frozen-comment",
@@ -749,10 +992,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.02,
+      "duration_seconds": 0.021,
+      "log": "log/022-frozen-comment.log",
+      "log_artifact": {
+        "path": "log/022-frozen-comment.log",
+        "encoding": "identity",
+        "stored_bytes": 391,
+        "sha256": "a01520f36535d4496f0dda0389ea6c44728dbf074f36e12da6c71abba2b87023",
+        "decoded_bytes": 391,
+        "decoded_sha256": "a01520f36535d4496f0dda0389ea6c44728dbf074f36e12da6c71abba2b87023"
+      },
+      "stdout_bytes": 375,
+      "stderr_bytes": 0,
       "stdout_sha256": "48d1ee65468d50b7829892b957a1935b1b55348bcbfe4309dfec2080a57c6788",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/021-frozen-comment.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-identity-S",
@@ -765,10 +1018,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.012,
+      "duration_seconds": 0.014,
+      "log": "log/023-source-identity-S.log",
+      "log_artifact": {
+        "path": "log/023-source-identity-S.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "0bfcbd66ad6f8615437080e26585e2ba5846372d1dc5c35f590cbfd514429f90",
+        "decoded_bytes": 57,
+        "decoded_sha256": "0bfcbd66ad6f8615437080e26585e2ba5846372d1dc5c35f590cbfd514429f90"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "42551be08b169e3822757862c976742123371cbbc1485c1bf1a93b023264c66c",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/022-source-identity-S.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-content-S",
@@ -782,10 +1045,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.01,
+      "log": "log/024-source-content-S.log",
+      "log_artifact": {
+        "path": "log/024-source-content-S.log",
+        "encoding": "identity",
+        "stored_bytes": 27251,
+        "sha256": "3eac71ddfa7350ef2c2ad8f0ce40088b9ce8294f3800182ded9708a500d67c84",
+        "decoded_bytes": 27251,
+        "decoded_sha256": "3eac71ddfa7350ef2c2ad8f0ce40088b9ce8294f3800182ded9708a500d67c84"
+      },
+      "stdout_bytes": 27235,
+      "stderr_bytes": 0,
       "stdout_sha256": "4356d48b0e7287acb4859d721ea583b94550f29e5168ee79b5c7cb5c43f0afcd",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/023-source-content-S.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-identity-S-current",
@@ -799,9 +1072,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.011,
+      "log": "log/025-source-identity-S-current.log",
+      "log_artifact": {
+        "path": "log/025-source-identity-S-current.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "1c9db2fc423409c81a9ff5e8a9eba4c394b0152b47e48a069f25e94e08bc867b",
+        "decoded_bytes": 57,
+        "decoded_sha256": "1c9db2fc423409c81a9ff5e8a9eba4c394b0152b47e48a069f25e94e08bc867b"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "311b6d911c54f8bd24534f908b2ada8edece3a1d84493f98a6c1b4d1ffea2014",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/024-source-identity-S-current.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-content-S-current",
@@ -816,9 +1099,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.01,
+      "log": "log/026-source-content-S-current.log",
+      "log_artifact": {
+        "path": "log/026-source-content-S-current.log",
+        "encoding": "identity",
+        "stored_bytes": 27360,
+        "sha256": "18291975b9a86a27ccb8e5af8cf6d13b015e2539676e68e8dcc88619c6306f45",
+        "decoded_bytes": 27360,
+        "decoded_sha256": "18291975b9a86a27ccb8e5af8cf6d13b015e2539676e68e8dcc88619c6306f45"
+      },
+      "stdout_bytes": 27344,
+      "stderr_bytes": 0,
       "stdout_sha256": "3b006b9d4c58b181b12e626f98a1986038d6900f8a421dfc288ea580132f2c4c",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/025-source-content-S-current.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-identity-X",
@@ -831,10 +1124,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.009,
+      "log": "log/027-source-identity-X.log",
+      "log_artifact": {
+        "path": "log/027-source-identity-X.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "01541875c2aa54c3e2f3c25845bf83a41cef3d55e4a88d3b825f3b8bae2f81cb",
+        "decoded_bytes": 57,
+        "decoded_sha256": "01541875c2aa54c3e2f3c25845bf83a41cef3d55e4a88d3b825f3b8bae2f81cb"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "c01ade256c75a060cb4c178e77a6499daa3ff93bc6c8dfc55346fabba0e1aeb5",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/026-source-identity-X.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-content-X",
@@ -848,10 +1151,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.012,
+      "duration_seconds": 0.01,
+      "log": "log/028-source-content-X.log",
+      "log_artifact": {
+        "path": "log/028-source-content-X.log",
+        "encoding": "identity",
+        "stored_bytes": 195885,
+        "sha256": "b3db696d480fd16627e98f40f89d48a26421fd1dacebe09689e6243ffa0e56da",
+        "decoded_bytes": 195885,
+        "decoded_sha256": "b3db696d480fd16627e98f40f89d48a26421fd1dacebe09689e6243ffa0e56da"
+      },
+      "stdout_bytes": 195869,
+      "stderr_bytes": 0,
       "stdout_sha256": "43076eabfc1dd2c3f4fae42beec112fe84098db8c9ea60641218c77aca71b952",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/027-source-content-X.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-identity-X-readme",
@@ -865,9 +1178,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.009,
+      "log": "log/029-source-identity-X-readme.log",
+      "log_artifact": {
+        "path": "log/029-source-identity-X-readme.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "be1dbd1d01b044232f20da225a171b67d4b0a88feaf2996e0c53a1b06d7bc576",
+        "decoded_bytes": 57,
+        "decoded_sha256": "be1dbd1d01b044232f20da225a171b67d4b0a88feaf2996e0c53a1b06d7bc576"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "79065b481a1a20b65ebcf4c76f3a124d82b3c05ecd94a70fabcffbe0c5c8566b",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/028-source-identity-X-readme.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-content-X-readme",
@@ -882,9 +1205,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.009,
+      "log": "log/030-source-content-X-readme.log",
+      "log_artifact": {
+        "path": "log/030-source-content-X-readme.log",
+        "encoding": "identity",
+        "stored_bytes": 1922,
+        "sha256": "68f2ba680bcca2313f535ad69fd70be1c5452eacd4be4df9fe1848d586f5f7e2",
+        "decoded_bytes": 1922,
+        "decoded_sha256": "68f2ba680bcca2313f535ad69fd70be1c5452eacd4be4df9fe1848d586f5f7e2"
+      },
+      "stdout_bytes": 1906,
+      "stderr_bytes": 0,
       "stdout_sha256": "8d5095c3ff797f11dde53ba2eaa3b8066399cb657c07a00f01cd5ac83d14df38",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/029-source-content-X-readme.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-identity-C-readme",
@@ -897,10 +1230,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.011,
+      "log": "log/031-source-identity-C-readme.log",
+      "log_artifact": {
+        "path": "log/031-source-identity-C-readme.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "23a1e60b308b813189f2ce12014aa33ac5a774cc35d8876e216ad50b317b516d",
+        "decoded_bytes": 57,
+        "decoded_sha256": "23a1e60b308b813189f2ce12014aa33ac5a774cc35d8876e216ad50b317b516d"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "6ee663d46c39e76bd63cd9113d7fa72cec1b9ab5a37bae106bff93f7608bf938",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/030-source-identity-C-readme.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-content-C-readme",
@@ -914,10 +1257,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.01,
+      "log": "log/032-source-content-C-readme.log",
+      "log_artifact": {
+        "path": "log/032-source-content-C-readme.log",
+        "encoding": "identity",
+        "stored_bytes": 32986,
+        "sha256": "de6abbcef7046679d5c6121a5b996d922832dd25878eadaca1b6c8717d28c91e",
+        "decoded_bytes": 32986,
+        "decoded_sha256": "de6abbcef7046679d5c6121a5b996d922832dd25878eadaca1b6c8717d28c91e"
+      },
+      "stdout_bytes": 32970,
+      "stderr_bytes": 0,
       "stdout_sha256": "50d8b09370c7d014de348f330b7b47d110a99892a2469ed77a72c284df9ff2d8",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/031-source-content-C-readme.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-identity-C-result",
@@ -930,10 +1283,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.01,
+      "log": "log/033-source-identity-C-result.log",
+      "log_artifact": {
+        "path": "log/033-source-identity-C-result.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "858ffbfb9f10c7cea13d773e610963cdec52eba52ac266e787062135aaace906",
+        "decoded_bytes": 57,
+        "decoded_sha256": "858ffbfb9f10c7cea13d773e610963cdec52eba52ac266e787062135aaace906"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "8062b03d1ab2f914a57ba75f00da8eaee5f07c7c1912ba4244303ffb2087daec",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/032-source-identity-C-result.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-content-C-result",
@@ -947,10 +1310,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.015,
+      "log": "log/034-source-content-C-result.log",
+      "log_artifact": {
+        "path": "log/034-source-content-C-result.log",
+        "encoding": "identity",
+        "stored_bytes": 5807,
+        "sha256": "b42ac3de4f9c1362566118f024bfdbc9f25244d67bfdb187c7eacb80e90605c8",
+        "decoded_bytes": 5807,
+        "decoded_sha256": "b42ac3de4f9c1362566118f024bfdbc9f25244d67bfdb187c7eacb80e90605c8"
+      },
+      "stdout_bytes": 5791,
+      "stderr_bytes": 0,
       "stdout_sha256": "371263efef55fc014c6a584e1d63b6d79959841aa3aa487e6aee0d779a8d81ef",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/033-source-content-C-result.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-identity-C-discrete",
@@ -963,10 +1336,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.012,
+      "log": "log/035-source-identity-C-discrete.log",
+      "log_artifact": {
+        "path": "log/035-source-identity-C-discrete.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "90b14b72d8344c30e4d778dffa739280680c8b2926fb953e2b989572228bf4ff",
+        "decoded_bytes": 57,
+        "decoded_sha256": "90b14b72d8344c30e4d778dffa739280680c8b2926fb953e2b989572228bf4ff"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "c87848574a77dd1d5c3a7cba2a1cf8e961cd5a915f3c531a96ddfe50ae9b94a9",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/034-source-identity-C-discrete.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-content-C-discrete",
@@ -980,10 +1363,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.011,
+      "log": "log/036-source-content-C-discrete.log",
+      "log_artifact": {
+        "path": "log/036-source-content-C-discrete.log",
+        "encoding": "identity",
+        "stored_bytes": 39728,
+        "sha256": "6008317cceb1f157dbb110ad255d6091f2d6eba6808b8b830683dfd73c78fb1a",
+        "decoded_bytes": 39728,
+        "decoded_sha256": "6008317cceb1f157dbb110ad255d6091f2d6eba6808b8b830683dfd73c78fb1a"
+      },
+      "stdout_bytes": 39712,
+      "stderr_bytes": 0,
       "stdout_sha256": "b57ab08daf638a1fea39a11bd0b1e76a51d3fff5983ababc362484d58c3bd9ed",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/035-source-content-C-discrete.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-identity-C-kernel",
@@ -996,10 +1389,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.009,
+      "log": "log/037-source-identity-C-kernel.log",
+      "log_artifact": {
+        "path": "log/037-source-identity-C-kernel.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "b0fe580842a0b81f058abda63f4802ba5b871a20755efde3c360ca58bc1a7875",
+        "decoded_bytes": 57,
+        "decoded_sha256": "b0fe580842a0b81f058abda63f4802ba5b871a20755efde3c360ca58bc1a7875"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "d422fc2c7a3bf069c35d12b18e53eb8f59f9f9dfd642dbd10720363eac8331f1",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/036-source-identity-C-kernel.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-content-C-kernel",
@@ -1013,10 +1416,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.012,
+      "duration_seconds": 0.01,
+      "log": "log/038-source-content-C-kernel.log",
+      "log_artifact": {
+        "path": "log/038-source-content-C-kernel.log",
+        "encoding": "identity",
+        "stored_bytes": 260864,
+        "sha256": "b2ae40088321fcf75f87fc643b7754c0621de5f6f7be815a30c43cb11e2dee91",
+        "decoded_bytes": 260864,
+        "decoded_sha256": "b2ae40088321fcf75f87fc643b7754c0621de5f6f7be815a30c43cb11e2dee91"
+      },
+      "stdout_bytes": 260848,
+      "stderr_bytes": 0,
       "stdout_sha256": "2e5c4e847c75342624216a73f8e25c49b52511bee5b9e720057b3d401a648e0e",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/037-source-content-C-kernel.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-identity-C-seed",
@@ -1030,9 +1443,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.01,
+      "log": "log/039-source-identity-C-seed.log",
+      "log_artifact": {
+        "path": "log/039-source-identity-C-seed.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "5877122ed6cd68588e4d563a86be9192257b894ca573e63644d3d6d3456a9fd0",
+        "decoded_bytes": 57,
+        "decoded_sha256": "5877122ed6cd68588e4d563a86be9192257b894ca573e63644d3d6d3456a9fd0"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "f4c00d09291ded9b3aafbd02202fc44cc88ff901a966179cd24d065aa1eca0e7",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/038-source-identity-C-seed.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-content-C-seed",
@@ -1046,10 +1469,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.01,
+      "log": "log/040-source-content-C-seed.log",
+      "log_artifact": {
+        "path": "log/040-source-content-C-seed.log",
+        "encoding": "identity",
+        "stored_bytes": 28777,
+        "sha256": "62a1238a82d04fc809e7dab9bc488a03edd341a48b65f79a77212026dea76433",
+        "decoded_bytes": 28777,
+        "decoded_sha256": "62a1238a82d04fc809e7dab9bc488a03edd341a48b65f79a77212026dea76433"
+      },
+      "stdout_bytes": 28761,
+      "stderr_bytes": 0,
       "stdout_sha256": "691973e6cb01b4bb8340fd30b376d4d94314e828efe39981facc8b50974271ee",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/039-source-content-C-seed.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-identity-C-reference",
@@ -1062,10 +1495,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.009,
+      "log": "log/041-source-identity-C-reference.log",
+      "log_artifact": {
+        "path": "log/041-source-identity-C-reference.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "5407a167f3316eee20e83fca5bf229e8078ca97c15906511d9a2a376a60e6c56",
+        "decoded_bytes": 57,
+        "decoded_sha256": "5407a167f3316eee20e83fca5bf229e8078ca97c15906511d9a2a376a60e6c56"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "66cad15ce70ab27befa6bc4f18b3cc369134e8345dc99f3e6462a4939ddb3ae4",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/040-source-identity-C-reference.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-content-C-reference",
@@ -1079,10 +1522,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.011,
+      "log": "log/042-source-content-C-reference.log",
+      "log_artifact": {
+        "path": "log/042-source-content-C-reference.log",
+        "encoding": "identity",
+        "stored_bytes": 43124,
+        "sha256": "b6f9a78dcf45fdac6c68c5c2f1712c3e46135cc7d2ab7cc4378616b051f35b52",
+        "decoded_bytes": 43124,
+        "decoded_sha256": "b6f9a78dcf45fdac6c68c5c2f1712c3e46135cc7d2ab7cc4378616b051f35b52"
+      },
+      "stdout_bytes": 43108,
+      "stderr_bytes": 0,
       "stdout_sha256": "f1de06bf1a58f0db36cf764ab84a06e6ce04a1bba25d28767f0897412c608241",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/041-source-content-C-reference.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-identity-numerical-scope",
@@ -1095,10 +1548,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.011,
+      "log": "log/043-source-identity-numerical-scope.log",
+      "log_artifact": {
+        "path": "log/043-source-identity-numerical-scope.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "7dcfd243a71f2917cd1bc1b100180179e8e3149fe57c1e92b1448cb9986c05fa",
+        "decoded_bytes": 57,
+        "decoded_sha256": "7dcfd243a71f2917cd1bc1b100180179e8e3149fe57c1e92b1448cb9986c05fa"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "4fccede44cb7b74402d5504da5334eb8e60e4a6b987ebbc3d654c5b3aeb7b063",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/042-source-identity-numerical-scope.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "source-content-numerical-scope",
@@ -1112,10 +1575,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.011,
+      "log": "log/044-source-content-numerical-scope.log",
+      "log_artifact": {
+        "path": "log/044-source-content-numerical-scope.log",
+        "encoding": "identity",
+        "stored_bytes": 11132,
+        "sha256": "cfa60e441a354a7cc737720e2769ada0065a07837c873ee970ba7501aa0a0acf",
+        "decoded_bytes": 11132,
+        "decoded_sha256": "cfa60e441a354a7cc737720e2769ada0065a07837c873ee970ba7501aa0a0acf"
+      },
+      "stdout_bytes": 11116,
+      "stderr_bytes": 0,
       "stdout_sha256": "67e20bf921b0d10b1dfc98b536eede4cbadc08d7dfa1ff5d12fc893729f66cbe",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/043-source-content-numerical-scope.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "vendor-identity-brouwer",
@@ -1128,10 +1601,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.011,
+      "log": "log/045-vendor-identity-brouwer.log",
+      "log_artifact": {
+        "path": "log/045-vendor-identity-brouwer.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "4c1045ea20d6a7461be8692411d5166e167d1a65d690c8c8faeab485c5e8b7c9",
+        "decoded_bytes": 57,
+        "decoded_sha256": "4c1045ea20d6a7461be8692411d5166e167d1a65d690c8c8faeab485c5e8b7c9"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "a17bb83d6058debffd58f877fe0a115e061b8dde8998db9883e31b876ead62ed",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/044-vendor-identity-brouwer.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "vendor-content-brouwer",
@@ -1146,9 +1629,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.009,
+      "log": "log/046-vendor-content-brouwer.log",
+      "log_artifact": {
+        "path": "log/046-vendor-content-brouwer.log",
+        "encoding": "identity",
+        "stored_bytes": 1859,
+        "sha256": "b36a7cfecf6d7ba706659edeafa36e0c6d2d83f1e905c8a70d4c67710bc6ee2e",
+        "decoded_bytes": 1859,
+        "decoded_sha256": "b36a7cfecf6d7ba706659edeafa36e0c6d2d83f1e905c8a70d4c67710bc6ee2e"
+      },
+      "stdout_bytes": 1843,
+      "stderr_bytes": 0,
       "stdout_sha256": "b014d761a559abbb87eebe4299191571c85de37f2d967ef0ee16e1ec2148d7de",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/045-vendor-content-brouwer.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "vendor-identity-apply_cubical_sperner",
@@ -1161,10 +1654,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.01,
+      "log": "log/047-vendor-identity-apply_cubical_sperner.log",
+      "log_artifact": {
+        "path": "log/047-vendor-identity-apply_cubical_sperner.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "7a300a38e904c0b5b566b62c5e5b4d8cfa2c35369cd9d7fd04c65c4fb9e3cef4",
+        "decoded_bytes": 57,
+        "decoded_sha256": "7a300a38e904c0b5b566b62c5e5b4d8cfa2c35369cd9d7fd04c65c4fb9e3cef4"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "cf221e21fbe9268ff5bd4f90486d6373d6cf1d828983c9305eb5d26b9c89999f",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/046-vendor-identity-apply_cubical_sperner.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "vendor-content-apply_cubical_sperner",
@@ -1178,10 +1681,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.009,
+      "log": "log/048-vendor-content-apply_cubical_sperner.log",
+      "log_artifact": {
+        "path": "log/048-vendor-content-apply_cubical_sperner.log",
+        "encoding": "identity",
+        "stored_bytes": 8585,
+        "sha256": "dcaa594ae8b6c8ddc003f57a7d3f1d05fb3d9c09a51fecf8b2f03e0ac1cc3780",
+        "decoded_bytes": 8585,
+        "decoded_sha256": "dcaa594ae8b6c8ddc003f57a7d3f1d05fb3d9c09a51fecf8b2f03e0ac1cc3780"
+      },
+      "stdout_bytes": 8569,
+      "stderr_bytes": 0,
       "stdout_sha256": "d059b34aa7ad20cd07020eed07fa7a217f67fe7c2c6324e94345ab85d68b50ee",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/047-vendor-content-apply_cubical_sperner.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "vendor-identity-cubical_sperner",
@@ -1194,10 +1707,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.009,
+      "log": "log/049-vendor-identity-cubical_sperner.log",
+      "log_artifact": {
+        "path": "log/049-vendor-identity-cubical_sperner.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "a3ccdf6a38dfd6f929ff4e4a19d4b85328a255add54b47f4180de834f6f23123",
+        "decoded_bytes": 57,
+        "decoded_sha256": "a3ccdf6a38dfd6f929ff4e4a19d4b85328a255add54b47f4180de834f6f23123"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "6b67750941ca309e7e51f8a34417eed230b8285cc05f19a743aa05cb16d6da74",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/048-vendor-identity-cubical_sperner.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "vendor-content-cubical_sperner",
@@ -1212,9 +1735,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.009,
+      "log": "log/050-vendor-content-cubical_sperner.log",
+      "log_artifact": {
+        "path": "log/050-vendor-content-cubical_sperner.log",
+        "encoding": "identity",
+        "stored_bytes": 20913,
+        "sha256": "47d4c3629619d4d4dca85977d4eb608112e824486bc6cb377947e07bfe4fe3b5",
+        "decoded_bytes": 20913,
+        "decoded_sha256": "47d4c3629619d4d4dca85977d4eb608112e824486bc6cb377947e07bfe4fe3b5"
+      },
+      "stdout_bytes": 20897,
+      "stderr_bytes": 0,
       "stdout_sha256": "edd0295e8f0ae1e572d82705e89594f7069796877572563c9750a3d82ab0b005",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/049-vendor-content-cubical_sperner.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "vendor-identity-cubical_sperner_prep",
@@ -1228,9 +1761,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.009,
+      "log": "log/051-vendor-identity-cubical_sperner_prep.log",
+      "log_artifact": {
+        "path": "log/051-vendor-identity-cubical_sperner_prep.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "b04d3eef6ec4644de3e2bd555370dbdae1a8de6d145f6c600fc69adb84d58889",
+        "decoded_bytes": 57,
+        "decoded_sha256": "b04d3eef6ec4644de3e2bd555370dbdae1a8de6d145f6c600fc69adb84d58889"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "aa58a85027ff90db2e088f039315d0999e38c0c00d0bdc4aecde406049c5ff5a",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/050-vendor-identity-cubical_sperner_prep.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "vendor-content-cubical_sperner_prep",
@@ -1244,10 +1787,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.01,
+      "log": "log/052-vendor-content-cubical_sperner_prep.log",
+      "log_artifact": {
+        "path": "log/052-vendor-content-cubical_sperner_prep.log",
+        "encoding": "identity",
+        "stored_bytes": 47680,
+        "sha256": "54df11298a4421e4375d5a2179407ab0fbc67c7f1e7ff188644c0f5588a14a1c",
+        "decoded_bytes": 47680,
+        "decoded_sha256": "54df11298a4421e4375d5a2179407ab0fbc67c7f1e7ff188644c0f5588a14a1c"
+      },
+      "stdout_bytes": 47664,
+      "stderr_bytes": 0,
       "stdout_sha256": "dbc747f080b54b79ffc77f1adacec7c964daf56dc5210c0ddff1350b42343f43",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/051-vendor-content-cubical_sperner_prep.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "vendor-identity-convex_homeos",
@@ -1261,9 +1814,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.009,
+      "log": "log/053-vendor-identity-convex_homeos.log",
+      "log_artifact": {
+        "path": "log/053-vendor-identity-convex_homeos.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "5e36ca10f1fe5998e8037ded085885917ec2051c81259db025f42354725c0cdf",
+        "decoded_bytes": 57,
+        "decoded_sha256": "5e36ca10f1fe5998e8037ded085885917ec2051c81259db025f42354725c0cdf"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "b4e7bf69553082de5f8ed8aac69d6a17c1b831a6e4f1bdc5f51927766edfad30",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/052-vendor-identity-convex_homeos.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "vendor-content-convex_homeos",
@@ -1278,9 +1841,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.009,
+      "log": "log/054-vendor-content-convex_homeos.log",
+      "log_artifact": {
+        "path": "log/054-vendor-content-convex_homeos.log",
+        "encoding": "identity",
+        "stored_bytes": 4941,
+        "sha256": "ccd8abe996d344bbf304a6741108cfd65d6500fc76e470734bce801800ed4846",
+        "decoded_bytes": 4941,
+        "decoded_sha256": "ccd8abe996d344bbf304a6741108cfd65d6500fc76e470734bce801800ed4846"
+      },
+      "stdout_bytes": 4925,
+      "stderr_bytes": 0,
       "stdout_sha256": "c9ee9d5b6ce22a8d84d1b391f7a77de2e12a5a13c5cb12f723b61e287436269a",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/053-vendor-content-convex_homeos.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "vendor-identity-LICENSE",
@@ -1294,9 +1867,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.009,
+      "log": "log/055-vendor-identity-LICENSE.log",
+      "log_artifact": {
+        "path": "log/055-vendor-identity-LICENSE.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "7c2f802c978d430738e8cf90f973c1e65153cf60149ad25cc702358e64de0cbe",
+        "decoded_bytes": 57,
+        "decoded_sha256": "7c2f802c978d430738e8cf90f973c1e65153cf60149ad25cc702358e64de0cbe"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "82b54452578921b18060fbd0a7a50fdb9534eaaec5467513366e3e9bac43a72f",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/054-vendor-identity-LICENSE.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "vendor-content-LICENSE",
@@ -1311,9 +1894,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.009,
+      "log": "log/056-vendor-content-LICENSE.log",
+      "log_artifact": {
+        "path": "log/056-vendor-content-LICENSE.log",
+        "encoding": "identity",
+        "stored_bytes": 1065,
+        "sha256": "e0675749a9e2b5a79ec45fe081addf9490861e2b274729585135bfcb7ff0115c",
+        "decoded_bytes": 1065,
+        "decoded_sha256": "e0675749a9e2b5a79ec45fe081addf9490861e2b274729585135bfcb7ff0115c"
+      },
+      "stdout_bytes": 1049,
+      "stderr_bytes": 0,
       "stdout_sha256": "4a13a0903dfd7cde7c8558f9cf263c0a13cabc86a34a2a43410cbed517034dbf",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/055-vendor-content-LICENSE.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "vendor-apply-compatibility-patch",
@@ -1322,12 +1915,22 @@
         "apply",
         "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/work/brouwer-port.patch"
       ],
-      "cwd": "/var/folders/zg/lpzdr3617ml95cty5xbfsk1w0000gn/T/conjecture-d-vendor-ijyzbj73",
+      "cwd": "/var/folders/zg/lpzdr3617ml95cty5xbfsk1w0000gn/T/conjecture-d-vendor-blnqv8zn",
       "exit_status": 0,
-      "duration_seconds": 0.009,
+      "duration_seconds": 0.01,
+      "log": "log/057-vendor-apply-compatibility-patch.log",
+      "log_artifact": {
+        "path": "log/057-vendor-apply-compatibility-patch.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/056-vendor-apply-compatibility-patch.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "lean-version",
@@ -1341,10 +1944,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.368,
+      "duration_seconds": 0.381,
+      "log": "log/058-lean-version.log",
+      "log_artifact": {
+        "path": "log/058-lean-version.log",
+        "encoding": "identity",
+        "stored_bytes": 122,
+        "sha256": "602fb403feca0f063507c00c27968eb9388f0b176b8dae371b247b3337554a89",
+        "decoded_bytes": 122,
+        "decoded_sha256": "602fb403feca0f063507c00c27968eb9388f0b176b8dae371b247b3337554a89"
+      },
+      "stdout_bytes": 106,
+      "stderr_bytes": 0,
       "stdout_sha256": "ef292bc08ba85881f3b660d4f1ab1143de776aae5d1c392cff9d8c3221407c2b",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/057-lean-version.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "lake-version",
@@ -1354,10 +1967,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.035,
+      "duration_seconds": 0.042,
+      "log": "log/059-lake-version.log",
+      "log_artifact": {
+        "path": "log/059-lake-version.log",
+        "encoding": "identity",
+        "stored_bytes": 69,
+        "sha256": "78f44473bc792ea412a616bcf1fb89311a4ef44fb12475a69b0c1535275d8794",
+        "decoded_bytes": 69,
+        "decoded_sha256": "78f44473bc792ea412a616bcf1fb89311a4ef44fb12475a69b0c1535275d8794"
+      },
+      "stdout_bytes": 53,
+      "stderr_bytes": 0,
       "stdout_sha256": "242bb637d740597febf655395478ffc9020e35e53e3040d8a7055bf3de6f0541",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/058-lake-version.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "resolved-lean-path",
@@ -1371,10 +1994,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.315,
+      "duration_seconds": 0.325,
+      "log": "log/060-resolved-lean-path.log",
+      "log_artifact": {
+        "path": "log/060-resolved-lean-path.log",
+        "encoding": "identity",
+        "stored_bytes": 1004,
+        "sha256": "789a292c63bd07fabc13190d0d698af550b3bc690bd0c6d8983cab074cc2951d",
+        "decoded_bytes": 1004,
+        "decoded_sha256": "789a292c63bd07fabc13190d0d698af550b3bc690bd0c6d8983cab074cc2951d"
+      },
+      "stdout_bytes": 988,
+      "stderr_bytes": 0,
       "stdout_sha256": "3c9c7af1c561d9f61f808a2a988b046dd5e16c9f1d6c541b8dd0bc13b1a74e81",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/059-resolved-lean-path.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "lean-toolchain-prefix",
@@ -1388,10 +2021,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.35,
+      "duration_seconds": 0.392,
+      "log": "log/061-lean-toolchain-prefix.log",
+      "log_artifact": {
+        "path": "log/061-lean-toolchain-prefix.log",
+        "encoding": "identity",
+        "stored_bytes": 74,
+        "sha256": "6329aeab976481bb95e20d9c057b9334ce0b3c21c21f4ea28d34437ff2f4cb51",
+        "decoded_bytes": 74,
+        "decoded_sha256": "6329aeab976481bb95e20d9c057b9334ce0b3c21c21f4ea28d34437ff2f4cb51"
+      },
+      "stdout_bytes": 58,
+      "stderr_bytes": 0,
       "stdout_sha256": "6ee1a37f409c31be07de09e22c6c9c7547cce885d7e49df705f351397d663c51",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/060-lean-toolchain-prefix.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "clean-project-build",
@@ -1406,10 +2049,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 120.31,
-      "stdout_sha256": "43f2a312f44df7f20e8b640dca1a39695b5c1b659ae6a232d42ab42ff4c77fea",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/061-clean-project-build.log"
+      "duration_seconds": 149.216,
+      "log": "log/062-clean-project-build.log",
+      "log_artifact": {
+        "path": "log/062-clean-project-build.log",
+        "encoding": "identity",
+        "stored_bytes": 19423,
+        "sha256": "3fdd8e2f58984d5e8ce0916a1f01d86650f1e7960d045fca2d84853c77e60677",
+        "decoded_bytes": 19423,
+        "decoded_sha256": "3fdd8e2f58984d5e8ce0916a1f01d86650f1e7960d045fca2d84853c77e60677"
+      },
+      "stdout_bytes": 19407,
+      "stderr_bytes": 0,
+      "stdout_sha256": "38294525995c275dc87b3198b203add8c32696806c5691815f3c954a30d2cf2f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "declaration-audit",
@@ -1423,10 +2076,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 124.953,
-      "stdout_sha256": "84863b3a678c16a285745d9ccd1f9177b29373891ef1281164a1a6475d549b1a",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/062-declaration-audit.log"
+      "duration_seconds": 172.049,
+      "log": "log/063-declaration-audit.log.gz",
+      "log_artifact": {
+        "path": "log/063-declaration-audit.log.gz",
+        "encoding": "gzip",
+        "stored_bytes": 3688195,
+        "sha256": "40f8998ae6057b0731f82aaa0cd63ebb4388129453eeb2c7417e48b3fe300057",
+        "decoded_bytes": 87045432,
+        "decoded_sha256": "f409c65fb58736d41ca91688af0a78849cc0dc96d4a362653e7f3c5e2786470b"
+      },
+      "stdout_bytes": 87045416,
+      "stderr_bytes": 0,
+      "stdout_sha256": "14e8e22af9f38c60122c3cfb7d290324a78d4606628493bb800aa772e00a867e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-head-mathlib",
@@ -1439,10 +2102,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.02,
+      "duration_seconds": 0.026,
+      "log": "log/064-dependency-after-head-mathlib.log",
+      "log_artifact": {
+        "path": "log/064-dependency-after-head-mathlib.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "3e481b654dbe72f458885c99c771d01a6456935533970e22b545f4f6d811843c",
+        "decoded_bytes": 57,
+        "decoded_sha256": "3e481b654dbe72f458885c99c771d01a6456935533970e22b545f4f6d811843c"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "32cdc265134a1c8d482764d3fe02900f0f1f7f7899895ef0691000865651df5f",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/063-dependency-after-head-mathlib.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-status-mathlib",
@@ -1456,10 +2129,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.025,
+      "duration_seconds": 0.029,
+      "log": "log/065-dependency-after-status-mathlib.log",
+      "log_artifact": {
+        "path": "log/065-dependency-after-status-mathlib.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/064-dependency-after-status-mathlib.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-head-plausible",
@@ -1472,10 +2155,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.014,
+      "duration_seconds": 0.016,
+      "log": "log/066-dependency-after-head-plausible.log",
+      "log_artifact": {
+        "path": "log/066-dependency-after-head-plausible.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "d82b41fc838c12dac00ba99d7259d4986c262c324760516f84e34c712073e91b",
+        "decoded_bytes": 57,
+        "decoded_sha256": "d82b41fc838c12dac00ba99d7259d4986c262c324760516f84e34c712073e91b"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "8e19735519205e6e1b0a59824699f406af5b5ce84a32d2a6c583717ce045b900",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/065-dependency-after-head-plausible.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-status-plausible",
@@ -1489,10 +2182,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.014,
+      "duration_seconds": 0.015,
+      "log": "log/067-dependency-after-status-plausible.log",
+      "log_artifact": {
+        "path": "log/067-dependency-after-status-plausible.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/066-dependency-after-status-plausible.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-head-LeanSearchClient",
@@ -1505,10 +2208,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.014,
+      "log": "log/068-dependency-after-head-LeanSearchClient.log",
+      "log_artifact": {
+        "path": "log/068-dependency-after-head-LeanSearchClient.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "49c29681ef3a652d3097b641d19c2565ae8b5e052ee6b5c7dc1a4e3347c481a5",
+        "decoded_bytes": 57,
+        "decoded_sha256": "49c29681ef3a652d3097b641d19c2565ae8b5e052ee6b5c7dc1a4e3347c481a5"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "969f2fabfb7ffe3973dce9836aa523b36b30aba71950f358c0148f7daf1909cd",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/067-dependency-after-head-LeanSearchClient.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-status-LeanSearchClient",
@@ -1522,10 +2235,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.013,
+      "duration_seconds": 0.015,
+      "log": "log/069-dependency-after-status-LeanSearchClient.log",
+      "log_artifact": {
+        "path": "log/069-dependency-after-status-LeanSearchClient.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/068-dependency-after-status-LeanSearchClient.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-head-importGraph",
@@ -1538,10 +2261,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.014,
+      "log": "log/070-dependency-after-head-importGraph.log",
+      "log_artifact": {
+        "path": "log/070-dependency-after-head-importGraph.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "a5d7887b860cc39fc865fbb7f215a5ad5c40d5d28648254543751b9338b35ff0",
+        "decoded_bytes": 57,
+        "decoded_sha256": "a5d7887b860cc39fc865fbb7f215a5ad5c40d5d28648254543751b9338b35ff0"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "b7befbf415605485d009aa7b002b346adb7ee3ce028e97b697fe5f259d320274",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/069-dependency-after-head-importGraph.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-status-importGraph",
@@ -1555,10 +2288,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.013,
+      "duration_seconds": 0.016,
+      "log": "log/071-dependency-after-status-importGraph.log",
+      "log_artifact": {
+        "path": "log/071-dependency-after-status-importGraph.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/070-dependency-after-status-importGraph.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-head-proofwidgets",
@@ -1571,10 +2314,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.011,
+      "duration_seconds": 0.014,
+      "log": "log/072-dependency-after-head-proofwidgets.log",
+      "log_artifact": {
+        "path": "log/072-dependency-after-head-proofwidgets.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "b1edd51f07d58d9d1d8673601bf2ba7f18e87ee12380c799e66a8dd977e82adb",
+        "decoded_bytes": 57,
+        "decoded_sha256": "b1edd51f07d58d9d1d8673601bf2ba7f18e87ee12380c799e66a8dd977e82adb"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "5c6fde3e5ec3bc7c00fcedc25e51a7d1d68b2dd0ba1057f4cd3a742f780cfc1d",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/071-dependency-after-head-proofwidgets.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-status-proofwidgets",
@@ -1588,10 +2341,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.014,
+      "duration_seconds": 0.016,
+      "log": "log/073-dependency-after-status-proofwidgets.log",
+      "log_artifact": {
+        "path": "log/073-dependency-after-status-proofwidgets.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/072-dependency-after-status-proofwidgets.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-head-aesop",
@@ -1604,10 +2367,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.012,
+      "duration_seconds": 0.014,
+      "log": "log/074-dependency-after-head-aesop.log",
+      "log_artifact": {
+        "path": "log/074-dependency-after-head-aesop.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "6b945a1d778ae5036479f5cc3487782c31d6dc1a702934546eea8dbc645a4acf",
+        "decoded_bytes": 57,
+        "decoded_sha256": "6b945a1d778ae5036479f5cc3487782c31d6dc1a702934546eea8dbc645a4acf"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "e2f238dae0ad15ad802261fd5664fbb7264ca23028ec463653ee359dedad69b1",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/073-dependency-after-head-aesop.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-status-aesop",
@@ -1622,9 +2395,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.017,
+      "log": "log/075-dependency-after-status-aesop.log",
+      "log_artifact": {
+        "path": "log/075-dependency-after-status-aesop.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/074-dependency-after-status-aesop.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-head-Qq",
@@ -1637,10 +2420,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.018,
+      "duration_seconds": 0.014,
+      "log": "log/076-dependency-after-head-Qq.log",
+      "log_artifact": {
+        "path": "log/076-dependency-after-head-Qq.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "1d60691a0b8eb36dc20095541c951d5d0e05637eb761cd4eee53982ba3f6ace9",
+        "decoded_bytes": 57,
+        "decoded_sha256": "1d60691a0b8eb36dc20095541c951d5d0e05637eb761cd4eee53982ba3f6ace9"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "6ea0e5d827cd28719f0f8303c77c64ffd115d117fb873c61dcc064c789b49021",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/075-dependency-after-head-Qq.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-status-Qq",
@@ -1655,9 +2448,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.016,
+      "log": "log/077-dependency-after-status-Qq.log",
+      "log_artifact": {
+        "path": "log/077-dependency-after-status-Qq.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/076-dependency-after-status-Qq.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-head-batteries",
@@ -1670,10 +2473,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.013,
+      "duration_seconds": 0.015,
+      "log": "log/078-dependency-after-head-batteries.log",
+      "log_artifact": {
+        "path": "log/078-dependency-after-head-batteries.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "c69461774a1967899e4af56e43d96be0bde9af40f56dd10299c366c84acd8636",
+        "decoded_bytes": 57,
+        "decoded_sha256": "c69461774a1967899e4af56e43d96be0bde9af40f56dd10299c366c84acd8636"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "a10c5cc1562c7e05002879cbb387405d1e84dfb2b052e4a9da3d7b0915278e17",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/077-dependency-after-head-batteries.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-status-batteries",
@@ -1687,10 +2500,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.015,
+      "duration_seconds": 0.017,
+      "log": "log/079-dependency-after-status-batteries.log",
+      "log_artifact": {
+        "path": "log/079-dependency-after-status-batteries.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/078-dependency-after-status-batteries.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-head-Cli",
@@ -1703,10 +2526,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.012,
+      "duration_seconds": 0.014,
+      "log": "log/080-dependency-after-head-Cli.log",
+      "log_artifact": {
+        "path": "log/080-dependency-after-head-Cli.log",
+        "encoding": "identity",
+        "stored_bytes": 57,
+        "sha256": "6223e844ccc36cddf35676a5b85929cd27641cfb3203376927d2be85bf904e55",
+        "decoded_bytes": 57,
+        "decoded_sha256": "6223e844ccc36cddf35676a5b85929cd27641cfb3203376927d2be85bf904e55"
+      },
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
       "stdout_sha256": "2e20e2a649dd57be51b7d287730d045342813e1fa6e2e7de3e2a6c249e2c51c1",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/079-dependency-after-head-Cli.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-after-status-Cli",
@@ -1720,10 +2553,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.014,
+      "duration_seconds": 0.016,
+      "log": "log/081-dependency-after-status-Cli.log",
+      "log_artifact": {
+        "path": "log/081-dependency-after-status-Cli.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/080-dependency-after-status-Cli.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-locked-tree-mathlib",
@@ -1739,10 +2582,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.021,
+      "duration_seconds": 0.024,
+      "log": "log/082-dependency-locked-tree-mathlib.log",
+      "log_artifact": {
+        "path": "log/082-dependency-locked-tree-mathlib.log",
+        "encoding": "identity",
+        "stored_bytes": 908253,
+        "sha256": "3c392b20c8e34735cd28d5f5b5c236278c46b6bfdbd5f9fac9d2616dc6b88822",
+        "decoded_bytes": 908253,
+        "decoded_sha256": "3c392b20c8e34735cd28d5f5b5c236278c46b6bfdbd5f9fac9d2616dc6b88822"
+      },
+      "stdout_bytes": 908237,
+      "stderr_bytes": 0,
       "stdout_sha256": "aa18be60c448f659e27003edc038e4a5283ee8105b2165ac4912737b3099c4d2",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/081-dependency-locked-tree-mathlib.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-locked-tree-batteries",
@@ -1758,10 +2611,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.016,
+      "duration_seconds": 0.019,
+      "log": "log/083-dependency-locked-tree-batteries.log",
+      "log_artifact": {
+        "path": "log/083-dependency-locked-tree-batteries.log",
+        "encoding": "identity",
+        "stored_bytes": 24488,
+        "sha256": "0e75b1c3e5de6913feeb8fe3d96c941e7f04e49a00dbc4f6b6236040404bd26d",
+        "decoded_bytes": 24488,
+        "decoded_sha256": "0e75b1c3e5de6913feeb8fe3d96c941e7f04e49a00dbc4f6b6236040404bd26d"
+      },
+      "stdout_bytes": 24472,
+      "stderr_bytes": 0,
       "stdout_sha256": "25f484ff26bdfba887bee924aff3c4428311fb12dca40021015813e5452f516d",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/082-dependency-locked-tree-batteries.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-locked-tree-importGraph",
@@ -1777,10 +2640,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.013,
+      "duration_seconds": 0.016,
+      "log": "log/084-dependency-locked-tree-importGraph.log",
+      "log_artifact": {
+        "path": "log/084-dependency-locked-tree-importGraph.log",
+        "encoding": "identity",
+        "stored_bytes": 6119,
+        "sha256": "bcbaaff4e9b8ad589a88a382fcfc89bfe64c4292e034827cce3db2ca9f2c6a83",
+        "decoded_bytes": 6119,
+        "decoded_sha256": "bcbaaff4e9b8ad589a88a382fcfc89bfe64c4292e034827cce3db2ca9f2c6a83"
+      },
+      "stdout_bytes": 6103,
+      "stderr_bytes": 0,
       "stdout_sha256": "57734d343b1bdb1c7313109807e385d0c5bc3ed7048438702344f04525237e73",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/083-dependency-locked-tree-importGraph.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-locked-tree-aesop",
@@ -1796,10 +2669,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.014,
+      "duration_seconds": 0.016,
+      "log": "log/085-dependency-locked-tree-aesop.log",
+      "log_artifact": {
+        "path": "log/085-dependency-locked-tree-aesop.log",
+        "encoding": "identity",
+        "stored_bytes": 20556,
+        "sha256": "f2937437d6d7023751c93146bbaf1c6cca6f35d65c656529cece6fe809c60ae8",
+        "decoded_bytes": 20556,
+        "decoded_sha256": "f2937437d6d7023751c93146bbaf1c6cca6f35d65c656529cece6fe809c60ae8"
+      },
+      "stdout_bytes": 20540,
+      "stderr_bytes": 0,
       "stdout_sha256": "c66485c65112be5b4e5e65fc35eb1bb0b4f2ab600edd6cb9897ab5a99ee695ba",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/084-dependency-locked-tree-aesop.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-locked-tree-Qq",
@@ -1815,10 +2698,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.014,
+      "duration_seconds": 0.016,
+      "log": "log/086-dependency-locked-tree-Qq.log",
+      "log_artifact": {
+        "path": "log/086-dependency-locked-tree-Qq.log",
+        "encoding": "identity",
+        "stored_bytes": 2554,
+        "sha256": "ee6d30833d3f871b0e183187560878681aaccfe95bd8b62308b227a089c3098f",
+        "decoded_bytes": 2554,
+        "decoded_sha256": "ee6d30833d3f871b0e183187560878681aaccfe95bd8b62308b227a089c3098f"
+      },
+      "stdout_bytes": 2538,
+      "stderr_bytes": 0,
       "stdout_sha256": "bc5df1bfbce005bb41a5e67dcc5949f7cf51df08fb01385b6639ac8dada8d0da",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/085-dependency-locked-tree-Qq.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-locked-tree-plausible",
@@ -1834,10 +2727,20 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.013,
+      "duration_seconds": 0.014,
+      "log": "log/087-dependency-locked-tree-plausible.log",
+      "log_artifact": {
+        "path": "log/087-dependency-locked-tree-plausible.log",
+        "encoding": "identity",
+        "stored_bytes": 3082,
+        "sha256": "93bf618be845a0241f8414a136853663a18328c53d60d0fcf0d9c31d236e3509",
+        "decoded_bytes": 3082,
+        "decoded_sha256": "93bf618be845a0241f8414a136853663a18328c53d60d0fcf0d9c31d236e3509"
+      },
+      "stdout_bytes": 3066,
+      "stderr_bytes": 0,
       "stdout_sha256": "6af6a6aeeb1f4939ca3ba8ac30abda48dd440c0a651e13f66ce36e67065ff646",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/086-dependency-locked-tree-plausible.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-locked-tree-LeanSearchClient",
@@ -1854,9 +2757,19 @@
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 0.014,
+      "log": "log/088-dependency-locked-tree-LeanSearchClient.log",
+      "log_artifact": {
+        "path": "log/088-dependency-locked-tree-LeanSearchClient.log",
+        "encoding": "identity",
+        "stored_bytes": 1187,
+        "sha256": "f1e7b70f47fa1f2bb3f531a23e5001c18c83df406ad6c76ba3c6ff60f2348919",
+        "decoded_bytes": 1187,
+        "decoded_sha256": "f1e7b70f47fa1f2bb3f531a23e5001c18c83df406ad6c76ba3c6ff60f2348919"
+      },
+      "stdout_bytes": 1171,
+      "stderr_bytes": 0,
       "stdout_sha256": "a9bc739b623f8dc14081e7a7b2d6dc9d8412af0a668b3067297a9deec00715d0",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/087-dependency-locked-tree-LeanSearchClient.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "label": "dependency-locked-tree-proofwidgets",
@@ -1872,17 +2785,29 @@
       ],
       "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
-      "duration_seconds": 0.014,
+      "duration_seconds": 0.015,
+      "log": "log/089-dependency-locked-tree-proofwidgets.log",
+      "log_artifact": {
+        "path": "log/089-dependency-locked-tree-proofwidgets.log",
+        "encoding": "identity",
+        "stored_bytes": 9160,
+        "sha256": "657d84977b7fd449811658518f023d6eaddb40109b32891173a53ea738a55790",
+        "decoded_bytes": 9160,
+        "decoded_sha256": "657d84977b7fd449811658518f023d6eaddb40109b32891173a53ea738a55790"
+      },
+      "stdout_bytes": 9144,
+      "stderr_bytes": 0,
       "stdout_sha256": "5d5e28695cd6199e6b07d00493fb977c84849a3c2cb077f5d038bea9abcca8ff",
-      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "log": "log/088-dependency-locked-tree-proofwidgets.log"
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ],
-  "retained_previous_verification_report": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/verification-report-backup-b9463975f3bf4e04b71b6dd90a3d6d99",
+  "retained_previous_verification_report": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/verification-report-backup-254113e3ba2f46deb98d16deab5929d6",
   "source_content_sha256": {
     "ACCEPTANCE.md": "11b6484dda304beb2ac61a10e3d8dda0a94faad4614c11a30237aee57a2c37e4",
     "ConjectureD/Analytic/Bessel.lean": "33eb401ac98433e5113b7fb04a86981c134da4bb06e21fc6a90f1945fd9671ce",
     "ConjectureD/Analytic/BesselBasic.lean": "138e17b818ef121d6cc20f4a5b0a841ef270443b8491fba4d7029eceb3e363f3",
+    "ConjectureD/Analytic/BesselDerivative.lean": "4267628300f8024b0cdc6b1884b8520fdbeb11dc9cade74247ab4dc7982e711e",
+    "ConjectureD/Analytic/BesselDerivativeBound.lean": "10c3f8ec81712164457833f0d559f15141969fb694503bbe1717e646250a9e7b",
     "ConjectureD/Analytic/BesselLower.lean": "45d100823809b13d425dae770f567f043a6f2e78503e924029101c12676a7789",
     "ConjectureD/Analytic/BesselShift.lean": "02f2bf44f4d7bd6bc5de771e3dd5aefef0c679a83897dd3bb447eeaab920e5c0",
     "ConjectureD/Analytic/BesselUpper.lean": "feff9bac4d1d4b9258312aaa6989bfd703ad2407550bb100b67e98f5358923f5",
@@ -1898,6 +2823,9 @@
     "ConjectureD/Analytic/CuspGreen.lean": "959125a4821bb48a2a7f4f4d06b952fe316790788f9d09c2115c2bd9745a9f36",
     "ConjectureD/Analytic/CuspGreenAnalytic.lean": "6755630dbfbe27bd93f07d658dd2347a5c55d6eedd6350c2e9e5fa4d71f83270",
     "ConjectureD/Analytic/CuspGreenBasic.lean": "e8c8c4631c433446a2edb03382f6f3f7b7977fc53db637ca2fc0570acb945e03",
+    "ConjectureD/Analytic/CuspGreenBoundaryData.lean": "210641bfafbdb977e9671bc236fd8b69cc3be8a94fc96cfaa12b4e127f7c4497",
+    "ConjectureD/Analytic/CuspGreenBoundaryHeight.lean": "23c8ea6a95bff76648c1339a04f9bb352c6549f6902805410670997d1067dc30",
+    "ConjectureD/Analytic/CuspGreenBoundaryIdentity.lean": "35400f7c3d7a76ab01f251c9a9df26006aafb1fad20a77e690f0ed6be8155077",
     "ConjectureD/Analytic/CuspGreenODE.lean": "0d48ad295a0f61025c4390b78dfd4af3337a291f1c1f250527d971fb521b82f1",
     "ConjectureD/Analytic/CuspGreenSolution.lean": "015f32b6e4a306e89798b1983d294039a41dd68c3ec472fa50aba98b2c83aa18",
     "ConjectureD/Analytic/CuspGreenSolutionAnalytic.lean": "d17a6d945f5c619637b4d1372fb32906c9906db90acf2ec6acdce5e17f894e76",
@@ -1909,6 +2837,14 @@
     "ConjectureD/Analytic/CuspGreenSolutionRepresentation.lean": "cd799a832c3b68b697d30af8ebeb6f468ad1e99035f0ce6783a065ff5ae05fd9",
     "ConjectureD/Analytic/CuspGreenThreshold.lean": "1efa531d24ca714b30965eb888ad937211f803c72f9e58754e7f42059cd7a7e9",
     "ConjectureD/Analytic/CuspGreenThresholdCutoff.lean": "e514409d4e4207122dc14ed5b0531836bbf1ec6c5e7f899a65a82492fdebc44b",
+    "ConjectureD/Analytic/CuspGreenTrace.lean": "5950465fff3f66644f0641c9da482c569dd863f3e28a9dab318734b8398c4af3",
+    "ConjectureD/Analytic/CuspGreenTraceAnalytic.lean": "d158e43f7999b5ae2a56d88ea804c32c1c2ec25277d7995927d6a931183e0b92",
+    "ConjectureD/Analytic/CuspGreenTraceFlux.lean": "4e39a33f9d725a9312f1cec78051863b976f1fbe48a3d2870a0fb24f082280b9",
+    "ConjectureD/Analytic/CuspHorizontalHilbert.lean": "0569e6924ba13775fbd9ff8c4aa442039706768b56ff6a8ccab1f47e1a16a84b",
+    "ConjectureD/Analytic/CuspHorizontalHilbertBasic.lean": "7ce6298653cab822361dc0a4fd4a6843bed356bb02139be9f22f2ed90673bf1f",
+    "ConjectureD/Analytic/CuspHorizontalHilbertClosed.lean": "4c76c1e256f24623c8c898351616ff88258ae3021ee9cd65bd6eba8a51a9a325",
+    "ConjectureD/Analytic/CuspHorizontalHilbertHeight.lean": "b12afa0bd1a3ae694d92c77172d15f49e78f36ad9b414c63e86eda6e6b8392b2",
+    "ConjectureD/Analytic/CuspHorizontalHilbertMean.lean": "23e8bc9147b28983457cc6add3bcfc290f4231acf39f9c28d934fbd6baa506f3",
     "ConjectureD/Analytic/CuspHorizontalMeasure.lean": "59d9c0400b7213d19ee6bfda058bc3105135460e9950d04aea4af3bd64866bdf",
     "ConjectureD/Analytic/CuspHorizontalPoincare.lean": "f6a0d45cf544824d087b3d72506d70147829bf55b017a7022e98aa7f4e8deb75",
     "ConjectureD/Analytic/CuspHorizontalSlice.lean": "54639c95a7afb103500a0d16c05b66608c193a553d8e24fd85abd0a106b9dca3",
@@ -1934,6 +2870,14 @@
     "ConjectureD/Analytic/EisensteinNonconstantGaussian.lean": "1ac5a43ae2882fb131427aab3a077e133764d6868c6dca985cc7a24b6aa886b9",
     "ConjectureD/Analytic/EisensteinNonconstantMellin.lean": "9497d0c9409dc2496ade525444ff8a9c34f6e1ad0d79f2320f430905a1bc06a6",
     "ConjectureD/Analytic/EisensteinNonconstantThreshold.lean": "d1eb5841b7998b5b36943d577986d86dc075ad680dc266a1c84d1d0123e94053",
+    "ConjectureD/Analytic/EisensteinThresholdDerivative.lean": "971dbb11eb00691ead821ac5c0f931cb6beb167314f7438cd54a3142d0f65114",
+    "ConjectureD/Analytic/EisensteinThresholdDerivativeBound.lean": "78301dba5cb41554d556c42b350a736dfc756dddced64032504c92bd5cedca69",
+    "ConjectureD/Analytic/EisensteinThresholdDerivativeCoefficient.lean": "ff7b3cac3c963cd65880a2a61b5738f0bd164987a589466dcf2d3b38f8990959",
+    "ConjectureD/Analytic/EisensteinThresholdDerivativeGeometric.lean": "bcf6dbeb4c146cb1b3feed0945948b98281616d8cb90f1d16e7e035d8e74cb9c",
+    "ConjectureD/Analytic/EisensteinThresholdDerivativeHorizontal.lean": "a95fed298e0bd3d99ae4027cd2c9a6eab590c0759a0a1129e3f9685ed5cab866",
+    "ConjectureD/Analytic/EisensteinThresholdDerivativeVertical.lean": "f77220a20c9d99ee5ce569a539f1a10c195db8e93a7955448508d6be671609b7",
+    "ConjectureD/Analytic/EisensteinThresholdDerivativeVerticalBound.lean": "9928494d0fe69f1a4b6719c3f7b103cd53ad906fb2a221149e9d09c859d72384",
+    "ConjectureD/Analytic/EisensteinThresholdDerivativeVerticalRealBound.lean": "7767986b5159d6d8025ff896cb5e3941f33805eb3eaf9c2acaa7fb4eeb62e0b9",
     "ConjectureD/Analytic/EisensteinThresholdFourier.lean": "f7fe813ba091d3ceedf0279980c7331755c7c13e7f3b9efc9794c9e81d9ca43a",
     "ConjectureD/Analytic/EisensteinThresholdFourierBound.lean": "ecb1aee4d74a0fcb977fccc4ae2285879c05280ecb1d80e667c1a5a18b4f1933",
     "ConjectureD/Analytic/EisensteinThresholdFourierGeometric.lean": "4f6e46a1e72fdc01dfdae77b3e5b1a93a67a3447447aa34dccaca59074463157",
@@ -1960,6 +2904,8 @@
     "ConjectureD/Analytic/KloostermanDirichletDivisor.lean": "5adc792eb241bdc4dd6368c5e5a5aa6993810299eb12297610576d81db9c6dc0",
     "ConjectureD/Analytic/KloostermanDirichletSelberg.lean": "bbccd05653c4b9c06acfd8089637ef7121a54233877c052f8d418de1b3de5e0c",
     "ConjectureD/Analytic/KloostermanDirichletZero.lean": "dc9b39f9445fcd2e05d670055e527aabd61de92904b2f94fab7752d1de8e58b1",
+    "ConjectureD/Analytic/KloostermanZeroBound.lean": "69e6b76ebb9cfe4e4dbf3549548967a2e4c5b32de9727cb181a865ee75a370b1",
+    "ConjectureD/Analytic/KloostermanZeroBoundDivisor.lean": "4d714cf6e2d48edcc46b1e51c32d4f5b98c36a66447fa4bab708155a6275cc89",
     "ConjectureD/Analytic/KloostermanZeroContinuation.lean": "10bc787aa118f077708fe0616b8885f5f420ccfaab7ce4cfda5aabcd29c43549",
     "ConjectureD/Analytic/KloostermanZeroContinuationRamanujan.lean": "d53085b7eddc9aa8609db02ed36076b1b7f94f7c3dbfde42e60bf8ccf073ea74",
     "ConjectureD/Analytic/KloostermanZeroContinuationReciprocal.lean": "08e942a6a3d06efd3979db1fe8ec4630162aa21ce546c1707931b193d86b6e0e",
@@ -1994,6 +2940,18 @@
     "ConjectureD/Analytic/ModularGradientTest.lean": "fbacccb148019e1a50c9aa1f2f6e38f03c5658e43a0e3cfa79b4e1912e920597",
     "ConjectureD/Analytic/ModularGradientWeak.lean": "c968d199e04cf989e540319bad6067935bdc9b95ccad3e14deeb0db5de74c57c",
     "ConjectureD/Analytic/ModularHilbert.lean": "0d6b06bcf508ce1f79a8bdd07a9ff51c74263b0346f51419885fd08ecb27e48f",
+    "ConjectureD/Analytic/ModularInteriorCompact.lean": "7ba69fedeca4aa59dd947f41d5a9bced80cd1daccc4d1916bf5ff188c9b7f02f",
+    "ConjectureD/Analytic/ModularInteriorCompactCore.lean": "47434155969eeb501686b3d399c51053ddfe98690447216f231ffa3305b73c95",
+    "ConjectureD/Analytic/ModularInteriorCompactEnergy.lean": "8549e4c3ac504735119997a38bc11b1e892821eb85481cd71baa750233a438e4",
+    "ConjectureD/Analytic/ModularInteriorCompactOperator.lean": "e750e5a31da75bc4abedbab3f5905e71f8fde2b1f47b5701c5181c3f00af3cd0",
+    "ConjectureD/Analytic/ModularInteriorCompactRellich.lean": "fee54770a72d595cbee458893fc7ce5db1a5486803c6b00ddbcaed95c31db93e",
+    "ConjectureD/Analytic/ModularInteriorCompactSmooth.lean": "849aaba128ec4c63764ec17b25919a4c7461379a3599e186577369960b7eb407",
+    "ConjectureD/Analytic/ModularInteriorCompactUpper.lean": "fb46dc31f8b00a395c61636833c14cc57f43fa8256a3e7581d1e1290aca02128",
+    "ConjectureD/Analytic/ModularInteriorCompactUpperEnergy.lean": "7e3fcd2595004c2a772605e8c5db7228ad8d5366cd63711f00091129a0776664",
+    "ConjectureD/Analytic/ModularInteriorCompactUpperOperator.lean": "b29544e1be7ab74efb1ef2af7efd827eb8a2825025a552f3889f7b740a2359f2",
+    "ConjectureD/Analytic/ModularInteriorCompactUpperRellich.lean": "4ece749eb80b716a7b4709816aa2c4abbb4af4c0772dfc15dbb262b22f264751",
+    "ConjectureD/Analytic/ModularInteriorCompactUpperSmooth.lean": "c6db2d5bcddd507c7077c10b18ff519502abaf5ec377f0723978c336fd9e0b32",
+    "ConjectureD/Analytic/ModularInteriorCompactWeight.lean": "8ffdad7edf883294177ece488c014a41999792297d8c0d5c02569b24cc7a6903",
     "ConjectureD/Analytic/ModularLaplacian.lean": "fbb8a6e6b418cbe331d5108f107095ee682be50581ab3661906ff465c55bd836",
     "ConjectureD/Analytic/ModularLaplacianDistribution.lean": "e21f21b5c7e5066c05892a7ebb629219f64f62b384472e1748123971cc5f4fd6",
     "ConjectureD/Analytic/ModularLaplacianKernel.lean": "a666afaee2c17e2a2afcad2878feee6c0fda3096832d7b83d3cd3dabaa477026",
@@ -2004,6 +2962,13 @@
     "ConjectureD/Analytic/ModularPeriodizationLocal.lean": "0b6d3e08f2f3a0e51f93355bdd997441aeb14bb0e991aa7ea53aeab2251e18da",
     "ConjectureD/Analytic/ModularPeriodizationLp.lean": "acb69d717ddee570572ea2ecc49649c93b4d33680cbbea54f6f6be703d52b5c9",
     "ConjectureD/Analytic/ModularResolvent.lean": "33b22e07c806388a262106492b62c0b747eda9045c8183f30ffb6ca15c7d4331",
+    "ConjectureD/Analytic/ModularSeamCompact.lean": "7c05458719d70f958bca97513ac99e93b588c9b9d90d4e4f49a47af225f0817b",
+    "ConjectureD/Analytic/ModularSeamCoordinate.lean": "680a7e95abf9dcb0d99f35691448f9926a36cb4dae8f80d2870be27093d07d6a",
+    "ConjectureD/Analytic/ModularSeamCoordinateMeasure.lean": "68cdbf4a66332c75ae5d8c7944cd38586f8d5349518829d08c2d37f69ff8f5c9",
+    "ConjectureD/Analytic/ModularSeamCover.lean": "4165098553272bc4ace4c578062a95e4eb9ac62efd63b6c27756bd9de83b3e52",
+    "ConjectureD/Analytic/ModularSeamEnergy.lean": "224c00b78d91652d1593ea4ad6f381a34135027d5663fe10fe4a8e74d65a458f",
+    "ConjectureD/Analytic/ModularSeamLinear.lean": "c721104178f592ee6150df28a4371e8a6be7e46dd6d37bbe3474edcb96a5e44a",
+    "ConjectureD/Analytic/ModularSeamMeasure.lean": "8061055adfdd822f1e4600d401da959d0dc0f0d65817940b1fa41e6887b82ea3",
     "ConjectureD/Analytic/ModularVolume.lean": "e833981b1268acdb062efc960458cd6e388b95226a68f86d7830660b191c6d71",
     "ConjectureD/Analytic/MomentCancellation.lean": "ae3a53d9625bc9e49637f4ef9cbbb7ae655a15d0b9ce92714b8f380197352cd4",
     "ConjectureD/Analytic/MomentIntegral.lean": "9675850b748f23da6aad09c84a4bbf3c93add1f81457f35a84efae99ce010fa3",
@@ -2044,6 +3009,16 @@
     "ConjectureD/Analytic/WeightedMoment.lean": "a50bef9717c495dbceb131be9910e53651b634353d274425d4b4c36cb5402345",
     "ConjectureD/Arithmetic.lean": "92884973793131e494f7a7867f48fb2e8366dde23edfcd8a6a068d2131164223",
     "ConjectureD/Character.lean": "228c97b9bc66f12db20ea1d0150ae3a2f0f78018eae32ceef96eea77da112ecd",
+    "ConjectureD/Construction/CellCoordinate.lean": "78d7040fad93f90bed8170bfb24c9fbbda04ecd3050237b3cc3eef7bfa9a9023",
+    "ConjectureD/Construction/CellCoordinateBound.lean": "b715720ecc075dae45470629a315710ff60608821d586c45505eec7fe3d10e7d",
+    "ConjectureD/Construction/CellCoordinateGeometry.lean": "640d6307bc0b31d799aa6c9973cb832c3574ea62f2f72f44f18ca0666742b371",
+    "ConjectureD/Construction/CellCoordinateIntegral.lean": "30f1aef3781800792a94fbf54109e833500d26b07a3a5301bdf226cd9c3a51fb",
+    "ConjectureD/Construction/CellCoordinateMeasure.lean": "06b1916640b175ebf957b8e7979baf313792f1cc1bbc5f58f49e3f2e6a56b6ea",
+    "ConjectureD/Construction/CellCoordinateNodes.lean": "d4c34ecbfaf23e8935693915d9e06017246ad73e8209b7bf9b29338c7dcb2629",
+    "ConjectureD/Construction/CellCoordinateResidual.lean": "4d35ae94fbb233a440ce57ffe9defb72bea48f3528a5c44362896446243415f2",
+    "ConjectureD/Construction/CellCoordinateSignedDensity.lean": "bb7f2b4745bea471ab1e0658d539058a2821c9727579ced4058978d85035c456",
+    "ConjectureD/Construction/CellCoordinateVacuum.lean": "f75c3ff34150d780fe885a32ed87acd7db40d6eeb79ac26e7627d8b322714545",
+    "ConjectureD/Construction/CellCoordinateWindow.lean": "0aa7b49317e3c30b0647be6a93dc259746561ca8d4ed545c75d692365397cb18",
     "ConjectureD/Construction/CellEndpoint.lean": "a072fcd09baf9cffee190713e7b6c88b2e2c9f7045708ba819810b8016d139ec",
     "ConjectureD/Construction/TailReserve.lean": "fe9e5141e4bbf51f5bf4b0203f8f72a0e53ba57acfd4862114d6b9ffef801b78",
     "ConjectureD/Contract.lean": "7b2280b42f626aebcf95ad1973bdb167b72e36c0c61973b16fa8f50f5f0121aa",
@@ -2071,7 +3046,7 @@
     "ConjectureD/Reduction.lean": "510148eb31a346b64b733f2446290b88dc89ddd50d61029c27cbb68051693b41",
     "ConjectureD/Regrouping.lean": "dcd4b2ae268f8a98c9dac1ae543dd13c89c9635031697a2203c7f79c3ce8e8b1",
     "ConjectureD/Thermal.lean": "7282ae9b93b760cd6e18d01729517b475602443ca49770b45d0324681191e6ab",
-    "ConjectureD.lean": "ea0ce9e8d356f4bbfde96a0e22462d1aef56208624f60e4fab623c3133b27cbe",
+    "ConjectureD.lean": "cc58158fd1443af8d840a9959290599557c4aef08e98089f2a5ac8a7acee62ec",
     "ENTRY.md": "7d62349618e17d0a9811f2b877c84a2434e7089f5b5586d504c55c3bb65807dd",
     "FORMALIZATION.md": "146a8dd977f8210c8dab3e938a12a048a9e755cf6e93913161a3fc872afb1fe3",
     "input/construction.md": "93c369c4312e81d33c8d2c1f0abd349e1ce7b1992534dc1217c2489b3807f66f",
@@ -2086,7 +3061,9 @@
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "script/audit.lean": "8964ad1cf3f3524a1f47b46897297f945811b02719ed0fde8bad13927f3fb78c",
     "script/check-source.py": "8c72124557b5a02b8a72beaa608a1c5c423a6c325000fd8f38d881500e2ed395",
-    "script/verify.py": "3750f3c0b2d11cb22bc408a3e02a876151718ed379084dec6f58ed1d886a7771",
+    "script/test_verification_artifact.py": "747da7b9b4bef10c26da50d72bceafbfcc99cc4a898d896e682c982dcda3de35",
+    "script/verification_artifact.py": "3e2267ad65f1f77ef6ce9eb615dc34643f0d1c629dc63e91905cae8dfdcc6ff9",
+    "script/verify.py": "a9f703aa544e927d32da5d95d6d93bb5c80c8e20738daebb5dab3a77eccb1ad3",
     "vendor/fixed-point/FixedPointTheorems/apply_cubical_sperner.lean": "d059b34aa7ad20cd07020eed07fa7a217f67fe7c2c6324e94345ab85d68b50ee",
     "vendor/fixed-point/FixedPointTheorems/brouwer.lean": "b014d761a559abbb87eebe4299191571c85de37f2d967ef0ee16e1ec2148d7de",
     "vendor/fixed-point/FixedPointTheorems/convex_homeos.lean": "c9ee9d5b6ce22a8d84d1b391f7a77de2e12a5a13c5cb12f723b61e287436269a",
@@ -2399,8 +3376,8 @@
       }
     ]
   },
-  "base_commit": "3d22482713ce6ebb1ff162d9d2f6e613ca75db8e",
-  "working_tree_status_at_start": " M research/modular-bootstrap-conjecture-d-lean/ConjectureD.lean\n M research/modular-bootstrap-conjecture-d-lean/work/STATE.md\n M research/modular-bootstrap-conjecture-d-lean/work/gradient-route.md\n M research/modular-bootstrap-conjecture-d-lean/work/modular-gradient-kernel.md\n M research/modular-bootstrap-conjecture-d-lean/work/modular-laplacian.md\n M research/modular-bootstrap-conjecture-d-lean/work/spectral-route.md\n D research/modular-bootstrap-conjecture-d-lean/work/verification/audit-driver.lean\n D research/modular-bootstrap-conjecture-d-lean/work/verification/axiom.json\n D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration.json\n D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration.md\n D research/modular-bootstrap-conjecture-d-lean/work/verification/imported-module.json\n D research/modular-bootstrap-conjecture-d-lean/work/verification/imported-source.json\n M research/modular-bootstrap-conjecture-d-lean/work/verification/log/019-repository-head.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/020-repository-status.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/021-frozen-comment.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/022-source-identity-S.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/023-source-content-S.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/024-source-identity-S-current.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/025-source-content-S-current.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/026-source-identity-X.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/027-source-content-X.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/028-source-identity-X-readme.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/029-source-content-X-readme.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/030-source-identity-C-readme.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/031-source-content-C-readme.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/032-source-identity-C-result.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/033-source-content-C-result.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/034-source-identity-C-discrete.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/035-source-content-C-discrete.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/036-source-identity-C-kernel.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/037-source-content-C-kernel.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/038-source-identity-C-seed.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/039-source-content-C-seed.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/040-source-identity-C-reference.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/041-source-content-C-reference.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/042-source-identity-numerical-scope.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/043-source-content-numerical-scope.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/044-vendor-identity-brouwer.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/045-vendor-content-brouwer.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/046-vendor-identity-apply_cubical_sperner.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/047-vendor-content-apply_cubical_sperner.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/048-vendor-identity-cubical_sperner.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/049-vendor-content-cubical_sperner.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/050-vendor-identity-cubical_sperner_prep.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/051-vendor-content-cubical_sperner_prep.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/052-vendor-identity-convex_homeos.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/053-vendor-content-convex_homeos.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/054-vendor-identity-LICENSE.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/055-vendor-content-LICENSE.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/056-vendor-apply-compatibility-patch.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/057-lean-version.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/058-lake-version.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/059-resolved-lean-path.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/060-lean-toolchain-prefix.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/061-clean-project-build.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/062-declaration-audit.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/063-dependency-after-head-mathlib.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/064-dependency-after-status-mathlib.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/065-dependency-after-head-plausible.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/066-dependency-after-status-plausible.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/067-dependency-after-head-LeanSearchClient.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/068-dependency-after-status-LeanSearchClient.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/069-dependency-after-head-importGraph.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/070-dependency-after-status-importGraph.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/071-dependency-after-head-proofwidgets.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/072-dependency-after-status-proofwidgets.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/073-dependency-after-head-aesop.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/074-dependency-after-status-aesop.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/075-dependency-after-head-Qq.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/076-dependency-after-status-Qq.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/077-dependency-after-head-batteries.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/078-dependency-after-status-batteries.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/079-dependency-after-head-Cli.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/080-dependency-after-status-Cli.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/081-dependency-locked-tree-mathlib.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/082-dependency-locked-tree-batteries.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/083-dependency-locked-tree-importGraph.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/084-dependency-locked-tree-aesop.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/085-dependency-locked-tree-Qq.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/086-dependency-locked-tree-plausible.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/087-dependency-locked-tree-LeanSearchClient.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/088-dependency-locked-tree-proofwidgets.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/report.json\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CompactKernelIntegral.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CompactKernelIntegralAscoli.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CompactKernelIntegralMollifier.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CompactKernelIntegralMollifierOperator.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenSolutionAnalytic.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenSolutionAnalyticBound.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenSolutionAnalyticThreshold.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenThreshold.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenThresholdCutoff.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalMeasure.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalPoincare.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalSlice.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalTail.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdFourier.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdFourierBound.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdFourierGeometric.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdFourierPeriodic.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/HigherKernelSmoothing.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/HigherKernelSmoothingNorm.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/HigherKernelSmoothingOperator.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/KloostermanZeroContinuation.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/KloostermanZeroContinuationRamanujan.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/KloostermanZeroContinuationReciprocal.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/KloostermanZeroContinuationTotient.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LocalSobolevCompactAverage.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LocalSobolevCompactCriterion.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LocalSobolevCompactMollifier.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LocalSobolevCompactRellich.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LocalSobolevCompactRestriction.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/LocalSobolevCompactTranslation.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularGradientKernelClosed.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularLaplacianDistribution.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularLaplacianKernel.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularLaplacianTest.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/WeakGradientConstant.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/WeakGradientConstantApprox.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/WeakGradientConstantGlue.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/WeakGradientConstantLocal.lean\n?? research/modular-bootstrap-conjecture-d-lean/work/compact-kernel-integral-mollifier.md\n?? research/modular-bootstrap-conjecture-d-lean/work/compact-kernel-integral.md\n?? research/modular-bootstrap-conjecture-d-lean/work/cusp-green-threshold.md\n?? research/modular-bootstrap-conjecture-d-lean/work/cusp-horizontal-poincare.md\n?? research/modular-bootstrap-conjecture-d-lean/work/eisenstein-threshold-fourier.md\n?? research/modular-bootstrap-conjecture-d-lean/work/higher-kernel-smoothing-norm.md\n?? research/modular-bootstrap-conjecture-d-lean/work/higher-kernel-smoothing.md\n?? research/modular-bootstrap-conjecture-d-lean/work/kloosterman-zero-continuation.md\n?? research/modular-bootstrap-conjecture-d-lean/work/local-sobolev-compact.md\n?? research/modular-bootstrap-conjecture-d-lean/work/modular-laplacian-pde.md\n?? research/modular-bootstrap-conjecture-d-lean/work/weak-gradient-constant.md\n",
+  "base_commit": "ead706953fee31a7e86e2657f3822b56d7fe6620",
+  "working_tree_status_at_start": " M research/modular-bootstrap-conjecture-d-lean/ConjectureD.lean\n M research/modular-bootstrap-conjecture-d-lean/OWNER-REVIEW.md\n M research/modular-bootstrap-conjecture-d-lean/script/verify.py\n M research/modular-bootstrap-conjecture-d-lean/work/STATE.md\n M research/modular-bootstrap-conjecture-d-lean/work/verification-guide.md\n D research/modular-bootstrap-conjecture-d-lean/work/verification/audit-driver.lean\n D research/modular-bootstrap-conjecture-d-lean/work/verification/axiom.json\n D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration.json\n D research/modular-bootstrap-conjecture-d-lean/work/verification/declaration.md\n D research/modular-bootstrap-conjecture-d-lean/work/verification/imported-module.json\n D research/modular-bootstrap-conjecture-d-lean/work/verification/imported-source.json\n M research/modular-bootstrap-conjecture-d-lean/work/verification/log/019-repository-head.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/020-repository-status.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/021-frozen-comment.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/022-source-identity-S.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/023-source-content-S.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/024-source-identity-S-current.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/025-source-content-S-current.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/026-source-identity-X.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/027-source-content-X.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/028-source-identity-X-readme.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/029-source-content-X-readme.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/030-source-identity-C-readme.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/031-source-content-C-readme.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/032-source-identity-C-result.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/033-source-content-C-result.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/034-source-identity-C-discrete.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/035-source-content-C-discrete.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/036-source-identity-C-kernel.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/037-source-content-C-kernel.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/038-source-identity-C-seed.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/039-source-content-C-seed.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/040-source-identity-C-reference.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/041-source-content-C-reference.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/042-source-identity-numerical-scope.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/043-source-content-numerical-scope.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/044-vendor-identity-brouwer.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/045-vendor-content-brouwer.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/046-vendor-identity-apply_cubical_sperner.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/047-vendor-content-apply_cubical_sperner.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/048-vendor-identity-cubical_sperner.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/049-vendor-content-cubical_sperner.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/050-vendor-identity-cubical_sperner_prep.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/051-vendor-content-cubical_sperner_prep.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/052-vendor-identity-convex_homeos.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/053-vendor-content-convex_homeos.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/054-vendor-identity-LICENSE.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/055-vendor-content-LICENSE.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/056-vendor-apply-compatibility-patch.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/057-lean-version.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/058-lake-version.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/059-resolved-lean-path.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/060-lean-toolchain-prefix.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/061-clean-project-build.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/062-declaration-audit.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/063-dependency-after-head-mathlib.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/064-dependency-after-status-mathlib.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/065-dependency-after-head-plausible.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/066-dependency-after-status-plausible.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/067-dependency-after-head-LeanSearchClient.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/068-dependency-after-status-LeanSearchClient.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/069-dependency-after-head-importGraph.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/070-dependency-after-status-importGraph.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/071-dependency-after-head-proofwidgets.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/072-dependency-after-status-proofwidgets.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/073-dependency-after-head-aesop.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/074-dependency-after-status-aesop.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/075-dependency-after-head-Qq.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/076-dependency-after-status-Qq.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/077-dependency-after-head-batteries.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/078-dependency-after-status-batteries.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/079-dependency-after-head-Cli.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/080-dependency-after-status-Cli.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/081-dependency-locked-tree-mathlib.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/082-dependency-locked-tree-batteries.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/083-dependency-locked-tree-importGraph.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/084-dependency-locked-tree-aesop.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/085-dependency-locked-tree-Qq.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/086-dependency-locked-tree-plausible.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/087-dependency-locked-tree-LeanSearchClient.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/log/088-dependency-locked-tree-proofwidgets.log\n D research/modular-bootstrap-conjecture-d-lean/work/verification/report.json\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/BesselDerivative.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/BesselDerivativeBound.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenBoundaryData.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenBoundaryHeight.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenBoundaryIdentity.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenTrace.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenTraceAnalytic.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspGreenTraceFlux.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalHilbert.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalHilbertBasic.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalHilbertClosed.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalHilbertHeight.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/CuspHorizontalHilbertMean.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdDerivative.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdDerivativeBound.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdDerivativeCoefficient.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdDerivativeGeometric.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdDerivativeHorizontal.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdDerivativeVertical.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdDerivativeVerticalBound.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/EisensteinThresholdDerivativeVerticalRealBound.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/KloostermanZeroBound.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/KloostermanZeroBoundDivisor.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompact.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactCore.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactEnergy.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactOperator.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactRellich.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactSmooth.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactUpper.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactUpperEnergy.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactUpperOperator.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactUpperRellich.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactUpperSmooth.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularInteriorCompactWeight.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularSeamCompact.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularSeamCoordinate.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularSeamCoordinateMeasure.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularSeamCover.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularSeamEnergy.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularSeamLinear.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Analytic/ModularSeamMeasure.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinate.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateBound.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateGeometry.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateIntegral.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateMeasure.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateNodes.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateResidual.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateSignedDensity.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateVacuum.lean\n?? research/modular-bootstrap-conjecture-d-lean/ConjectureD/Construction/CellCoordinateWindow.lean\n?? research/modular-bootstrap-conjecture-d-lean/script/test_verification_artifact.py\n?? research/modular-bootstrap-conjecture-d-lean/script/verification_artifact.py\n?? research/modular-bootstrap-conjecture-d-lean/work/cell-coordinate-geometry.md\n?? research/modular-bootstrap-conjecture-d-lean/work/cell-coordinate-vacuum.md\n?? research/modular-bootstrap-conjecture-d-lean/work/cell-coordinate.md\n?? research/modular-bootstrap-conjecture-d-lean/work/cusp-green-trace.md\n?? research/modular-bootstrap-conjecture-d-lean/work/cusp-horizontal-hilbert-height.md\n?? research/modular-bootstrap-conjecture-d-lean/work/cusp-horizontal-hilbert.md\n?? research/modular-bootstrap-conjecture-d-lean/work/eisenstein-threshold-derivative.md\n?? research/modular-bootstrap-conjecture-d-lean/work/kloosterman-zero-bound.md\n?? research/modular-bootstrap-conjecture-d-lean/work/modular-interior-compact.md\n?? research/modular-bootstrap-conjecture-d-lean/work/modular-seam.md\n",
   "package_overrides": {
     "path": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/package-overrides.json",
     "sha256": "c94f474248cbf949c54c5c8c15eeff15ac74c49bde48275d9358045c74eddda9",
@@ -2490,7 +3467,7 @@
   },
   "resolved_lean_path": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/Cli/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/batteries/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/Qq/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/aesop/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/importGraph/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/packages/plausible/.lake/build/lib/lean:/Users/Reiko/.local/share/lean/mathlib/v4.34.0/.lake/build/lib/lean:/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/build/lib/lean:/Users/Reiko/.elan/toolchains/leanprover--lean4---v4.34.0/lib/lean",
   "lean_toolchain_prefix": "/Users/Reiko/.elan/toolchains/leanprover--lean4---v4.34.0",
-  "retained_previous_project_build": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/verification-backup-2eee6b7b97a74f5382c23739b68e8ece/build",
+  "retained_previous_project_build": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/verification-backup-54e54f6410c1493797e587e1d54aaca5/build",
   "clean_build_method": "Previous unit .lake/build atomically moved aside; all selected project modules rebuilt; shared dependency caches retained.",
   "audit_driver_sha256": "c8fcfc9827f135ee80a4d9eebb819cd82805b3617a572c06dbbef9a66fe8da95",
   "vendored_declaration_names": [
@@ -3122,6 +4099,6 @@
     ]
   },
   "semantic_correspondence": "Owner review required; source identity and a successful build do not establish semantic correspondence.",
-  "finished_at": "2026-09-19T10:09:43.580533+00:00",
+  "finished_at": "2026-09-19T10:48:53.161481+00:00",
   "exit_status": 2
 }

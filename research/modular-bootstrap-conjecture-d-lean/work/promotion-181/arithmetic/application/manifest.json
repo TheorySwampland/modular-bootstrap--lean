@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "status": "guarded_application_script_independently_reviewed_and_dryrun_checked_not_applied",
+  "created_utc": "2026-09-19T23:54:23.444018+00:00",
+  "script": {
+    "path": ".lake/post85-followup-promotion/application/apply_plan.py",
+    "sha256": "3a9e5b714aa99cfb4eb0d0827e6a313d00e533b28114c62789ad1b9034a6b0f1"
+  },
+  "sealed_plan": {
+    "path": ".lake/post85-followup-promotion/plan.json",
+    "sha256": "f3e3b538c6ef19a55b82321dc1f6c4752bf4df02ab83cc797440584541acb95b",
+    "seal_sha256": "bcce1dda2220875eb5d9c73ec6ab45c1b31784b73bcbc8a9d79eefbda3cf60f9",
+    "operational_fields_sha256": "6a2cdb929d98bf65c7c11ba7601c1b15cbb176a3e0d8684a9055765535e471ee",
+    "modified": false
+  },
+  "scope": {
+    "modules": 96,
+    "packages": 27,
+    "source_copies_written": 0,
+    "root_edits": 0,
+    "apply_executed": false,
+    "build_or_export_executed": false,
+    "later_work_excluded": true
+  },
+  "dry_run": {
+    "receipt": "dry-run.json",
+    "sha256": "0417b40bcb55df270dbeee7ca152457fe9b38f19036a7c7956024162f531705f",
+    "as_of_utc": "2026-09-19T23:49:58.312856+00:00",
+    "exit_code": 0,
+    "status": "dry_run_plan_valid_pending85_not_ready_to_apply",
+    "new_modules": 96,
+    "token_occurrences": 459,
+    "all96_normalized_hashes_match": true,
+    "all96_targets_absent_at_that_validation": true,
+    "pending85_providers_at_that_time": [
+      "ConjectureD/Analytic/AnalyticDominatedIntegral.lean",
+      "ConjectureD/Analytic/PoincareFourierContinuation.lean",
+      "ConjectureD/Analytic/PoincareFourierKernel.lean",
+      "ConjectureD/Analytic/PoincareFourierRegroup.lean",
+      "ConjectureD/Analytic/PoincareThresholdJet.lean",
+      "ConjectureD/Analytic/PoincareThresholdModular.lean"
+    ],
+    "verified_input_hashes": 164,
+    "external_provider_checks": 100,
+    "current_readiness_claim": false,
+    "historical_qualification": "This is the immutable pre85-application receipt. Root subsequently reported109interim pushed1872447 and85 applied with covering-leaf build session79952. No repeat validation performed; Root will freshly validate and apply after its85build."
+  },
+  "independent_review": {
+    "path": "script-review.json",
+    "sha256": "3bb97f2a79668022ac3d58704aa38a0e40e3dd88073061e7dbf228ced5221dca",
+    "status": "passed_bounded_read_only_source_review_no_blocking_findings",
+    "execution_scope": "Read-only script and frozen metadata review, including failure paths; no reviewer execution or apply tests."
+  },
+  "guards": [
+    "Hard sealedplan/seal/operational/review and131input-anchor verification.",
+    "Exact27package96sourceownership and459UTF16token replay; all payloads validate before any proof write.",
+    "Fifteen exact priorprovider maps: missing85target allowed only as explicitly not-ready dryrun; apply refuses any pending85provider.",
+    "Existing provider target/source hashes verified; no binary/cache access.",
+    "Exclusive proof target and initial receipt creation; no overwrite or root import edit.",
+    "File and directory fsync plus atomic progress receipt replacement.",
+    "Partial targets retained; original failure survives failed receipt update and broken stderr; structured fallback records known hashes/current target."
+  ],
+  "limitations": [
+    "Root external109push/85apply/build sequence is not certified by the script.",
+    "Preflight refusal before receipt creation has no durable receipt; no proof target is written in that phase.",
+    "If both receipt update and stderr fail, earlier durable progress and retained files remain; explicit recovery is required.",
+    "Future normalized compilation and full audit remain separate requirements."
+  ],
+  "scope_note": {
+    "path": "fixed96-scope.md",
+    "sha256": "2a08d90f4dcf74c0ef31da647a9f65cd459edf0b3e65a146b0434191e2bf369c"
+  },
+  "files": {
+    "apply_plan.py": {
+      "sha256": "3a9e5b714aa99cfb4eb0d0827e6a313d00e533b28114c62789ad1b9034a6b0f1",
+      "bytes": 18676
+    },
+    "dry-run-command.json": {
+      "sha256": "eb59a3298a8da1456fc1e5d99f355339ea371944ff2fc37017b303631466211f",
+      "bytes": 790
+    },
+    "dry-run.json": {
+      "sha256": "0417b40bcb55df270dbeee7ca152457fe9b38f19036a7c7956024162f531705f",
+      "bytes": 64045
+    },
+    "fixed96-scope.md": {
+      "sha256": "2a08d90f4dcf74c0ef31da647a9f65cd459edf0b3e65a146b0434191e2bf369c",
+      "bytes": 4277
+    },
+    "script-review.json": {
+      "sha256": "3bb97f2a79668022ac3d58704aa38a0e40e3dd88073061e7dbf228ced5221dca",
+      "bytes": 5538
+    },
+    "script-review.txt": {
+      "sha256": "b421d2fc44d149d431b9d4fa1d2dc66bd22e94e3ab863d4852b296eb5d98eeb4",
+      "bytes": 893
+    }
+  }
+}

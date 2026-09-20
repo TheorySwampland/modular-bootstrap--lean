@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "started_at": "2026-09-19T23:53:14.500515+00:00",
+  "finished_at": "2026-09-19T23:53:18.456299+00:00",
+  "argv": [
+    "lake",
+    "--packages",
+    ".lake/package-overrides.json",
+    "build",
+    "ConjectureD"
+  ],
+  "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+  "exit_status": 0,
+  "duration_seconds": 3.9557623750297353,
+  "root_source_sha256": "9694a1df1b6270c50d7bf0b20a7202bfd6eace1ab270cb7f39e0e9a70bf358f3",
+  "scope": "Targeted root build after adding the four85coveringimports; not a cleanfullaudit.",
+  "streams": {
+    "stdout": {
+      "path": ".lake/poincare-canonical-promotion/root-build.stdout.log",
+      "bytes": 7478,
+      "sha256": "6e1eafaecc684c68de89e223e51a75b8dac6ec6bcfb0ba23a3f8c29ceb2633c2"
+    },
+    "stderr": {
+      "path": ".lake/poincare-canonical-promotion/root-build.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

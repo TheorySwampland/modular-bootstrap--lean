@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "argv": [
+    "lake",
+    "--packages",
+    ".lake/package-overrides.json",
+    "build",
+    "ConjectureD"
+  ],
+  "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+  "exit_status": 0,
+  "started_at": "2026-09-20T00:41:47.911747+00:00",
+  "finished_at": "2026-09-20T00:42:05.241006+00:00",
+  "duration_seconds": 17.329617458046414,
+  "scope": "Incremental root build after explicit Nat.rec safety repair and one definitionally equal proof-goal change; previous clean build applies to pre-repair identities.",
+  "streams": {
+    "stdout": {
+      "path": "build.stdout.log",
+      "bytes": 7916,
+      "sha256": "d6640cd6f224bb940dc6c5dcbaa8d42597dd4c67b4c1d7f28913385be5ce97f0"
+    },
+    "stderr": {
+      "path": "build.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

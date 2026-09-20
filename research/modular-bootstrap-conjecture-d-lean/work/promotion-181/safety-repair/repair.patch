@@ -1,0 +1,29 @@
+--- ConjectureD/Analytic/WeakSobolevMultiplier.lean.before
++++ ConjectureD/Analytic/WeakSobolevMultiplier.lean
+@@ -27,6 +27,8 @@
+       refine ⟨u.mulContDiffHasCompactSupport ha hc, ?_, ?_⟩
+       · rw [H1Function.mulContDiffHasCompactSupport_toFun, hu]
+       · intro i
++        change weakSobolev n U
++          (fun x => (u.mulContDiffHasCompactSupport ha hc).grad x i)
+         have hfirst := ih (hgrad i) ha hc
+         have hsecond := ih hdown (contDiff_euclideanCoordDeriv ha i)
+           (hasCompactSupport_euclideanCoordDeriv hc i)
+--- ConjectureD/Analytic/WeakSobolevOrder.lean.before
++++ ConjectureD/Analytic/WeakSobolevOrder.lean
+@@ -13,11 +13,11 @@
+ 
+ open Set Homogenization
+ 
+-def weakSobolev {d : ℕ} : ℕ → Set (Vec d) → (Vec d → ℝ) → Prop
+-  | 0, U, f => MemL2On U f
+-  | n + 1, U, f =>
++def weakSobolev {d : ℕ} : ℕ → Set (Vec d) → (Vec d → ℝ) → Prop :=
++  Nat.rec (fun U f => MemL2On U f)
++    (fun _ previous U f =>
+       ∃ u : H1Function U, u.toFun = f ∧
+-        ∀ i : Fin d, weakSobolev n U (fun x => u.grad x i)
++        ∀ i : Fin d, previous U (fun x => u.grad x i))
+ 
+ @[simp] theorem weakSobolev_zero {d : ℕ} (U : Set (Vec d)) (f : Vec d → ℝ) :
+     weakSobolev 0 U f ↔ MemL2On U f := Iff.rfl

@@ -106,6 +106,15 @@ import ConjectureD.Analytic.PoincareCompactContinuation
 import ConjectureD.Analytic.PoincareHighCuspPointAnalytic
 import ConjectureD.Analytic.UpperPoincareResidualResponse
 import ConjectureD.Analytic.UpperWeightedThresholdValue
+import ConjectureD.Analytic.PoincareFiniteContinuation
+import ConjectureD.Analytic.PoincareFourierContinuation
+import ConjectureD.Analytic.PoincareGeneralSeedSmooth
+import ConjectureD.Analytic.PoincareThresholdC1
+import ConjectureD.Analytic.SpatialPointKernelRecurrence
+import ConjectureD.Analytic.CuspConstrainedWindow
+import ConjectureD.Analytic.PoincareCentralJointBound
+import ConjectureD.Analytic.SpatialOrbitContinuity
+import ConjectureD.Analytic.SpatialOrbitReal
 import ConjectureD.Construction.CellEndpoint
 import ConjectureD.Construction.CellCoordinateResidual
 import ConjectureD.Construction.CellCoordinateVacuum

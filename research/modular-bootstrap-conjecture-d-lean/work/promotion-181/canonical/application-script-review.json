@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "passed_source_review_no_open_findings",
+  "reviewer": "/root/public_contract/elliptic_h1",
+  "reviewed_script": {
+    "path": ".lake/poincare-canonical-promotion/apply_plan.py",
+    "sha256": "06383c7239815c944d970198d69cdc82136c5496bb4c45933d8ecfa7310a8763"
+  },
+  "pinned_plan_sha256": "7cffaaaa7c039a8eeb1d1fd80c4f43f478996aac8081647e01c1f656ec830396",
+  "confirmed": [
+    "Hard plan pin, operational digest and compact review anchors match.",
+    "26-package/85-source ownership and12 previous raw/current mapping pairs are checked.",
+    "UTF-16 descending byte-offset replay rejects overlap/range/slice/hash/import mismatch; no unrecorded cleanup.",
+    "All payloads validate before first proof write; default has no proof writes; --apply plus exclusive xb creation prevents overwrites.",
+    "Original apply errors survive failed failure-receipt updates; structured fallback includes original/secondary errors,current target and known verified hashes.",
+    "Both diagnostic print sites are guarded so broken stderr cannot mask the intended nonzero exit.",
+    "Prior ff6d and eec8 script bytes are retained exactly."
+  ],
+  "resolved_findings": [
+    "Ungarded secondary failure-receipt update could mask original apply exception.",
+    "Outer final stderr print could itself mask the intended nonzero outcome."
+  ],
+  "open_findings": [],
+  "scope": "Independent source review only; no reviewer execution, injected failure tests or artifact mutation. External preceding audit/push completion deliberately remains a Root precondition, not a claim of this script."
+}

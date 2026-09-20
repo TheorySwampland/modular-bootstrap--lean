@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/public_contract/selberg_lift",
+  "supporting_reviewer": "/root/public_contract/selberg_lift/lp_convergence_review",
+  "review_kind": "bounded mathematical source/API and local-link review",
+  "result": "pass",
+  "concrete_findings": [],
+  "note_anchor": {
+    "path": "work/spatial-orbit-kernel.md",
+    "sha256": "2dbe719982573bee52b23a3a6d7e94431a2254080fd73b23de8ffcac1f29bde4",
+    "bytes": 5716
+  },
+  "selected_source_anchors": [
+    {
+      "path": "ConjectureD/Analytic/SpatialPointKernelBasic.lean",
+      "sha256": "77ada5cdcdb4d1b5f76366031dce554b0a7b0372e5d9fa9563bc9b351eb72395",
+      "bytes": 5672
+    },
+    {
+      "path": "ConjectureD/Analytic/SpatialPointKernelCovariance.lean",
+      "sha256": "d2c6091c0d8e9a2fda53bc8329301ffe3c1dd2b5fab1bd0352c0b0f1775c4720",
+      "bytes": 2752
+    },
+    {
+      "path": "ConjectureD/Analytic/SpatialPointKernelRecurrence.lean",
+      "sha256": "789b1a879e477672e30be9819ddbe3ea2a7b75c351894290f34b988a8ebabbda",
+      "bytes": 1741
+    },
+    {
+      "path": "ConjectureD/Analytic/SpatialPointKernelMassAll.lean",
+      "sha256": "2729d914b56d4c20ba467310288dd493d9d771df2b76edee97ac68f46cb67de6",
+      "bytes": 974
+    },
+    {
+      "path": "ConjectureD/Analytic/SpatialPointKernelComplexIntegrable.lean",
+      "sha256": "78014844588cc1a9af22d822d088292dbbe91ce24b706b6effb6db340acc9348",
+      "bytes": 1326
+    },
+    {
+      "path": "ConjectureD/Analytic/SpatialOrbitKernelBasic.lean",
+      "sha256": "36d545890158796461703bc7f7ef08a78f6783559d000b073b48af3b2e5d582f",
+      "bytes": 5954
+    },
+    {
+      "path": "ConjectureD/Analytic/SpatialOrbitReal.lean",
+      "sha256": "569a28364be0930faf44cfe0bd7086e2d91e95f3d696c43ed856a0c4981c0027",
+      "bytes": 3771
+    },
+    {
+      "path": "ConjectureD/Analytic/ModularVolume.lean",
+      "sha256": "e833981b1268acdb062efc960458cd6e388b95226a68f86d7830660b191c6d71",
+      "bytes": 13450
+    },
+    {
+      "path": "ConjectureD/Analytic/ModularTileIntegral.lean",
+      "sha256": "b8922e754c9f1849f17313b77e858165bbfa81c1a3e756fcd4975128fae33c62",
+      "bytes": 3312
+    },
+    {
+      "path": "ConjectureD/Analytic/SpatialPointKernelMass.lean",
+      "sha256": "bfa1192f6969ad9fa1a26fe79074cac1d16bba965a0ee07fc8940e031354bdea",
+      "bytes": 5411
+    },
+    {
+      "path": "ConjectureD/Analytic/SpatialPointKernelMassInvariant.lean",
+      "sha256": "54c0319d9b7ed926e603d3abb2e241247129d0656c9864d314802efa5f8a2724",
+      "bytes": 2059
+    },
+    {
+      "path": "ConjectureD/Analytic/ModularPeriodization.lean",
+      "sha256": "b3977e51e086d3c9f15f3d6778804552d2e950369153f3e539daad1f67ec00a4",
+      "bytes": 4601
+    },
+    {
+      "path": "ConjectureD/Analytic/LaplacianMobiusCovariance.lean",
+      "sha256": "b444e46d2319a9ea5caf9c07e833157fc009a37e7e1b3ccfdcf70de0fc243fea",
+      "bytes": 3774
+    },
+    {
+      "path": "ConjectureD/Analytic/SpatialOrbitSummable.lean",
+      "sha256": "f45db738240d217c2260f29eea1dc8216abdfdcbff73ac940fb4a48f45b22181",
+      "bytes": 5065
+    },
+    {
+      "path": "ConjectureD/Analytic/SpatialOrbitNormal.lean",
+      "sha256": "4c7b6eb0bd0dd8bc6b7ee7ace6912c12265b6af5deb6d8cc656ff92b62a25c34",
+      "bytes": 5818
+    },
+    {
+      "path": "ConjectureD/Analytic/SpatialOrbitContinuity.lean",
+      "sha256": "33b5668b6ffe1c5598d3e4ba310db15c02c0807f939b3eb003ffd7f2258af585",
+      "bytes": 3752
+    },
+    {
+      "path": "ConjectureD/Analytic/SpatialPointKernelLocalComparison.lean",
+      "sha256": "3a2ce4d2286597edba7591cd7b286dc79464ecbaea314f9324e0548381734cf7",
+      "bytes": 3088
+    },
+    {
+      "path": "ConjectureD/Analytic/SpatialSummabilityTopology.lean",
+      "sha256": "5cf6d16a951a953e8094418115523b0561a9a085ff15afa6f65cf8f99ff22fc2",
+      "bytes": 1868
+    }
+  ],
+  "selected_external_dependency_anchor": {
+    "path": "/Users/Reiko/.local/share/lean/mathlib/v4.34.0/Mathlib/Analysis/Complex/UpperHalfPlane/Measure.lean",
+    "sha256": "b2c46cf920ea90003093ecbf85bf9617294ce2cd25a2fb87efb8f77d740a048a",
+    "bytes": 4819
+  },
+  "local_links": {
+    "count": 15,
+    "all_resolve": true,
+    "entries": [
+      {
+        "target": "../ConjectureD/Analytic/SpatialPointKernelBasic.lean",
+        "exists": true,
+        "fragment": null
+      },
+      {
+        "target": "../ConjectureD/Analytic/SpatialPointKernelCovariance.lean",
+        "exists": true,
+        "fragment": null
+      },
+      {
+        "target": "../ConjectureD/Analytic/SpatialOrbitKernelBasic.lean",
+        "exists": true,
+        "fragment": null
+      },
+      {
+        "target": "../ConjectureD/Analytic/SpatialPointKernelRecurrence.lean",
+        "exists": true,
+        "fragment": null
+      },
+      {
+        "target": "../ConjectureD/Analytic/SpatialOrbitSummable.lean",
+        "exists": true,
+        "fragment": null
+      },
+      {
+        "target": "../ConjectureD/Analytic/SpatialOrbitNormal.lean",
+        "exists": true,
+        "fragment": null
+      },
+      {
+        "target": "../ConjectureD/Analytic/SpatialOrbitContinuity.lean",
+        "exists": true,
+        "fragment": null
+      },
+      {
+        "target": "../ConjectureD/Analytic/ModularVolume.lean",
+        "exists": true,
+        "fragment": null
+      },
+      {
+        "target": "../ConjectureD/Analytic/SpatialPointKernelMassAll.lean",
+        "exists": true,
+        "fragment": null
+      },
+      {
+        "target": "../ConjectureD/Analytic/SpatialOrbitKernelBasic.lean",
+        "exists": true,
+        "fragment": null
+      },
+      {
+        "target": "../ConjectureD/Analytic/SpatialOrbitReal.lean",
+        "exists": true,
+        "fragment": null
+      },
+      {
+        "target": "poincare-canonical-seed.md",
+        "exists": true,
+        "fragment": null
+      },
+      {
+        "target": "poincare-spinning-fourier.md",
+        "exists": true,
+        "fragment": null
+      },
+      {
+        "target": "poincare-central-zeta.md",
+        "exists": true,
+        "fragment": null
+      },
+      {
+        "target": "STATE.md",
+        "exists": true,
+        "fragment": null
+      }
+    ],
+    "resolved_during_review": "The central-zeta note was initially being authored; work/poincare-central-zeta.md exists at final sealing. Its content was not reviewed here."
+  },
+  "confirmed_scope": [
+    {
+      "topic": "Literal normalization and algebraic symmetry",
+      "scope": "q=1+normSq(z-w)/(4*Im(z)*Im(w)); k_s=(1/4)*q^(-s), with positive q on upper points. Joint real spatial smoothness and simultaneous SL(2,R) invariance hold for each complex s. The actual orbit definition is one half of the full SL(2,Z) sum; inversion gives left/right equality and symmetry/modularity without asserting convergence of arbitrary totalized sums.",
+      "apis": [
+        "pointParameter",
+        "pointKernel",
+        "pointKernel_contDiffAt",
+        "pointKernel_smul",
+        "spatialOrbitKernel_eq_half_tsum_right",
+        "spatialOrbitKernel_symm"
+      ]
+    },
+    {
+      "topic": "Point-kernel recurrence",
+      "scope": "For every complex s, the actual ordinary negative hyperbolic Laplacian in the first point satisfies (Delta-s*(1-s))*k_s=s^2*k_(s+1). The note does not infer termwise differentiation of the orbit sum.",
+      "apis": [
+        "pointKernel_laplacian_recurrence",
+        "LaplacianCovariance.ordinaryHyperbolicLaplacian"
+      ]
+    },
+    {
+      "topic": "Actual measure and convergence",
+      "scope": "UpperHalfPlane volume is ordinary hyperbolic dx dy/y^2; modularMeasure restricts it to the closed standard fundamental domain. Point-kernel ordinary integrability is genuine for Re(s)>1. Full-matrix tile unfolding gives summable integral norms and exactly twice the full hyperbolic integral.",
+      "apis": [
+        "UpperHalfPlane.volume_eq_lintegral",
+        "modularMeasure",
+        "integrable_pointKernel_complex",
+        "summable_integral_norm_modularAction",
+        "integral_modularAction_tsum_eq_two_mul"
+      ]
+    },
+    {
+      "topic": "AE-to-all-point propagation",
+      "scope": "Positive modular mass yields one witness of summability. Two-sided local comparison makes the summability predicate locally constant; its locus is clopen, so UpperHalfPlane preconnectedness propagates the witness to every point. No full-support premise or instance is used.",
+      "apis": [
+        "summable_norm_spatialOrbit",
+        "exists_of_ae_modularMeasure",
+        "forall_of_eventually_iff_of_exists",
+        "forall_of_eventually_iff_of_ae_modularMeasure"
+      ]
+    },
+    {
+      "topic": "Local normal convergence and continuity",
+      "scope": "At Re(s0)>1, the proof chooses sigma=(1+Re(s0))/2>1 and radius=(Re(s0)-1)/2. The displayed summable majorant is 64^sigma times the real-exponent point-kernel norm at the base pair. Uniform convergence is a net over finite subsets on a joint parameter/spatial neighborhood. The stated continuity theorem fixes s and is joint in the two spatial points.",
+      "apis": [
+        "exists_pointKernel_orbit_joint_majorant",
+        "exists_pointKernel_orbit_tendstoUniformlyOn",
+        "continuous_spatialOrbitKernel"
+      ]
+    },
+    {
+      "topic": "Exact masses and limits",
+      "scope": "The exact full-hyperbolic point mass and modular orbit mass pi/(s-1) are stated for real s>1. The half-weight cancels the tile factor two. Nonnegative real orbit values, zero imaginary part, and separate row/column integrability justify both exact norm masses in that real range. These are not PSD, operator-domain, resolvent, threshold-continuation, Fourier-Laplace, or pretrace identifications.",
+      "apis": [
+        "integral_pointKernel",
+        "integral_spatialOrbitKernel",
+        "spatialOrbitKernel_re_nonneg",
+        "spatialOrbitKernel_im_eq_zero",
+        "integral_norm_spatialOrbitKernel",
+        "integral_norm_spatialOrbitKernel_column"
+      ]
+    }
+  ],
+  "limits": [
+    "This is a source/API scope review, not compiler verification, proof replay, or an axiom audit.",
+    "The fixed 96-module boundary is supplied task context; this bounded review does not independently recount that set or assert absence of stronger results in later packages.",
+    "Only the note and focused source definitions, signatures, and supporting proof arguments were inspected; no full dependency semantic audit is claimed.",
+    "Source hashes identify the bytes at evidence sealing. Supporting-review source hashes were checked for equality with the reviewed bytes.",
+    "No builds, exports, archives, full audit logs, or root documents were read or changed. Only this ignored review evidence was written.",
+    "A change to an anchored note or source requires checking applicability of this review."
+  ]
+}

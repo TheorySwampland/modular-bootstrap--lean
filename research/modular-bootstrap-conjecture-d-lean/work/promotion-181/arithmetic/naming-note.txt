@@ -1,0 +1,5 @@
+Exact96 naming review: no lexical naming defect found. All96 source hashes match; 436 public and38 private declarations; 38 namespaces. Zero within96/public namespace mergers, private-owner collisions, sealed85/109 target collisions, or public-name collisions with sealed85 metadata/current durable headers. All172 distinct Scratch-bearing edit inputs are attributable to owned/sealed module or namespace names.
+
+Six compact-manifest generated names are explicitly reserved: four children of exact96 PoincareCentralZeta declarations, and two FourierContinuation congr_simp helpers owned by referenced sealed85 declarations. Thirty private full names are preserved with provenance; eight remain unrecorded. Future private prefixes, generated suffixes, and conditional compiler cache reuse require normalized compilation. This report is lexical/metadata coverage, not an exhaustive compiled-name proof.
+
+Reviewed candidate plan SHA256 4267a68b3ac7754a08dcef1039218107f8b1df396e1068209554030cdb4b2d3d. No source/repository change or Lean/build/audit-output access.

@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "argv": [
+    "lake",
+    "--packages",
+    ".lake/package-overrides.json",
+    "env",
+    "lean",
+    "work/promotion-181/targeted-check/Check.lean"
+  ],
+  "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+  "exit_status": 0,
+  "started_at": "2026-09-20T00:43:13.428784+00:00",
+  "finished_at": "2026-09-20T00:44:01.416898+00:00",
+  "duration_seconds": 47.98904254194349,
+  "driver_sha256": "5a633f3a05cb4928fc769e19c5941fcced607f958cd1c4f13416d39d53e7b502",
+  "scope": "21 readable actual theorem types, four semantic definitions and a compact transitive axiom/safety summary for all imported local declarations; no exhaustive internal text expansion.",
+  "streams": {
+    "stdout": {
+      "path": "stdout.log",
+      "bytes": 60481,
+      "sha256": "d0d1fa905ff0a2f2b4bd3df6d26cc8c08ce9c7223c92d40de222592e778bf569"
+    },
+    "stderr": {
+      "path": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

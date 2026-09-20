@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "started_at": "2026-09-19T23:50:52.810620+00:00",
+  "finished_at": "2026-09-19T23:51:46.324343+00:00",
+  "argv": [
+    "lake",
+    "--packages",
+    ".lake/package-overrides.json",
+    "build",
+    "ConjectureD.Analytic.PoincareFiniteContinuation",
+    "ConjectureD.Analytic.PoincareFourierContinuation",
+    "ConjectureD.Analytic.PoincareGeneralSeedSmooth",
+    "ConjectureD.Analytic.PoincareThresholdC1"
+  ],
+  "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+  "exit_status": 0,
+  "duration_seconds": 53.513407416059636,
+  "scope": "Targeted4coveringleafbuilds for fixed85normalization; not a cleanfullaudit.",
+  "streams": {
+    "stdout": {
+      "path": ".lake/poincare-canonical-promotion/leaf-build.stdout.log",
+      "bytes": 11804,
+      "sha256": "231701c0dad21156bb944b414ab7cf8b8911a7ba9b337b897e224cb3738a1637"
+    },
+    "stderr": {
+      "path": ".lake/poincare-canonical-promotion/leaf-build.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

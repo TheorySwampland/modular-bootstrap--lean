@@ -1,0 +1,43 @@
+{
+  "status": "passed_for_implemented_scope",
+  "actual_construction_status": "incomplete",
+  "trust_summary": {
+    "axioms": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+    ],
+    "declaration_count": 15248,
+    "forbidden_axioms": [],
+    "local_module_count": 1049,
+    "unsafe_or_partial": []
+  },
+  "readable_theorem_count": 21,
+  "readable_semantic_definition_count": 4,
+  "readable_output_unchanged_by_safety_repair": true,
+  "module_coverage": {
+    "actual_local_count": 1049,
+    "expected_local_count": 1049,
+    "missing": [],
+    "unexpected": [],
+    "basis": "Lean imported local names compared with the stopped run source manifest; two repaired source identities disclosed separately."
+  },
+  "observations": [
+    "The reduction still has the unresolved MarkerFamilyExists premise; no unconditional refutation is proved.",
+    "The general canonical seed is for every complex energy/integer spin; finite signed superposition assumes its explicit bounded physical input support.",
+    "The ordinary Fourier coefficient identification selected here is zero energy. The convergence condition is kappa.re > 1/2, hence Re s > 1.",
+    "Central-zeta local radius is chosen after nonzero output spin and before input spin; the common Dirichlet quotient theorem explicitly requires a nonzero central factor.",
+    "The final actual central-zeta threshold joint bound has only the two nonzero-spin restrictions and no assumed bound or continuation premise.",
+    "The actual point factor is 1/4; the actual orbit definition uses modularPeriodization. Its half-SL2Z normalization was source-reviewed in the preserved contract packet.",
+    "Absolute/normal convergence and continuity require Re s > 1; row and column norm-mass identities shown here require real s > 1. No operator or threshold positivity is asserted for the promoted scope."
+  ],
+  "source_review_evidence": "../contract-review/",
+  "stdout_sha256": "d0d1fa905ff0a2f2b4bd3df6d26cc8c08ce9c7223c92d40de222592e778bf569",
+  "command_sha256": "c247b8dbffc06cf10f35601602309cb3170f683a229b4f9ccaad84795b1d92ab",
+  "not_claimed": [
+    "Exhaustive internal expression export",
+    "Post-repair clean build",
+    "Actual endpoint acceptance",
+    "Repeated whole-archive validation"
+  ]
+}

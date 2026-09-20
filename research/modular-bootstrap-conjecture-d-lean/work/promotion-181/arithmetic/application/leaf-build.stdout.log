@@ -1,0 +1,156 @@
+⚠ [3616/3640] Replayed Homogenization.Ambient.Basic
+warning: vendor/elliptic/Homogenization/Ambient/Basic.lean:4:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+⚠ [3626/3835] Replayed Homogenization.Multiscale.ProjectionLp
+warning: vendor/elliptic/Homogenization/Multiscale/ProjectionLp.lean:2:0: 'Mathlib.MeasureTheory.Measure.MeasureSpace' has been deprecated: please replace this import by
+
+import Mathlib.Algebra.Order.Module.Field
+import Mathlib.Data.EReal.Inv
+import Mathlib.Tactic.Measurability
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
+⚠ [3633/3835] Replayed Homogenization.Besov.Duality.Definitions
+warning: vendor/elliptic/Homogenization/Besov/Duality/Definitions.lean:4:0: 'Mathlib.Data.Real.ConjExponents' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.ConjExponents
+warning: vendor/elliptic/Homogenization/Besov/Duality/Definitions.lean:241:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: vendor/elliptic/Homogenization/Besov/Duality/Definitions.lean:246:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+⚠ [3634/3835] Replayed Homogenization.Besov.Duality.Elementary
+warning: vendor/elliptic/Homogenization/Besov/Duality/Elementary.lean:91:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: vendor/elliptic/Homogenization/Besov/Duality/Elementary.lean:94:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: vendor/elliptic/Homogenization/Besov/Duality/Elementary.lean:106:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: vendor/elliptic/Homogenization/Besov/Duality/Elementary.lean:109:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+⚠ [3646/3835] Replayed Homogenization.Besov.Duality.ProjectionLimit
+warning: vendor/elliptic/Homogenization/Besov/Duality/ProjectionLimit.lean:5:0: 'Mathlib.MeasureTheory.Measure.MeasureSpace' has been deprecated: please replace this import by
+
+import Mathlib.Algebra.Order.Module.Field
+import Mathlib.Data.EReal.Inv
+import Mathlib.Tactic.Measurability
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
+⚠ [3664/3835] Replayed Homogenization.Sobolev.W1p.ConvexApproxSmoothing.SmoothRepresentative
+warning: vendor/elliptic/Homogenization/Sobolev/W1p/ConvexApproxSmoothing/SmoothRepresentative.lean:170:5: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3690/3835] Replayed Homogenization.Sobolev.Foundations.PoincareLpKernel.Basic
+warning: vendor/elliptic/Homogenization/Sobolev/Foundations/PoincareLpKernel/Basic.lean:85:10: `if_true` has been deprecated: Use `ite_true` instead
+warning: vendor/elliptic/Homogenization/Sobolev/Foundations/PoincareLpKernel/Basic.lean:91:10: `if_false` has been deprecated: Use `ite_false` instead
+warning: vendor/elliptic/Homogenization/Sobolev/Foundations/PoincareLpKernel/Basic.lean:111:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+⚠ [3701/3835] Replayed Homogenization.Sobolev.Foundations.ZeroTraceAverages
+warning: vendor/elliptic/Homogenization/Sobolev/Foundations/ZeroTraceAverages.lean:297:58: `MeasureTheory.MemLp.mul'` has been deprecated: Use `MeasureTheory.MemLp.fun_mul` instead
+⚠ [3711/3835] Replayed Homogenization.Besov.Poincare.Projection
+warning: vendor/elliptic/Homogenization/Besov/Poincare/Projection.lean:420:37: `if_neg` has been deprecated: Use `ite_eq_right` instead
+⚠ [3747/3835] Replayed Homogenization.Sobolev.Foundations.Cutoff.Euclidean
+warning: vendor/elliptic/Homogenization/Sobolev/Foundations/Cutoff/Euclidean.lean:4:0: 'Mathlib.Data.Real.Pointwise' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Pointwise
+⚠ [3756/3835] Replayed Homogenization.Sobolev.Foundations.Cutoff.Cube
+warning: vendor/elliptic/Homogenization/Sobolev/Foundations/Cutoff/Cube.lean:154:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+⚠ [3763/3835] Replayed Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.DiffQuotientLp
+warning: vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/DiffQuotientLp.lean:471:60: `MeasureTheory.MemLp.mul'` has been deprecated: Use `MeasureTheory.MemLp.fun_mul` instead
+⚠ [3764/3835] Replayed Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.Localizations
+warning: vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/Localizations.lean:56:60: `MeasureTheory.MemLp.mul'` has been deprecated: Use `MeasureTheory.MemLp.fun_mul` instead
+⚠ [3768/3835] Replayed Homogenization.Sobolev.Foundations.CubeNeumannW22CZ.WeakInteriorDQ.QuantCutoffLowerH1
+warning: vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/QuantCutoffLowerH1.lean:663:22: `MeasureTheory.MemLp.mul'` has been deprecated: Use `MeasureTheory.MemLp.fun_mul` instead
+warning: vendor/elliptic/Homogenization/Sobolev/Foundations/CubeNeumannW22CZ/WeakInteriorDQ/QuantCutoffLowerH1.lean:673:14: `MeasureTheory.MemLp.mul'` has been deprecated: Use `MeasureTheory.MemLp.fun_mul` instead
+✔ [3819/3836] Built ConjectureD.Analytic.SpatialPointKernelBasic (3.5s)
+✔ [3820/3839] Built ConjectureD.Analytic.RealSecondChain (3.5s)
+✔ [3821/3839] Built ConjectureD.Analytic.SpatialRadialPower (3.9s)
+✔ [3822/3839] Built ConjectureD.Analytic.CuspHighCompactTrace (4.1s)
+✔ [3823/3839] Built ConjectureD.Analytic.ModularCoordinateWindowMeasure (4.3s)
+✔ [3824/3839] Built ConjectureD.Analytic.CuspScalarUpperCore (4.2s)
+✔ [3825/3839] Built ConjectureD.Analytic.CuspThresholdGreenProfile (4.3s)
+✔ [3826/3883] Built ConjectureD.Analytic.CuspConstrainedThreshold (5.5s)
+✔ [3987/4005] Built ConjectureD.Analytic.CuspWeightedFirstMoment (4.1s)
+✔ [3988/4005] Built ConjectureD.Analytic.CuspThresholdGreenOutput (3.0s)
+✔ [3989/4005] Built ConjectureD.Analytic.CuspThresholdTraceScalar (4.1s)
+✔ [3990/4005] Built ConjectureD.Analytic.SpatialPointParameterDeriv (4.2s)
+✔ [3991/4008] Built ConjectureD.Analytic.CuspScalarUpperLift (4.6s)
+✔ [3992/4009] Built ConjectureD.Analytic.MeanZeroCuspEuclideanWindow (5.1s)
+✔ [3993/4012] Built ConjectureD.Analytic.CuspConstrainedWeakEquation (5.0s)
+✔ [3994/4012] Built ConjectureD.Analytic.CuspThresholdHeightAbsorption (3.8s)
+✔ [3995/4012] Built ConjectureD.Analytic.CuspThresholdHeightCoherence (4.1s)
+✔ [3996/4018] Built ConjectureD.Analytic.SpatialPointKernelRecurrence (3.2s)
+✔ [3997/4018] Built ConjectureD.Analytic.CuspThresholdGreenBound (3.8s)
+✔ [3998/4072] Built ConjectureD.Analytic.CuspThreeTileCover (3.4s)
+✔ [4468/4490] Built ConjectureD.Analytic.UpperWeightedThresholdProjection (7.5s)
+✔ [4469/4492] Built ConjectureD.Analytic.CuspHighTileIntegral (3.7s)
+✔ [4470/4494] Built ConjectureD.Analytic.CuspUpperGradientFiniteCover (3.8s)
+✔ [4471/4499] Built ConjectureD.Analytic.CuspConstrainedPoissonJet (4.6s)
+✔ [4473/4502] Built ConjectureD.Analytic.FixedPoissonPointBound (4.5s)
+✔ [4474/4502] Built ConjectureD.Analytic.CuspConstrainedWindow (4.7s)
+✔ [4475/4502] Built ConjectureD.Analytic.CuspThresholdScalarBound (5.3s)
+✔ [4476/4502] Built ConjectureD.Analytic.PoincareFourierRemainderKernel (4.1s)
+✔ [4477/4502] Built ConjectureD.Analytic.CuspUpperHighValue (4.1s)
+✔ [4478/4502] Built ConjectureD.Analytic.PoincareRemainderRadial (3.8s)
+✔ [4479/4503] Built ConjectureD.Analytic.PoincareGammaGaussianIntegrable (3.0s)
+✔ [4480/4503] Built ConjectureD.Analytic.PoincareGaussianFourier (3.8s)
+✔ [4481/4503] Built ConjectureD.Analytic.PoincareThresholdSchurValue (7.0s)
+✔ [4482/4503] Built ConjectureD.Analytic.LocalPoissonTranslate (4.5s)
+✔ [4483/4505] Built ConjectureD.Analytic.PoincareFourierRemainderEstimate (3.7s)
+✔ [4484/4517] Built ConjectureD.Analytic.CuspUniformBump (4.5s)
+✔ [4493/4520] Built ConjectureD.Analytic.PoincareFourierCentralFactor (3.9s)
+✔ [4495/4520] Built ConjectureD.Analytic.CuspScalarUpperProfile (4.8s)
+✔ [4496/4524] Built ConjectureD.Analytic.BesselCoshMajorant (3.5s)
+✔ [4497/4524] Built ConjectureD.Analytic.PoincareGammaGaussianSlice (3.9s)
+✔ [4498/4528] Built ConjectureD.Analytic.BesselMellinScale (3.2s)
+✔ [4499/4531] Built ConjectureD.Analytic.PoincareFourierRemainderBound (3.8s)
+✔ [4500/4531] Built ConjectureD.Analytic.BesselFourierNormalization (3.2s)
+✔ [4501/4531] Built ConjectureD.Analytic.CuspConstrainedUpperNorm (5.7s)
+✔ [4502/4531] Built ConjectureD.Analytic.PoincareThresholdScalarDecomposition (5.1s)
+✔ [4503/4531] Built ConjectureD.Analytic.PoincareGammaRate (3.0s)
+✔ [4504/4535] Built ConjectureD.Analytic.PoincareFourierCentralPower (3.7s)
+✔ [4507/4535] Built ConjectureD.Analytic.PoincareFrequencyHeight (2.0s)
+✔ [4508/4535] Built ConjectureD.Analytic.BesselCoshOrder (4.1s)
+✔ [4509/4536] Built ConjectureD.Analytic.PoincareThresholdHeightReduction (4.2s)
+✔ [4510/4536] Built ConjectureD.Analytic.PoincareRemainderAnalytic (4.5s)
+✔ [4511/4536] Built ConjectureD.Analytic.SelbergClearedProduct (2.8s)
+✔ [4512/4537] Built ConjectureD.Analytic.PoincareGammaGaussianTransform (4.2s)
+✔ [4514/4538] Built ConjectureD.Analytic.CuspConstrainedSourceNorm (5.5s)
+✔ [4516/4569] Built ConjectureD.Analytic.PoincareThresholdHeightBridge (5.4s)
+✔ [4546/4715] Built ConjectureD.Analytic.PoincareCentralBaseHeight (2.0s)
+✔ [4693/4755] Built ConjectureD.Analytic.SelbergDivisorArithmetic (3.6s)
+✔ [4728/4760] Built ConjectureD.Analytic.BesselCoshOrderNonzero (3.4s)
+✔ [4729/4761] Built ConjectureD.Analytic.BesselMellinExp (3.2s)
+✔ [4730/4761] Built ConjectureD.Analytic.BesselCoshLogIntegral (3.6s)
+✔ [4732/4767] Built ConjectureD.Analytic.SelbergFiniteZeta (3.4s)
+✔ [4733/4767] Built ConjectureD.Analytic.SpatialCayleyGeometry (3.3s)
+✔ [4734/4767] Built ConjectureD.Analytic.SpatialRadialIntegral (3.5s)
+✔ [4735/4767] Built ConjectureD.Analytic.SpatialPointKernelCovariance (3.7s)
+✔ [4736/4767] Built ConjectureD.Analytic.SpatialPointKernelLocalComparison (3.3s)
+✔ [4737/4767] Built ConjectureD.Analytic.SpatialSummabilityTopology (3.3s)
+✔ [4738/4767] Built ConjectureD.Analytic.CuspConstrainedPointBound (6.2s)
+✔ [4739/4767] Built ConjectureD.Analytic.SpatialIntegrableSeries (2.9s)
+✔ [4740/4767] Built ConjectureD.Analytic.BesselMellinTransform (3.1s)
+✔ [4741/4767] Built ConjectureD.Analytic.SelbergFiniteBound (3.2s)
+✔ [4742/4767] Built ConjectureD.Analytic.PoincareFourierRemainderSeries (8.8s)
+✔ [4743/4767] Built ConjectureD.Analytic.SpatialDiskIntegral (3.0s)
+✔ [4744/4767] Built ConjectureD.Analytic.SpatialPointKernelMassInvariant (2.8s)
+✔ [4745/4767] Built ConjectureD.Analytic.PoincareFourierBesselTransform (2.9s)
+✔ [4746/4767] Built ConjectureD.Analytic.PoincareThresholdCuspBound (4.1s)
+✔ [4747/4767] Built ConjectureD.Analytic.PoincareFourierRemainderThreshold (2.0s)
+✔ [4748/4767] Built ConjectureD.Analytic.PoincareFourierCentralSplit (3.1s)
+✔ [4749/4767] Built ConjectureD.Analytic.SpatialPointKernelMass (2.9s)
+✔ [4750/4767] Built ConjectureD.Analytic.PoincareCentralFactor (2.5s)
+✔ [4751/4767] Built ConjectureD.Analytic.PoincareThresholdFundamentalBound (2.8s)
+✔ [4752/4767] Built ConjectureD.Analytic.SpatialPointKernelMassAll (2.1s)
+✔ [4753/4767] Built ConjectureD.Analytic.PoincareCentralNumerator (2.6s)
+✔ [4754/4767] Built ConjectureD.Analytic.PoincareCentralFactorBound (2.4s)
+✔ [4755/4767] Built ConjectureD.Analytic.SpatialPointKernelComplexIntegrable (2.0s)
+✔ [4756/4767] Built ConjectureD.Analytic.PoincareCentralHeightCoherence (2.4s)
+✔ [4757/4767] Built ConjectureD.Analytic.PoincareCentralFrequencyBound (2.1s)
+✔ [4758/4767] Built ConjectureD.Analytic.SpatialOrbitKernelBasic (2.1s)
+✔ [4759/4767] Built ConjectureD.Analytic.PoincareCentralQuotient (2.3s)
+✔ [4760/4767] Built ConjectureD.Analytic.SpatialOrbitSummable (2.1s)
+✔ [4761/4767] Built ConjectureD.Analytic.PoincareCentralBaseBound (2.7s)
+✔ [4762/4767] Built ConjectureD.Analytic.PoincareCentralSelbergCleared (2.9s)
+✔ [4763/4767] Built ConjectureD.Analytic.SpatialOrbitReal (2.3s)
+✔ [4764/4767] Built ConjectureD.Analytic.SpatialOrbitNormal (2.4s)
+✔ [4765/4767] Built ConjectureD.Analytic.PoincareCentralSelberg (2.3s)
+✔ [4766/4767] Built ConjectureD.Analytic.SpatialOrbitContinuity (1.0s)
+✔ [4767/4767] Built ConjectureD.Analytic.PoincareCentralJointBound (2.2s)
+Build completed successfully (4767 jobs).

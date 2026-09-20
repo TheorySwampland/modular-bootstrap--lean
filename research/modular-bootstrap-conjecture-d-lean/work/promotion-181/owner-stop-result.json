@@ -1,0 +1,93 @@
+{
+  "status": "owner_stopped_exhaustive_export",
+  "run_id": "8701e3d066df4ba5bb64773f24af4e99",
+  "report_path": "work/verification/report.json",
+  "report_sha256": "d3d27b3d79f9a8ea8645f3888e59f949ae6965c3fe692f8f28fdd2c414c72d6d",
+  "report_status": "failed",
+  "report_exit_status": 1,
+  "source_identity_count": 1080,
+  "checks": {
+    "verification_artifact_regression": "passed",
+    "vendored_source_regression": "passed",
+    "frozen_comment": "passed",
+    "repository_source_blobs": "passed",
+    "external_computational_evidence": "not_applicable",
+    "vendored_fixed_point_source": "passed",
+    "vendored_elliptic_source": "passed",
+    "override_names": "passed",
+    "dependency_identities": "passed",
+    "lean_toolchain": "passed",
+    "lean_toolchain_prefix": "passed",
+    "ambient_lean_path": "passed",
+    "clean_project_build": "passed",
+    "declaration_export": "failed",
+    "import_source_export": "failed",
+    "imported_local_source_coverage": "failed",
+    "complete_printed_expression": "failed",
+    "transitive_axiom_closure": "failed",
+    "actual_construction_endpoints": "not_run",
+    "dependency_unchanged_during_verification": "passed",
+    "dependency_identity_after": "passed",
+    "imported_dependency_source_coverage": "failed",
+    "source_unchanged_during_verification": "passed",
+    "serialized_artifact_integrity": "passed"
+  },
+  "commands": [
+    {
+      "label": "clean-project-build",
+      "argv": [
+        "lake",
+        "--packages",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/package-overrides.json",
+        "--rehash",
+        "--no-cache",
+        "build",
+        "ConjectureD"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 0,
+      "duration_seconds": 693.669,
+      "log": "log/344-clean-project-build.log",
+      "log_artifact": {
+        "path": "log/344-clean-project-build.log",
+        "encoding": "identity",
+        "stored_bytes": 85029,
+        "sha256": "3905a96e3708fce26bbe204f0630f5e5ee6cfbad4617c1521c6696c1beac7c27",
+        "decoded_bytes": 85029,
+        "decoded_sha256": "3905a96e3708fce26bbe204f0630f5e5ee6cfbad4617c1521c6696c1beac7c27"
+      },
+      "stdout_bytes": 85013,
+      "stderr_bytes": 0,
+      "stdout_sha256": "6a29221641a9f9b3cb5d7bbe6b226ce3c213ef21b05834646259b425a7c582fc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "declaration-audit",
+      "argv": [
+        "lake",
+        "--packages",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/package-overrides.json",
+        "env",
+        "lean",
+        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/work/verification/audit-driver.lean"
+      ],
+      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "exit_status": 143,
+      "duration_seconds": 300.087,
+      "log": "log/345-declaration-audit.log",
+      "log_artifact": {
+        "path": "log/345-declaration-audit.log",
+        "encoding": "identity",
+        "stored_bytes": 16,
+        "sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596",
+        "decoded_bytes": 16,
+        "decoded_sha256": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": "Historical final outcome of the unmodified pre-repair 181-module run. The report remains failed. No new exhaustive export was completed; later targeted evidence is separate."
+}

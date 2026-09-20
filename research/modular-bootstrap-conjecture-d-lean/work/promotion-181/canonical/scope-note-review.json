@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/public_contract/selberg_lift",
+  "review_kind": "bounded source/API scope comparison of draft mathematical claims",
+  "result": "No concrete misleading claim or missing qualification found in the reviewed drafts.",
+  "findings": [],
+  "context": {
+    "promotion_scope": "26 packages / 85 modules",
+    "composition": "frozen base 14/34 + supplement 9/45 + current stopline 3/6",
+    "scope_count_independently_verified": false
+  },
+  "draft_anchors": [
+    {
+      "path": ".lake/poincare-canonical-promotion-draft/canonical-seed.md",
+      "sha256": "37ab0c150ae388d7e42c76bc76c06cb4fc345e26aa7a3968650237d19a5e8c7a",
+      "bytes": 5025
+    },
+    {
+      "path": ".lake/poincare-canonical-promotion-draft/spinning-fourier.md",
+      "sha256": "9550c8d750c1931ffc81239f4127fd0b86370d2bec2e400c9db3b38b795ef47f",
+      "bytes": 2725
+    }
+  ],
+  "selected_source_anchors": [
+    {
+      "path": ".lake/poincare-general-threshold-next/source/PoincareGeneralThresholdScratch.lean",
+      "sha256": "15bee970b822bce7e3cdab277042cb38afd66b5a67bd17bc6f66de7d59194a4f",
+      "bytes": 5451
+    },
+    {
+      "path": ".lake/poincare-general-threshold-next/source/PoincareEnergyContinuationScratch.lean",
+      "sha256": "d48d3a5d364b14414b3acbf377877ec8a6545abb7567a520dc9e0c1922560c6f",
+      "bytes": 4694
+    },
+    {
+      "path": ".lake/poincare-energy-identification-next/source/PoincareEnergyIdentificationScratch.lean",
+      "sha256": "ce6f58e4138d5b39498628564a772fc8601018c566d6e96a51afb3d2349f69ca",
+      "bytes": 3585
+    },
+    {
+      "path": ".lake/poincare-general-seed-smooth-next/source/PoincareGeneralSeedSmoothScratch.lean",
+      "sha256": "fe6a0d911c92a8bc31df38a100e0aa9abe4ae4f6c4020cf1ca62e3573d32325b",
+      "bytes": 1274
+    },
+    {
+      "path": ".lake/poincare-energy-entire-next/source/PoincareCompactEnergyEntireScratch.lean",
+      "sha256": "e06c4dd0f54042ad3dc447cddd6c8c189a73500b2f5891e8c16d03c744338bc3",
+      "bytes": 3086
+    },
+    {
+      "path": ".lake/poincare-signed-superposition-next/source/PoincareSignedSuperpositionScratch.lean",
+      "sha256": "eb35637b4f12a020a1b4e2e0a7a9b515297390a53a7c30f159f160f65abe1aa8",
+      "bytes": 5757
+    },
+    {
+      "path": ".lake/poincare-signed-superposition-next/source/PoincareFiniteSuperpositionScratch.lean",
+      "sha256": "932dd208689b3563ed41b3ded312d5d2bf8c3724c605a36562e650e5b16afb0f",
+      "bytes": 3300
+    },
+    {
+      "path": ".lake/poincare-compact-superposition-next/source/PoincareCompactSuperpositionScratch.lean",
+      "sha256": "76e751c9656ed7fd2f9d79ec52ca24a3c8bf83ae729d7174a3967e3436ed49fd",
+      "bytes": 6740
+    },
+    {
+      "path": ".lake/poincare-compact-superposition-next/physical/source/PoincareCompactSuperpositionAnalyticScratch.lean",
+      "sha256": "bfa018d7cdf80955ff845614b293bb8a812962872bf637571a33d1d6dc81f95b",
+      "bytes": 1823
+    },
+    {
+      "path": ".lake/poincare-compact-superposition-next/source/PoincareFiniteContinuationScratch.lean",
+      "sha256": "87c0b4fe7c7c232a5572b80c3997ffea298a25a88b4a14e1c4d09dd582864265",
+      "bytes": 4156
+    },
+    {
+      "path": ".lake/poincare-fourier-continuation-next/source/PoincareFourierContinuationScratch.lean",
+      "sha256": "7fd02d8d3ad289856f37d26f4b566ad1af85623876f06850db8856d2684ee455",
+      "bytes": 6909
+    },
+    {
+      "path": ".lake/poincare-fourier-regroup-next/source/PoincareFourierRegroupScratch.lean",
+      "sha256": "4f1864601c10cfc8d78a7cbb71a6b02b8e3ce5b47d1951a05362962d7436715a",
+      "bytes": 2014
+    },
+    {
+      "path": ".lake/poincare-threshold-weak-next/source/PoincareThresholdWeakScratch.lean",
+      "sha256": "f61533f06fd5d3991c62a248039f347b8d477ff0282e6e38ae0399cb189943ca",
+      "bytes": 7976
+    },
+    {
+      "path": ".lake/poincare-threshold-hessian-next/source/PoincareThresholdJetScratch.lean",
+      "sha256": "b825c4156258e228a9cf67da6adef982fce768d65bb8769cf9d14c552ea4da43",
+      "bytes": 4602
+    },
+    {
+      "path": ".lake/poincare-fourier-unfold-next/source/PoincareFourierKernelScratch.lean",
+      "sha256": "0516d369c5b604797ba3feed613d30b2b70e0b9ab0122bbac1b3ace235e0d50d",
+      "bytes": 5752
+    }
+  ],
+  "confirmed_scope": [
+    {
+      "claim": "General threshold spatial smoothness covers every complex energy and signed spin on the upper half-plane.",
+      "api": [
+        "contDiffAt_generalThresholdSeed",
+        "contDiffOn_generalThresholdSeed"
+      ]
+    },
+    {
+      "claim": "The threshold value is pointwise entire in complex energy; the actual energy correction is analytic as a C(K)-valued map for Re(s)>0.",
+      "api": [
+        "analyticAt_generalThresholdSeed_energy",
+        "compactEnergySeries_analyticAt_energy"
+      ]
+    },
+    {
+      "claim": "The common compact-observation continuation radius is selected before energy and spin; agreement with the actual original series holds throughout Re(s)>1 by the supplemental identification.",
+      "api": [
+        "analyticOnNhd_continuedSeedOn",
+        "continuedSeedOn_eq_series_full_convergence"
+      ]
+    },
+    {
+      "claim": "The signed-row and finite-spin continuation claims require the stated variation-a.e. physical support |J|<=E<=B; they hold on the full stated continuation region.",
+      "api": [
+        "analyticOnNhd_rowContinuationOn",
+        "analyticOnNhd_finiteContinuationOn"
+      ]
+    },
+    {
+      "claim": "The zero-energy weak equation and jet apply to the canonical zero-energy threshold seed; general-energy smoothness follows by adding the actual smooth energy-difference series.",
+      "api": [
+        "thresholdSeed_weak_equation_integrable",
+        "thresholdSeed_weak_equation",
+        "exists_thresholdResidualJet",
+        "contDiffAt_generalThresholdSeed"
+      ]
+    },
+    {
+      "claim": "The Fourier continuation discussed is E=0. The actual Kloosterman denominator HasSum and full regrouping require Re(s)>1; each fixed unrolled kernel is ordinarily integrable already for Re(s)>1/2.",
+      "api": [
+        "hasSum_kloosterman_fourier",
+        "complexPoincareSeries_fourier_eq",
+        "integrable_fourierKernel"
+      ]
+    },
+    {
+      "claim": "The notes do not assert termwise denominator continuation at threshold or a continued central Kloosterman-zeta/Bessel denominator identity.",
+      "api": []
+    }
+  ],
+  "verification_limits": [
+    "This is a source/API scope review, not compiler verification, a proof replay, or an axiom audit.",
+    "No builds, audit exports, full audit/stdout/archive reads, or tracked edits were performed for this review.",
+    "Only selected relevant source signatures and nearby source arguments were inspected; this is not a fresh semantic review of every module in the 85-module scope or every transitive dependency.",
+    "Hashes were computed when preserving this completed review from the named draft and source files; source proof bodies and audit outputs were not reread during preservation.",
+    "Any later change to an anchored file requires checking whether this review still applies."
+  ]
+}

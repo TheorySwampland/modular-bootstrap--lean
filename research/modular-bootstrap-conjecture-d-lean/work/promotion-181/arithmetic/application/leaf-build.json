@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "started_at": "2026-09-19T23:56:44.403390+00:00",
+  "finished_at": "2026-09-19T23:57:42.328577+00:00",
+  "argv": [
+    "lake",
+    "--packages",
+    ".lake/package-overrides.json",
+    "build",
+    "ConjectureD.Analytic.SpatialPointKernelRecurrence",
+    "ConjectureD.Analytic.CuspConstrainedWindow",
+    "ConjectureD.Analytic.PoincareCentralJointBound",
+    "ConjectureD.Analytic.SpatialOrbitContinuity",
+    "ConjectureD.Analytic.SpatialOrbitReal"
+  ],
+  "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+  "exit_status": 0,
+  "duration_seconds": 57.92513083294034,
+  "scope": "Targeted5coveringleafbuilds for exact96normalization, includinggenerated/privatecache name resolution; not a cleanfullaudit.",
+  "streams": {
+    "stdout": {
+      "path": ".lake/post85-followup-promotion/application/leaf-build.stdout.log",
+      "bytes": 12676,
+      "sha256": "456a1ac2e278cd0d222d9bb879381ae1bf933d094a9023780f4a2c257e5f1a3e"
+    },
+    "stderr": {
+      "path": ".lake/post85-followup-promotion/application/leaf-build.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

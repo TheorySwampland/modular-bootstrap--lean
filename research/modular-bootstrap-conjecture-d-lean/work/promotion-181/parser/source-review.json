@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "passed_source_only",
+  "recorded_at": "2026-09-19T23:49:40.850303+00:00",
+  "reviewer": "/root/public_contract/elliptic_h1/line_parser_review",
+  "recorded_by": "/root/public_contract/elliptic_h1",
+  "attribution": "Independent final reviewer message; no test execution, output/archive reads, builds or edits by reviewer.",
+  "candidate_sha256": "d695d8655faff53c5c488c311da8dbada652ee1ee8889ecab5f00f3126e76034",
+  "baseline_sha256": "2ce6c2851c675d0119cf389c1fbdd9b77dac5d5c8e427d1bb29f53bc1ccc5eee",
+  "findings": [],
+  "scope": [
+    "Exact diff limited to imports/helper/loop replacement/successful parse cleanup",
+    "All four tag handlers and ordering unchanged",
+    "Valid UTF-8 and all 11 splitlines separators preserved across physical LF lines",
+    "Reached UTF-8 errors retain original bytes and global byte offsets",
+    "Authorized malformed cross-physical-line error precedence documented; no second validation pass",
+    "stdout cleanup follows complete parsing and precedes serialization; command evidence already recorded",
+    "Largest-physical-line memory qualification; no constant memory or crash-cause claim"
+  ]
+}

@@ -1,0 +1,2847 @@
+{
+  "schema_version": 1,
+  "status": "read_only_token_replay_and_dag_review_passed",
+  "reviewed_plan": {
+    "path": ".lake/post85-followup-promotion/plan.json",
+    "sha256": "4267a68b3ac7754a08dcef1039218107f8b1df396e1068209554030cdb4b2d3d"
+  },
+  "operational_fields_sha256": "6a2cdb929d98bf65c7c11ba7601c1b15cbb176a3e0d8684a9055765535e471ee",
+  "scanner": {
+    "path": ".lake/poincare-canonical-promotion/identifier-scanner.mjs",
+    "sha256": "9be86b96111cd2e51d3c654c590a08f9b6ee5829f190c7b2e2c2ace705a56908",
+    "reuse": "Exact sealed85 scanner; no scanner mutation.",
+    "verified": true
+  },
+  "method": {
+    "independent_identifier_rule_implementation": true,
+    "Lean_invoked": false,
+    "sealed85_scanner_reused": true,
+    "edit_maps_compared_against_both_scanners": true,
+    "offset_unit": "UTF-16 code units, original source",
+    "normalization": "in-memory exact descending slice replay; original UTF-8 gaps and protected spans compared byte-for-byte",
+    "lexer_primary_source_files": [
+      {
+        "path": "/Users/Reiko/.elan/toolchains/leanprover--lean4---v4.34.0/src/lean/Init/Meta/Defs.lean",
+        "sha256": "01154a5f32560e2e971728ccb90a0cba6faa2f5c4764c9bab4bbcf7cb60b20b6"
+      },
+      {
+        "path": "/Users/Reiko/.elan/toolchains/leanprover--lean4---v4.34.0/src/lean/Init/Data/Char/Basic.lean",
+        "sha256": "eb172f2a018dae3fcfe1f1d13d3a20f95604781e2cd9d2fee496e35141c5b2fe"
+      },
+      {
+        "path": "/Users/Reiko/.elan/toolchains/leanprover--lean4---v4.34.0/src/lean/Lean/Parser/Basic.lean",
+        "sha256": "9fc3df26147bb4c8dca560507426474f975628ad8598bbb4f5e392cea24ae8d7"
+      },
+      {
+        "path": "/Users/Reiko/.elan/toolchains/leanprover--lean4---v4.34.0/src/lean/Lean/Parser/Module/Syntax.lean",
+        "sha256": "95fceb73fa2c26f1266bc02859b68c0f6a725577a8529060c8f4982930271669"
+      }
+    ],
+    "actual_surface_limits": "No string or character literals occur in this96-source corpus; no Lean elaboration or proof-semantic rereview.",
+    "review_helper": {
+      "path": "/tmp/normalization96-token-check.mjs",
+      "sha256": "e116c651a7c4c0dec2db252703c1ed8a7461ffb80d5ae3d6980819ad1f312e6a"
+    },
+    "operational_digest_serialization": "SHA256(UTF8(JSON.stringify(Object.fromEntries(plan.operational_field_keys.map(k => [k, plan[k]]))))) with verified exact ordered key list"
+  },
+  "lexical_replay": {
+    "edit_count": 459,
+    "protected_block_comments": 365,
+    "protected_line_comments": 0,
+    "string_literal_spans": 0,
+    "character_literal_spans": 0,
+    "edits_intersecting_protected_spans": 0,
+    "scratch_occurrences_in_protected_spans": 0,
+    "diagnostic_lines_removed": 0,
+    "trailing_whitespace_lines": 0,
+    "crlf_lines": 0,
+    "terminal_newlines_added": 0,
+    "remaining_scratch_identifiers": 0,
+    "source_bytes": 367113,
+    "normalized_bytes": 366700,
+    "all96_original_sha256_match": true,
+    "all96_predicted_normalized_sha256_match": true,
+    "all459_recorded_UTF16_slice_edits_match_independent_tokenization": true,
+    "recorded_edit_groups_and_offsets_order_match": true,
+    "original_slices_and_nonoverlap_verified": true,
+    "protected_spans_preserved_byte_for_byte": true,
+    "all_unedited_UTF8_gaps_and_tail_preserved_byte_for_byte": true,
+    "all96_normalized_import_arrays_match": true,
+    "no_unrecorded_edit": true
+  },
+  "imports": {
+    "raw_edges": 242,
+    "owned96_edges": 115,
+    "prior85_edges": 8,
+    "prior109_edges": 9,
+    "unchanged_other_external_edges": 110
+  },
+  "per_module": [
+    {
+      "source": ".lake/bessel-cosh-order-next/source/BesselCoshMajorantScratch.lean",
+      "source_sha256": "b6f7a01ded14f6dcff850a16cf666d8989bfec86b21933099548c49efe5db549",
+      "normalized_sha256": "ad54912e4c27d561d1e04e306b5c6fb293a45b3051c398f98af104e6e84d6d94",
+      "token_edits": 2,
+      "protected_spans": 6,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/bessel-cosh-order-next/source/BesselCoshOrderScratch.lean",
+      "source_sha256": "9260d0bb0238251b58d3ed59242020361e0decab9e0d5e97d002736f59c807a6",
+      "normalized_sha256": "a518f75e42b44f2521645b2212e79336df412a5fe92cfa623bf1e496495787db",
+      "token_edits": 5,
+      "protected_spans": 17,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/bessel-cosh-order-next/source/BesselCoshOrderNonzeroScratch.lean",
+      "source_sha256": "411997b3c414d0c64d56cb343fa52392d588e43dec92287228a1645edaa7cf2d",
+      "normalized_sha256": "fc90e659c3acd6fb10e9312036580527876b48ab250a93963495a9ccef9b0df2",
+      "token_edits": 3,
+      "protected_spans": 4,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/bessel-mellin-next/source/BesselCoshLogIntegralScratch.lean",
+      "source_sha256": "147c7b29d87ac89d4ba606651c9daef091123c52713d52c3e307394e759c557c",
+      "normalized_sha256": "dc34b395c69da234f896a96891b5e14ee54c3475fadc8378e1f97d7bef65b65d",
+      "token_edits": 3,
+      "protected_spans": 5,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/bessel-mellin-next/source/BesselMellinScaleScratch.lean",
+      "source_sha256": "0b4c3ca2f5cb076f9bb552edaac1a6938fcb9f3d9679007fcae6c589dd20ed1d",
+      "normalized_sha256": "968002daefc61b49ee5dcc6035d69709dc8bb914a50f9f908ece2a3668d84d7b",
+      "token_edits": 2,
+      "protected_spans": 4,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/bessel-mellin-next/source/BesselMellinExpScratch.lean",
+      "source_sha256": "56cbe3451fbd366de6269c9cb2f8572680c37ed1780b8b077969a84f835c65b5",
+      "normalized_sha256": "5f1d95225ef05f96b8d3f0ba4d7e10c82b862e0b9373db569cdfc07a05a9aebd",
+      "token_edits": 3,
+      "protected_spans": 1,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/bessel-mellin-next/source/BesselMellinTransformScratch.lean",
+      "source_sha256": "f3f2c1fa8f8bdf31a04990cea8b746cac8b4d173c87b2d414c3b92e1488b15ce",
+      "normalized_sha256": "a6727342e6f1964189379087ede22577b5bfd1de3599469483980b4fbe3c5d73",
+      "token_edits": 5,
+      "protected_spans": 4,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-fourier-remainder-next/source/PoincareFourierRemainderKernelScratch.lean",
+      "source_sha256": "2ba932378cfdd294eae70585c9dcde83665e5da39d02d25a1c2f048c97169e25",
+      "normalized_sha256": "a5492987ca564dea1a91c74fbe994208876bfd3a4c36f7739950af599ecf35e9",
+      "token_edits": 4,
+      "protected_spans": 5,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-fourier-remainder-next/source/PoincareFourierRemainderEstimateScratch.lean",
+      "source_sha256": "710a784a1bcc24b0900e471f420d4258f2732c3f94efed3083f430dfaf2636e2",
+      "normalized_sha256": "b2304987c73952d89870a32b530cd52df8cb9c379c11ea94a095277bfdfdcf21",
+      "token_edits": 3,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-fourier-remainder-next/source/PoincareRemainderRadialScratch.lean",
+      "source_sha256": "31fac663a2d4e02cfd3e62fc7a1e68393b9b9c642a5ccb194bd800da2070cd00",
+      "normalized_sha256": "de529959c65e828279fc8e0851491539db97514e8b7a01ef2c562a1d69437266",
+      "token_edits": 2,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-fourier-remainder-next/source/PoincareFourierRemainderBoundScratch.lean",
+      "source_sha256": "ff74d5c704a5943a628479a6cfb5efb44ac3e6e08aca7b794c9377603c26555a",
+      "normalized_sha256": "7ec551a7e45891b3d9991500879dcbd70586a0e88ca7930adac7e5b0fe3f7e26",
+      "token_edits": 4,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-fourier-remainder-next/source/PoincareRemainderAnalyticScratch.lean",
+      "source_sha256": "894e71c4ae5f6ee062ebc9e6409edd8d3724eacbfb5d08b43ef79afde9d69e22",
+      "normalized_sha256": "d378be805e798d17a6998f7683c52ae5d7c64178180e8ec6556306c02ce61c00",
+      "token_edits": 3,
+      "protected_spans": 4,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-fourier-remainder-next/source/PoincareFourierCentralFactorScratch.lean",
+      "source_sha256": "52cd17ac9c7a6507f497d5b5730d6a2a7ee2fd7be91a428bc64829f0422bf975",
+      "normalized_sha256": "aa210e70eeaee0743a6c6101cad177dfb023218034471ca9d176f8c407db6b7b",
+      "token_edits": 4,
+      "protected_spans": 5,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-fourier-remainder-next/source/PoincareFourierRemainderSeriesScratch.lean",
+      "source_sha256": "11fcaad92983e95b60a8b9c83ae4a3c2f15519720c6b7fd9e63e30fc628d8431",
+      "normalized_sha256": "190dfcbabb4b8c154d14ff2c07a1ad3d8aef9b56f1981d4de1eab4c5c669c71a",
+      "token_edits": 4,
+      "protected_spans": 9,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-fourier-remainder-next/source/PoincareFourierRemainderThresholdScratch.lean",
+      "source_sha256": "4f0f17f3caefaa37717131ef4020f9adb5fd3f68f59920132d92fcb2950200cf",
+      "normalized_sha256": "7b454cf88223ff1f99eb3a106e7fbfaf9a3d10e22a88b455b207b4e58d5d05f9",
+      "token_edits": 3,
+      "protected_spans": 4,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-fourier-remainder-next/source/PoincareFourierCentralSplitScratch.lean",
+      "source_sha256": "8fefbd9c8e0771eeab33f0da042bef888168202efd90b475d3faaf245d3b5216",
+      "normalized_sha256": "56356dededc112938ef33ca889428f5d09b6c48c9523ad118cfc2d7faf3de295",
+      "token_edits": 8,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-threshold-scalar-next/source/CuspWeightedFirstMomentScratch.lean",
+      "source_sha256": "a1ed9964707381f7c269a89b6be394c7339ce7d12026ab818052bea192485d17",
+      "normalized_sha256": "f7e8ee3df29ad3a5128f4e6e216d670b7e46e3d16efa07a6dfa61fbbf50fd0ec",
+      "token_edits": 2,
+      "protected_spans": 6,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-threshold-scalar-next/source/CuspThresholdGreenProfileScratch.lean",
+      "source_sha256": "5cda10b248410570d21d3784f56213ce0b8ece1da02b40ed073b9ddde6e121f9",
+      "normalized_sha256": "4cba4c24f30b1553747966c3bdbc748ed3003b8293807303c280623fcaa367c0",
+      "token_edits": 2,
+      "protected_spans": 5,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-threshold-scalar-next/source/CuspThresholdGreenBoundScratch.lean",
+      "source_sha256": "ac9c97141a6d5d605cfb3ee34fdee85a41988ac55a0298d36d6a2a6bc3ab04cb",
+      "normalized_sha256": "d4a233e26bb1bbf4b7d4c4638237e248293b4b2d4af8655d0b5158034af8e7c1",
+      "token_edits": 5,
+      "protected_spans": 6,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-threshold-scalar-next/source/CuspThresholdGreenOutputScratch.lean",
+      "source_sha256": "22e751b43acd94c08af542051e83c93ad12a02f87d5aa75a24af860dbed769be",
+      "normalized_sha256": "db240ae8cf69919e28e1cf903d64aaeed431b4c3ccad5431fcf35e7f081d712b",
+      "token_edits": 2,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-threshold-scalar-next/source/CuspThresholdTraceScalarScratch.lean",
+      "source_sha256": "42852f439d141ddb69dfab6bd85344f8243550d157a419a2bd4e5e8f81d58851",
+      "normalized_sha256": "49161d27d9caa5214fbb138bd140c32d10f7e3ddb4ce35a51179868ef586ebf3",
+      "token_edits": 2,
+      "protected_spans": 9,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-threshold-scalar-next/source/CuspThresholdScalarBoundScratch.lean",
+      "source_sha256": "dcf0f2d5d65de00fd87714bd125fd7d07f4618cd257b748c0686bf11d4de8edf",
+      "normalized_sha256": "45d1eca6ee0d817de067c96e048bdae76f7ac12af6333baf7a87f00979099d15",
+      "token_edits": 10,
+      "protected_spans": 10,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-point-kernel-next/SpatialPointKernelBasicScratch.lean",
+      "source_sha256": "8fdf72b65dced980dfa6434ad1539cc1172635f06ef44c9363848d1baa26ccd4",
+      "normalized_sha256": "77ada5cdcdb4d1b5f76366031dce554b0a7b0372e5d9fa9563bc9b351eb72395",
+      "token_edits": 2,
+      "protected_spans": 0,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-point-kernel-next/RealSecondChainScratch.lean",
+      "source_sha256": "d8650619a91660fe317a0e2cbae84d4352ef996b4cdc940c0f2169db8737840d",
+      "normalized_sha256": "69266a08d5a3e9974296b7e5b3ae664c78a46ff2ee18eb77a692d7f5ec8cd7d3",
+      "token_edits": 2,
+      "protected_spans": 1,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-point-kernel-next/SpatialPointParameterDerivScratch.lean",
+      "source_sha256": "7ed146796b010d2437a61cf5b216999e3080213cf1bc8cc35a4beff91768d972",
+      "normalized_sha256": "9fcbd0804678fb69bdca76d1d5483052deeb4cf5552916af7a994c053129a2da",
+      "token_edits": 7,
+      "protected_spans": 1,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-point-kernel-next/SpatialRadialPowerScratch.lean",
+      "source_sha256": "f4160ba00a45b50d3ac1291861b8ecf8600513bbe374dd9316ab3611c174b665",
+      "normalized_sha256": "16cd1bc0c4598744cc61969ef61ecd4ab211fa66583a432cc203e8c81b94e9df",
+      "token_edits": 6,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-point-kernel-next/SpatialPointKernelRecurrenceScratch.lean",
+      "source_sha256": "d5b5973fca0543d6902f6e683beff71a5372a3d115d27d9211b89f1361fcb86b",
+      "normalized_sha256": "789b1a879e477672e30be9819ddbe3ea2a7b75c351894290f34b988a8ebabbda",
+      "token_edits": 6,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-height-reduction-next/source/PoincareThresholdHeightReductionScratch.lean",
+      "source_sha256": "ee90a12f2ef2103f3993a15dd176fed9937b83e3fc8d0abe9bcf84a46f4cd9bc",
+      "normalized_sha256": "383acf501a5ab1cd370425a0887de54279ae7bbf238c44ba18273d40e065d7d8",
+      "token_edits": 7,
+      "protected_spans": 4,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-gamma-gaussian-next/source/PoincareGammaGaussianIntegrableScratch.lean",
+      "source_sha256": "724089256d3643bf21ba370e80f9611272082b1381ff3e47b592b268605bfa42",
+      "normalized_sha256": "96c9ed02b2ade25df02e7cd3f384a2013700c094913945c2861cf30c4bb852fb",
+      "token_edits": 2,
+      "protected_spans": 5,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-gamma-gaussian-next/source/PoincareGaussianFourierScratch.lean",
+      "source_sha256": "74ec7a909d42eb86301cd212983d3e43e7f6e9057415ec083dce13921bbd961f",
+      "normalized_sha256": "9b31e8675c79c986de42f3686f84e79362dfc0476ebff3698675f92b66101c90",
+      "token_edits": 2,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-gamma-gaussian-next/source/PoincareGammaGaussianSliceScratch.lean",
+      "source_sha256": "a063cf5722001774cb48a1c7767f7e2bb89050b2a7cb3b1a6b57508d04b93226",
+      "normalized_sha256": "34fbf80f034ac778cffc51850b411f4d4c3fff1e823efc11a7aa705e1405e894",
+      "token_edits": 4,
+      "protected_spans": 4,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-gamma-gaussian-next/source/PoincareGammaRateScratch.lean",
+      "source_sha256": "9295e03e224009d96b079b661592d568afa3fd6be428fa0d9b811bcd3da4e01a",
+      "normalized_sha256": "158106b355815621a10ffb383da451676534675f6b6d4ef4943095cb36ef7ae0",
+      "token_edits": 4,
+      "protected_spans": 1,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-gamma-gaussian-next/source/PoincareGammaGaussianTransformScratch.lean",
+      "source_sha256": "b53f7024fce94175fab97d2ea6f8f56761c001efcf9ec5eec02fb03a1878a6c1",
+      "normalized_sha256": "5c6c60b5114ca9897b67ead089a61e6c16299e8d33b537b0c99a1d059cfb7f01",
+      "token_edits": 6,
+      "protected_spans": 4,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-fourier-bessel-next/source/BesselFourierNormalizationScratch.lean",
+      "source_sha256": "e47535f698b15c023474586515d6ce754d9721c195fe6c853b950e9eff42d958",
+      "normalized_sha256": "db2a5543b7c412c51927e7fc7e750f2a738a337148846461f28e1d26b64b106b",
+      "token_edits": 2,
+      "protected_spans": 4,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-fourier-bessel-next/source/PoincareFourierCentralPowerScratch.lean",
+      "source_sha256": "79a8d9ac4a8193c0403011eb6f13ed3a1481cf150dc52df8dcbd10fca52f3359",
+      "normalized_sha256": "904eb1ee5b728a5b38952f07e9dc1ad406446ede1281a89a7aa66514b0c0fa27",
+      "token_edits": 3,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-fourier-bessel-next/source/PoincareFourierBesselTransformScratch.lean",
+      "source_sha256": "6ae1a646bae4b2af7bf393efb9d39e233639dd7c3e0d3b2cc20e1d5514b7219e",
+      "normalized_sha256": "3585e6d198caf3042ca80873715d50a02c97c171e5673dc56cbfed4db1c0385a",
+      "token_edits": 8,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-point-covariance-next/SpatialPointKernelCovarianceScratch.lean",
+      "source_sha256": "f17d8baff00ac2f108ff888a048c643956f0d14a5d6859fddc1dd01d0e6672b5",
+      "normalized_sha256": "d2c6091c0d8e9a2fda53bc8329301ffe3c1dd2b5fab1bd0352c0b0f1775c4720",
+      "token_edits": 7,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-point-covariance-next/SpatialPointKernelMassInvariantScratch.lean",
+      "source_sha256": "3006a71c2feecdf85ba8b5a4ef57eb53b8d0d396c2705c86bb94b5614d5da551",
+      "normalized_sha256": "54c0319d9b7ed926e603d3abb2e241247129d0656c9864d314802efa5f8a2724",
+      "token_edits": 3,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-height-next/source/ModularCoordinateWindowMeasureScratch.lean",
+      "source_sha256": "138747b99aeffdaf09cf036bb00b6252bded6a0eb23b73886a87c6434bc828ad",
+      "normalized_sha256": "c926b43b90dd58c2f5221b6b82cc7306e10e2ff7445eea6adaf10ca8c05007e0",
+      "token_edits": 2,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-height-next/source/MeanZeroCuspEuclideanWindowScratch.lean",
+      "source_sha256": "8b765cb0c2d1e28cca32e558a5cc4b1bf4126b12ae4fc68efc270d93c3bbecca",
+      "normalized_sha256": "9a75e9809ac6974edfc36ab5a7b0ceab0c812d1a91e9062953b37edd774c5f87",
+      "token_edits": 4,
+      "protected_spans": 7,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-height-next/source/CuspHighCompactTraceScratch.lean",
+      "source_sha256": "c8c3aaebd4fb42b5d4c73d24989cef74145b94bada3ca10d9cad27c5afd5d1c0",
+      "normalized_sha256": "62120a6dbc417e5cd3ec4913855c4e34fe59d585d5ce6a685aee3b350104c0ad",
+      "token_edits": 2,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-height-next/source/CuspConstrainedWeakEquationScratch.lean",
+      "source_sha256": "94acbf8201b386f30d14c010c9fcee48038787c376a721bd63835258a8dca9e3",
+      "normalized_sha256": "4db628f7bfce9eb58303d47afdcffb3bbe5d033307b76b6b4578789703086f42",
+      "token_edits": 4,
+      "protected_spans": 1,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-height-next/source/CuspConstrainedThresholdScratch.lean",
+      "source_sha256": "b9a7b232ba4a08ecbbd40e53688490fd3ec21b0ae8d587471b453c59724ca902",
+      "normalized_sha256": "2e2f985835cef0408898c91dec917253cee1d7b6a32ca40b82979ce6f6b979ce",
+      "token_edits": 2,
+      "protected_spans": 8,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-height-next/source/CuspConstrainedWindowScratch.lean",
+      "source_sha256": "5d97dcbea84b16cf1c46e4f857a680aa98a5b79cbe89cb9f7a1fc231261b1b17",
+      "normalized_sha256": "7d4e36e4edb4f9e489a4dbea6676d0fe9cdee210c1dd3d40ed715e0dda496a38",
+      "token_edits": 7,
+      "protected_spans": 6,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-height-next/source/FixedPoissonPointBoundScratch.lean",
+      "source_sha256": "47759d612efb4cb8ad00658a1bd201974e3de1ede2230fbe2de76409b4cfcf79",
+      "normalized_sha256": "5521e4d69be14db9882bf2c50d94d9a4590cb0c318e8e88cda19579920814a69",
+      "token_edits": 3,
+      "protected_spans": 6,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-height-next/source/CuspConstrainedPoissonJetScratch.lean",
+      "source_sha256": "0e2fb33e0d5cc61c73648f84423c919836f7b99373339f457919b4d55510d83b",
+      "normalized_sha256": "c71f33898e422347d0ee017720aa37892c07aac33a08acdf29a5e1949084985d",
+      "token_edits": 7,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-threshold-schur-value-next/source/UpperWeightedThresholdProjectionScratch.lean",
+      "source_sha256": "da088f28e76a755de9e8476ac5baef3dbea8f4a3ba221883c3ed1ebcc9f874e0",
+      "normalized_sha256": "5d1faa1ec367fb48ab3d19b45593164abd575d04d7f1b49204fb6a9678187cc9",
+      "token_edits": 7,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-threshold-schur-value-next/source/PoincareThresholdSchurValueScratch.lean",
+      "source_sha256": "8b1c9d6eba3f5f8b93a5688cd19f1782c95eed92300acb3c035881f8f4383f15",
+      "normalized_sha256": "204d936a6955076464e5d3901568d62a8370660766160948807f90d56d5e1734",
+      "token_edits": 14,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-threshold-schur-value-next/source/PoincareThresholdScalarDecompositionScratch.lean",
+      "source_sha256": "48c3d6bf15e4ba2d4917f4ae38cc7a0822f47707092cb9f5cd230ac99ed078fc",
+      "normalized_sha256": "4027580ee6e452fcf11df772d3a795dfb76c25e6dbafad5f9485af79940a1471",
+      "token_edits": 8,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-point-mass-next/SpatialCayleyGeometryScratch.lean",
+      "source_sha256": "b67894dff9c1f29dc47f8d6ee425bea76c6d1494079fa49482602ab4d1e74f13",
+      "normalized_sha256": "c330b122ada648121c055f2832b078285c9eb3439beec191dc8c71380f1eedd3",
+      "token_edits": 3,
+      "protected_spans": 1,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-point-mass-next/SpatialRadialIntegralScratch.lean",
+      "source_sha256": "da52ccd72e78b2052cdb58ae477c298e2d8401bd9f479984ff0c2b7e3bc99883",
+      "normalized_sha256": "58bd4d7f29768942d5a770f7e97021f326ba65c568d9ddc2226cc59066dc7cb2",
+      "token_edits": 2,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-point-mass-next/SpatialDiskIntegralScratch.lean",
+      "source_sha256": "c3b26970b185077962b5005762f297947feb246fabe1d9aa3fde590e5080e26c",
+      "normalized_sha256": "6eda69b2b51fc3ca516fccb1852dfa847b8464dc0ea8f07275ea42f9b003986d",
+      "token_edits": 3,
+      "protected_spans": 0,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-point-mass-next/SpatialPointKernelMassScratch.lean",
+      "source_sha256": "88d304d62d7ddf749255596e388c8231dd1a31eb11cabfaa3d1a8d28348efe88",
+      "normalized_sha256": "bfa1192f6969ad9fa1a26fe79074cac1d16bba965a0ee07fc8940e031354bdea",
+      "token_edits": 4,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-point-mass-next/SpatialPointKernelMassAllScratch.lean",
+      "source_sha256": "be58e9f8c63e0c9007ec9c107f6e4d168e564e5177803d98ff9f9fe8cdd22a78",
+      "normalized_sha256": "2729d914b56d4c20ba467310288dd493d9d771df2b76edee97ac68f46cb67de6",
+      "token_edits": 4,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-central-factor-next/source/PoincareFrequencyHeightScratch.lean",
+      "source_sha256": "99e6b4d686fb9080160205de3aef3303c0f05ae0b56e8dc0c63baa4f39b73ed7",
+      "normalized_sha256": "d1109fde4292abc09f4807bdc2450c4794ca0c6a2acc10fe227dd39f6d194c12",
+      "token_edits": 2,
+      "protected_spans": 8,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-central-factor-next/source/PoincareCentralFactorScratch.lean",
+      "source_sha256": "72d73f84230695023f4ada5c45e4b9fef1be449791421f79f73e20d9369d5a80",
+      "normalized_sha256": "1731832c37d6107a353f76949cd1c94e29097fffc044209a0868219eed72d685",
+      "token_edits": 6,
+      "protected_spans": 10,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-central-factor-next/source/PoincareCentralFactorBoundScratch.lean",
+      "source_sha256": "ffd7994099af92f443c723bfb1057bea6904f76bc8d0f5c5064e4adb6cb66552",
+      "normalized_sha256": "0616cdc56e217a2b20645ea3ade61bce54d1b2cf2f0893f74d277d0ffe6e03b5",
+      "token_edits": 4,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-central-factor-next/source/PoincareCentralFrequencyBoundScratch.lean",
+      "source_sha256": "3d518402fa7a7ce8764eb353548dcab88f8cd8197ce6398249a22a0ae5051de3",
+      "normalized_sha256": "dc1fcd286988eb2bdc7ac1deadaeedbd93cffe93084ff9249fa4418c6efddb80",
+      "token_edits": 5,
+      "protected_spans": 1,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/selberg-finite-bound-next/source/SelbergDivisorArithmeticScratch.lean",
+      "source_sha256": "71041a4a2cd5435d3f388d6ffcf4e1b3b419af47a9853e30fd2eec4b33988224",
+      "normalized_sha256": "bc1e8866b85ed3a70f5d1640fc2e8cf22f6fab908b3c8d5034ad674cbac00668",
+      "token_edits": 2,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/selberg-finite-bound-next/source/SelbergFiniteZetaScratch.lean",
+      "source_sha256": "1ac99aa2ab90ff81b218bf03839966c84af68446a5945467eb5355fb34b4e25a",
+      "normalized_sha256": "400ea9e4e8ba66d4eb731b88194ef6f3d87d940676192c9ba0deaa47bed3bf7d",
+      "token_edits": 2,
+      "protected_spans": 1,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/selberg-finite-bound-next/source/SelbergFiniteBoundScratch.lean",
+      "source_sha256": "260e7b2c6227219c4b2d082e7459fce23353460eba132a9b026caeed882e8b2a",
+      "normalized_sha256": "f0a504f4fc372df540bef73818e94c19c93579bdad51bed3801f70012d3a4574",
+      "token_edits": 4,
+      "protected_spans": 5,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-central-selberg-next/source/SelbergClearedProductScratch.lean",
+      "source_sha256": "e839dc8f2790b77b6c49ea1bb06a67c91660a67a1b0e47fffef02535e30f8902",
+      "normalized_sha256": "8b0461701bbf8e5da305d0449e60fbf71ff9855965301ebe7683504abfd545f5",
+      "token_edits": 2,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-central-selberg-next/source/PoincareCentralSelbergClearedScratch.lean",
+      "source_sha256": "24356c726fe1517cbba4587bd34b28e6aff0d45c0a1c8a228d447ffa664ad411",
+      "normalized_sha256": "2105c66c1cc0f237f2b4730988dbae623daa37a0f7283d35b14e73e7333c2048",
+      "token_edits": 10,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-central-selberg-next/source/PoincareCentralSelbergScratch.lean",
+      "source_sha256": "59fdacb6b71d4757399f01a80e4b042ec4db6e20de2f41b1a7625021a7e08f01",
+      "normalized_sha256": "0701b46780638450ca2cebb7467199bbfb6af785ec0595aa56b7279751e52af9",
+      "token_edits": 8,
+      "protected_spans": 5,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-central-base-bound-next/source/PoincareCentralBaseHeightScratch.lean",
+      "source_sha256": "a34cac204811440f508c60e7f256c84fe9345b913d148a923fdf691e4cb933f3",
+      "normalized_sha256": "41a5f34a75a4bf06ae122bdb55c08d90a92c44e5b8c6b6c1fa20bf4f8915fa03",
+      "token_edits": 6,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-central-base-bound-next/source/PoincareCentralBaseBoundScratch.lean",
+      "source_sha256": "3c6b44aa17c71321ee51f7bcaad8e5103b8027bbb734d160804a31306b4270c8",
+      "normalized_sha256": "8f6f4c49dabce7673b0a2a69ce9cb986a281127b8f2424e1377cfd6edca65e1d",
+      "token_edits": 12,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-central-zeta-next/source/PoincareCentralNumeratorScratch.lean",
+      "source_sha256": "85a2bf913c27215329db69c1fbe222e15abe6359b475564354ba555da5768b35",
+      "normalized_sha256": "3900b8b36cd6854f734103b018f288b52dfe699559a23614dd8882e3024a20d6",
+      "token_edits": 9,
+      "protected_spans": 8,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-central-zeta-next/source/PoincareCentralHeightCoherenceScratch.lean",
+      "source_sha256": "9a37d6a0d87ef3f823c2dff71c9c6f70b33077193e1065756dd3bf52e6996190",
+      "normalized_sha256": "441d5c12a759bdd3a621be690e2e293c79b7a3dff87a5c4f8b1794a0761c0161",
+      "token_edits": 7,
+      "protected_spans": 5,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-central-zeta-next/source/PoincareCentralQuotientScratch.lean",
+      "source_sha256": "836bd58fe43c350fb9930ae40061ab1a5da46d59c2ed21c19348a484ab482143",
+      "normalized_sha256": "2fc2c7aac4b06b3887b5ce6e2c478442ed35a7442e4ee0d502d2b6f3d265a2f5",
+      "token_edits": 7,
+      "protected_spans": 11,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-threshold-height-next/source/CuspThresholdHeightAbsorptionScratch.lean",
+      "source_sha256": "1119caeddd794e7f6d46db2d837b7897356913b634bcdabdd16fc5d82f8f53c9",
+      "normalized_sha256": "a68c5c00f98e331fbdf7b1fd4db5fc4414fcd796e9a7837e5ac067255e900f1a",
+      "token_edits": 4,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-threshold-height-next/source/CuspThresholdHeightCoherenceScratch.lean",
+      "source_sha256": "e287c83bcc8aa85f5f4d67b612053375ee372c57d3a26145bea10ef8acfae503",
+      "normalized_sha256": "20e79a5746b27d67e37018a2049ae2609652f9735ef6eb321d3a2a33a3379ab5",
+      "token_edits": 4,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-threshold-height-next/source/PoincareThresholdHeightBridgeScratch.lean",
+      "source_sha256": "47854c80e37ee5f040db22a3109de1d0b079471363e797d409d00ce5c8175589",
+      "normalized_sha256": "6b7ede2132254b5034dcaaa2d70f63d8a7330b341e843ad30bb6af7b07d51995",
+      "token_edits": 11,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-point-next/source/CuspThreeTileCoverScratch.lean",
+      "source_sha256": "1b885a101e248e17a93f9979cb21c4ba244af01efef0dca62e72c9e5526deed5",
+      "normalized_sha256": "5ce85093d19a862f91e53b033b28b5cd8b94821eec3c4af87c2b126f47e0bb30",
+      "token_edits": 2,
+      "protected_spans": 4,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-point-next/source/CuspHighTileIntegralScratch.lean",
+      "source_sha256": "724a82ca39a1d5d7474407d48e43f50f3acf09f9bf0b961deaa55b3feb3f963e",
+      "normalized_sha256": "0c244400db83b12d9e2e3be2db2c7e1d3c4242ef4882aceec577c8954d44a9ce",
+      "token_edits": 2,
+      "protected_spans": 1,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-point-next/source/CuspUpperHighValueScratch.lean",
+      "source_sha256": "ab28061f54a1d44b3feaadae1ea1ef0904d423e44830f0b0c2a7192a85885f4c",
+      "normalized_sha256": "6e02ae2c71370481d64635501285a137cb22e48b87cc83e3376de68a70daf9ce",
+      "token_edits": 6,
+      "protected_spans": 5,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-point-next/source/CuspUpperGradientFiniteCoverScratch.lean",
+      "source_sha256": "207c5e0a0460eb4ed81dbe3eda09760b92bccd400e9565b4b5909d06328ba613",
+      "normalized_sha256": "6a928676f868d6a285bb33ae6297f6851303a1f3c92f9658ea520321d12dd3a4",
+      "token_edits": 2,
+      "protected_spans": 4,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-point-next/source/CuspConstrainedUpperNormScratch.lean",
+      "source_sha256": "325e6666509e4deeec0e523c1b83a25747a1cc3b6030b83dfaf1aa03cfbf4807",
+      "normalized_sha256": "460d5ac20b03b9dd3052cb9cb1f157e1b39e357970c1b5763ee5bd50b15bc763",
+      "token_edits": 12,
+      "protected_spans": 5,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-point-next/source/CuspConstrainedSourceNormScratch.lean",
+      "source_sha256": "bb9ccdd053a517aa76744aef4d6881676fabf7628d62c83b0572ecb30cb3eabc",
+      "normalized_sha256": "1177096df5b0262710b21342f48783790908ef086b025312fb0b3edc020b9ffa",
+      "token_edits": 6,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-point-next/source/CuspUniformBumpScratch.lean",
+      "source_sha256": "6edd2d791a81d10aa23f16a380db30afcf083de2685c71ccea95ddd64fdedbdc",
+      "normalized_sha256": "e13fde4957405578cd980c14e6a6b135056120da84732a3b75cc80c54537ad02",
+      "token_edits": 8,
+      "protected_spans": 4,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-point-next/source/LocalPoissonTranslateScratch.lean",
+      "source_sha256": "700417754163c757cc1fc0ce4222457444650f3a4d813983351bb782d573c885",
+      "normalized_sha256": "2e6a78513965405fe7b6ca77d96eed0e74efc0c4add32be65aa5361c57cd7689",
+      "token_edits": 4,
+      "protected_spans": 7,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-constrained-point-next/source/CuspConstrainedPointBoundScratch.lean",
+      "source_sha256": "2c9b267ae22574f8e279afec810870934e577d0aae6840fb5bf7e3f6ba7decc3",
+      "normalized_sha256": "757ab710a6f2e662dad2b526a8b752af62a95b528fe40b64ca324b571bdce81f",
+      "token_edits": 11,
+      "protected_spans": 1,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-scalar-upper-lift-next/source/CuspScalarUpperCoreScratch.lean",
+      "source_sha256": "22634de5ea2637bacc2e9d19e16938cc8c0b7d3ce049800585ba88aeba968f58",
+      "normalized_sha256": "ff2a15820e485bec3fa073feec547bf8c1b9c9c87c782c9422a23dad5c946e11",
+      "token_edits": 2,
+      "protected_spans": 4,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-scalar-upper-lift-next/source/CuspScalarUpperLiftScratch.lean",
+      "source_sha256": "a98fcb3b4e3a0811f80ee2929cc968d0f6063caba9e19428baad803f3eb55f8b",
+      "normalized_sha256": "194e6821dfb8d601b5fa90e1bc794b1cb10b7dcfe81379475ed0446541d7338d",
+      "token_edits": 4,
+      "protected_spans": 4,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/cusp-scalar-upper-lift-next/source/CuspScalarUpperProfileScratch.lean",
+      "source_sha256": "aeae16fc3d89a81f8e7b820b054bbb8fe307798d71b50b6349d56b03207b842a",
+      "normalized_sha256": "1cd875b9a368b74d9630d62133f2448c484eef7b2880f7243271b30a022aa187",
+      "token_edits": 10,
+      "protected_spans": 5,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-threshold-cusp-bound-next/source/PoincareThresholdCuspBoundScratch.lean",
+      "source_sha256": "73f4032a99a59867a21cbf3718e1917041c4108c83cbc6606516e2d3c75399e5",
+      "normalized_sha256": "658233f782441eaa5e9ee286b2d1540956adf6f876ae0fe57b9262312053450f",
+      "token_edits": 15,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-threshold-fd-bound-next/source/PoincareThresholdFundamentalBoundScratch.lean",
+      "source_sha256": "0af346efee63cdad3fe1e8a2e64f42f694ecd412c9cb21ef25d3681b65f44952",
+      "normalized_sha256": "33321f8018e93a227501e712efa106cecdd3209fc4f5186be476f0bc8526c4d4",
+      "token_edits": 6,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/poincare-central-joint-bound-next/source/PoincareCentralJointBoundScratch.lean",
+      "source_sha256": "5930b842c566e67a6ea474d98a84f950e56748acd4ebc5f033183115cdbe4b13",
+      "normalized_sha256": "b82315cf2f78f4e1a3df95ab262064d66053b0576e371b42d89bcc33524d6111",
+      "token_edits": 6,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-point-comparison-next/source/SpatialPointKernelLocalComparisonScratch.lean",
+      "source_sha256": "548706df247d86f08074cf7f86762a1bddc3351294165cb5fd2000b687b3ac29",
+      "normalized_sha256": "3a2ce4d2286597edba7591cd7b286dc79464ecbaea314f9324e0548381734cf7",
+      "token_edits": 3,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-orbit-l1-next/SpatialIntegrableSeriesScratch.lean",
+      "source_sha256": "55a0d5f286ffc9bf7fbfa8d201226af41c6f050e3ce246667495cd6ff743b36c",
+      "normalized_sha256": "4bcd7a9cf1cc7915820b6aeb7f668721731928ade07fb037a56dd187c1bf887c",
+      "token_edits": 2,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-orbit-l1-next/SpatialPointKernelComplexIntegrableScratch.lean",
+      "source_sha256": "0167648e20135a6cc0a2de6cf43e82bc229b78d0558afed827af2d8f3f40a076",
+      "normalized_sha256": "78014844588cc1a9af22d822d088292dbbe91ce24b706b6effb6db340acc9348",
+      "token_edits": 3,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-orbit-l1-next/SpatialOrbitKernelBasicScratch.lean",
+      "source_sha256": "237445bb857cdba537053e41a4bda5385fc9e6a97bbe6ccb38e25c07b8b95123",
+      "normalized_sha256": "36d545890158796461703bc7f7ef08a78f6783559d000b073b48af3b2e5d582f",
+      "token_edits": 4,
+      "protected_spans": 5,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-orbit-normal-next/SpatialSummabilityTopologyScratch.lean",
+      "source_sha256": "947979a522ff276151aebd969a402c55f002d4253d3ecb98df7dc2141e166fdc",
+      "normalized_sha256": "5cf6d16a951a953e8094418115523b0561a9a085ff15afa6f65cf8f99ff22fc2",
+      "token_edits": 2,
+      "protected_spans": 3,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-orbit-normal-next/SpatialOrbitSummableScratch.lean",
+      "source_sha256": "39dfcb52e43717a211088c10e214947bdb1147eb89a8dd5fceb76b32a7ff3f12",
+      "normalized_sha256": "f45db738240d217c2260f29eea1dc8216abdfdcbff73ac940fb4a48f45b22181",
+      "token_edits": 6,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-orbit-normal-next/SpatialOrbitNormalScratch.lean",
+      "source_sha256": "0c4dd757cc1551ad0ffd8ed098af82eccd723f079b4d04f5581556e37a3b1499",
+      "normalized_sha256": "4c7b6eb0bd0dd8bc6b7ee7ace6912c12265b6af5deb6d8cc656ff92b62a25c34",
+      "token_edits": 4,
+      "protected_spans": 5,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-orbit-schur-input-next/SpatialOrbitContinuityScratch.lean",
+      "source_sha256": "7f2584ee0cfc79e34e99d01830496a4989fe6078382c71b353c30b5e1ca2df36",
+      "normalized_sha256": "33b5668b6ffe1c5598d3e4ba310db15c02c0807f939b3eb003ffd7f2258af585",
+      "token_edits": 3,
+      "protected_spans": 2,
+      "all_checks_pass": true
+    },
+    {
+      "source": ".lake/spatial-orbit-schur-input-next/SpatialOrbitRealScratch.lean",
+      "source_sha256": "d1aebd42c81b6b80d0dc74dc1eae8a4829c6ae988cc13cf8829a916dd14302df",
+      "normalized_sha256": "569a28364be0930faf44cfe0bd7086e2d91e95f3d696c43ed856a0c4981c0027",
+      "token_edits": 3,
+      "protected_spans": 1,
+      "all_checks_pass": true
+    }
+  ],
+  "limits": {
+    "in_memory_transformation_only": true,
+    "repository_writes": 0,
+    "proof_source_copies": 0,
+    "proof_target_writes": 0,
+    "root_writes": 0,
+    "Lean_build_export_runs": 0,
+    "cache_writes": 0,
+    "application_performed": false,
+    "naming_ownership_review": "Separate parallel reviewer; not duplicated."
+  },
+  "open_findings": [],
+  "reviewed_plan_sha256": "4267a68b3ac7754a08dcef1039218107f8b1df396e1068209554030cdb4b2d3d",
+  "private_module_references": {
+    "hardcoded_private_code_identifiers": [],
+    "check": "Scanned every sealed-scanner identifier token in all96sources for exact _private or _private. prefix; none occur."
+  },
+  "reviewer": "/root/quantile/normalization96_token_review",
+  "completed_utc": "2026-09-19T23:43:25.597Z",
+  "dag_scope_subreview": {
+    "sha256": "05ccdc92fdb2fbe14c4cc33bb9b066e7b73b2788e9439276e33464b53d33f428",
+    "report": {
+      "status": "PASS",
+      "plan_path": ".lake/post85-followup-promotion/plan.json",
+      "checked_utc": "2026-09-19T23:40:46.789Z",
+      "review_scope": "Read-only independent import/DAG/operational compact-JS-JSON review; no preparer execution, Lean/build/export or sourcecopy write.",
+      "checks": {
+        "plan_sha256": "4267a68b3ac7754a08dcef1039218107f8b1df396e1068209554030cdb4b2d3d",
+        "operational_fields_sha256": "6a2cdb929d98bf65c7c11ba7601c1b15cbb176a3e0d8684a9055765535e471ee",
+        "imports": {
+          "total": 242,
+          "internal": 115,
+          "external_occurrences": 127,
+          "external_unique": 100,
+          "prior_raw_unique": 15,
+          "prior_raw_occurrences": 17,
+          "retained_external_occurrences": 110,
+          "duplicate_import_modules": [],
+          "cross_scope_edges": [
+            {
+              "from": "SpatialCayleyGeometryScratch",
+              "to": "SpatialPointKernelBasicScratch",
+              "from_base49": false
+            },
+            {
+              "from": "SpatialPointKernelMassAllScratch",
+              "to": "SpatialPointKernelMassInvariantScratch",
+              "from_base49": false
+            },
+            {
+              "from": "PoincareCentralFactorScratch",
+              "to": "PoincareFourierBesselTransformScratch",
+              "from_base49": false
+            },
+            {
+              "from": "PoincareCentralFactorScratch",
+              "to": "BesselCoshOrderNonzeroScratch",
+              "from_base49": false
+            },
+            {
+              "from": "PoincareCentralBaseHeightScratch",
+              "to": "BesselFourierNormalizationScratch",
+              "from_base49": false
+            },
+            {
+              "from": "PoincareCentralBaseBoundScratch",
+              "to": "PoincareFourierRemainderThresholdScratch",
+              "from_base49": false
+            },
+            {
+              "from": "PoincareCentralBaseBoundScratch",
+              "to": "PoincareThresholdHeightReductionScratch",
+              "from_base49": false
+            },
+            {
+              "from": "PoincareCentralNumeratorScratch",
+              "to": "PoincareFourierCentralSplitScratch",
+              "from_base49": false
+            },
+            {
+              "from": "PoincareThresholdHeightBridgeScratch",
+              "to": "PoincareThresholdScalarDecompositionScratch",
+              "from_base49": false
+            },
+            {
+              "from": "CuspConstrainedUpperNormScratch",
+              "to": "CuspConstrainedThresholdScratch",
+              "from_base49": false
+            },
+            {
+              "from": "CuspConstrainedUpperNormScratch",
+              "to": "CuspConstrainedPoissonJetScratch",
+              "from_base49": false
+            },
+            {
+              "from": "CuspUniformBumpScratch",
+              "to": "FixedPoissonPointBoundScratch",
+              "from_base49": false
+            },
+            {
+              "from": "LocalPoissonTranslateScratch",
+              "to": "FixedPoissonPointBoundScratch",
+              "from_base49": false
+            },
+            {
+              "from": "CuspScalarUpperProfileScratch",
+              "to": "CuspThresholdScalarBoundScratch",
+              "from_base49": false
+            },
+            {
+              "from": "SpatialPointKernelLocalComparisonScratch",
+              "to": "SpatialPointKernelBasicScratch",
+              "from_base49": false
+            },
+            {
+              "from": "SpatialOrbitNormalScratch",
+              "to": "SpatialPointKernelCovarianceScratch",
+              "from_base49": false
+            }
+          ]
+        },
+        "external_kind": {
+          "pinned_mathlib_git_source": 51,
+          "immutable_baseline_project_source": 22,
+          "sealed_prior_normalized_provider": 15,
+          "immutable_baseline_project_git_source": 12
+        },
+        "dag": {
+          "vertices": 96,
+          "edges": 115,
+          "acyclic": true,
+          "topological_valid": true,
+          "coverage_count": 96,
+          "maximal_leaf_imports": [
+            "ConjectureD.Analytic.SpatialPointKernelRecurrence",
+            "ConjectureD.Analytic.CuspConstrainedWindow",
+            "ConjectureD.Analytic.PoincareCentralJointBound",
+            "ConjectureD.Analytic.SpatialOrbitContinuity",
+            "ConjectureD.Analytic.SpatialOrbitReal"
+          ],
+          "leaf_closure_size": {
+            "ConjectureD.Analytic.SpatialPointKernelRecurrence": 5,
+            "ConjectureD.Analytic.CuspConstrainedWindow": 6,
+            "ConjectureD.Analytic.PoincareCentralJointBound": 72,
+            "ConjectureD.Analytic.SpatialOrbitContinuity": 16,
+            "ConjectureD.Analytic.SpatialOrbitReal": 15
+          },
+          "minimality": "Each maximal leaf has no incoming import edge from any of the other 95 owned modules; hence no other owned module can cover it, so all 5 must be chosen and their union covers all 96."
+        },
+        "target_mapping": {
+          "checked": 96,
+          "formula": "ConjectureD.Analytic. + source_module with every literal Scratch substring removed; target path replaces module dots by slash + .lean",
+          "mismatch": []
+        },
+        "shared_frozen_external_metadata": {
+          "overlapping_records": 20,
+          "identity_field_conflicts": 0
+        }
+      },
+      "errors": [],
+      "scope_anchor_independent_subreview": {
+        "status": "PASS",
+        "reviewer": "/root/quantile/normalization96_token_review/dag_scope/scope_anchor",
+        "scope": {
+          "base_modules": 49,
+          "base_packages": 11,
+          "supplement_modules": 47,
+          "supplement_packages": 16,
+          "total_modules": 96,
+          "total_packages": 27,
+          "ordered_match": true,
+          "package": [
+            {
+              "id": ".lake/bessel-cosh-order-next",
+              "module_count": 3,
+              "source_module": [
+                "BesselCoshMajorantScratch",
+                "BesselCoshOrderScratch",
+                "BesselCoshOrderNonzeroScratch"
+              ]
+            },
+            {
+              "id": ".lake/bessel-mellin-next",
+              "module_count": 4,
+              "source_module": [
+                "BesselCoshLogIntegralScratch",
+                "BesselMellinScaleScratch",
+                "BesselMellinExpScratch",
+                "BesselMellinTransformScratch"
+              ]
+            },
+            {
+              "id": ".lake/poincare-fourier-remainder-next",
+              "module_count": 9,
+              "source_module": [
+                "PoincareFourierRemainderKernelScratch",
+                "PoincareFourierRemainderEstimateScratch",
+                "PoincareRemainderRadialScratch",
+                "PoincareFourierRemainderBoundScratch",
+                "PoincareRemainderAnalyticScratch",
+                "PoincareFourierCentralFactorScratch",
+                "PoincareFourierRemainderSeriesScratch",
+                "PoincareFourierRemainderThresholdScratch",
+                "PoincareFourierCentralSplitScratch"
+              ]
+            },
+            {
+              "id": ".lake/cusp-threshold-scalar-next",
+              "module_count": 6,
+              "source_module": [
+                "CuspWeightedFirstMomentScratch",
+                "CuspThresholdGreenProfileScratch",
+                "CuspThresholdGreenBoundScratch",
+                "CuspThresholdGreenOutputScratch",
+                "CuspThresholdTraceScalarScratch",
+                "CuspThresholdScalarBoundScratch"
+              ]
+            },
+            {
+              "id": ".lake/spatial-point-kernel-next",
+              "module_count": 5,
+              "source_module": [
+                "SpatialPointKernelBasicScratch",
+                "RealSecondChainScratch",
+                "SpatialPointParameterDerivScratch",
+                "SpatialRadialPowerScratch",
+                "SpatialPointKernelRecurrenceScratch"
+              ]
+            },
+            {
+              "id": ".lake/poincare-height-reduction-next",
+              "module_count": 1,
+              "source_module": [
+                "PoincareThresholdHeightReductionScratch"
+              ]
+            },
+            {
+              "id": ".lake/poincare-gamma-gaussian-next",
+              "module_count": 5,
+              "source_module": [
+                "PoincareGammaGaussianIntegrableScratch",
+                "PoincareGaussianFourierScratch",
+                "PoincareGammaGaussianSliceScratch",
+                "PoincareGammaRateScratch",
+                "PoincareGammaGaussianTransformScratch"
+              ]
+            },
+            {
+              "id": ".lake/poincare-fourier-bessel-next",
+              "module_count": 3,
+              "source_module": [
+                "BesselFourierNormalizationScratch",
+                "PoincareFourierCentralPowerScratch",
+                "PoincareFourierBesselTransformScratch"
+              ]
+            },
+            {
+              "id": ".lake/spatial-point-covariance-next",
+              "module_count": 2,
+              "source_module": [
+                "SpatialPointKernelCovarianceScratch",
+                "SpatialPointKernelMassInvariantScratch"
+              ]
+            },
+            {
+              "id": ".lake/cusp-constrained-height-next",
+              "module_count": 8,
+              "source_module": [
+                "ModularCoordinateWindowMeasureScratch",
+                "MeanZeroCuspEuclideanWindowScratch",
+                "CuspHighCompactTraceScratch",
+                "CuspConstrainedWeakEquationScratch",
+                "CuspConstrainedThresholdScratch",
+                "CuspConstrainedWindowScratch",
+                "FixedPoissonPointBoundScratch",
+                "CuspConstrainedPoissonJetScratch"
+              ]
+            },
+            {
+              "id": ".lake/poincare-threshold-schur-value-next",
+              "module_count": 3,
+              "source_module": [
+                "UpperWeightedThresholdProjectionScratch",
+                "PoincareThresholdSchurValueScratch",
+                "PoincareThresholdScalarDecompositionScratch"
+              ]
+            },
+            {
+              "id": ".lake/spatial-point-mass-next",
+              "module_count": 5,
+              "source_module": [
+                "SpatialCayleyGeometryScratch",
+                "SpatialRadialIntegralScratch",
+                "SpatialDiskIntegralScratch",
+                "SpatialPointKernelMassScratch",
+                "SpatialPointKernelMassAllScratch"
+              ]
+            },
+            {
+              "id": ".lake/poincare-central-factor-next",
+              "module_count": 4,
+              "source_module": [
+                "PoincareFrequencyHeightScratch",
+                "PoincareCentralFactorScratch",
+                "PoincareCentralFactorBoundScratch",
+                "PoincareCentralFrequencyBoundScratch"
+              ]
+            },
+            {
+              "id": ".lake/selberg-finite-bound-next",
+              "module_count": 3,
+              "source_module": [
+                "SelbergDivisorArithmeticScratch",
+                "SelbergFiniteZetaScratch",
+                "SelbergFiniteBoundScratch"
+              ]
+            },
+            {
+              "id": ".lake/poincare-central-selberg-next",
+              "module_count": 3,
+              "source_module": [
+                "SelbergClearedProductScratch",
+                "PoincareCentralSelbergClearedScratch",
+                "PoincareCentralSelbergScratch"
+              ]
+            },
+            {
+              "id": ".lake/poincare-central-base-bound-next",
+              "module_count": 2,
+              "source_module": [
+                "PoincareCentralBaseHeightScratch",
+                "PoincareCentralBaseBoundScratch"
+              ]
+            },
+            {
+              "id": ".lake/poincare-central-zeta-next",
+              "module_count": 3,
+              "source_module": [
+                "PoincareCentralNumeratorScratch",
+                "PoincareCentralHeightCoherenceScratch",
+                "PoincareCentralQuotientScratch"
+              ]
+            },
+            {
+              "id": ".lake/cusp-threshold-height-next",
+              "module_count": 3,
+              "source_module": [
+                "CuspThresholdHeightAbsorptionScratch",
+                "CuspThresholdHeightCoherenceScratch",
+                "PoincareThresholdHeightBridgeScratch"
+              ]
+            },
+            {
+              "id": ".lake/cusp-constrained-point-next",
+              "module_count": 9,
+              "source_module": [
+                "CuspThreeTileCoverScratch",
+                "CuspHighTileIntegralScratch",
+                "CuspUpperHighValueScratch",
+                "CuspUpperGradientFiniteCoverScratch",
+                "CuspConstrainedUpperNormScratch",
+                "CuspConstrainedSourceNormScratch",
+                "CuspUniformBumpScratch",
+                "LocalPoissonTranslateScratch",
+                "CuspConstrainedPointBoundScratch"
+              ]
+            },
+            {
+              "id": ".lake/cusp-scalar-upper-lift-next",
+              "module_count": 3,
+              "source_module": [
+                "CuspScalarUpperCoreScratch",
+                "CuspScalarUpperLiftScratch",
+                "CuspScalarUpperProfileScratch"
+              ]
+            },
+            {
+              "id": ".lake/poincare-threshold-cusp-bound-next",
+              "module_count": 1,
+              "source_module": [
+                "PoincareThresholdCuspBoundScratch"
+              ]
+            },
+            {
+              "id": ".lake/poincare-threshold-fd-bound-next",
+              "module_count": 1,
+              "source_module": [
+                "PoincareThresholdFundamentalBoundScratch"
+              ]
+            },
+            {
+              "id": ".lake/poincare-central-joint-bound-next",
+              "module_count": 1,
+              "source_module": [
+                "PoincareCentralJointBoundScratch"
+              ]
+            },
+            {
+              "id": ".lake/spatial-point-comparison-next",
+              "module_count": 1,
+              "source_module": [
+                "SpatialPointKernelLocalComparisonScratch"
+              ]
+            },
+            {
+              "id": ".lake/spatial-orbit-l1-next",
+              "module_count": 3,
+              "source_module": [
+                "SpatialIntegrableSeriesScratch",
+                "SpatialPointKernelComplexIntegrableScratch",
+                "SpatialOrbitKernelBasicScratch"
+              ]
+            },
+            {
+              "id": ".lake/spatial-orbit-normal-next",
+              "module_count": 3,
+              "source_module": [
+                "SpatialSummabilityTopologyScratch",
+                "SpatialOrbitSummableScratch",
+                "SpatialOrbitNormalScratch"
+              ]
+            },
+            {
+              "id": ".lake/spatial-orbit-schur-input-next",
+              "module_count": 2,
+              "source_module": [
+                "SpatialOrbitContinuityScratch",
+                "SpatialOrbitRealScratch"
+              ]
+            }
+          ]
+        },
+        "anchors": {
+          "total": 131,
+          "matching": 131,
+          "owned_source": 96,
+          "owned_manifest": 27,
+          "other": 8,
+          "exact_coverage": true
+        },
+        "source_hashes": {
+          "checked": 96,
+          "matching": 96
+        },
+        "manifest_hashes": {
+          "checked": 27,
+          "matching": 27
+        },
+        "provider_plans": {
+          "counts": [
+            85,
+            109
+          ],
+          "hashes_match": true,
+          "total_modules": 194
+        },
+        "referenced_prior_mapping": {
+          "total": 15,
+          "matching": 15,
+          "from85": 6,
+          "from109": 9
+        },
+        "target_absence": {
+          "checked": 96,
+          "absent": 96,
+          "target": [
+            {
+              "source_module": "BesselCoshMajorantScratch",
+              "target_module": "ConjectureD.Analytic.BesselCoshMajorant",
+              "target": "ConjectureD/Analytic/BesselCoshMajorant.lean",
+              "exists": false
+            },
+            {
+              "source_module": "BesselCoshOrderScratch",
+              "target_module": "ConjectureD.Analytic.BesselCoshOrder",
+              "target": "ConjectureD/Analytic/BesselCoshOrder.lean",
+              "exists": false
+            },
+            {
+              "source_module": "BesselCoshOrderNonzeroScratch",
+              "target_module": "ConjectureD.Analytic.BesselCoshOrderNonzero",
+              "target": "ConjectureD/Analytic/BesselCoshOrderNonzero.lean",
+              "exists": false
+            },
+            {
+              "source_module": "BesselCoshLogIntegralScratch",
+              "target_module": "ConjectureD.Analytic.BesselCoshLogIntegral",
+              "target": "ConjectureD/Analytic/BesselCoshLogIntegral.lean",
+              "exists": false
+            },
+            {
+              "source_module": "BesselMellinScaleScratch",
+              "target_module": "ConjectureD.Analytic.BesselMellinScale",
+              "target": "ConjectureD/Analytic/BesselMellinScale.lean",
+              "exists": false
+            },
+            {
+              "source_module": "BesselMellinExpScratch",
+              "target_module": "ConjectureD.Analytic.BesselMellinExp",
+              "target": "ConjectureD/Analytic/BesselMellinExp.lean",
+              "exists": false
+            },
+            {
+              "source_module": "BesselMellinTransformScratch",
+              "target_module": "ConjectureD.Analytic.BesselMellinTransform",
+              "target": "ConjectureD/Analytic/BesselMellinTransform.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareFourierRemainderKernelScratch",
+              "target_module": "ConjectureD.Analytic.PoincareFourierRemainderKernel",
+              "target": "ConjectureD/Analytic/PoincareFourierRemainderKernel.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareFourierRemainderEstimateScratch",
+              "target_module": "ConjectureD.Analytic.PoincareFourierRemainderEstimate",
+              "target": "ConjectureD/Analytic/PoincareFourierRemainderEstimate.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareRemainderRadialScratch",
+              "target_module": "ConjectureD.Analytic.PoincareRemainderRadial",
+              "target": "ConjectureD/Analytic/PoincareRemainderRadial.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareFourierRemainderBoundScratch",
+              "target_module": "ConjectureD.Analytic.PoincareFourierRemainderBound",
+              "target": "ConjectureD/Analytic/PoincareFourierRemainderBound.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareRemainderAnalyticScratch",
+              "target_module": "ConjectureD.Analytic.PoincareRemainderAnalytic",
+              "target": "ConjectureD/Analytic/PoincareRemainderAnalytic.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareFourierCentralFactorScratch",
+              "target_module": "ConjectureD.Analytic.PoincareFourierCentralFactor",
+              "target": "ConjectureD/Analytic/PoincareFourierCentralFactor.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareFourierRemainderSeriesScratch",
+              "target_module": "ConjectureD.Analytic.PoincareFourierRemainderSeries",
+              "target": "ConjectureD/Analytic/PoincareFourierRemainderSeries.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareFourierRemainderThresholdScratch",
+              "target_module": "ConjectureD.Analytic.PoincareFourierRemainderThreshold",
+              "target": "ConjectureD/Analytic/PoincareFourierRemainderThreshold.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareFourierCentralSplitScratch",
+              "target_module": "ConjectureD.Analytic.PoincareFourierCentralSplit",
+              "target": "ConjectureD/Analytic/PoincareFourierCentralSplit.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspWeightedFirstMomentScratch",
+              "target_module": "ConjectureD.Analytic.CuspWeightedFirstMoment",
+              "target": "ConjectureD/Analytic/CuspWeightedFirstMoment.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspThresholdGreenProfileScratch",
+              "target_module": "ConjectureD.Analytic.CuspThresholdGreenProfile",
+              "target": "ConjectureD/Analytic/CuspThresholdGreenProfile.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspThresholdGreenBoundScratch",
+              "target_module": "ConjectureD.Analytic.CuspThresholdGreenBound",
+              "target": "ConjectureD/Analytic/CuspThresholdGreenBound.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspThresholdGreenOutputScratch",
+              "target_module": "ConjectureD.Analytic.CuspThresholdGreenOutput",
+              "target": "ConjectureD/Analytic/CuspThresholdGreenOutput.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspThresholdTraceScalarScratch",
+              "target_module": "ConjectureD.Analytic.CuspThresholdTraceScalar",
+              "target": "ConjectureD/Analytic/CuspThresholdTraceScalar.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspThresholdScalarBoundScratch",
+              "target_module": "ConjectureD.Analytic.CuspThresholdScalarBound",
+              "target": "ConjectureD/Analytic/CuspThresholdScalarBound.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialPointKernelBasicScratch",
+              "target_module": "ConjectureD.Analytic.SpatialPointKernelBasic",
+              "target": "ConjectureD/Analytic/SpatialPointKernelBasic.lean",
+              "exists": false
+            },
+            {
+              "source_module": "RealSecondChainScratch",
+              "target_module": "ConjectureD.Analytic.RealSecondChain",
+              "target": "ConjectureD/Analytic/RealSecondChain.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialPointParameterDerivScratch",
+              "target_module": "ConjectureD.Analytic.SpatialPointParameterDeriv",
+              "target": "ConjectureD/Analytic/SpatialPointParameterDeriv.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialRadialPowerScratch",
+              "target_module": "ConjectureD.Analytic.SpatialRadialPower",
+              "target": "ConjectureD/Analytic/SpatialRadialPower.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialPointKernelRecurrenceScratch",
+              "target_module": "ConjectureD.Analytic.SpatialPointKernelRecurrence",
+              "target": "ConjectureD/Analytic/SpatialPointKernelRecurrence.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareThresholdHeightReductionScratch",
+              "target_module": "ConjectureD.Analytic.PoincareThresholdHeightReduction",
+              "target": "ConjectureD/Analytic/PoincareThresholdHeightReduction.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareGammaGaussianIntegrableScratch",
+              "target_module": "ConjectureD.Analytic.PoincareGammaGaussianIntegrable",
+              "target": "ConjectureD/Analytic/PoincareGammaGaussianIntegrable.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareGaussianFourierScratch",
+              "target_module": "ConjectureD.Analytic.PoincareGaussianFourier",
+              "target": "ConjectureD/Analytic/PoincareGaussianFourier.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareGammaGaussianSliceScratch",
+              "target_module": "ConjectureD.Analytic.PoincareGammaGaussianSlice",
+              "target": "ConjectureD/Analytic/PoincareGammaGaussianSlice.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareGammaRateScratch",
+              "target_module": "ConjectureD.Analytic.PoincareGammaRate",
+              "target": "ConjectureD/Analytic/PoincareGammaRate.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareGammaGaussianTransformScratch",
+              "target_module": "ConjectureD.Analytic.PoincareGammaGaussianTransform",
+              "target": "ConjectureD/Analytic/PoincareGammaGaussianTransform.lean",
+              "exists": false
+            },
+            {
+              "source_module": "BesselFourierNormalizationScratch",
+              "target_module": "ConjectureD.Analytic.BesselFourierNormalization",
+              "target": "ConjectureD/Analytic/BesselFourierNormalization.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareFourierCentralPowerScratch",
+              "target_module": "ConjectureD.Analytic.PoincareFourierCentralPower",
+              "target": "ConjectureD/Analytic/PoincareFourierCentralPower.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareFourierBesselTransformScratch",
+              "target_module": "ConjectureD.Analytic.PoincareFourierBesselTransform",
+              "target": "ConjectureD/Analytic/PoincareFourierBesselTransform.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialPointKernelCovarianceScratch",
+              "target_module": "ConjectureD.Analytic.SpatialPointKernelCovariance",
+              "target": "ConjectureD/Analytic/SpatialPointKernelCovariance.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialPointKernelMassInvariantScratch",
+              "target_module": "ConjectureD.Analytic.SpatialPointKernelMassInvariant",
+              "target": "ConjectureD/Analytic/SpatialPointKernelMassInvariant.lean",
+              "exists": false
+            },
+            {
+              "source_module": "ModularCoordinateWindowMeasureScratch",
+              "target_module": "ConjectureD.Analytic.ModularCoordinateWindowMeasure",
+              "target": "ConjectureD/Analytic/ModularCoordinateWindowMeasure.lean",
+              "exists": false
+            },
+            {
+              "source_module": "MeanZeroCuspEuclideanWindowScratch",
+              "target_module": "ConjectureD.Analytic.MeanZeroCuspEuclideanWindow",
+              "target": "ConjectureD/Analytic/MeanZeroCuspEuclideanWindow.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspHighCompactTraceScratch",
+              "target_module": "ConjectureD.Analytic.CuspHighCompactTrace",
+              "target": "ConjectureD/Analytic/CuspHighCompactTrace.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspConstrainedWeakEquationScratch",
+              "target_module": "ConjectureD.Analytic.CuspConstrainedWeakEquation",
+              "target": "ConjectureD/Analytic/CuspConstrainedWeakEquation.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspConstrainedThresholdScratch",
+              "target_module": "ConjectureD.Analytic.CuspConstrainedThreshold",
+              "target": "ConjectureD/Analytic/CuspConstrainedThreshold.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspConstrainedWindowScratch",
+              "target_module": "ConjectureD.Analytic.CuspConstrainedWindow",
+              "target": "ConjectureD/Analytic/CuspConstrainedWindow.lean",
+              "exists": false
+            },
+            {
+              "source_module": "FixedPoissonPointBoundScratch",
+              "target_module": "ConjectureD.Analytic.FixedPoissonPointBound",
+              "target": "ConjectureD/Analytic/FixedPoissonPointBound.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspConstrainedPoissonJetScratch",
+              "target_module": "ConjectureD.Analytic.CuspConstrainedPoissonJet",
+              "target": "ConjectureD/Analytic/CuspConstrainedPoissonJet.lean",
+              "exists": false
+            },
+            {
+              "source_module": "UpperWeightedThresholdProjectionScratch",
+              "target_module": "ConjectureD.Analytic.UpperWeightedThresholdProjection",
+              "target": "ConjectureD/Analytic/UpperWeightedThresholdProjection.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareThresholdSchurValueScratch",
+              "target_module": "ConjectureD.Analytic.PoincareThresholdSchurValue",
+              "target": "ConjectureD/Analytic/PoincareThresholdSchurValue.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareThresholdScalarDecompositionScratch",
+              "target_module": "ConjectureD.Analytic.PoincareThresholdScalarDecomposition",
+              "target": "ConjectureD/Analytic/PoincareThresholdScalarDecomposition.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialCayleyGeometryScratch",
+              "target_module": "ConjectureD.Analytic.SpatialCayleyGeometry",
+              "target": "ConjectureD/Analytic/SpatialCayleyGeometry.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialRadialIntegralScratch",
+              "target_module": "ConjectureD.Analytic.SpatialRadialIntegral",
+              "target": "ConjectureD/Analytic/SpatialRadialIntegral.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialDiskIntegralScratch",
+              "target_module": "ConjectureD.Analytic.SpatialDiskIntegral",
+              "target": "ConjectureD/Analytic/SpatialDiskIntegral.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialPointKernelMassScratch",
+              "target_module": "ConjectureD.Analytic.SpatialPointKernelMass",
+              "target": "ConjectureD/Analytic/SpatialPointKernelMass.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialPointKernelMassAllScratch",
+              "target_module": "ConjectureD.Analytic.SpatialPointKernelMassAll",
+              "target": "ConjectureD/Analytic/SpatialPointKernelMassAll.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareFrequencyHeightScratch",
+              "target_module": "ConjectureD.Analytic.PoincareFrequencyHeight",
+              "target": "ConjectureD/Analytic/PoincareFrequencyHeight.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareCentralFactorScratch",
+              "target_module": "ConjectureD.Analytic.PoincareCentralFactor",
+              "target": "ConjectureD/Analytic/PoincareCentralFactor.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareCentralFactorBoundScratch",
+              "target_module": "ConjectureD.Analytic.PoincareCentralFactorBound",
+              "target": "ConjectureD/Analytic/PoincareCentralFactorBound.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareCentralFrequencyBoundScratch",
+              "target_module": "ConjectureD.Analytic.PoincareCentralFrequencyBound",
+              "target": "ConjectureD/Analytic/PoincareCentralFrequencyBound.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SelbergDivisorArithmeticScratch",
+              "target_module": "ConjectureD.Analytic.SelbergDivisorArithmetic",
+              "target": "ConjectureD/Analytic/SelbergDivisorArithmetic.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SelbergFiniteZetaScratch",
+              "target_module": "ConjectureD.Analytic.SelbergFiniteZeta",
+              "target": "ConjectureD/Analytic/SelbergFiniteZeta.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SelbergFiniteBoundScratch",
+              "target_module": "ConjectureD.Analytic.SelbergFiniteBound",
+              "target": "ConjectureD/Analytic/SelbergFiniteBound.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SelbergClearedProductScratch",
+              "target_module": "ConjectureD.Analytic.SelbergClearedProduct",
+              "target": "ConjectureD/Analytic/SelbergClearedProduct.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareCentralSelbergClearedScratch",
+              "target_module": "ConjectureD.Analytic.PoincareCentralSelbergCleared",
+              "target": "ConjectureD/Analytic/PoincareCentralSelbergCleared.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareCentralSelbergScratch",
+              "target_module": "ConjectureD.Analytic.PoincareCentralSelberg",
+              "target": "ConjectureD/Analytic/PoincareCentralSelberg.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareCentralBaseHeightScratch",
+              "target_module": "ConjectureD.Analytic.PoincareCentralBaseHeight",
+              "target": "ConjectureD/Analytic/PoincareCentralBaseHeight.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareCentralBaseBoundScratch",
+              "target_module": "ConjectureD.Analytic.PoincareCentralBaseBound",
+              "target": "ConjectureD/Analytic/PoincareCentralBaseBound.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareCentralNumeratorScratch",
+              "target_module": "ConjectureD.Analytic.PoincareCentralNumerator",
+              "target": "ConjectureD/Analytic/PoincareCentralNumerator.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareCentralHeightCoherenceScratch",
+              "target_module": "ConjectureD.Analytic.PoincareCentralHeightCoherence",
+              "target": "ConjectureD/Analytic/PoincareCentralHeightCoherence.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareCentralQuotientScratch",
+              "target_module": "ConjectureD.Analytic.PoincareCentralQuotient",
+              "target": "ConjectureD/Analytic/PoincareCentralQuotient.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspThresholdHeightAbsorptionScratch",
+              "target_module": "ConjectureD.Analytic.CuspThresholdHeightAbsorption",
+              "target": "ConjectureD/Analytic/CuspThresholdHeightAbsorption.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspThresholdHeightCoherenceScratch",
+              "target_module": "ConjectureD.Analytic.CuspThresholdHeightCoherence",
+              "target": "ConjectureD/Analytic/CuspThresholdHeightCoherence.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareThresholdHeightBridgeScratch",
+              "target_module": "ConjectureD.Analytic.PoincareThresholdHeightBridge",
+              "target": "ConjectureD/Analytic/PoincareThresholdHeightBridge.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspThreeTileCoverScratch",
+              "target_module": "ConjectureD.Analytic.CuspThreeTileCover",
+              "target": "ConjectureD/Analytic/CuspThreeTileCover.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspHighTileIntegralScratch",
+              "target_module": "ConjectureD.Analytic.CuspHighTileIntegral",
+              "target": "ConjectureD/Analytic/CuspHighTileIntegral.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspUpperHighValueScratch",
+              "target_module": "ConjectureD.Analytic.CuspUpperHighValue",
+              "target": "ConjectureD/Analytic/CuspUpperHighValue.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspUpperGradientFiniteCoverScratch",
+              "target_module": "ConjectureD.Analytic.CuspUpperGradientFiniteCover",
+              "target": "ConjectureD/Analytic/CuspUpperGradientFiniteCover.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspConstrainedUpperNormScratch",
+              "target_module": "ConjectureD.Analytic.CuspConstrainedUpperNorm",
+              "target": "ConjectureD/Analytic/CuspConstrainedUpperNorm.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspConstrainedSourceNormScratch",
+              "target_module": "ConjectureD.Analytic.CuspConstrainedSourceNorm",
+              "target": "ConjectureD/Analytic/CuspConstrainedSourceNorm.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspUniformBumpScratch",
+              "target_module": "ConjectureD.Analytic.CuspUniformBump",
+              "target": "ConjectureD/Analytic/CuspUniformBump.lean",
+              "exists": false
+            },
+            {
+              "source_module": "LocalPoissonTranslateScratch",
+              "target_module": "ConjectureD.Analytic.LocalPoissonTranslate",
+              "target": "ConjectureD/Analytic/LocalPoissonTranslate.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspConstrainedPointBoundScratch",
+              "target_module": "ConjectureD.Analytic.CuspConstrainedPointBound",
+              "target": "ConjectureD/Analytic/CuspConstrainedPointBound.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspScalarUpperCoreScratch",
+              "target_module": "ConjectureD.Analytic.CuspScalarUpperCore",
+              "target": "ConjectureD/Analytic/CuspScalarUpperCore.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspScalarUpperLiftScratch",
+              "target_module": "ConjectureD.Analytic.CuspScalarUpperLift",
+              "target": "ConjectureD/Analytic/CuspScalarUpperLift.lean",
+              "exists": false
+            },
+            {
+              "source_module": "CuspScalarUpperProfileScratch",
+              "target_module": "ConjectureD.Analytic.CuspScalarUpperProfile",
+              "target": "ConjectureD/Analytic/CuspScalarUpperProfile.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareThresholdCuspBoundScratch",
+              "target_module": "ConjectureD.Analytic.PoincareThresholdCuspBound",
+              "target": "ConjectureD/Analytic/PoincareThresholdCuspBound.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareThresholdFundamentalBoundScratch",
+              "target_module": "ConjectureD.Analytic.PoincareThresholdFundamentalBound",
+              "target": "ConjectureD/Analytic/PoincareThresholdFundamentalBound.lean",
+              "exists": false
+            },
+            {
+              "source_module": "PoincareCentralJointBoundScratch",
+              "target_module": "ConjectureD.Analytic.PoincareCentralJointBound",
+              "target": "ConjectureD/Analytic/PoincareCentralJointBound.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialPointKernelLocalComparisonScratch",
+              "target_module": "ConjectureD.Analytic.SpatialPointKernelLocalComparison",
+              "target": "ConjectureD/Analytic/SpatialPointKernelLocalComparison.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialIntegrableSeriesScratch",
+              "target_module": "ConjectureD.Analytic.SpatialIntegrableSeries",
+              "target": "ConjectureD/Analytic/SpatialIntegrableSeries.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialPointKernelComplexIntegrableScratch",
+              "target_module": "ConjectureD.Analytic.SpatialPointKernelComplexIntegrable",
+              "target": "ConjectureD/Analytic/SpatialPointKernelComplexIntegrable.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialOrbitKernelBasicScratch",
+              "target_module": "ConjectureD.Analytic.SpatialOrbitKernelBasic",
+              "target": "ConjectureD/Analytic/SpatialOrbitKernelBasic.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialSummabilityTopologyScratch",
+              "target_module": "ConjectureD.Analytic.SpatialSummabilityTopology",
+              "target": "ConjectureD/Analytic/SpatialSummabilityTopology.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialOrbitSummableScratch",
+              "target_module": "ConjectureD.Analytic.SpatialOrbitSummable",
+              "target": "ConjectureD/Analytic/SpatialOrbitSummable.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialOrbitNormalScratch",
+              "target_module": "ConjectureD.Analytic.SpatialOrbitNormal",
+              "target": "ConjectureD/Analytic/SpatialOrbitNormal.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialOrbitContinuityScratch",
+              "target_module": "ConjectureD.Analytic.SpatialOrbitContinuity",
+              "target": "ConjectureD/Analytic/SpatialOrbitContinuity.lean",
+              "exists": false
+            },
+            {
+              "source_module": "SpatialOrbitRealScratch",
+              "target_module": "ConjectureD.Analytic.SpatialOrbitReal",
+              "target": "ConjectureD/Analytic/SpatialOrbitReal.lean",
+              "exists": false
+            }
+          ]
+        },
+        "collisions": {
+          "duplicate": 0,
+          "prior194": 0,
+          "casefold": 0
+        },
+        "metadata_note": "Base49 explicitly records the historical pre-review-attachment JSON hash separately from data-fields digest. Current96 and the supplement47 review correctly pin current base49 bytes. Reconstruction of the historical snapshot digest was outside this review.",
+        "old_provider_source_or_target_bytes_read": false,
+        "repository_writes": false,
+        "builds": false,
+        "anchor_hashes": [
+          {
+            "path": ".lake/current-post85-recovery-index.json",
+            "sha256": "43d91399871c2f93e7ad2e31f6f75628678464cfc02236a8cf0688b116daaa99",
+            "kind": "fixed49 scope",
+            "actual_sha256": "43d91399871c2f93e7ad2e31f6f75628678464cfc02236a8cf0688b116daaa99",
+            "matches": true
+          },
+          {
+            "path": ".lake/current-post85-recovery-supplement47.json",
+            "sha256": "a86d587e61aec8e58504703f73e2b1533b0ac613775622cff6df15fa6815ddb3",
+            "kind": "fixed47 scope",
+            "actual_sha256": "a86d587e61aec8e58504703f73e2b1533b0ac613775622cff6df15fa6815ddb3",
+            "matches": true
+          },
+          {
+            "path": ".lake/current-post85-recovery-supplement47-review.json",
+            "sha256": "2bbd02d41f9acb8d5dec991104185dde9d03f4099e93245c3ceaeacf1ed76727",
+            "kind": "fixed47 independent metadata review",
+            "actual_sha256": "2bbd02d41f9acb8d5dec991104185dde9d03f4099e93245c3ceaeacf1ed76727",
+            "matches": true
+          },
+          {
+            "path": ".lake/current-post85-recovery-supplement47.md",
+            "sha256": "955bce594f928552898174adb6e942931383fe859c3bf72cca05d4c39631c4b4",
+            "kind": "fixed47 scope note",
+            "actual_sha256": "955bce594f928552898174adb6e942931383fe859c3bf72cca05d4c39631c4b4",
+            "matches": true
+          },
+          {
+            "path": ".lake/current-post85-recovery-review.json",
+            "sha256": "6cd2c70e5df9ee5dd7660712a208907490849288d2fa1cd8b358781424bca885",
+            "kind": "fixed49 independent review seal",
+            "actual_sha256": "6cd2c70e5df9ee5dd7660712a208907490849288d2fa1cd8b358781424bca885",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-canonical-promotion/plan.json",
+            "sha256": "7cffaaaa7c039a8eeb1d1fd80c4f43f478996aac8081647e01c1f656ec830396",
+            "kind": "sealed85_plan",
+            "actual_sha256": "7cffaaaa7c039a8eeb1d1fd80c4f43f478996aac8081647e01c1f656ec830396",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-continuation-promotion/plan.json",
+            "sha256": "48aa6ec6a3a73afb48f17c7b90352c39bdc87bf505e74f4184843212653f6855",
+            "kind": "sealed109_plan",
+            "actual_sha256": "48aa6ec6a3a73afb48f17c7b90352c39bdc87bf505e74f4184843212653f6855",
+            "matches": true
+          },
+          {
+            "path": ".lake/bessel-cosh-order-next/manifest.json",
+            "sha256": "d9429be11d60ca677ca658f9fece0f11ae68bfd271e2e47f4efb0885ba194919",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "d9429be11d60ca677ca658f9fece0f11ae68bfd271e2e47f4efb0885ba194919",
+            "matches": true
+          },
+          {
+            "path": ".lake/bessel-mellin-next/manifest.json",
+            "sha256": "90638c3841bb7689e59c2a2fa82e075b551ce1c47e2ea24c96584458bf5f556e",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "90638c3841bb7689e59c2a2fa82e075b551ce1c47e2ea24c96584458bf5f556e",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-fourier-remainder-next/manifest.json",
+            "sha256": "e50a707c2a3951680fcfd336c8bb794ff45e3efc448e94b0ecc2d38462101159",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "e50a707c2a3951680fcfd336c8bb794ff45e3efc448e94b0ecc2d38462101159",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-threshold-scalar-next/manifest.json",
+            "sha256": "0cae9ea9b24a9d124c0f311b5193da8254182de126b1cb23720e8fa190761fb6",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "0cae9ea9b24a9d124c0f311b5193da8254182de126b1cb23720e8fa190761fb6",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-kernel-next/manifest.json",
+            "sha256": "76722ef0ad91fe220ae4d2b8356fbb46640cf42fab637882506a077e27a74c48",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "76722ef0ad91fe220ae4d2b8356fbb46640cf42fab637882506a077e27a74c48",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-height-reduction-next/manifest.json",
+            "sha256": "7dc9f0ac44b815c0b2bcecb139ff0bea939f55378abd38013ce8addeff13bf10",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "7dc9f0ac44b815c0b2bcecb139ff0bea939f55378abd38013ce8addeff13bf10",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-gamma-gaussian-next/manifest.json",
+            "sha256": "f0a1fcc758e800c9489ac36ee0253e1f8ba1100176f2c930105aec37e7f062a0",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "f0a1fcc758e800c9489ac36ee0253e1f8ba1100176f2c930105aec37e7f062a0",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-fourier-bessel-next/manifest.json",
+            "sha256": "19d392823005212e54bd507f4e3fbf7a0837b5acb855692adfb3da136561c88b",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "19d392823005212e54bd507f4e3fbf7a0837b5acb855692adfb3da136561c88b",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-covariance-next/manifest.json",
+            "sha256": "a9a9db825c6faedc282b734f378e9255b8161ca54937c79dc7c145794a068f3a",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "a9a9db825c6faedc282b734f378e9255b8161ca54937c79dc7c145794a068f3a",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-height-next/manifest.json",
+            "sha256": "cc135b988ce1d3c009dd1746055b080ee4a89045c88c164734b88a82a4bb6ebd",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "cc135b988ce1d3c009dd1746055b080ee4a89045c88c164734b88a82a4bb6ebd",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-threshold-schur-value-next/manifest.json",
+            "sha256": "2ffd4eb41425b966635019b1a8d731826b32479a5a89d4b99aaa42bd281b96ca",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "2ffd4eb41425b966635019b1a8d731826b32479a5a89d4b99aaa42bd281b96ca",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-mass-next/manifest.json",
+            "sha256": "7c73a3017805afc1fa5b8d737526fc3abaf42a21eaf4766f73479a9520dd08d0",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "7c73a3017805afc1fa5b8d737526fc3abaf42a21eaf4766f73479a9520dd08d0",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-factor-next/manifest.json",
+            "sha256": "0cf89670832e168450a27aa4af4c5a8b2a06c6180299974c062031b0a391c2e7",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "0cf89670832e168450a27aa4af4c5a8b2a06c6180299974c062031b0a391c2e7",
+            "matches": true
+          },
+          {
+            "path": ".lake/selberg-finite-bound-next/manifest.json",
+            "sha256": "a03b93265fd37dca696bccd6b0acdd4fbe12591f9d6537f942364187c084d155",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "a03b93265fd37dca696bccd6b0acdd4fbe12591f9d6537f942364187c084d155",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-selberg-next/manifest.json",
+            "sha256": "7f62f470e48feff4105987da0c93f1c0821710d97c4b7961d17213502c673c05",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "7f62f470e48feff4105987da0c93f1c0821710d97c4b7961d17213502c673c05",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-base-bound-next/manifest.json",
+            "sha256": "8c52125b69d8520af4b70e8d0e7e3c3f01d3b3af02a688ec5f4bafa27876e8fe",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "8c52125b69d8520af4b70e8d0e7e3c3f01d3b3af02a688ec5f4bafa27876e8fe",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-zeta-next/manifest.json",
+            "sha256": "306d8496e7aa92f50a5dfdc2e7fb5271b8a3fb93f58e1778c6299cfcc72fb3a9",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "306d8496e7aa92f50a5dfdc2e7fb5271b8a3fb93f58e1778c6299cfcc72fb3a9",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-threshold-height-next/manifest.json",
+            "sha256": "b697d6bd270c2dfeb09902586db2c2c1dc8cfeec01407a30856b55a8fc48134e",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "b697d6bd270c2dfeb09902586db2c2c1dc8cfeec01407a30856b55a8fc48134e",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-point-next/manifest.json",
+            "sha256": "5c647f564564ee62e4d8751db7b1179d74c9dcb5671c68b1d0c95a6db41713de",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "5c647f564564ee62e4d8751db7b1179d74c9dcb5671c68b1d0c95a6db41713de",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-scalar-upper-lift-next/manifest.json",
+            "sha256": "73485a9b0ee8063df334d39b9fd099010c68075c71326c5dcda182acbe4acf7c",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "73485a9b0ee8063df334d39b9fd099010c68075c71326c5dcda182acbe4acf7c",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-threshold-cusp-bound-next/manifest.json",
+            "sha256": "044fff42d8a2c59c6226ee1ad19d122fcd5561e6a1aee015f67ab3c3b2a65f06",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "044fff42d8a2c59c6226ee1ad19d122fcd5561e6a1aee015f67ab3c3b2a65f06",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-threshold-fd-bound-next/manifest.json",
+            "sha256": "fe10cfbd3e1bb2ee2b4a71054e4fc811a180675efa9acd943c9a030d2e14f364",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "fe10cfbd3e1bb2ee2b4a71054e4fc811a180675efa9acd943c9a030d2e14f364",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-joint-bound-next/manifest.json",
+            "sha256": "6b739c5e8959c3e1bae2aea3788fbf00d04bff4a9593120ec7d8449b3da9a98b",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "6b739c5e8959c3e1bae2aea3788fbf00d04bff4a9593120ec7d8449b3da9a98b",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-comparison-next/manifest.json",
+            "sha256": "1fbb82740cd28b458443ec13ac7e45d96e01e26238a3e74a87742a0ec28972fd",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "1fbb82740cd28b458443ec13ac7e45d96e01e26238a3e74a87742a0ec28972fd",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-orbit-l1-next/manifest.json",
+            "sha256": "75f896029a44cb8f8faadf1340ccbd5f08c1c1ec3e943a5acf046cd8f1df8ced",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "75f896029a44cb8f8faadf1340ccbd5f08c1c1ec3e943a5acf046cd8f1df8ced",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-orbit-normal-next/manifest.json",
+            "sha256": "0fc2611fa10cb39343446b00545aae587a8ac0298114e9b33285556247cf7b39",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "0fc2611fa10cb39343446b00545aae587a8ac0298114e9b33285556247cf7b39",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-orbit-schur-input-next/manifest.json",
+            "sha256": "c77b2456d6ad7a1dbefbf3c6ebe1dd251b5ce741e4149350c7186bccf4a39c1b",
+            "kind": "owned package compact manifest",
+            "actual_sha256": "c77b2456d6ad7a1dbefbf3c6ebe1dd251b5ce741e4149350c7186bccf4a39c1b",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-canonical-promotion/identifier-scanner.mjs",
+            "sha256": "9be86b96111cd2e51d3c654c590a08f9b6ee5829f190c7b2e2c2ace705a56908",
+            "kind": "reused sealed85 identifier scanner",
+            "actual_sha256": "9be86b96111cd2e51d3c654c590a08f9b6ee5829f190c7b2e2c2ace705a56908",
+            "matches": true
+          },
+          {
+            "path": ".lake/bessel-cosh-order-next/source/BesselCoshMajorantScratch.lean",
+            "sha256": "b6f7a01ded14f6dcff850a16cf666d8989bfec86b21933099548c49efe5db549",
+            "kind": "owned96 source",
+            "actual_sha256": "b6f7a01ded14f6dcff850a16cf666d8989bfec86b21933099548c49efe5db549",
+            "matches": true
+          },
+          {
+            "path": ".lake/bessel-cosh-order-next/source/BesselCoshOrderScratch.lean",
+            "sha256": "9260d0bb0238251b58d3ed59242020361e0decab9e0d5e97d002736f59c807a6",
+            "kind": "owned96 source",
+            "actual_sha256": "9260d0bb0238251b58d3ed59242020361e0decab9e0d5e97d002736f59c807a6",
+            "matches": true
+          },
+          {
+            "path": ".lake/bessel-cosh-order-next/source/BesselCoshOrderNonzeroScratch.lean",
+            "sha256": "411997b3c414d0c64d56cb343fa52392d588e43dec92287228a1645edaa7cf2d",
+            "kind": "owned96 source",
+            "actual_sha256": "411997b3c414d0c64d56cb343fa52392d588e43dec92287228a1645edaa7cf2d",
+            "matches": true
+          },
+          {
+            "path": ".lake/bessel-mellin-next/source/BesselCoshLogIntegralScratch.lean",
+            "sha256": "147c7b29d87ac89d4ba606651c9daef091123c52713d52c3e307394e759c557c",
+            "kind": "owned96 source",
+            "actual_sha256": "147c7b29d87ac89d4ba606651c9daef091123c52713d52c3e307394e759c557c",
+            "matches": true
+          },
+          {
+            "path": ".lake/bessel-mellin-next/source/BesselMellinScaleScratch.lean",
+            "sha256": "0b4c3ca2f5cb076f9bb552edaac1a6938fcb9f3d9679007fcae6c589dd20ed1d",
+            "kind": "owned96 source",
+            "actual_sha256": "0b4c3ca2f5cb076f9bb552edaac1a6938fcb9f3d9679007fcae6c589dd20ed1d",
+            "matches": true
+          },
+          {
+            "path": ".lake/bessel-mellin-next/source/BesselMellinExpScratch.lean",
+            "sha256": "56cbe3451fbd366de6269c9cb2f8572680c37ed1780b8b077969a84f835c65b5",
+            "kind": "owned96 source",
+            "actual_sha256": "56cbe3451fbd366de6269c9cb2f8572680c37ed1780b8b077969a84f835c65b5",
+            "matches": true
+          },
+          {
+            "path": ".lake/bessel-mellin-next/source/BesselMellinTransformScratch.lean",
+            "sha256": "f3f2c1fa8f8bdf31a04990cea8b746cac8b4d173c87b2d414c3b92e1488b15ce",
+            "kind": "owned96 source",
+            "actual_sha256": "f3f2c1fa8f8bdf31a04990cea8b746cac8b4d173c87b2d414c3b92e1488b15ce",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-fourier-remainder-next/source/PoincareFourierRemainderKernelScratch.lean",
+            "sha256": "2ba932378cfdd294eae70585c9dcde83665e5da39d02d25a1c2f048c97169e25",
+            "kind": "owned96 source",
+            "actual_sha256": "2ba932378cfdd294eae70585c9dcde83665e5da39d02d25a1c2f048c97169e25",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-fourier-remainder-next/source/PoincareFourierRemainderEstimateScratch.lean",
+            "sha256": "710a784a1bcc24b0900e471f420d4258f2732c3f94efed3083f430dfaf2636e2",
+            "kind": "owned96 source",
+            "actual_sha256": "710a784a1bcc24b0900e471f420d4258f2732c3f94efed3083f430dfaf2636e2",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-fourier-remainder-next/source/PoincareRemainderRadialScratch.lean",
+            "sha256": "31fac663a2d4e02cfd3e62fc7a1e68393b9b9c642a5ccb194bd800da2070cd00",
+            "kind": "owned96 source",
+            "actual_sha256": "31fac663a2d4e02cfd3e62fc7a1e68393b9b9c642a5ccb194bd800da2070cd00",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-fourier-remainder-next/source/PoincareFourierRemainderBoundScratch.lean",
+            "sha256": "ff74d5c704a5943a628479a6cfb5efb44ac3e6e08aca7b794c9377603c26555a",
+            "kind": "owned96 source",
+            "actual_sha256": "ff74d5c704a5943a628479a6cfb5efb44ac3e6e08aca7b794c9377603c26555a",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-fourier-remainder-next/source/PoincareRemainderAnalyticScratch.lean",
+            "sha256": "894e71c4ae5f6ee062ebc9e6409edd8d3724eacbfb5d08b43ef79afde9d69e22",
+            "kind": "owned96 source",
+            "actual_sha256": "894e71c4ae5f6ee062ebc9e6409edd8d3724eacbfb5d08b43ef79afde9d69e22",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-fourier-remainder-next/source/PoincareFourierCentralFactorScratch.lean",
+            "sha256": "52cd17ac9c7a6507f497d5b5730d6a2a7ee2fd7be91a428bc64829f0422bf975",
+            "kind": "owned96 source",
+            "actual_sha256": "52cd17ac9c7a6507f497d5b5730d6a2a7ee2fd7be91a428bc64829f0422bf975",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-fourier-remainder-next/source/PoincareFourierRemainderSeriesScratch.lean",
+            "sha256": "11fcaad92983e95b60a8b9c83ae4a3c2f15519720c6b7fd9e63e30fc628d8431",
+            "kind": "owned96 source",
+            "actual_sha256": "11fcaad92983e95b60a8b9c83ae4a3c2f15519720c6b7fd9e63e30fc628d8431",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-fourier-remainder-next/source/PoincareFourierRemainderThresholdScratch.lean",
+            "sha256": "4f0f17f3caefaa37717131ef4020f9adb5fd3f68f59920132d92fcb2950200cf",
+            "kind": "owned96 source",
+            "actual_sha256": "4f0f17f3caefaa37717131ef4020f9adb5fd3f68f59920132d92fcb2950200cf",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-fourier-remainder-next/source/PoincareFourierCentralSplitScratch.lean",
+            "sha256": "8fefbd9c8e0771eeab33f0da042bef888168202efd90b475d3faaf245d3b5216",
+            "kind": "owned96 source",
+            "actual_sha256": "8fefbd9c8e0771eeab33f0da042bef888168202efd90b475d3faaf245d3b5216",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-threshold-scalar-next/source/CuspWeightedFirstMomentScratch.lean",
+            "sha256": "a1ed9964707381f7c269a89b6be394c7339ce7d12026ab818052bea192485d17",
+            "kind": "owned96 source",
+            "actual_sha256": "a1ed9964707381f7c269a89b6be394c7339ce7d12026ab818052bea192485d17",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-threshold-scalar-next/source/CuspThresholdGreenProfileScratch.lean",
+            "sha256": "5cda10b248410570d21d3784f56213ce0b8ece1da02b40ed073b9ddde6e121f9",
+            "kind": "owned96 source",
+            "actual_sha256": "5cda10b248410570d21d3784f56213ce0b8ece1da02b40ed073b9ddde6e121f9",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-threshold-scalar-next/source/CuspThresholdGreenBoundScratch.lean",
+            "sha256": "ac9c97141a6d5d605cfb3ee34fdee85a41988ac55a0298d36d6a2a6bc3ab04cb",
+            "kind": "owned96 source",
+            "actual_sha256": "ac9c97141a6d5d605cfb3ee34fdee85a41988ac55a0298d36d6a2a6bc3ab04cb",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-threshold-scalar-next/source/CuspThresholdGreenOutputScratch.lean",
+            "sha256": "22e751b43acd94c08af542051e83c93ad12a02f87d5aa75a24af860dbed769be",
+            "kind": "owned96 source",
+            "actual_sha256": "22e751b43acd94c08af542051e83c93ad12a02f87d5aa75a24af860dbed769be",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-threshold-scalar-next/source/CuspThresholdTraceScalarScratch.lean",
+            "sha256": "42852f439d141ddb69dfab6bd85344f8243550d157a419a2bd4e5e8f81d58851",
+            "kind": "owned96 source",
+            "actual_sha256": "42852f439d141ddb69dfab6bd85344f8243550d157a419a2bd4e5e8f81d58851",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-threshold-scalar-next/source/CuspThresholdScalarBoundScratch.lean",
+            "sha256": "dcf0f2d5d65de00fd87714bd125fd7d07f4618cd257b748c0686bf11d4de8edf",
+            "kind": "owned96 source",
+            "actual_sha256": "dcf0f2d5d65de00fd87714bd125fd7d07f4618cd257b748c0686bf11d4de8edf",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-kernel-next/SpatialPointKernelBasicScratch.lean",
+            "sha256": "8fdf72b65dced980dfa6434ad1539cc1172635f06ef44c9363848d1baa26ccd4",
+            "kind": "owned96 source",
+            "actual_sha256": "8fdf72b65dced980dfa6434ad1539cc1172635f06ef44c9363848d1baa26ccd4",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-kernel-next/RealSecondChainScratch.lean",
+            "sha256": "d8650619a91660fe317a0e2cbae84d4352ef996b4cdc940c0f2169db8737840d",
+            "kind": "owned96 source",
+            "actual_sha256": "d8650619a91660fe317a0e2cbae84d4352ef996b4cdc940c0f2169db8737840d",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-kernel-next/SpatialPointParameterDerivScratch.lean",
+            "sha256": "7ed146796b010d2437a61cf5b216999e3080213cf1bc8cc35a4beff91768d972",
+            "kind": "owned96 source",
+            "actual_sha256": "7ed146796b010d2437a61cf5b216999e3080213cf1bc8cc35a4beff91768d972",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-kernel-next/SpatialRadialPowerScratch.lean",
+            "sha256": "f4160ba00a45b50d3ac1291861b8ecf8600513bbe374dd9316ab3611c174b665",
+            "kind": "owned96 source",
+            "actual_sha256": "f4160ba00a45b50d3ac1291861b8ecf8600513bbe374dd9316ab3611c174b665",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-kernel-next/SpatialPointKernelRecurrenceScratch.lean",
+            "sha256": "d5b5973fca0543d6902f6e683beff71a5372a3d115d27d9211b89f1361fcb86b",
+            "kind": "owned96 source",
+            "actual_sha256": "d5b5973fca0543d6902f6e683beff71a5372a3d115d27d9211b89f1361fcb86b",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-height-reduction-next/source/PoincareThresholdHeightReductionScratch.lean",
+            "sha256": "ee90a12f2ef2103f3993a15dd176fed9937b83e3fc8d0abe9bcf84a46f4cd9bc",
+            "kind": "owned96 source",
+            "actual_sha256": "ee90a12f2ef2103f3993a15dd176fed9937b83e3fc8d0abe9bcf84a46f4cd9bc",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-gamma-gaussian-next/source/PoincareGammaGaussianIntegrableScratch.lean",
+            "sha256": "724089256d3643bf21ba370e80f9611272082b1381ff3e47b592b268605bfa42",
+            "kind": "owned96 source",
+            "actual_sha256": "724089256d3643bf21ba370e80f9611272082b1381ff3e47b592b268605bfa42",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-gamma-gaussian-next/source/PoincareGaussianFourierScratch.lean",
+            "sha256": "74ec7a909d42eb86301cd212983d3e43e7f6e9057415ec083dce13921bbd961f",
+            "kind": "owned96 source",
+            "actual_sha256": "74ec7a909d42eb86301cd212983d3e43e7f6e9057415ec083dce13921bbd961f",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-gamma-gaussian-next/source/PoincareGammaGaussianSliceScratch.lean",
+            "sha256": "a063cf5722001774cb48a1c7767f7e2bb89050b2a7cb3b1a6b57508d04b93226",
+            "kind": "owned96 source",
+            "actual_sha256": "a063cf5722001774cb48a1c7767f7e2bb89050b2a7cb3b1a6b57508d04b93226",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-gamma-gaussian-next/source/PoincareGammaRateScratch.lean",
+            "sha256": "9295e03e224009d96b079b661592d568afa3fd6be428fa0d9b811bcd3da4e01a",
+            "kind": "owned96 source",
+            "actual_sha256": "9295e03e224009d96b079b661592d568afa3fd6be428fa0d9b811bcd3da4e01a",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-gamma-gaussian-next/source/PoincareGammaGaussianTransformScratch.lean",
+            "sha256": "b53f7024fce94175fab97d2ea6f8f56761c001efcf9ec5eec02fb03a1878a6c1",
+            "kind": "owned96 source",
+            "actual_sha256": "b53f7024fce94175fab97d2ea6f8f56761c001efcf9ec5eec02fb03a1878a6c1",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-fourier-bessel-next/source/BesselFourierNormalizationScratch.lean",
+            "sha256": "e47535f698b15c023474586515d6ce754d9721c195fe6c853b950e9eff42d958",
+            "kind": "owned96 source",
+            "actual_sha256": "e47535f698b15c023474586515d6ce754d9721c195fe6c853b950e9eff42d958",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-fourier-bessel-next/source/PoincareFourierCentralPowerScratch.lean",
+            "sha256": "79a8d9ac4a8193c0403011eb6f13ed3a1481cf150dc52df8dcbd10fca52f3359",
+            "kind": "owned96 source",
+            "actual_sha256": "79a8d9ac4a8193c0403011eb6f13ed3a1481cf150dc52df8dcbd10fca52f3359",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-fourier-bessel-next/source/PoincareFourierBesselTransformScratch.lean",
+            "sha256": "6ae1a646bae4b2af7bf393efb9d39e233639dd7c3e0d3b2cc20e1d5514b7219e",
+            "kind": "owned96 source",
+            "actual_sha256": "6ae1a646bae4b2af7bf393efb9d39e233639dd7c3e0d3b2cc20e1d5514b7219e",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-covariance-next/SpatialPointKernelCovarianceScratch.lean",
+            "sha256": "f17d8baff00ac2f108ff888a048c643956f0d14a5d6859fddc1dd01d0e6672b5",
+            "kind": "owned96 source",
+            "actual_sha256": "f17d8baff00ac2f108ff888a048c643956f0d14a5d6859fddc1dd01d0e6672b5",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-covariance-next/SpatialPointKernelMassInvariantScratch.lean",
+            "sha256": "3006a71c2feecdf85ba8b5a4ef57eb53b8d0d396c2705c86bb94b5614d5da551",
+            "kind": "owned96 source",
+            "actual_sha256": "3006a71c2feecdf85ba8b5a4ef57eb53b8d0d396c2705c86bb94b5614d5da551",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-height-next/source/ModularCoordinateWindowMeasureScratch.lean",
+            "sha256": "138747b99aeffdaf09cf036bb00b6252bded6a0eb23b73886a87c6434bc828ad",
+            "kind": "owned96 source",
+            "actual_sha256": "138747b99aeffdaf09cf036bb00b6252bded6a0eb23b73886a87c6434bc828ad",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-height-next/source/MeanZeroCuspEuclideanWindowScratch.lean",
+            "sha256": "8b765cb0c2d1e28cca32e558a5cc4b1bf4126b12ae4fc68efc270d93c3bbecca",
+            "kind": "owned96 source",
+            "actual_sha256": "8b765cb0c2d1e28cca32e558a5cc4b1bf4126b12ae4fc68efc270d93c3bbecca",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-height-next/source/CuspHighCompactTraceScratch.lean",
+            "sha256": "c8c3aaebd4fb42b5d4c73d24989cef74145b94bada3ca10d9cad27c5afd5d1c0",
+            "kind": "owned96 source",
+            "actual_sha256": "c8c3aaebd4fb42b5d4c73d24989cef74145b94bada3ca10d9cad27c5afd5d1c0",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-height-next/source/CuspConstrainedWeakEquationScratch.lean",
+            "sha256": "94acbf8201b386f30d14c010c9fcee48038787c376a721bd63835258a8dca9e3",
+            "kind": "owned96 source",
+            "actual_sha256": "94acbf8201b386f30d14c010c9fcee48038787c376a721bd63835258a8dca9e3",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-height-next/source/CuspConstrainedThresholdScratch.lean",
+            "sha256": "b9a7b232ba4a08ecbbd40e53688490fd3ec21b0ae8d587471b453c59724ca902",
+            "kind": "owned96 source",
+            "actual_sha256": "b9a7b232ba4a08ecbbd40e53688490fd3ec21b0ae8d587471b453c59724ca902",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-height-next/source/CuspConstrainedWindowScratch.lean",
+            "sha256": "5d97dcbea84b16cf1c46e4f857a680aa98a5b79cbe89cb9f7a1fc231261b1b17",
+            "kind": "owned96 source",
+            "actual_sha256": "5d97dcbea84b16cf1c46e4f857a680aa98a5b79cbe89cb9f7a1fc231261b1b17",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-height-next/source/FixedPoissonPointBoundScratch.lean",
+            "sha256": "47759d612efb4cb8ad00658a1bd201974e3de1ede2230fbe2de76409b4cfcf79",
+            "kind": "owned96 source",
+            "actual_sha256": "47759d612efb4cb8ad00658a1bd201974e3de1ede2230fbe2de76409b4cfcf79",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-height-next/source/CuspConstrainedPoissonJetScratch.lean",
+            "sha256": "0e2fb33e0d5cc61c73648f84423c919836f7b99373339f457919b4d55510d83b",
+            "kind": "owned96 source",
+            "actual_sha256": "0e2fb33e0d5cc61c73648f84423c919836f7b99373339f457919b4d55510d83b",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-threshold-schur-value-next/source/UpperWeightedThresholdProjectionScratch.lean",
+            "sha256": "da088f28e76a755de9e8476ac5baef3dbea8f4a3ba221883c3ed1ebcc9f874e0",
+            "kind": "owned96 source",
+            "actual_sha256": "da088f28e76a755de9e8476ac5baef3dbea8f4a3ba221883c3ed1ebcc9f874e0",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-threshold-schur-value-next/source/PoincareThresholdSchurValueScratch.lean",
+            "sha256": "8b1c9d6eba3f5f8b93a5688cd19f1782c95eed92300acb3c035881f8f4383f15",
+            "kind": "owned96 source",
+            "actual_sha256": "8b1c9d6eba3f5f8b93a5688cd19f1782c95eed92300acb3c035881f8f4383f15",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-threshold-schur-value-next/source/PoincareThresholdScalarDecompositionScratch.lean",
+            "sha256": "48c3d6bf15e4ba2d4917f4ae38cc7a0822f47707092cb9f5cd230ac99ed078fc",
+            "kind": "owned96 source",
+            "actual_sha256": "48c3d6bf15e4ba2d4917f4ae38cc7a0822f47707092cb9f5cd230ac99ed078fc",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-mass-next/SpatialCayleyGeometryScratch.lean",
+            "sha256": "b67894dff9c1f29dc47f8d6ee425bea76c6d1494079fa49482602ab4d1e74f13",
+            "kind": "owned96 source",
+            "actual_sha256": "b67894dff9c1f29dc47f8d6ee425bea76c6d1494079fa49482602ab4d1e74f13",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-mass-next/SpatialRadialIntegralScratch.lean",
+            "sha256": "da52ccd72e78b2052cdb58ae477c298e2d8401bd9f479984ff0c2b7e3bc99883",
+            "kind": "owned96 source",
+            "actual_sha256": "da52ccd72e78b2052cdb58ae477c298e2d8401bd9f479984ff0c2b7e3bc99883",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-mass-next/SpatialDiskIntegralScratch.lean",
+            "sha256": "c3b26970b185077962b5005762f297947feb246fabe1d9aa3fde590e5080e26c",
+            "kind": "owned96 source",
+            "actual_sha256": "c3b26970b185077962b5005762f297947feb246fabe1d9aa3fde590e5080e26c",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-mass-next/SpatialPointKernelMassScratch.lean",
+            "sha256": "88d304d62d7ddf749255596e388c8231dd1a31eb11cabfaa3d1a8d28348efe88",
+            "kind": "owned96 source",
+            "actual_sha256": "88d304d62d7ddf749255596e388c8231dd1a31eb11cabfaa3d1a8d28348efe88",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-mass-next/SpatialPointKernelMassAllScratch.lean",
+            "sha256": "be58e9f8c63e0c9007ec9c107f6e4d168e564e5177803d98ff9f9fe8cdd22a78",
+            "kind": "owned96 source",
+            "actual_sha256": "be58e9f8c63e0c9007ec9c107f6e4d168e564e5177803d98ff9f9fe8cdd22a78",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-factor-next/source/PoincareFrequencyHeightScratch.lean",
+            "sha256": "99e6b4d686fb9080160205de3aef3303c0f05ae0b56e8dc0c63baa4f39b73ed7",
+            "kind": "owned96 source",
+            "actual_sha256": "99e6b4d686fb9080160205de3aef3303c0f05ae0b56e8dc0c63baa4f39b73ed7",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-factor-next/source/PoincareCentralFactorScratch.lean",
+            "sha256": "72d73f84230695023f4ada5c45e4b9fef1be449791421f79f73e20d9369d5a80",
+            "kind": "owned96 source",
+            "actual_sha256": "72d73f84230695023f4ada5c45e4b9fef1be449791421f79f73e20d9369d5a80",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-factor-next/source/PoincareCentralFactorBoundScratch.lean",
+            "sha256": "ffd7994099af92f443c723bfb1057bea6904f76bc8d0f5c5064e4adb6cb66552",
+            "kind": "owned96 source",
+            "actual_sha256": "ffd7994099af92f443c723bfb1057bea6904f76bc8d0f5c5064e4adb6cb66552",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-factor-next/source/PoincareCentralFrequencyBoundScratch.lean",
+            "sha256": "3d518402fa7a7ce8764eb353548dcab88f8cd8197ce6398249a22a0ae5051de3",
+            "kind": "owned96 source",
+            "actual_sha256": "3d518402fa7a7ce8764eb353548dcab88f8cd8197ce6398249a22a0ae5051de3",
+            "matches": true
+          },
+          {
+            "path": ".lake/selberg-finite-bound-next/source/SelbergDivisorArithmeticScratch.lean",
+            "sha256": "71041a4a2cd5435d3f388d6ffcf4e1b3b419af47a9853e30fd2eec4b33988224",
+            "kind": "owned96 source",
+            "actual_sha256": "71041a4a2cd5435d3f388d6ffcf4e1b3b419af47a9853e30fd2eec4b33988224",
+            "matches": true
+          },
+          {
+            "path": ".lake/selberg-finite-bound-next/source/SelbergFiniteZetaScratch.lean",
+            "sha256": "1ac99aa2ab90ff81b218bf03839966c84af68446a5945467eb5355fb34b4e25a",
+            "kind": "owned96 source",
+            "actual_sha256": "1ac99aa2ab90ff81b218bf03839966c84af68446a5945467eb5355fb34b4e25a",
+            "matches": true
+          },
+          {
+            "path": ".lake/selberg-finite-bound-next/source/SelbergFiniteBoundScratch.lean",
+            "sha256": "260e7b2c6227219c4b2d082e7459fce23353460eba132a9b026caeed882e8b2a",
+            "kind": "owned96 source",
+            "actual_sha256": "260e7b2c6227219c4b2d082e7459fce23353460eba132a9b026caeed882e8b2a",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-selberg-next/source/SelbergClearedProductScratch.lean",
+            "sha256": "e839dc8f2790b77b6c49ea1bb06a67c91660a67a1b0e47fffef02535e30f8902",
+            "kind": "owned96 source",
+            "actual_sha256": "e839dc8f2790b77b6c49ea1bb06a67c91660a67a1b0e47fffef02535e30f8902",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-selberg-next/source/PoincareCentralSelbergClearedScratch.lean",
+            "sha256": "24356c726fe1517cbba4587bd34b28e6aff0d45c0a1c8a228d447ffa664ad411",
+            "kind": "owned96 source",
+            "actual_sha256": "24356c726fe1517cbba4587bd34b28e6aff0d45c0a1c8a228d447ffa664ad411",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-selberg-next/source/PoincareCentralSelbergScratch.lean",
+            "sha256": "59fdacb6b71d4757399f01a80e4b042ec4db6e20de2f41b1a7625021a7e08f01",
+            "kind": "owned96 source",
+            "actual_sha256": "59fdacb6b71d4757399f01a80e4b042ec4db6e20de2f41b1a7625021a7e08f01",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-base-bound-next/source/PoincareCentralBaseHeightScratch.lean",
+            "sha256": "a34cac204811440f508c60e7f256c84fe9345b913d148a923fdf691e4cb933f3",
+            "kind": "owned96 source",
+            "actual_sha256": "a34cac204811440f508c60e7f256c84fe9345b913d148a923fdf691e4cb933f3",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-base-bound-next/source/PoincareCentralBaseBoundScratch.lean",
+            "sha256": "3c6b44aa17c71321ee51f7bcaad8e5103b8027bbb734d160804a31306b4270c8",
+            "kind": "owned96 source",
+            "actual_sha256": "3c6b44aa17c71321ee51f7bcaad8e5103b8027bbb734d160804a31306b4270c8",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-zeta-next/source/PoincareCentralNumeratorScratch.lean",
+            "sha256": "85a2bf913c27215329db69c1fbe222e15abe6359b475564354ba555da5768b35",
+            "kind": "owned96 source",
+            "actual_sha256": "85a2bf913c27215329db69c1fbe222e15abe6359b475564354ba555da5768b35",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-zeta-next/source/PoincareCentralHeightCoherenceScratch.lean",
+            "sha256": "9a37d6a0d87ef3f823c2dff71c9c6f70b33077193e1065756dd3bf52e6996190",
+            "kind": "owned96 source",
+            "actual_sha256": "9a37d6a0d87ef3f823c2dff71c9c6f70b33077193e1065756dd3bf52e6996190",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-zeta-next/source/PoincareCentralQuotientScratch.lean",
+            "sha256": "836bd58fe43c350fb9930ae40061ab1a5da46d59c2ed21c19348a484ab482143",
+            "kind": "owned96 source",
+            "actual_sha256": "836bd58fe43c350fb9930ae40061ab1a5da46d59c2ed21c19348a484ab482143",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-threshold-height-next/source/CuspThresholdHeightAbsorptionScratch.lean",
+            "sha256": "1119caeddd794e7f6d46db2d837b7897356913b634bcdabdd16fc5d82f8f53c9",
+            "kind": "owned96 source",
+            "actual_sha256": "1119caeddd794e7f6d46db2d837b7897356913b634bcdabdd16fc5d82f8f53c9",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-threshold-height-next/source/CuspThresholdHeightCoherenceScratch.lean",
+            "sha256": "e287c83bcc8aa85f5f4d67b612053375ee372c57d3a26145bea10ef8acfae503",
+            "kind": "owned96 source",
+            "actual_sha256": "e287c83bcc8aa85f5f4d67b612053375ee372c57d3a26145bea10ef8acfae503",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-threshold-height-next/source/PoincareThresholdHeightBridgeScratch.lean",
+            "sha256": "47854c80e37ee5f040db22a3109de1d0b079471363e797d409d00ce5c8175589",
+            "kind": "owned96 source",
+            "actual_sha256": "47854c80e37ee5f040db22a3109de1d0b079471363e797d409d00ce5c8175589",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-point-next/source/CuspThreeTileCoverScratch.lean",
+            "sha256": "1b885a101e248e17a93f9979cb21c4ba244af01efef0dca62e72c9e5526deed5",
+            "kind": "owned96 source",
+            "actual_sha256": "1b885a101e248e17a93f9979cb21c4ba244af01efef0dca62e72c9e5526deed5",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-point-next/source/CuspHighTileIntegralScratch.lean",
+            "sha256": "724a82ca39a1d5d7474407d48e43f50f3acf09f9bf0b961deaa55b3feb3f963e",
+            "kind": "owned96 source",
+            "actual_sha256": "724a82ca39a1d5d7474407d48e43f50f3acf09f9bf0b961deaa55b3feb3f963e",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-point-next/source/CuspUpperHighValueScratch.lean",
+            "sha256": "ab28061f54a1d44b3feaadae1ea1ef0904d423e44830f0b0c2a7192a85885f4c",
+            "kind": "owned96 source",
+            "actual_sha256": "ab28061f54a1d44b3feaadae1ea1ef0904d423e44830f0b0c2a7192a85885f4c",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-point-next/source/CuspUpperGradientFiniteCoverScratch.lean",
+            "sha256": "207c5e0a0460eb4ed81dbe3eda09760b92bccd400e9565b4b5909d06328ba613",
+            "kind": "owned96 source",
+            "actual_sha256": "207c5e0a0460eb4ed81dbe3eda09760b92bccd400e9565b4b5909d06328ba613",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-point-next/source/CuspConstrainedUpperNormScratch.lean",
+            "sha256": "325e6666509e4deeec0e523c1b83a25747a1cc3b6030b83dfaf1aa03cfbf4807",
+            "kind": "owned96 source",
+            "actual_sha256": "325e6666509e4deeec0e523c1b83a25747a1cc3b6030b83dfaf1aa03cfbf4807",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-point-next/source/CuspConstrainedSourceNormScratch.lean",
+            "sha256": "bb9ccdd053a517aa76744aef4d6881676fabf7628d62c83b0572ecb30cb3eabc",
+            "kind": "owned96 source",
+            "actual_sha256": "bb9ccdd053a517aa76744aef4d6881676fabf7628d62c83b0572ecb30cb3eabc",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-point-next/source/CuspUniformBumpScratch.lean",
+            "sha256": "6edd2d791a81d10aa23f16a380db30afcf083de2685c71ccea95ddd64fdedbdc",
+            "kind": "owned96 source",
+            "actual_sha256": "6edd2d791a81d10aa23f16a380db30afcf083de2685c71ccea95ddd64fdedbdc",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-point-next/source/LocalPoissonTranslateScratch.lean",
+            "sha256": "700417754163c757cc1fc0ce4222457444650f3a4d813983351bb782d573c885",
+            "kind": "owned96 source",
+            "actual_sha256": "700417754163c757cc1fc0ce4222457444650f3a4d813983351bb782d573c885",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-constrained-point-next/source/CuspConstrainedPointBoundScratch.lean",
+            "sha256": "2c9b267ae22574f8e279afec810870934e577d0aae6840fb5bf7e3f6ba7decc3",
+            "kind": "owned96 source",
+            "actual_sha256": "2c9b267ae22574f8e279afec810870934e577d0aae6840fb5bf7e3f6ba7decc3",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-scalar-upper-lift-next/source/CuspScalarUpperCoreScratch.lean",
+            "sha256": "22634de5ea2637bacc2e9d19e16938cc8c0b7d3ce049800585ba88aeba968f58",
+            "kind": "owned96 source",
+            "actual_sha256": "22634de5ea2637bacc2e9d19e16938cc8c0b7d3ce049800585ba88aeba968f58",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-scalar-upper-lift-next/source/CuspScalarUpperLiftScratch.lean",
+            "sha256": "a98fcb3b4e3a0811f80ee2929cc968d0f6063caba9e19428baad803f3eb55f8b",
+            "kind": "owned96 source",
+            "actual_sha256": "a98fcb3b4e3a0811f80ee2929cc968d0f6063caba9e19428baad803f3eb55f8b",
+            "matches": true
+          },
+          {
+            "path": ".lake/cusp-scalar-upper-lift-next/source/CuspScalarUpperProfileScratch.lean",
+            "sha256": "aeae16fc3d89a81f8e7b820b054bbb8fe307798d71b50b6349d56b03207b842a",
+            "kind": "owned96 source",
+            "actual_sha256": "aeae16fc3d89a81f8e7b820b054bbb8fe307798d71b50b6349d56b03207b842a",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-threshold-cusp-bound-next/source/PoincareThresholdCuspBoundScratch.lean",
+            "sha256": "73f4032a99a59867a21cbf3718e1917041c4108c83cbc6606516e2d3c75399e5",
+            "kind": "owned96 source",
+            "actual_sha256": "73f4032a99a59867a21cbf3718e1917041c4108c83cbc6606516e2d3c75399e5",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-threshold-fd-bound-next/source/PoincareThresholdFundamentalBoundScratch.lean",
+            "sha256": "0af346efee63cdad3fe1e8a2e64f42f694ecd412c9cb21ef25d3681b65f44952",
+            "kind": "owned96 source",
+            "actual_sha256": "0af346efee63cdad3fe1e8a2e64f42f694ecd412c9cb21ef25d3681b65f44952",
+            "matches": true
+          },
+          {
+            "path": ".lake/poincare-central-joint-bound-next/source/PoincareCentralJointBoundScratch.lean",
+            "sha256": "5930b842c566e67a6ea474d98a84f950e56748acd4ebc5f033183115cdbe4b13",
+            "kind": "owned96 source",
+            "actual_sha256": "5930b842c566e67a6ea474d98a84f950e56748acd4ebc5f033183115cdbe4b13",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-point-comparison-next/source/SpatialPointKernelLocalComparisonScratch.lean",
+            "sha256": "548706df247d86f08074cf7f86762a1bddc3351294165cb5fd2000b687b3ac29",
+            "kind": "owned96 source",
+            "actual_sha256": "548706df247d86f08074cf7f86762a1bddc3351294165cb5fd2000b687b3ac29",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-orbit-l1-next/SpatialIntegrableSeriesScratch.lean",
+            "sha256": "55a0d5f286ffc9bf7fbfa8d201226af41c6f050e3ce246667495cd6ff743b36c",
+            "kind": "owned96 source",
+            "actual_sha256": "55a0d5f286ffc9bf7fbfa8d201226af41c6f050e3ce246667495cd6ff743b36c",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-orbit-l1-next/SpatialPointKernelComplexIntegrableScratch.lean",
+            "sha256": "0167648e20135a6cc0a2de6cf43e82bc229b78d0558afed827af2d8f3f40a076",
+            "kind": "owned96 source",
+            "actual_sha256": "0167648e20135a6cc0a2de6cf43e82bc229b78d0558afed827af2d8f3f40a076",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-orbit-l1-next/SpatialOrbitKernelBasicScratch.lean",
+            "sha256": "237445bb857cdba537053e41a4bda5385fc9e6a97bbe6ccb38e25c07b8b95123",
+            "kind": "owned96 source",
+            "actual_sha256": "237445bb857cdba537053e41a4bda5385fc9e6a97bbe6ccb38e25c07b8b95123",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-orbit-normal-next/SpatialSummabilityTopologyScratch.lean",
+            "sha256": "947979a522ff276151aebd969a402c55f002d4253d3ecb98df7dc2141e166fdc",
+            "kind": "owned96 source",
+            "actual_sha256": "947979a522ff276151aebd969a402c55f002d4253d3ecb98df7dc2141e166fdc",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-orbit-normal-next/SpatialOrbitSummableScratch.lean",
+            "sha256": "39dfcb52e43717a211088c10e214947bdb1147eb89a8dd5fceb76b32a7ff3f12",
+            "kind": "owned96 source",
+            "actual_sha256": "39dfcb52e43717a211088c10e214947bdb1147eb89a8dd5fceb76b32a7ff3f12",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-orbit-normal-next/SpatialOrbitNormalScratch.lean",
+            "sha256": "0c4dd757cc1551ad0ffd8ed098af82eccd723f079b4d04f5581556e37a3b1499",
+            "kind": "owned96 source",
+            "actual_sha256": "0c4dd757cc1551ad0ffd8ed098af82eccd723f079b4d04f5581556e37a3b1499",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-orbit-schur-input-next/SpatialOrbitContinuityScratch.lean",
+            "sha256": "7f2584ee0cfc79e34e99d01830496a4989fe6078382c71b353c30b5e1ca2df36",
+            "kind": "owned96 source",
+            "actual_sha256": "7f2584ee0cfc79e34e99d01830496a4989fe6078382c71b353c30b5e1ca2df36",
+            "matches": true
+          },
+          {
+            "path": ".lake/spatial-orbit-schur-input-next/SpatialOrbitRealScratch.lean",
+            "sha256": "d1aebd42c81b6b80d0dc74dc1eae8a4829c6ae988cc13cf8829a916dd14302df",
+            "kind": "owned96 source",
+            "actual_sha256": "d1aebd42c81b6b80d0dc74dc1eae8a4829c6ae988cc13cf8829a916dd14302df",
+            "matches": true
+          }
+        ],
+        "base49_review_attachment": {
+          "status": "passed",
+          "reviewer": "/root/public_contract/selberg_gcd",
+          "seal": ".lake/current-post85-recovery-review.json",
+          "seal_sha256": "6cd2c70e5df9ee5dd7660712a208907490849288d2fa1cd8b358781424bca885",
+          "reviewed_json_sha256": "16de9cdd0e27b28e37a860d18e07077ca50b52ff5412feea59da44c957038b90",
+          "reviewed_markdown_sha256": "cc38c7a3b2477d62626b9606df78182e0e8820d1277ae106244585b8de94618d",
+          "data_fields_sha256": "de3d1d4ff4e97eed88d974c31f4e66c8735b1edf89c06139b3bc13af90903157",
+          "result": "11packages/49modules/127edges/106providers, exact38+6+7+22+33 partition,6prior85+7current109 mappings,25dependency/history anchors and repaired naming scope agree; no unresolved metadata finding.",
+          "scope": "Independent compact metadata consistency only. Parent byte/header checks and producer proof/audit evidence were not repeated; no outputs, archives, builds or exports."
+        }
+      }
+    }
+  },
+  "scope": {
+    "base_modules": 49,
+    "supplement_modules": 47,
+    "modules": 96,
+    "packages": 27,
+    "source_bytes_read": 367113
+  },
+  "qualifications": [
+    "Base49 explicitly records the historical pre-review-attachment JSON hash separately from data-fields digest. Current96 and the supplement47 review correctly pin current base49 bytes. Reconstruction of the historical snapshot digest was outside this review.",
+    "Prior85/109 provider identity is checked against sealed plan metadata; provider source/target bytes were not reread. Future application must verify provider targets and target absence.",
+    "No Lean elaboration, compilation, proof-semantic rereview, or application was performed."
+  ]
+}

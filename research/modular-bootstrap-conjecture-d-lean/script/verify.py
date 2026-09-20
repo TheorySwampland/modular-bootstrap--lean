@@ -10,8 +10,10 @@ Neither exit status substitutes for semantic comparison with input/statement.md.
 from __future__ import annotations
 
 import argparse
+from collections.abc import Iterator
 from datetime import datetime, timezone
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -68,6 +70,29 @@ REVIEW_DECLARATIONS = [
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def iter_audit_lines(data: bytes) -> Iterator[str]:
+    """Decode one physical LF line at a time, retaining str.splitlines behavior.
+
+    UTF-8 is strict even for ignored diagnostic lines. Malformed tagged JSON
+    before invalid UTF-8 on a later physical line can fail first; the former
+    whole-stream decoder detected that later UTF-8 error before parsing JSON.
+    Both paths reject the input. A single physical line can still be large.
+    """
+    offset = 0
+    with io.BytesIO(data) as stream:
+        for physical_line in stream:
+            try:
+                lines = physical_line.decode().splitlines()
+            except UnicodeDecodeError as error:
+                # Keep whole-stream byte locations without decoding it as a whole.
+                raise UnicodeDecodeError(error.encoding, data, offset + error.start,
+                                         offset + error.end, error.reason) from None
+            offset += len(physical_line)
+            del physical_line
+            yield from lines
+            del lines
 
 
 def git_blob_hash(data: bytes) -> str:
@@ -564,7 +589,7 @@ class Verification:
             self.report["audit_driver_sha256"] = sha256(driver.read_bytes())
             audit = self.run("declaration-audit", lake + ["env", "lean", str(driver)])
             declarations, axioms, imported_modules, imported_sources = [], [], [], []
-            for line in audit.stdout.decode().splitlines():
+            for line in iter_audit_lines(audit.stdout):
                 if line.startswith("DECLARATION\t"):
                     declarations.append(json.loads(line.split("\t", 1)[1]))
                 elif line.startswith("AXIOM\t"):
@@ -573,6 +598,7 @@ class Verification:
                     imported_modules = json.loads(line.split("\t", 1)[1])
                 elif line.startswith("MODULE_SOURCE\t"):
                     imported_sources.append(json.loads(line.split("\t", 1)[1]))
+            audit.stdout = b""
             declaration_index = write_declarations(self.output, declarations)
             self.checks["declaration_export"] = {
                 "status": "not_run", "declaration_count": len(declarations), "report": "declaration.json",

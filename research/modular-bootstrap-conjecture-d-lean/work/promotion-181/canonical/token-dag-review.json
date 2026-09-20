@@ -1,0 +1,88 @@
+{
+  "status": "read_only_token_replay_and_dag_review_passed",
+  "plan_sha256": "e0d62b80f6dcd0ed1334d8dd414414f15262c6ad9c0b9c76e714156b17a640c6",
+  "scanner_sha256": "9be86b96111cd2e51d3c654c590a08f9b6ee5829f190c7b2e2c2ace705a56908",
+  "scope": {
+    "packages": 26,
+    "modules": 85,
+    "identifier_namespace_collision_review": "Separate owner selberg_gcd; not duplicated here.",
+    "source_proof_semantics_rereview": false
+  },
+  "lexical_replay": {
+    "independent_lexer_used": true,
+    "all85_original_hashes_match": true,
+    "all406_edit_maps_and_utf16_offsets_match_independent_tokenization": true,
+    "edit_count": 406,
+    "old_slices_and_nonoverlap_verified": true,
+    "all85_predicted_hashes_match_in_memory_replay": true,
+    "protected_block_comment_spans": 378,
+    "original_string_or_character_literal_spans": 0,
+    "edits_intersecting_protected_spans": 0,
+    "other_source_bytes_preserved": true,
+    "actual_standalone_check_or_print_axioms_commands": 0,
+    "diagnostic_lines_removed": 0,
+    "trailing_whitespace_lines": 0,
+    "crlf_lines": 0,
+    "terminal_newlines_added": 0,
+    "base_cosmetic_edit": null,
+    "remaining_scratch_code_identifiers": 0
+  },
+  "imports": {
+    "raw_edges": 199,
+    "new85_edges": 111,
+    "referenced109_edges": 14,
+    "unchanged_other_external_edges": 74,
+    "unmapped_scratch_imports": [],
+    "other_external_import_rewrites": [],
+    "all_normalized_import_records_match": true,
+    "all_promoted_dependency_lists_match": true
+  },
+  "dag": {
+    "unique_modules": 85,
+    "normalized_unique_imports": 146,
+    "internal_edges": 111,
+    "external_edges": 88,
+    "external_unique_imports": 65,
+    "topological_order_valid": true,
+    "cycle_nodes": [],
+    "self_imports": [],
+    "duplicate_edges": [],
+    "maximal_leaf_imports": [
+      "ConjectureD.Analytic.PoincareFiniteContinuation",
+      "ConjectureD.Analytic.PoincareFourierContinuation",
+      "ConjectureD.Analytic.PoincareGeneralSeedSmooth",
+      "ConjectureD.Analytic.PoincareThresholdC1"
+    ],
+    "maximal_leaf_closure_counts": [
+      28,
+      37,
+      50,
+      29
+    ],
+    "union_leaf_coverage": 85,
+    "uncovered_modules": [],
+    "external_resolutions": {
+      "current_project": 23,
+      "referenced109": 12,
+      "adopted_elliptic": 5,
+      "pinned_mathlib": 25
+    },
+    "all_external_paths_resolve": true,
+    "all12_existing109_mapping_fields_and_current_target_hashes_match_sealed_plan": true
+  },
+  "anchors": {
+    "all_three_frozen_snapshot_hashes_match": true,
+    "all85_source_ownership_rows_match_frozen_snapshots": true,
+    "existing109_plan_sha256": "48aa6ec6a3a73afb48f17c7b90352c39bdc87bf505e74f4184843212653f6855"
+  },
+  "limits": {
+    "in_memory_transformation_only": true,
+    "proof_copies": 0,
+    "proof_or_tracked_edits": 0,
+    "build_or_export_runs": 0,
+    "output_or_archive_reads": 0,
+    "no_application_performed": true,
+    "root_audit41577_unmodified": true
+  },
+  "open_findings": []
+}

@@ -61,6 +61,7 @@
 | C9 字面整数自旋顺序、每行两槽、实际 guarded fold、前沿归纳和只在未处理区域的 `161/256` envelope | [LayerScheduleEnvelope](../output/ConjectureD/Construction/LayerScheduleEnvelope.lean)、[ScheduledPermanentSpectrum](../output/ConjectureD/Construction/ScheduledPermanentSpectrum.lean)；节点从同一实际 scheduled state 导出；具体 reference/repair 状态与 one-cell 合同仍待实例化 |
 | C10 实际 finite repair state 的模函数与永久谱前缀之间的定量余项界、普通全自旋热尾趋零及公开 admissibility/gap 端点 | [PermanentSpectrumRemainderStateEndpoint](../output/ConjectureD/Construction/PermanentSpectrumRemainderStateEndpoint.lean)、[ScheduledPermanentSpectrumRemainderData](../output/ConjectureD/Construction/ScheduledPermanentSpectrumRemainderData.lean)；由实际普通测度不变量推导模性和收敛，待实例化具体全局递归状态与节点热可和性 |
 | C10 永久单位节点谱的具体 list 接口、重合节点的正整数重数、局部有限性及 exact marker gap | [PermanentSpectrum](../output/ConjectureD/Construction/PermanentSpectrum.lean)；已证明该谱的实际 reduced numerator 等于节点变换，并在给定实际层热可和性与完整 modular 余项收敛时推出 `PureAdmissible`；这些递归输入尚待实例化 |
+| C10 真实确定性递归发出的永久节点热可和性 | [CanonicalTailThermal](../output/ConjectureD/Construction/CanonicalTailThermal.lean)；由实际执行 cell 的前沿单调性证明逐行内部不交，再由普通热包络推出 literal layer/absolute-layer 节点热可和，无外部可和性假设 |
 | C10 实际全自旋热包络的普通热权可积性及短 cell 节点/残差热质量界 | [ThermalEnvelopeCell](../output/ConjectureD/Construction/ThermalEnvelopeCell.lean)；节点界因子 `exp(t)`，signed residual 界因子 `1+exp(t)`，可积性适用于每个 `t>0` |
 | C8 统一所有 tail layer 的整数端点、矩匹配单位节点与普通 signed residual TV/节点数指数界 | [TailCellExistence](../output/ConjectureD/Construction/TailCellExistence.lean)；采用已证明的 eventual 参数阈值，要求当前未处理 density 的实际 envelope 界 |
 
@@ -71,7 +72,7 @@
 1. F3 的单 seed 与普通有限 signed seed 输出识别已完成：固定频率、全自旋重构、热权 TV 绝对收敛以及实际修正输出测度相互一致。递归中无限多个完整修正的极限仍属于第 5 项。
 2. F4–F5 的实际空间正性与完整空间—能量配对已完成，已推出实际 corrected low-band 算子正性。单点 Fourier 积分采用下述一个明确的 CAS 计算公理。
 3. F6–F7 的实际指数 coercivity、有界逆、普通 L1 保持已完成。F8 已用普通 Hilbert/L1 Bochner 叠加与 Fubini 将 `∫ζ dΨ = 1` 识别为完整 signed anchor 的阈值；canonical anchor 和 C1 local repair 均已完成。任意 Hilbert 向量没有被当作普通 L1 密度。
-4. vacuum 的实际输出与 remainder 已证明；C1 实际 local repair 已完成；实际 canonical reference 的构造、modularity、全部低能消去和唯一 marker 原子也已完成；C2 实际外区测度识别及 initial/tail 矩消去估计已完成；reference/initial-cell 的实际估计及初始单位节点存在性也已完成；实际初始修复状态与完整共同参数阈值均已完成；剩余为这些固定参数上的全局递归不变量与永久节点热可和性，随后实例化已证明的极限端点。
+4. vacuum 的实际输出与 remainder 已证明；C1 实际 local repair 已完成；实际 canonical reference 的构造、modularity、全部低能消去和唯一 marker 原子也已完成；C2 实际外区测度识别及 initial/tail 矩消去估计已完成；reference/initial-cell 的实际估计及初始单位节点存在性也已完成；实际初始修复状态与完整共同参数阈值均已完成；剩余为这些固定参数上的全局递归不变量，随后把已证明的实际永久节点热可和性与极限端点实例化。
 5. 实例化有限槽递归，建立永久原子谱、节点计数和完整模输出到同一谱变换的收敛，得到 `MarkerFamilyExists`。
 
 ## 续作

@@ -41,8 +41,10 @@
 | 实际 Fourier/height-difference 的原子消去、能量配对普通绝对可积性及空间常数 `+6` 与能量 rank `+12` 的精确匹配 | [PoincareLaplaceDifference](../output/ConjectureD/Analytic/Poincare/Fourier/PoincareLaplaceDifference.lean)、[LaplaceKernelPairing](../output/ConjectureD/Analytic/Transform/LaplaceKernelPairing.lean)、[LaplaceRankReference](../output/ConjectureD/Analytic/Transform/LaplaceRankReference.lean) |
 | 实际单点空间核在 `s = 1/2` 的普通双重 Laplace 积分与精确常数 | [SpatialPointLaplace](../output/ConjectureD/Analytic/Spatial/SpatialPointLaplace.lean)；完整 orbit 配对尚待接入 |
 | 恰好指定数量的单位权节点 | [UnitNodes](../output/ConjectureD/Quadrature/UnitNodes.lean) 的 `exists_unit_nodes_of_variation_reserve` |
+| C7 signed initial cell 的 `6^k` 外推、负质量损失、variation reserve、整数端点及真实物理单位节点 | [InitialCellPhysical](../output/ConjectureD/Construction/InitialCellPhysical.lean)；实际 reference 的密度界和数值 reserve 仍须验证 |
+| C8 统一所有 tail layer 的整数端点、矩匹配单位节点与普通 signed residual TV/节点数指数界 | [TailCellExistence](../output/ConjectureD/Construction/TailCellExistence.lean)；采用已证明的 eventual 参数阈值，要求当前未处理 density 的实际 envelope 界 |
 
-单位节点定理已经具备；实际 reference/tail cell 的整数质量和 variation reserve 仍需建立后接入递归。其余部件的数学接口按 [解析基础](../input/foundation.md) 和 [构造](../input/construction.md) 定位。
+单位节点定理已接入 initial/tail cell 的普通物理矩接口。Tail cell 已有统一 eventual 参数选择及残差 TV 界；initial cell 仍需将实际 reference 的密度、负质量界与 reserve 条件连接。其余部件的数学接口按 [解析基础](../input/foundation.md) 和 [构造](../input/construction.md) 定位。
 
 ## 缺口
 

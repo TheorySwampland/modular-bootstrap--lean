@@ -165,3 +165,5 @@ import ConjectureD.Quadrature.PolynomialBound
 import ConjectureD.Analytic.Kernel.FullKernelScalarAnchorBound
 import ConjectureD.Analytic.Kernel.FullKernelScalarAnchorNonvanishing
 import ConjectureD.Analytic.Kernel.LowBandSpinSet
+import ConjectureD.Construction.InitialCellPhysical
+import ConjectureD.Construction.TailCellExistence

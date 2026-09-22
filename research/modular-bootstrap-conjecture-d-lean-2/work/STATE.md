@@ -41,6 +41,7 @@
 | 实际 Fourier/height-difference 的原子消去、能量配对普通绝对可积性及空间常数 `+6` 与能量 rank `+12` 的精确匹配 | [PoincareLaplaceDifference](../output/ConjectureD/Analytic/Poincare/Fourier/PoincareLaplaceDifference.lean)、[LaplaceKernelPairing](../output/ConjectureD/Analytic/Transform/LaplaceKernelPairing.lean)、[LaplaceRankReference](../output/ConjectureD/Analytic/Transform/LaplaceRankReference.lean) |
 | 实际单点空间核在 `s = 1/2` 的普通双重 Laplace 积分与精确常数 | [SpatialPointLaplace](../output/ConjectureD/Analytic/Spatial/SpatialPointLaplace.lean) |
 | 实际同参数空间 orbit Fourier–Laplace 恒等式、阈值解析延拓及完整空间—能量配对 | [SpatialLaplaceEnergyPairing](../output/ConjectureD/Analytic/Spatial/SpatialLaplaceEnergyPairing.lean) 的 `spatialLaplacePairing_eq_laplaceEnergyPairing`；普通 Fubini、全核及 rank 常数均已连接 |
+| C1 实际 canonical local repair：阈值为零、全部低能输出严格等于输入、原子及真空保持、完整 modular/Fourier 输出 | [PoincareCanonicalLocalRepair](../output/ConjectureD/Analytic/Poincare/Repair/PoincareCanonicalLocalRepair.lean)；采用实际物理 spin set、已证明的 inverse 和普通 Fubini 归一化的 anchor，无外部可逆性或 anchor 阈值假设 |
 | 恰好指定数量的单位权节点 | [UnitNodes](../output/ConjectureD/Quadrature/UnitNodes.lean) 的 `exists_unit_nodes_of_variation_reserve` |
 | C7 signed initial cell 的 `6^k` 外推、负质量损失、variation reserve、整数端点及真实物理单位节点 | [InitialCellPhysical](../output/ConjectureD/Construction/InitialCellPhysical.lean)；实际 reference 的密度界和数值 reserve 仍须验证 |
 | C8 统一所有 tail layer 的整数端点、矩匹配单位节点与普通 signed residual TV/节点数指数界 | [TailCellExistence](../output/ConjectureD/Construction/TailCellExistence.lean)；采用已证明的 eventual 参数阈值，要求当前未处理 density 的实际 envelope 界 |
@@ -51,15 +52,15 @@
 
 1. F3 的单 seed 与普通有限 signed seed 输出识别已完成：固定频率、全自旋重构、热权 TV 绝对收敛以及实际修正输出测度相互一致。递归中无限多个完整修正的极限仍属于第 5 项。
 2. F4–F5 的实际空间正性与完整空间—能量配对已完成，已推出实际 corrected low-band 算子正性。单点 Fourier 积分采用下述一个明确的 CAS 计算公理。
-3. F6–F7 的实际指数 coercivity、有界逆、普通 L1 保持已完成。F8 的实际 scalar response 和归一化非零性、指数界已证明，仍需普通 Fubini 将 `∫ζ dΨ = 1` 识别为完整 signed anchor 的阈值。任意 Hilbert 向量没有被当作普通 L1 密度。
-4. vacuum 的实际输出与 remainder 已证明；仍需构造实际 local repair、reference、initial-cell/tail density bounds，并选择满足条件的参数。
+3. F6–F7 的实际指数 coercivity、有界逆、普通 L1 保持已完成。F8 已用普通 Hilbert/L1 Bochner 叠加与 Fubini 将 `∫ζ dΨ = 1` 识别为完整 signed anchor 的阈值；canonical anchor 和 C1 local repair 均已完成。任意 Hilbert 向量没有被当作普通 L1 密度。
+4. vacuum 的实际输出与 remainder 已证明；C1 实际 local repair 已完成；仍需 C2 外区误差估计、实际 reference、initial-cell/tail density bounds，并选择满足条件的参数。
 5. 实例化有限槽递归，建立永久原子谱、节点计数和完整模输出到同一谱变换的收敛，得到 `MarkerFamilyExists`。
 
 ## 续作
 
 `generalThresholdSeed_eq_full_fourier_laplace` 已把逐频公式提升到实际 seed 的全自旋重构。`hasSum_finiteSeedSuperposition_add_scalarMoment_output` 又将有限 signed 输入与真实修正输出测度连接，分母积分、spin 求和与 Fourier 重构均使用已证明的普通绝对收敛。`vacuumReducedSeed_eq_character_fourier_laplace` 识别四个负能量 seed 的实际真空输出。这些端点的公理检查仅含 `propext`、`Classical.choice`、`Quot.sound`，没有 CAS 公理；无限递归谱构造仍需接续。
 
-空间端点已经用紧支撑归一化平均把正 Hilbert Gram 矩阵传到实际点值核，并用已证明的双变量 modularity 覆盖整个上半平面。`s = 1/2` 的 multiplier 在谱原点奇异；证明只在紧观察集上取解析 evaluator 极限，不要求全 modular L2 上的有界算子收敛。空间正定端点的公理检查仅含标准逻辑公理。下一步接入 Fourier/height difference 的能量恒等式。
+空间端点已经用紧支撑归一化平均把正 Hilbert Gram 矩阵传到实际点值核，并用已证明的双变量 modularity 覆盖整个上半平面。`s = 1/2` 的 multiplier 在谱原点奇异；证明只在紧观察集上取解析 evaluator 极限，不要求全 modular L2 上的有界算子收敛。空间正定端点的公理检查仅含标准逻辑公理。Fourier/height difference 的能量恒等式已连接到该空间端点。
 
 空间—能量变换现已完成 cone 坐标替换、整数频率 periodization、同参数 orbit 恒等式及实际解析延拓，并给出完整 double Fourier/height pairing 等式。`FullKernelPositivity` 将其接到已有 Laplace-test density，`FullKernelInverse` 给出无额外正性前提的实际逆。
 

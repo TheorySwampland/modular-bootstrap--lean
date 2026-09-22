@@ -142,3 +142,6 @@ import ConjectureD.Quadrature.UnitNodes
 import ConjectureD.Quadrature.PolynomialBound
 import ConjectureD.Analytic.Spatial.SpatialOrbitMeanZeroSchur
 import ConjectureD.Analytic.Spatial.SpatialOrbitThresholdContinuity
+import ConjectureD.Analytic.Kernel.FullKernelResponseBound
+import ConjectureD.Analytic.Kernel.FullKernelSmoothingMeasure
+import ConjectureD.Analytic.Kernel.FullKernelSmoothingSignedMeasure

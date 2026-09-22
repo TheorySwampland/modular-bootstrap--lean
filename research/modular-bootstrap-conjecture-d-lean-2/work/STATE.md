@@ -20,6 +20,8 @@
 | 实际 `Q_phys` 的实余弦公式、与 `Q_hol` 的一致性、Hermitian symmetry | [FullKernelReality](../output/ConjectureD/Analytic/Kernel/FullKernelReality.lean)；实际 central-zeta 的实性与对称性没有额外假设 |
 | 完整低能带有界自伴算子、其普通 L1 smoothing 及 `B^(7/2)` 界 | [FullKernelOperator](../output/ConjectureD/Analytic/Kernel/FullKernelOperator.lean)、[FullKernelSmoothing](../output/ConjectureD/Analytic/Kernel/FullKernelSmoothing.lean)、[FullKernelSmoothingOperator](../output/ConjectureD/Analytic/Kernel/FullKernelSmoothingOperator.lean) |
 | 完整 holomorphic response、非负实坐标的物理一致性、scalar 可去商与精确零点值 | [FullKernelResponse](../output/ConjectureD/Analytic/Kernel/FullKernelResponse.lean)；普通积分与局部可积支配均已证明 |
+| 完整 response 和 scalar 可去商在固定圆盘上统一的 `exp(CB) * ‖f‖` 界 | [FullKernelResponseBound](../output/ConjectureD/Analytic/Kernel/FullKernelResponseBound.lean)；常数统一覆盖所有物理自旋与 `B ≥ 1` |
+| 实际紧支撑 signed seed（输入能量至 `3B`）的 `B^(5/2)` Hilbert 界、`B^3` 普通 TV 界及无原子的 signed 输出测度 | [FullKernelSmoothingSignedMeasure](../output/ConjectureD/Analytic/Kernel/FullKernelSmoothingSignedMeasure.lean)、[FullKernelSmoothingSeed](../output/ConjectureD/Analytic/Kernel/FullKernelSmoothingSeed.lean) |
 | `Re s > 1` 的空间 orbit sum 收敛及质量公式 | [SpatialOrbitSummable](../output/ConjectureD/Analytic/Spatial/SpatialOrbitSummable.lean)、[SpatialOrbitReal](../output/ConjectureD/Analytic/Spatial/SpatialOrbitReal.lean) |
 | 实际 mean-zero 空间 continuation 在所有实数 `s > 1/2` 的正性、与实际 Schur resolvent 的一致性 | [SpatialOrbitMeanZeroSchur](../output/ConjectureD/Analytic/Spatial/SpatialOrbitMeanZeroSchur.lean)、[SpatialOrbitMeanZeroContinuation](../output/ConjectureD/Analytic/Spatial/SpatialOrbitMeanZeroContinuation.lean) |
 | 实际阈值修正核 `spatialThresholdKernel`、紧观察集上的参数解析性及阈值核的联合连续性 | [SpatialOrbitThresholdEvaluation](../output/ConjectureD/Analytic/Spatial/SpatialOrbitThresholdEvaluation.lean)、[SpatialOrbitThresholdContinuity](../output/ConjectureD/Analytic/Spatial/SpatialOrbitThresholdContinuity.lean)；尚未断言阈值正定性 |
@@ -31,7 +33,7 @@
 
 1. 逐频 Fourier–Laplace 输出现已接入实际 `Q_hol`、阈值原子与物理参考测度，实核一致性已证明；还需完整全自旋热权收敛、Fourier 重构及普通有限 seed 叠加的输出识别。
 2. 建立阈值修正空间核的有限点正定性及能量侧配对。现有正性已到达开区间 `s > 1/2`，阈值实际核已定义且联合连续，但还需普通 Bochner source/operator 恒等式和局部平均的 Gram 极限。不能把全空间有界算子极限当作阈值点值核的证明。
-3. 完整有界自伴低能带算子、ordinary L1 smoothing 和 holomorphic response 已建立；仍需结合正性与 propagation 证明 coercivity，构造实际 inverse 和 signed anchor。任意 Hilbert 向量没有被当作普通 L1 密度。
+3. 完整有界自伴低能带算子、F7 的普通 L1/TV smoothing 及固定圆盘指数 response 界已建立；仍需结合正性与 propagation 证明 coercivity，构造实际 inverse 和 signed anchor。任意 Hilbert 向量没有被当作普通 L1 密度。
 4. 构造实际 local repair，证明 vacuum/reference/initial-cell/tail density bounds，并选择满足条件的参数。
 5. 实例化有限槽递归，建立永久原子谱、节点计数和完整模输出到同一谱变换的收敛，得到 `MarkerFamilyExists`。
 

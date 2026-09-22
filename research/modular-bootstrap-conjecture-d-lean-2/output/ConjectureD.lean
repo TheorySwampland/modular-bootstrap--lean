@@ -207,3 +207,6 @@ import ConjectureD.Construction.TailCellStateGeometry
 import ConjectureD.Construction.InitialRepairStateGeometry
 import ConjectureD.Construction.CanonicalTailThermal
 import ConjectureD.Construction.CanonicalTailStepOutput
+import ConjectureD.Construction.CanonicalScheduledRepairState
+import ConjectureD.Construction.CanonicalPermanentSpectrumState
+import ConjectureD.Construction.CanonicalTailResidualThermal

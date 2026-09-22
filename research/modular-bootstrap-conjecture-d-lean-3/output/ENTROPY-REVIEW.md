@@ -82,7 +82,9 @@ $$
 
 `Comparison/` 已证明真实永久谱的有限前缀拆分、光滑多项式逼近和单元矩替换。[CellMomentSupport.lean](BTZEntropy/Comparison/CellMomentSupport.lean) 将误差控制为相关单元及后裔 pair 的绝对密度质量乘任意指定逆幂；支撑窗外 pair 的误差严格为零，未假设自旋开口处的密度为正。
 
-[InitialPacketFamily.lean](BTZEntropy/Comparison/InitialPacketFamily.lean) 已将真实初始节点、marker、真空及全部后裔统一控制为 `A exp(D√c)`。[ReferenceMassDescendant.lean](BTZEntropy/Comparison/ReferenceMassDescendant.lean) 已控制整数自旋参考及双后裔的质量和，保留精确主指数。总误差、整数自旋比较和实际逆 Laplace 渐近仍在组装；连接全部闭合后建立 `SmoothEntropy.lean` 的最终定理。
+[InitialPacketFamily.lean](BTZEntropy/Comparison/InitialPacketFamily.lean) 已将真实初始节点、marker、真空及全部后裔统一控制为 `A exp(D√c)`。[ReferenceMassDescendant.lean](BTZEntropy/Comparison/ReferenceMassDescendant.lean) 已控制整数自旋参考及双后裔的质量和，保留精确主指数。总误差与整数自旋比较仍在组装；连接全部闭合后建立 `SmoothEntropy.lean` 的最终定理。
+
+[ReferenceTestActivePrefix.lean](BTZEntropy/Comparison/ReferenceTestActivePrefix.lean) 给出同一实际谱的精确参考差分解，保留初始 front 的低能边界带。[CellMassTotal.lean](BTZEntropy/Comparison/CellMassTotal.lean) 闭合真实有符号单元及后裔的绝对质量汇总；[DensityErrorUniform.lean](BTZEntropy/Comparison/DensityErrorUniform.lean) 将递归密度误差统一控制为 BTZ 主尺度的任意逆幂。最终组装继续使用这些精确对象与同一谱的数据。
 
 ## 验证
 
@@ -106,3 +108,5 @@ lake env lean EntropyAudit.lean
 实际鞍点展开与对数转移批次的各模块、公开入口和独立审计直接编译通过。`uniformSaddleCountExpansion_btzCount` 的闭合类型已打印核验，公理仅标准三项；它证明实际参考积分的展开，最终离散谱的比较连接仍在后续批次完成。
 
 连续参考反演批次各模块、公开入口及独立审计直接编译通过。真实平滑计数与 `btzCount` 的等式、显式后裔积分版本及复参数变换三项审计均仅含标准公理。
+
+精确参考差分解、实际绝对质量汇总和递归密度误差批次各模块及公开入口直接编译通过，更新后的独立审计检查三项主要接口，公理均仅标准三项。

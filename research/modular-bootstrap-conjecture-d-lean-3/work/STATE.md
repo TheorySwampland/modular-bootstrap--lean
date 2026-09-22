@@ -21,6 +21,8 @@
 * [SaddleExpansionUniform.lean](../output/BTZEntropy/Analytic/SaddleExpansionUniform.lean) 的 `uniformSaddleCountExpansion_btzCount` 已证明实际收敛逆 Laplace 积分的全阶计数展开，对所有实 `c≥1` 和每个正能量比紧区间一致，系数严格等于指定算法。证明包括实际复振幅、局部 Cauchy–Taylor 积分余项、Gaussian 矩、奇数阶消去及非局部轮廓余项。
 * [SaddleEntropyUniform.lean](../output/BTZEntropy/Analytic/SaddleEntropyUniform.lean) 从真实计数展开推出正计数及精确 `P+1` 阶对数余项；[SaddleRelative.lean](../output/BTZEntropy/Analytic/SaddleRelative.lean) 将以显式鞍点主尺度归一的比较误差转成相对于实际参考计数的误差。两者待实际离散比较接入即可使用。
 * [ReferenceInversion.lean](../output/BTZEntropy/Analytic/ReferenceInversion.lean) 已证明真实连续自旋密度及全部左右后裔的平滑计数严格等于 `btzCount`。连接包含紧支撑光滑核的 Fourier 反演、绝对 Fubini、复参数参考变换和复数分拆生成函数；不再只停留于正实热轴恒等式。
+* [ReferenceTestActivePrefix.lean](../output/BTZEntropy/Comparison/ReferenceTestActivePrefix.lean) 给出同一实际谱相对于整数自旋参考的精确差分解。真实尾单元从 `initial.front` 连续铺到最终 front；初始 front 与固定起点之间的边界带被显式保留并估计。
+* [CellMassTotal.lean](../output/BTZEntropy/Comparison/CellMassTotal.lean) 已将实际相关单元的有符号绝对密度质量和控制为 `C(1+X)² exp(4π√(aX))`，接合任意阶单元替换误差。[DensityErrorUniform.lean](../output/BTZEntropy/Comparison/DensityErrorUniform.lean) 将真实递归密度误差及全部后裔的卷积控制为 BTZ 主尺度的任意逆幂；单元拼接不产生单元数量损失。
 * [BTZEntropy.lean](../output/BTZEntropy.lean) 与 [EntropyAudit.lean](../output/EntropyAudit.lean) 是新库的入口和类型、公理检查。定义能编译与最终熵定理成立是不同状态。
 
 2026-09-23，本批 `lake build BTZEntropy` 成功（3477 个任务），默认 `lake build` 同时构建两个库成功（5677 个任务），`lake env lean EntropyAudit.lean` 成功。独立审计展开目标的实际类型，并检查九项已完成基础引理；它们均只依赖 `propext`、`Classical.choice`、`Quot.sound`。新代码没有 `sorry` 或新增公理。检查确认 `ConjectureD` 没有反向 import `BTZEntropy`；本批相关文档的本地链接均可定位，`output/` 文档链接保持目录内自足。
@@ -36,6 +38,8 @@
 实际鞍点展开及对数转移批次全部模块已直接编译，公开入口与更新后的独立审计通过；闭合定理 `uniformSaddleCountExpansion_btzCount` 及两个一致转移接口均仅含三个标准公理。尚未以这一参考展开替代最终离散谱定理。
 
 连续参考反演批次各模块、公开入口及独立审计直接编译通过；`physicalSmoothCount_eq_btzCount`、显式后裔版本和复 BTZ 变换接口均仅含三个标准公理。
+
+精确参考差分解、实际绝对质量汇总和递归密度误差批次各模块、公开入口与更新后的独立审计直接编译通过，三项主要接口仅含标准公理。
 
 | 连接 | 当前缺口 |
 | --- | --- |

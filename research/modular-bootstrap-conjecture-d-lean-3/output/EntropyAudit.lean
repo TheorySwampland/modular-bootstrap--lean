@@ -49,3 +49,6 @@ final theorem when its construction and analytic proof have been completed. -/
 #print axioms BTZEntropy.physicalSmoothCount_eq_btzCount
 #print axioms BTZEntropy.continuousReferenceModules_eq_btzCount
 #print axioms BTZEntropy.physicalComplexLaplace_eq_btz
+#print axioms BTZEntropy.Comparison.fixedFamily_smoothCount_sub_integerLeading_activePrefix
+#print axioms BTZEntropy.Comparison.exists_uniform_relevantPacket_exp_error_le
+#print axioms BTZEntropy.Comparison.densityErrorFullPacket_eventually_sqrt_scale

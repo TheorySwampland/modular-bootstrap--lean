@@ -14,6 +14,10 @@ import BTZEntropy.Comparison.InitialPacketFamily
 import BTZEntropy.Analytic.SaddleExpansionUniform
 import BTZEntropy.Analytic.SaddleRelative
 import BTZEntropy.Analytic.ReferenceInversion
+import BTZEntropy.Comparison.ReferenceTestActivePrefix
+import BTZEntropy.Comparison.CellMassTotal
+import BTZEntropy.Comparison.DensityErrorUniform
+import BTZEntropy.Comparison.DensityErrorCell
 
 /-!
 # Smooth BTZ entropy

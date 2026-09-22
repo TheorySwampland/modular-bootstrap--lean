@@ -2,7 +2,7 @@
 
 ## 完成情况
 
-实际反例族及原猜想的否定已经建立。[Counterexample.lean](../output/ConjectureD/Counterexample.lean) 给出三个没有剩余构造前提的公开定理：
+实际反例族及原猜想的否定已经建立，唯一的 CAS 积分公理也已消去。[Counterexample.lean](../output/ConjectureD/Counterexample.lean) 给出三个只依赖标准公理、没有剩余构造前提的公开定理：
 
 * `ConjectureD.markerFamilyExists : MarkerFamilyExists`：存在固定整数 `M > 100` 和 `n₀`，每个 `n ≥ n₀` 都存在中心荷 `c = 12Mn + 1`、精确 gap 为 `(M + 1)n` 的可容许 pure 谱。
 * `ConjectureD.counterexample_above_every_charge`：存在固定正裕量，在任意中心荷门槛以上仍有违例。
@@ -15,6 +15,7 @@
 | 步骤 | 正式源码入口 |
 |---|---|
 | 公开定义与最后的固定裕量算术 | [Contract](../output/ConjectureD/Contract.lean)、[Arithmetic](../output/ConjectureD/Arithmetic.lean)、[Reduction](../output/ConjectureD/Reduction.lean) |
+| 原 CAS 积分公式的完整 Lean 证明 | [SpatialPointFourierLaplace](../output/ConjectureD/Analytic/Spatial/SpatialPointFourierLaplace.lean)：实际复 Gamma 积分、普通锥换元与 Fourier 反演，无额外公理 |
 | 实际参数、初始节点、递归及永久谱的最终连接 | [CanonicalCounterexample](../output/ConjectureD/Construction/CanonicalCounterexample.lean) |
 | 同一整数参数族和共同阈值的存在性 | [CanonicalTailParameterChoice](../output/ConjectureD/Construction/CanonicalTailParameterChoice.lean) |
 | 实际 reference 密度、所有初始行的单位节点与初始修复 | [MarkerReferenceDensityOutput](../output/ConjectureD/Construction/MarkerReferenceDensityOutput.lean)、[InitialReferenceCell](../output/ConjectureD/Construction/InitialReferenceCell.lean)、[CanonicalInitialRepairState](../output/ConjectureD/Construction/CanonicalInitialRepairState.lean) |
@@ -32,18 +33,20 @@
 
 实际更新中每个完整修复与节点列表只加入一次。逐行前沿单调性给出实际 cell 内部不交，固定热包络给出永久节点热可和性。所有前沿趋于无穷后，普通全自旋热余项趋零，完整模输出收敛到同一实际 character 谱。
 
-## 计算假设
+## 公理依赖
 
-三个公开定理的 `#print axioms` 结果完全一致：`propext`、`Classical.choice`、`Quot.sound`，以及唯一额外公理 `ConjectureD.Analytic.SpatialPoint.pointKernel_fourierLaplace_cas`。没有 `sorryAx`，也没有另设存在性、正性、可逆性、模性或收敛公理。
+积分恒等式 `pointKernel_real_fourier_eq_laplace` 和三个公开定理的 `#print axioms` 结果完全一致：仅有 `propext`、`Classical.choice`、`Quot.sound`。没有额外数学公理、`sorryAx` 或未满足的构造假设。原来的 `pointKernel_fourierLaplace_cas` 声明已删除。
 
-该计算公理在 [SpatialPointFourierLaplace](../output/ConjectureD/Analytic/Spatial/SpatialPointFourierLaplace.lean) 中只断言 `Re s > 1`、正高度、实频率下的单点标量 Fourier–Laplace 积分恒等式，带两个普通可积性前提；这两个前提由 Lean 独立证明。计算源码及 Wolfram 15.0 记录保存在 [ScalarFormula.wl](../output/cas/SpatialPointFourierLaplace/ScalarFormula.wl) 与 [ScalarFormula.json](../output/cas/SpatialPointFourierLaplace/ScalarFormula.json)。消去这一已获准的计算公理属于后续可选工作，不是本次交付的未完成构造。
+积分证明先在右半平面内对复衰减率证明 Gamma–Laplace 公式，再把两个 Gamma 积分经过 `E = α + β, J = α − β` 换元组成实际点核。精确 Jacobian、复幂归一化、普通联合可积性和 Fubini 均已证明。最后在 `Re s > 1` 下证明频率密度处处连续和普通可积，由 Fourier 二次反演得到所有实频率（包括零频率）的公式。
+
+相关模块是 [ComplexGammaLaplace](../output/ConjectureD/Analytic/Spatial/ComplexGammaLaplace.lean)、[SpatialPointGammaCone](../output/ConjectureD/Analytic/Spatial/SpatialPointGammaCone.lean)、[SpatialPointConeContinuity](../output/ConjectureD/Analytic/Spatial/SpatialPointConeContinuity.lean)、[SpatialPointConeIntegrable](../output/ConjectureD/Analytic/Spatial/SpatialPointConeIntegrable.lean) 和 [SpatialPointFourierDensity](../output/ConjectureD/Analytic/Spatial/SpatialPointFourierDensity.lean)。原 Wolfram [源码](../output/cas/SpatialPointFourierLaplace/ScalarFormula.wl) 和 [记录](../output/cas/SpatialPointFourierLaplace/ScalarFormula.json) 保留为历史独立核对材料，不参与证明或构建。
 
 ## 构建状态
 
-2026-09-22，最终 `LEAN_NUM_THREADS=6 lake build ConjectureD` 已通过，5598 jobs，退出码 0；包括公开最终定理及正式辅助模块。随后可用 `lake env lean Audit.lean` 复现三个公开结论的公理依赖；该审计已通过，结果如上。
+2026-09-22，消去 CAS 公理后的 `LEAN_NUM_THREADS=6 lake build ConjectureD` 已通过，5610 jobs，退出码 0；包括公开最终定理及正式辅助模块。`lake env lean Audit.lean` 对积分恒等式及三个公开结论的公理审计也已通过，均只列出上述三个标准公理。
 
 正式项目根目录为 `output/`，工具链为 Lean 4.34.0，mathlib 固定到 `5ed2965256430c3649e86755f9576b54eca72435`。独立使用、依赖恢复及可选共享库配置见 [output/README.md](../output/README.md)。构建只需正式项目本身；不依赖 `input/`、`draft/` 或研究目录。共用依赖的 Lake 构建保持串行，独立叶模块可直接增量检查。
 
 ## 留存材料
 
-`draft/` 保存探索期间的 Lean 草稿、局部接口试验和必要计算材料；部分结果已有正式版本，草稿不承担最终证明或构建依赖。解析路线与采用原文见 [input/source-map.md](../input/source-map.md)、[foundation.md](../input/foundation.md) 和 [construction.md](../input/construction.md)。当前没有待补的实际反例构造环节；如继续工作，应围绕 Owner 的陈述审阅或上述计算公理的消去展开。
+`draft/` 保存探索期间的 Lean 草稿、局部接口试验和必要计算材料；部分结果已有正式版本，草稿不承担最终证明或构建依赖。解析路线与采用原文见 [input/source-map.md](../input/source-map.md)、[foundation.md](../input/foundation.md) 和 [construction.md](../input/construction.md)。当前没有待补的实际反例构造环节或额外数学公理；最终陈述已整理供 Owner 审阅。

@@ -2,7 +2,7 @@
 
 本项目证明：存在一个固定整数 $M>100$，使每个充分大的自然数 $n$ 都对应一个满足下述完整环面谱条件的纯谱，其单侧中心荷为 $c_n=12Mn+1$，首个非真空主态的总维数恰为 $(M+1)n$。因此，Conjecture D 的一致渐近上界不成立。
 
-这是**相对于一个明确披露的标量 Fourier–Laplace 积分恒等式的 Lean 形式化结论**。该恒等式以 CAS 计算公理保留；本文“唯一额外计算假设”一节给出其完整公式、定义域和计算来源。本项目尚未消去这一额外数学公理。
+这是 **Lean/Mathlib 标准逻辑基础上的形式化定理，无额外数学计算公理**。证明中使用的标量 Fourier–Laplace 积分恒等式也已在 Lean 中证明；本文“已形式化的积分恒等式”一节给出其完整公式、定义域和证明来源。
 
 公开入口是 [ConjectureD/Counterexample.lean](ConjectureD/Counterexample.lean)，包含以下三个定理：
 
@@ -192,15 +192,15 @@ ConjectureD.not_uniformConjectureD : ¬ ConjectureD.UniformConjectureD
 
 相关精确算术见 [ConjectureD/Arithmetic.lean](ConjectureD/Arithmetic.lean)。
 
-## 唯一额外计算假设
+## 已形式化的积分恒等式
 
-标准 Lean/Mathlib 逻辑基础之外，证明使用的唯一额外数学公理是
+证明使用以下已经形式化的标量积分恒等式：
 
 ```text
-ConjectureD.Analytic.SpatialPoint.pointKernel_fourierLaplace_cas
+ConjectureD.Analytic.SpatialPoint.pointKernel_real_fourier_eq_laplace
 ```
 
-其声明位于 [SpatialPointFourierLaplace.lean](ConjectureD/Analytic/Spatial/SpatialPointFourierLaplace.lean)。以下完整写出所假设的标量积分恒等式。
+其证明位于 [SpatialPointFourierLaplace.lean](ConjectureD/Analytic/Spatial/SpatialPointFourierLaplace.lean)。以下完整写出其内容。
 
 令 $s\in\mathbb C$ 且 $\operatorname{Re}s>1$，$y>0$，$w=u+iv\in\mathbb H$，以及任意实频率 $J\in\mathbb R$。对 $z\in\mathbb H$，定义实际点核
 
@@ -209,7 +209,7 @@ K_s(z,w)
 =\frac14\left(1+\frac{|z-w|^2}{4\operatorname{Im}z\operatorname{Im}w}\right)^{-s}.
 $$
 
-公理断言，在两侧被积函数普通绝对可积的前提下，
+两侧被积函数普通绝对可积，并且
 
 $$
 \boxed{
@@ -224,16 +224,29 @@ $$
 }
 $$
 
-右侧积分的正式定义域为开区间 $E>|J|$。所有出现的实底数复幂都在严格正底数上取值，采用 $r^s=e^{s\log r}$；两侧积分均为关于 Lebesgue 测度的普通复值 Bochner 积分。该公理同时覆盖正、负及零实频率，参数 $s$ 为上述半平面中的复数。
+右侧积分的正式定义域为开区间 $E>|J|$。所有出现的实底数复幂都在严格正底数上取值，采用 $r^s=e^{s\log r}$；两侧积分均为关于 Lebesgue 测度的普通复值 Bochner 积分。该定理同时覆盖正、负及零实频率，参数 $s$ 为上述半平面中的复数。
 
-两项绝对可积性前提已在 Lean 中分别证明，定理名为 `integrable_pointKernel_fourier` 与 `integrableOn_pointFourierLaplaceDensity`。随后 `pointKernel_real_fourier_eq_laplace` 使用这些证明调用该公理。额外假设的内容仍是上面的整个标量积分等式；其范围不包含轨道求和、解析延拓、正性或谱族存在性。
+形式化证明分为以下步骤：
 
-计算来源随项目提供：
+* **复衰减率的 Gamma 积分。** 对 $\operatorname{Re}s>0$、$\operatorname{Re}r>0$，证明
+
+    $$
+    \int_0^\infty t^{s-1}e^{-rt}\,dt=r^{-s}\Gamma(s).
+    $$
+
+    积分关于 $r$ 在右半平面上解析；由正实 $r$ 的 Gamma 积分公式与解析函数唯一性，得到整个右半平面的公式。这里 $r^{-s}$ 使用主支，右半平面避开其分支切线。证明见 [ComplexGammaLaplaceAnalytic.lean](ConjectureD/Analytic/Spatial/ComplexGammaLaplaceAnalytic.lean) 与 [ComplexGammaLaplace.lean](ConjectureD/Analytic/Spatial/ComplexGammaLaplace.lean)。
+* **正象限到能量锥的精确换元。** 将点核写成两个普通 Gamma 积分的乘积，再使用 $E=\alpha+\beta$、$J=\alpha-\beta$，其中 $\alpha,\beta>0$。该线性映射把正象限映到 $E>|J|$，Jacobian 的绝对值为 $2$，且 $E^2-J^2=4\alpha\beta$。换元及复幂常数运算给出公式中的精确归一化系数。证明见 [SpatialPointGammaLaplace.lean](ConjectureD/Analytic/Spatial/SpatialPointGammaLaplace.lean) 与 [SpatialPointGammaCone.lean](ConjectureD/Analytic/Spatial/SpatialPointGammaCone.lean)。
+* **普通可积性与换序。** 证明象限及锥上的联合绝对可积性，并以 Fubini 定理得到实频率积分表示。锥积分关于频率的边缘函数也普通可积。频率可积性的直接估计见 [SpatialPointConeIntegrable.lean](ConjectureD/Analytic/Spatial/SpatialPointConeIntegrable.lean)。
+* **连续密度与 Fourier 反演。** 在 $\operatorname{Re}s>1$ 时，把能量密度用正部 $\max\{0,E^2-J^2\}$ 延拓到固定正能量区间，通过普通控制收敛证明频率密度处处连续，包括 $J=0$。结合频率密度与点核水平截面的普通可积性，Fourier 二次反演给出每个实频率处的上述等式。证明见 [SpatialPointConeContinuity.lean](ConjectureD/Analytic/Spatial/SpatialPointConeContinuity.lean) 与 [SpatialPointFourierDensity.lean](ConjectureD/Analytic/Spatial/SpatialPointFourierDensity.lean)。
+
+此外，两侧原始被积函数的普通绝对可积性分别由 `integrable_pointKernel_fourier` 与 `integrableOn_pointFourierLaplaceDensity` 给出，见 [SpatialPointFourierLaplaceBasic.lean](ConjectureD/Analytic/Spatial/SpatialPointFourierLaplaceBasic.lean)。整个积分恒等式及其收敛性均由 Lean 证明。
+
+项目还保留以下历史上的独立计算核对材料：
 
 * [cas/SpatialPointFourierLaplace/ScalarFormula.wl](cas/SpatialPointFourierLaplace/ScalarFormula.wl)：Wolfram 计算源文件。
 * [cas/SpatialPointFourierLaplace/ScalarFormula.json](cas/SpatialPointFourierLaplace/ScalarFormula.json)：Wolfram 15.0 的完整计算结果。
 
-脚本直接计算中心化 Fourier 积分和锥上的 Laplace 积分，分别处理正频率与零频率，并用 Gamma 倍增公式核对常数。几何归一化、平移相位与频率反射另作代数核对；这些代数核对本身不是积分换元或收敛性的证明。CAS 输出也不是由 Lean 内核验证的证明证书。故上述公开定理应当明确理解为相对于这一计算公理的形式化定理，而不是已经完全消去额外数学公理的结果。
+这些文件记录了中心化积分及归一化常数的 CAS 核对。它们不属于形式化证明的依赖，也不属于构建依赖；核验本项目无需运行 Wolfram 或信任其输出。
 
 ## 结论范围
 
@@ -243,6 +256,8 @@ $$
 
 ## 构建与公理核验
 
-在本目录运行 `lake build ConjectureD` 构建整个正式项目，运行 `lake env lean Audit.lean` 打印三个公开定理的实际公理依赖。工具链、锁定依赖与独立恢复方式见 [README.md](README.md)。
+在本目录运行 `lake build ConjectureD` 构建整个正式项目，运行 `lake env lean Audit.lean` 打印上述积分恒等式及三个公开定理的实际公理依赖。工具链、锁定依赖与独立恢复方式见 [README.md](README.md)。
 
-2026-09-22 的完整构建通过（5598 jobs，退出码 0）。三个公开定理的公理审计结果相同：Lean 的 `propext`、`Classical.choice`、`Quot.sound`，以及上述唯一的 `ConjectureD.Analytic.SpatialPoint.pointKernel_fourierLaplace_cas`；不含 `sorryAx`。
+标准逻辑依赖为 Lean 的 `propext`、`Classical.choice`、`Quot.sound`。证明不依赖额外数学公理或 `sorryAx`。
+
+2026-09-22，完整构建通过（5610 jobs，退出码 0）。`Audit.lean` 对上述积分恒等式及三个公开定理的公理审计均通过，实际输出恰为这三个标准公理。

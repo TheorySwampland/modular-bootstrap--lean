@@ -2,13 +2,13 @@
 
 本目录是独立的 Lake 项目，以 `ConjectureD.lean` 为总入口。[Counterexample.lean](ConjectureD/Counterexample.lean) 已证明实际反例族存在及 `¬ UniformConjectureD`。完整数学陈述、自定义概念及额外假设见 [THEOREM.md](THEOREM.md)，公开谱定义见 [Contract.lean](ConjectureD/Contract.lean)。
 
-结论给出固定整数 `M > 100` 和 `n₀`：每个 `n ≥ n₀` 都存在中心荷 `c = 12Mn + 1`、精确 gap 为 `(M + 1)n` 的可容许 pure 谱。实际单位节点、永久谱、正整数重数、热收敛和模不变性均已构造并证明；最终定理只依赖 Lean 的标准公理及下述一个已披露的积分计算公理。
+结论给出固定整数 `M > 100` 和 `n₀`：每个 `n ≥ n₀` 都存在中心荷 `c = 12Mn + 1`、精确 gap 为 `(M + 1)n` 的可容许 pure 谱。实际单位节点、永久谱、正整数重数、热收敛和模不变性均已构造并证明；原先唯一的积分计算公理也已替换为 Lean 证明。
 
-## 计算假设
+## 公理依赖
 
-[SpatialPointFourierLaplace.lean](ConjectureD/Analytic/Spatial/SpatialPointFourierLaplace.lean) 的 `SpatialPoint.pointKernel_fourierLaplace_cas` 是单点空间核的标量 Fourier–Laplace 积分计算公理，范围为 `Re s > 1`、正高度及任意实频率，包含两个普通可积性前提；这些可积性由 Lean 另行证明。空间 orbit 恒等式、解析延拓、正性和有界逆均不是公理。能量正性及其下游定理通过这一计算公理成立。
+[SpatialPointFourierLaplace.lean](ConjectureD/Analytic/Spatial/SpatialPointFourierLaplace.lean) 现在证明 `pointKernel_real_fourier_eq_laplace`：单点空间核在 `Re s > 1`、正高度及任意实频率下的完整 Fourier–Laplace 公式。证明使用复衰减率的 Gamma 积分、正象限到锥的变量替换、普通 Fubini 以及 Fourier 反演；可积性、连续性和全部归一化常数都在 Lean 中证明。旧的 `pointKernel_fourierLaplace_cas` 声明已删除。
 
-Wolfram 15.0 的完整计算源码与记录随项目保留在 [ScalarFormula.wl](cas/SpatialPointFourierLaplace/ScalarFormula.wl) 和 [ScalarFormula.json](cas/SpatialPointFourierLaplace/ScalarFormula.json)。记录分别核对正频率、零频率、Gamma 常数及平移与频率反射的代数归一化。构建无需 Wolfram；使用 `WolframKernel -script cas/SpatialPointFourierLaplace/ScalarFormula.wl` 可重跑计算。
+最终定理的公理依赖仅包含 `propext`、`Classical.choice` 和 `Quot.sound`，可用下面的 `Audit.lean` 命令核验。Wolfram 15.0 的 [计算源码](cas/SpatialPointFourierLaplace/ScalarFormula.wl) 和 [历史记录](cas/SpatialPointFourierLaplace/ScalarFormula.json) 继续保留供参考，不参与 Lean 证明或构建；使用 `WolframKernel -script cas/SpatialPointFourierLaplace/ScalarFormula.wl` 可重跑这项独立计算。
 
 ## 源码
 
@@ -34,9 +34,9 @@ lake build ConjectureD
 lake env lean Audit.lean
 ```
 
-`Audit.lean` 打印三个公开结论的实际公理依赖。日常开发可使用 `lake build +<module>` 只构建指定模块及其必要依赖，例如 `lake build +ConjectureD.Counterexample`。Lake 自动复用仍有效的编译结果；需要构建整个项目时，`lake build ConjectureD` 也采用增量方式。保留 `.lake/` 中的构建缓存即可，无需在每次改动后清理重建。
+`Audit.lean` 打印积分恒等式和三个公开结论的实际公理依赖。日常开发可使用 `lake build +<module>` 只构建指定模块及其必要依赖，例如 `lake build +ConjectureD.Counterexample`。Lake 自动复用仍有效的编译结果；需要构建整个项目时，`lake build ConjectureD` 也采用增量方式。保留 `.lake/` 中的构建缓存即可，无需在每次改动后清理重建。
 
-2026-09-22，完整构建通过（5598 jobs，退出码 0）；三个公开定理的公理审计均仅列出 `propext`、`Classical.choice`、`Quot.sound` 和上述唯一 CAS 计算公理。
+2026-09-22，消去额外公理后的完整构建通过（5610 jobs，退出码 0）；积分公式与三个公开定理的公理审计均仅列出 `propext`、`Classical.choice`、`Quot.sound`。
 
 mathlib 固定为 `5ed2965256430c3649e86755f9576b54eca72435`，其余依赖版本见 `lake-manifest.json`。标准 Lake 命令按锁定配置取得依赖；本项目不依赖所在研究单元的其他目录。vendor 中的补丁已经应用，无需再次执行。
 

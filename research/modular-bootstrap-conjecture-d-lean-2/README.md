@@ -2,7 +2,7 @@
 
 从 [ENTRY.md](ENTRY.md) 了解任务与工作方式，从 [当前状态](work/STATE.md) 接续研究。下表列出各部分的位置。
 
-实际反例族与 `¬ UniformConjectureD` 已完成 Lean 形式化，并通过完整构建。最终陈述与唯一额外 CAS 计算假设见 [THEOREM.md](output/THEOREM.md)。
+实际反例族与 `¬ UniformConjectureD` 已完成 Lean 形式化；原先唯一的 CAS 积分公理也已替换为完整证明。最终陈述与标准公理依赖见 [THEOREM.md](output/THEOREM.md)。
 
 | 位置 | 职责 |
 |---|---|

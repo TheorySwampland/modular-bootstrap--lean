@@ -5,8 +5,8 @@ import ConjectureD.Analytic.Kernel.LowBandSpinSet
 
 /-! The actual physical low-band inverse. Spatial positivity and its proved
 energy pairing discharge the positivity premises in quantitative F6.
-The only additional computation assumption is the disclosed scalar
-Fourier–Laplace formula used by the spatial-energy bridge. -/
+The scalar Fourier–Laplace formula used by the spatial-energy bridge is
+proved from the Gamma integral and ordinary Fourier inversion. -/
 
 noncomputable section
 

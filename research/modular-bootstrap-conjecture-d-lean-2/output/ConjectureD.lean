@@ -198,3 +198,6 @@ import ConjectureD.Construction.InitialRepairStateBudget
 import ConjectureD.Construction.TailCellStateOutput
 import ConjectureD.Construction.CanonicalTailParameter
 import ConjectureD.Construction.InitialReferenceRepairBudget
+import ConjectureD.Construction.PermanentSpectrumRemainderStateEndpoint
+import ConjectureD.Construction.ScheduledPermanentSpectrumRemainderData
+import ConjectureD.Construction.FiniteRepairStateEnvelope

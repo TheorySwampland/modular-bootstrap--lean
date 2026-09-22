@@ -13,6 +13,9 @@ import ConjectureD.Analytic.Kernel.FullKernelSmoothingOperator
 import ConjectureD.Analytic.Kernel.FullKernelResponseBound
 import ConjectureD.Analytic.Kernel.FullKernelSmoothingMeasure
 import ConjectureD.Analytic.Kernel.FullKernelSmoothingSignedMeasure
+import ConjectureD.Analytic.Kernel.FullKernelCoercivityBound
+import ConjectureD.Analytic.Kernel.FullKernelResponseConjugation
+import ConjectureD.Analytic.Kernel.FullKernelInverseSmoothing
 import ConjectureD.Analytic.Poincare.Fourier.PoincareFullFourierOutput
 import ConjectureD.Analytic.Poincare.Fourier.PoincareSignedOutputMeasure
 import ConjectureD.Analytic.Foundation.FullVacuumFourier

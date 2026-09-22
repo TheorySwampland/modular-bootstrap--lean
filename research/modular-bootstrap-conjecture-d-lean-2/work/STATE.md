@@ -25,6 +25,9 @@
 | 完整低能带有界自伴算子、其普通 L1 smoothing 及 `B^(7/2)` 界 | [FullKernelOperator](../output/ConjectureD/Analytic/Kernel/FullKernelOperator.lean)、[FullKernelSmoothing](../output/ConjectureD/Analytic/Kernel/FullKernelSmoothing.lean)、[FullKernelSmoothingOperator](../output/ConjectureD/Analytic/Kernel/FullKernelSmoothingOperator.lean) |
 | 完整 holomorphic response、非负实坐标的物理一致性、scalar 可去商与精确零点值 | [FullKernelResponse](../output/ConjectureD/Analytic/Kernel/FullKernelResponse.lean)；普通积分与局部可积支配均已证明 |
 | 完整 response 和 scalar 可去商在固定圆盘上统一的 `exp(CB) * ‖f‖` 界 | [FullKernelResponseBound](../output/ConjectureD/Analytic/Kernel/FullKernelResponseBound.lean)；常数统一覆盖所有物理自旋与 `B ≥ 1` |
+| 实际等距带宽扩张、外侧普通 L2 观测、完整 response 的解析传播及指数 coercivity/inverse 估计 | [FullKernelCoercivityBound](../output/ConjectureD/Analytic/Kernel/FullKernelCoercivityBound.lean)；仅能量侧 `P_(4b).IsPositive` 尚为显式前提，其余全部由实际核证明 |
+| 实际复共轭兼容性、真实输入及真实逆的 AE 实性、完整 response 和标量可去商的 Schwarz 对称性 | [FullKernelResponseConjugation](../output/ConjectureD/Analytic/Kernel/FullKernelResponseConjugation.lean)；逆实性要求实际 `P_B` 可逆 |
+| 实际 inverse 对普通 L1 输入的 L1 保持和 signed seed 普通质量界 | [FullKernelInverseSmoothing](../output/ConjectureD/Analytic/Kernel/FullKernelInverseSmoothing.lean)；从 `u = f - R_B u` 推出，保留 `IsUnit P_B` 前提 |
 | 实际紧支撑 signed seed（输入能量至 `3B`）的 `B^(5/2)` Hilbert 界、`B^3` 普通 TV 界及无原子的 signed 输出测度 | [FullKernelSmoothingSignedMeasure](../output/ConjectureD/Analytic/Kernel/FullKernelSmoothingSignedMeasure.lean)、[FullKernelSmoothingSeed](../output/ConjectureD/Analytic/Kernel/FullKernelSmoothingSeed.lean) |
 | `Re s > 1` 的空间 orbit sum 收敛及质量公式 | [SpatialOrbitSummable](../output/ConjectureD/Analytic/Spatial/SpatialOrbitSummable.lean)、[SpatialOrbitReal](../output/ConjectureD/Analytic/Spatial/SpatialOrbitReal.lean) |
 | 实际 mean-zero 空间 continuation 在所有实数 `s > 1/2` 的正性、与实际 Schur resolvent 的一致性 | [SpatialOrbitMeanZeroSchur](../output/ConjectureD/Analytic/Spatial/SpatialOrbitMeanZeroSchur.lean)、[SpatialOrbitMeanZeroContinuation](../output/ConjectureD/Analytic/Spatial/SpatialOrbitMeanZeroContinuation.lean) |
@@ -40,7 +43,7 @@
 
 1. F3 的单 seed 与普通有限 signed seed 输出识别已完成：固定频率、全自旋重构、热权 TV 绝对收敛以及实际修正输出测度相互一致。递归中无限多个完整修正的极限仍属于第 5 项。
 2. 阈值修正空间核的有限点正定性已证明；仍需同参数 orbit Fourier–Laplace 配对及其阈值延拓，将空间正性传到实际能量算子。未假设全 modular L2 上的阈值有界算子极限。
-3. 完整有界自伴低能带算子、F7 的普通 L1/TV smoothing 及固定圆盘指数 response 界已建立；仍需结合正性与 propagation 证明 coercivity，构造实际 inverse 和 signed anchor。任意 Hilbert 向量没有被当作普通 L1 密度。
+3. F6 的实际观测、propagation、指数 coercivity 和 inverse 已建立到显式前提 `P_(4b).IsPositive`；第 2 项能量桥完成后即可消去。F7 已证明实际 inverse 的普通 L1 保持；仍需实际 scalar anchor response、归一化非零性及完整 signed anchor。任意 Hilbert 向量没有被当作普通 L1 密度。
 4. vacuum 的实际输出与 remainder 已证明；仍需构造实际 local repair、reference、initial-cell/tail density bounds，并选择满足条件的参数。
 5. 实例化有限槽递归，建立永久原子谱、节点计数和完整模输出到同一谱变换的收敛，得到 `MarkerFamilyExists`。
 

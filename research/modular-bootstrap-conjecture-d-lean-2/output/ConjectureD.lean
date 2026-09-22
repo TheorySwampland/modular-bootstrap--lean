@@ -190,3 +190,6 @@ import ConjectureD.Analytic.Poincare.Repair.PoincareSingleSpinRepair
 import ConjectureD.Construction.InitialReferenceCell
 import ConjectureD.Construction.MarkerReferenceDensityOutput
 import ConjectureD.Analytic.Poincare.Repair.PoincareExteriorRegularity
+import ConjectureD.Construction.CanonicalInitialRepairBudget
+import ConjectureD.Construction.InitialExteriorAbsorption
+import ConjectureD.Construction.CanonicalTailRepairBudget

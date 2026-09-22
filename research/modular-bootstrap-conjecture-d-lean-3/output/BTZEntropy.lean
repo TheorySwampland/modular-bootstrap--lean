@@ -1,4 +1,5 @@
 import BTZEntropy.Observable
+import BTZEntropy.Kernel
 import BTZEntropy.Coefficient
 import BTZEntropy.Contract
 

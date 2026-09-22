@@ -21,6 +21,8 @@
 
 不同标签可能产生相同能量和自旋，它们的重数均计入总和。已经证明真空正层分拆数为 `partitionCount n - partitionCount (n-1)`，真空基态重数为一且一级重数为零；primary 基态保留原有重数。
 
+`SmoothKernel.smooth` 使用 `ContDiff ℝ ∞`。当前 mathlib 中 `⊤` 表示解析阶 `ω`，不能用来表示这里的 `C∞`；初始化时的这一类型错误已修正。[Kernel.lean](BTZEntropy/Kernel.lean) 给出实际归一化 bump `standardKernel` 及 `Nonempty SmoothKernel`，其支撑恰为半径二的开球，因此核条件不是空的。
+
 `stateEnergy_primary` 精确保留 shifted primary energy 与 cylinder energy 的 `1/12` 差。`stateSpin_integral` 把 primary 的整数自旋传到全部后裔。
 
 在 `TorusAdmissible c s` 下，`smoothTerm_hasFiniteSupport` 证明任意固定 `E` 只有有限多个标签能贡献非零值；`smoothTerm_summable` 和 `smoothCount_eq_finite_sum` 因而使计数确为有限和。`smoothCount_nonneg` 给出非负性，`smoothCount_pos_of_term_pos` 可由一个正贡献得到正性。最终大中心荷区域的一致严格正性尚未证明，它在目标类型中显式列出。

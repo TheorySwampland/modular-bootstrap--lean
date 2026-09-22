@@ -5,6 +5,9 @@ Printing the target does not prove it. This file will also audit the actual
 final theorem when its construction and analytic proof have been completed. -/
 
 #print BTZEntropy.SmoothKernel
+#check BTZEntropy.standardKernel
+#print axioms BTZEntropy.standardKernel
+#print axioms BTZEntropy.support_standardKernel
 #print BTZEntropy.RealizesFixedCutoff
 #print BTZEntropy.UniformFixedCutoffFamily
 #print BTZEntropy.UniformRemainder

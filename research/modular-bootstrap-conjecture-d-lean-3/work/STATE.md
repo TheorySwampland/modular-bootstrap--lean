@@ -8,7 +8,7 @@
 
 ## 熵实现
 
-* [Observable.lean](../output/BTZEntropy/Observable.lean) 定义非负、归一化、紧支撑的光滑核，以及含全部左右后裔和真空模的 cylinder energy 计数。非真空重数用整数分拆数，真空排除含部件 1 的分拆；已经证明真空分拆差分恒等式、有限有效求和、可和性、非负性、正项给出正计数以及能量和自旋约定。
+* [Observable.lean](../output/BTZEntropy/Observable.lean) 定义非负、归一化、紧支撑的光滑核，以及含全部左右后裔和真空模的 cylinder energy 计数。非真空重数用整数分拆数，真空排除含部件 1 的分拆；已经证明真空分拆差分恒等式、有限有效求和、可和性、非负性、正项给出正计数以及能量和自旋约定。[Kernel.lean](../output/BTZEntropy/Kernel.lean) 构造支撑在半径二内的真实归一化光滑核，并给出 `Nonempty SmoothKernel`。
 * [Coefficient.lean](../output/BTZEntropy/Coefficient.lean) 从指定 BTZ 振幅定义独立于谱的有限 Taylor–Gaussian 和形式对数算法，给出每一阶系数。已经证明 `C₀` 等于原文明式、`C₁=u₁`、`C₂=u₂-u₁²/2`，以及正能量比、非零振幅时算法的 `C₁` 等于原文明示导数公式。它不是从未知谱熵反向选择的系数序列；算法与实际逆 Laplace 渐近的对应仍需分析证明。
 * [Contract.lean](../output/BTZEntropy/Contract.lean) 定义固定 cutoff 谱条件、非空 selector 类、对正能量比紧区间和 `δ ∈ [0,B)` 一致的正计数及余项，覆盖 `P=0` 和 `c^(-P-1)` 精度。`SmoothBTZFamily` 是待证性质，尚未给出实际构造见证或闭合定理。
 * [BTZEntropy.lean](../output/BTZEntropy.lean) 与 [EntropyAudit.lean](../output/EntropyAudit.lean) 是新库的入口和类型、公理检查。定义能编译与最终熵定理成立是不同状态。
@@ -27,6 +27,12 @@
 | 最终声明 | 实际非空构造类满足 `SmoothBTZFamily`，并把固定原文的允许 selector 与此类对应 |
 
 固定原文保存了 §6，但没有 Appendix F；该附录被引用的技术估计属于待推导和形式化的工作。当前新增代码不以计算公理假设这些整条分析或构造结论。
+
+## 核类型修正
+
+继续证明时核对 mathlib 4.34 的定义发现，`ContDiff` 的阶数类型是 `ℕ∞ω`，其中 `⊤` 表示解析阶 `ω`，`∞` 才表示任意有限阶可微。初始化的 `SmoothKernel.smooth` 误用了 `⊤`；结合紧支撑和积分归一会使核类型为空，不能用这个定义证明原题。
+
+已改为 `ContDiff ℝ ∞` 并用 [Kernel.lean](../output/BTZEntropy/Kernel.lean) 构造实际见证。新增的分析与逼近模块均使用这个真实 `C∞` 条件，不能依赖旧空类型。旧构建记录仅说明当时代码通过 Lean 检查，不证明旧核条件符合题意。
 
 ## Gap 交付
 

@@ -22,13 +22,14 @@ analytic theorem, not an assumption built into the observable.
 noncomputable section
 
 open MeasureTheory
+open scoped ContDiff
 
 namespace BTZEntropy
 
 /-- A fixed, nonnegative, normalized smooth kernel of compact support. -/
 structure SmoothKernel where
   toFun : ℝ → ℝ
-  smooth : ContDiff ℝ ⊤ toFun
+  smooth : ContDiff ℝ ∞ toFun
   nonneg : ∀ u, 0 ≤ toFun u
   compactSupport : HasCompactSupport toFun
   normalized : ∫ u, toFun u = 1

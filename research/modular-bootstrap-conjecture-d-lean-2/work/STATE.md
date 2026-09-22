@@ -17,6 +17,9 @@
 | 精确 scalar 阈值系数、任意复能量的归一化 cusp 误差界、实际四 seed vacuum 的 `−6` | [PoincareScalarThresholdNormalization](../output/ConjectureD/Analytic/Poincare/Fourier/PoincareScalarThresholdNormalization.lean) |
 | higher kernel 的普通热权 L1 可积性、分母积分交换及全自旋绝对可和性 | [HigherKernelThermal](../output/ConjectureD/Analytic/Kernel/HigherKernelThermal.lean)、[HigherKernelThermalSpin](../output/ConjectureD/Analytic/Kernel/HigherKernelThermalSpin.lean) |
 | 实际 central-plus-higher-plus-rank-one kernel 的统一物理界与 scalar vanishing | [FullKernel](../output/ConjectureD/Analytic/Kernel/FullKernel.lean) |
+| 实际 `Q_phys` 的实余弦公式、与 `Q_hol` 的一致性、Hermitian symmetry | [FullKernelReality](../output/ConjectureD/Analytic/Kernel/FullKernelReality.lean)；实际 central-zeta 的实性与对称性没有额外假设 |
+| 完整低能带有界自伴算子、其普通 L1 smoothing 及 `B^(7/2)` 界 | [FullKernelOperator](../output/ConjectureD/Analytic/Kernel/FullKernelOperator.lean)、[FullKernelSmoothing](../output/ConjectureD/Analytic/Kernel/FullKernelSmoothing.lean)、[FullKernelSmoothingOperator](../output/ConjectureD/Analytic/Kernel/FullKernelSmoothingOperator.lean) |
+| 完整 holomorphic response、非负实坐标的物理一致性、scalar 可去商与精确零点值 | [FullKernelResponse](../output/ConjectureD/Analytic/Kernel/FullKernelResponse.lean)；普通积分与局部可积支配均已证明 |
 | `Re s > 1` 的空间 orbit sum 收敛及质量公式 | [SpatialOrbitSummable](../output/ConjectureD/Analytic/Spatial/SpatialOrbitSummable.lean)、[SpatialOrbitReal](../output/ConjectureD/Analytic/Spatial/SpatialOrbitReal.lean) |
 | 恰好指定数量的单位权节点 | [UnitNodes](../output/ConjectureD/Quadrature/UnitNodes.lean) 的 `exists_unit_nodes_of_variation_reserve` |
 
@@ -24,9 +27,9 @@
 
 ## 缺口
 
-1. 逐频 Fourier–Laplace 输出现已接入实际 `Q_hol`、阈值原子与物理参考测度；还需完整全自旋热权收敛、Fourier 重构及普通有限 seed 叠加的输出识别。实核识别与算子接口正在整合。
+1. 逐频 Fourier–Laplace 输出现已接入实际 `Q_hol`、阈值原子与物理参考测度，实核一致性已证明；还需完整全自旋热权收敛、Fourier 重构及普通有限 seed 叠加的输出识别。
 2. 建立阈值修正空间核的正定性及能量侧配对。实数 `s > 1` 的正性不能代替阈值 `s = 1/2` 的结论。
-3. 将实际 central-plus-rank-one response 接入 propagation、低能带 inverse、普通 L1 smoothing 和 signed anchor。
+3. 完整有界自伴低能带算子、ordinary L1 smoothing 和 holomorphic response 已建立；仍需结合正性与 propagation 证明 coercivity，构造实际 inverse 和 signed anchor。任意 Hilbert 向量没有被当作普通 L1 密度。
 4. 构造实际 local repair，证明 vacuum/reference/initial-cell/tail density bounds，并选择满足条件的参数。
 5. 实例化有限槽递归，建立永久原子谱、节点计数和完整模输出到同一谱变换的收敛，得到 `MarkerFamilyExists`。
 
@@ -38,4 +41,4 @@
 
 ## 构建状态
 
-正式项目位于 `output/`。已通过增量构建：`CosRootReferenceLaplace`、`PoincareEnergyFourierTailSum`、`FullKernel`、`HigherKernelResponseBound`、`LowBandOperator`。新增 scalar、thermal、`PoincareFullFourierLaplace` 模块已逐模块通过 Lean 并生成 olean。整个项目在目录重组后的总构建仍待确认。并行 Lake 曾发生共享 olean 写入冲突，相关依赖已由单一构建进程修复；后续共用依赖的 Lake 构建须串行，独立叶模块可直接检查。完整 kernel 算子及空间 continuation 正在整合，尚未通过的源码不能视为已完成结论。
+正式项目位于 `output/`。已通过增量构建：`CosRootReferenceLaplace`、`PoincareEnergyFourierTailSum`、`FullKernel`、`HigherKernelResponseBound`、`LowBandOperator`。新增 scalar、thermal、`PoincareFullFourierLaplace` 及完整 kernel 的 reality/operator/response/smoothing 模块已逐模块通过 Lean 并生成 olean。整个项目在目录重组后的总构建仍待确认。并行 Lake 曾发生共享 olean 写入冲突，相关依赖已由单一构建进程修复；后续共用依赖的 Lake 构建须串行，独立叶模块可直接检查。全自旋重构、有限 seed smoothing、vacuum 输出和空间 continuation 正在整合，尚未通过的源码不能视为已完成结论。

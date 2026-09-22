@@ -8,6 +8,8 @@ import ConjectureD.Analytic.Transform.CosRoot
 import ConjectureD.Analytic.Transform.CosRootReferenceLaplace
 import ConjectureD.Analytic.Poincare.Fourier.PoincareFullFourierLaplace
 import ConjectureD.Analytic.Kernel.HigherKernelThermalSpin
+import ConjectureD.Analytic.Kernel.FullKernelResponse
+import ConjectureD.Analytic.Kernel.FullKernelSmoothingOperator
 import ConjectureD.Analytic.Foundation.ScalarNormalization
 import ConjectureD.Analytic.Arithmetic.Kloosterman
 import ConjectureD.Analytic.Kernel.KernelAnalytic

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.2.0",
+  "packages": [
+    {
+      "name": "mathlib",
+      "scope": "",
+      "inherited": false,
+      "configFile": "lakefile.lean",
+      "manifestFile": "lake-manifest.json",
+      "type": "path",
+      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0"
+    },
+    {
+      "name": "plausible",
+      "scope": "leanprover-community",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "type": "path",
+      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0/.lake/packages/plausible"
+    },
+    {
+      "name": "LeanSearchClient",
+      "scope": "leanprover-community",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "type": "path",
+      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0/.lake/packages/LeanSearchClient"
+    },
+    {
+      "name": "importGraph",
+      "scope": "leanprover-community",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "type": "path",
+      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0/.lake/packages/importGraph"
+    },
+    {
+      "name": "proofwidgets",
+      "scope": "leanprover-community",
+      "inherited": true,
+      "configFile": "lakefile.lean",
+      "manifestFile": "lake-manifest.json",
+      "type": "path",
+      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0/.lake/packages/proofwidgets"
+    },
+    {
+      "name": "aesop",
+      "scope": "leanprover-community",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "type": "path",
+      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0/.lake/packages/aesop"
+    },
+    {
+      "name": "Qq",
+      "scope": "leanprover-community",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "type": "path",
+      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0/.lake/packages/Qq"
+    },
+    {
+      "name": "batteries",
+      "scope": "leanprover-community",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "type": "path",
+      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0/.lake/packages/batteries"
+    },
+    {
+      "name": "Cli",
+      "scope": "leanprover",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "type": "path",
+      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0/.lake/packages/Cli"
+    }
+  ]
+}

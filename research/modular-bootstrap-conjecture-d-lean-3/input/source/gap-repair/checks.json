@@ -1,0 +1,124 @@
+{
+  "date": "2026-09-16",
+  "status": "bounded_checks_passed",
+  "scope": "finite algebra and geometry, floating modular sanity checks, existing parameter certificates",
+  "new_recursion_computed": false,
+  "new_numerical_K_cutoff_certified": false,
+  "imported_analytic_theorems_formally_verified": false,
+  "check_count": 1720,
+  "check_groups": {
+    "fixed_initial_geometry": 5,
+    "upper_half_geometry": 132,
+    "character_reinterpretation": 1458,
+    "gap_identities": 9,
+    "scalar_linear_coefficient": 97,
+    "lattice_prefix": 2,
+    "floating_modularity_sanity": 4,
+    "theta_tail_bounds": 4,
+    "existing_fixed_b_parameter_certificates": 9
+  },
+  "direct_endpoint_first_level": {
+    "shifted_energy": "1/2",
+    "spin": 0,
+    "multiplicity": 24,
+    "basis": "retained 6 Theta lattice plus the proved recursive node support e>=1"
+  },
+  "threshold_addition_origin": {
+    "shifted_energy": "0",
+    "spin": 0,
+    "multiplicity": 1
+  },
+  "floating_modularity": [
+    {
+      "tau": [
+        0.23,
+        0.81
+      ],
+      "absolute_T_error": 0.0,
+      "absolute_S_error": 2.220446049250313e-16,
+      "max_analytic_truncation_bound": 0.0,
+      "scope": "floating sanity check; roundoff is not rigorously enclosed"
+    },
+    {
+      "tau": [
+        0.9,
+        0.31
+      ],
+      "absolute_T_error": 0.0,
+      "absolute_S_error": 0.0,
+      "max_analytic_truncation_bound": 1.627463261516528e-138,
+      "scope": "floating sanity check; roundoff is not rigorously enclosed"
+    },
+    {
+      "tau": [
+        -0.47,
+        1.9
+      ],
+      "absolute_T_error": 0.0,
+      "absolute_S_error": 2.220446049250313e-16,
+      "max_analytic_truncation_bound": 6.895027691933838e-221,
+      "scope": "floating sanity check; roundoff is not rigorously enclosed"
+    },
+    {
+      "tau": [
+        0.5,
+        0.5
+      ],
+      "absolute_T_error": 0.0,
+      "absolute_S_error": 0.0,
+      "max_analytic_truncation_bound": 1.1296111712217125e-222,
+      "scope": "floating sanity check; roundoff is not rigorously enclosed"
+    }
+  ],
+  "existing_fixed_b_parameter_checks": [
+    {
+      "K": "17451448556060672",
+      "kappa": "1/28147497671065600",
+      "a": "56294995342131200",
+      "b": "2",
+      "status": "certified_two_parameter_tuple",
+      "check_count": 47,
+      "unmet_sufficient_checks": [],
+      "unresolved_checks": [],
+      "scope": "existing positive-kappa b=2 family; no endpoint spectrum evaluated",
+      "certificate_sha256": "ecd4633e436bc4f7121fb6b8461ccb2b1621c01b001a1434783c03e174a72aad"
+    },
+    {
+      "K": "34902897112121344",
+      "kappa": "1/56294995342131200",
+      "a": "112589990684262400",
+      "b": "2",
+      "status": "certified_two_parameter_tuple",
+      "check_count": 47,
+      "unmet_sufficient_checks": [],
+      "unresolved_checks": [],
+      "scope": "existing positive-kappa b=2 family; no endpoint spectrum evaluated",
+      "certificate_sha256": "096c2d1fc99bffe6e8bf68e1080c84a48f6676e967aadcc83cfb30ba0229de05"
+    },
+    {
+      "K": "122160139892424704",
+      "kappa": "1/197032483697459200",
+      "a": "394064967394918400",
+      "b": "2",
+      "status": "certified_two_parameter_tuple",
+      "check_count": 47,
+      "unmet_sufficient_checks": [],
+      "unresolved_checks": [],
+      "scope": "existing positive-kappa b=2 family; no endpoint spectrum evaluated",
+      "certificate_sha256": "bf26dff7711cf51ff57a2a306800b40cfc9c5522d241d2265ed628d5f28578e7"
+    }
+  ],
+  "source_sha256": {
+    "notes/recursive-torus-spectrum/recursive-torus-spectrum.tex": "c8b931f6586832fe044b1784f0fa63e66cd1b9b2bc707e2650b5676af528de73",
+    "paper/sections/02-setup.tex": "261035bc280ede452414b789c34bc7e6d7268a6ab9af5919c7a9fc30fe2ed6db",
+    "research/conjecture-d/exact-levels/2026-09-15-other-kappa/theory.md": "9c3ca7f93a5e9a35651e3a9f54e154789f8865cab8b07149fc4f02c380852aeb",
+    "research/conjecture-d/exact-levels/2026-09-15-other-kappa/domain.py": "9e7f4eacdf82c23f15c1dd255c452257bfd6186172734bdf60385b817864dd8c",
+    "research/conjecture-d/exact-levels/2026-09-15-protected-low-window/theory/truncated-reserve.md": "135680ba80c4d29252f9b4991685a4388903e3e28f475bc2d53a9b988f27b464",
+    "research/conjecture-d/exact-levels/2026-09-15-adopted-spectrum/README.md": "ad43b2e9d126d6fd41246308adf86aad5deaa6c0a5e343794be0f86de865d021"
+  },
+  "research_sha256": {
+    "README.md": "fe0b24b1ad26229e7da75cb69d073d0125cc2cfe3d47ae27cb59e052ef59c1fd",
+    "direct-recursion.md": "6c391827a473b7fc405dbb46da4f178db5e8aa588615e99032f3b369aeca00c0",
+    "check_endpoint.py": "4b426dd2fd2e2e87fa4e4c3d8cae47734a87a48fa1f374beb3cafc2737c813bf"
+  }
+}

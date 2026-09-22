@@ -1,0 +1,409 @@
+% !TEX root = ../paper.tex
+\section{Global consistency and effective realization}
+\label{sec:global-consistency}
+
+We now show that the prescription in Section~\ref{sec:construction}
+continues indefinitely and has a limit in $\mathcal U_c$. The argument
+has three parts. We first control the evolving continuum so that every
+cell admits the required integer replacement. We then prove convergence
+of the complete modular functions and identify their limiting spectrum.
+Finally, we read off the two gaps in Theorem~\ref{thm:analytic}.
+Throughout the recursion, $a=a_K$ and the initial cutoff $B$ are fixed;
+the large-$K$ conditions ensure that the estimates hold at every step.
+The polynomial inputs are reserved for Appendix~C;
+Appendix~\ref{app:global-estimates} supplies the global estimates.
+
+\subsection{Uniform control of the recursion}
+\label{sec:global-control}
+
+The recursion requires two estimates at each step: the current cell
+must admit the integer replacement of
+Proposition~\ref{prop:construction-integer-matching}, and the complete
+modular repair must be small enough to preserve this property for later
+cells. We first collect the estimates used below in a single lemma,
+then use them to prove that every step is defined.
+
+\paragraph{Reference density and the inductive bound.}
+The four seed terms in the vacuum character give a positive reference
+for the unprocessed continuum. Their contribution from the $m=1$
+term of the cosine sum in \eqref{eq:repair-Q-kernel} is
+\begin{equation}
+  \begin{aligned}
+    \rho^{(1)}_{a,J}(\Ehat)
+      &=2D_a(\Ehat+J)D_a(\Ehat-J),\\
+    D_a(z)&=\cosh(2\pi\sqrt{az})
+          -\cosh(2\pi\sqrt{(a-2)z}),\qquad z\ge0.
+  \end{aligned}
+  \label{eq:global-leading-density}
+\end{equation}
+This density is taken with respect to $\dd\omega_J$.
+It is positive for $\Ehat>|J|$ and vanishes at the spin threshold.
+Set $H_a(\Ehat)=e^{7\sqrt{a\Ehat}}$. We will prove by induction
+that the prescription defines $F_n$ for every $n\ge0$, with its
+unprocessed continuous density $\rho_{n,J}(\Ehat)$ satisfying
+\begin{equation}
+  |\rho_{n,J}(\Ehat)-\rho^{(1)}_{a,J}(\Ehat)|
+       \le H_a(\Ehat),
+  \qquad \Ehat>f_{n,J},\quad \Ehat\ge T.
+  \label{eq:global-invariant}
+\end{equation}
+Inequalities between densities are understood almost everywhere with
+respect to $\dd\omega_J$. The restriction to unprocessed energies is
+essential: the continuum is already zero below $f_{n,J}$.
+The reference grows faster than $H_a$ away from the spin threshold,
+but its zero at that threshold prevents a pointwise positivity argument
+throughout every cell. Instead, \eqref{eq:global-invariant} will give
+the positive polynomial moments needed for the replacement.
+
+For each completed step, let $\varepsilon_n\ge0$ bound its exterior
+error relative to $H_a$:
+\begin{equation}
+  |r_{B_n,J}[\nu_n](\Ehat)|
+       \le\varepsilon_n H_a(\Ehat),
+  \qquad \Ehat>B_n,\quad\Ehat>|J|.
+  \label{eq:global-step-error}
+\end{equation}
+This includes the entire repair in
+\eqref{eq:complete-repair-exterior}, including the direct anchor density.
+The general exterior bound allows a finite choice of $\varepsilon_n$;
+exact moment matching gives the small bounds used in the induction.
+
+\paragraph{Estimates used in the induction.}
+The following lemma applies to the prescription in
+Table~\ref{tab:construction-cell-parameters}. Its proof, including the
+separate fixed-cutoff and growing-cutoff estimates, is given in
+Appendix~\ref{app:global-estimates}.
+
+\begin{lemma}[Initial and tail estimates]
+\label{lem:global-step-estimates}
+Fix the analytic estimate constants, and then choose
+$R_0$, $R_{\mathrm{init}}$ and $A_{\mathrm{tail}}$ sufficiently large,
+independently of $a$ and $\kappa$. There is a constant $\kappa_0>0$
+with the following properties. For fixed $B>0$, the conclusions below
+hold for all sufficiently large $K$, with one threshold uniform in
+$\delta\in[0,B)$. For $B=b=\kappa a$, they hold for each fixed
+$0<\kappa<\kappa_0$ and all sufficiently large $K$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item \textbf{Initial stage.}
+  The initialized density satisfies
+  \begin{equation}
+    |\rho_{0,J}(\Ehat)-\rho^{(1)}_{a,J}(\Ehat)|
+         \le\tfrac12 H_a(\Ehat),
+    \qquad \Ehat\ge T,\quad \Ehat>|J|.
+    \label{eq:global-initial-reference}
+  \end{equation}
+  In each initial spin row, the continuous measure of $F_0$ satisfies
+  the endpoint conditions of Section~\ref{sec:construction-moments}
+  on $[U,U+1]$. Its cell functional satisfies the variation inequality
+  in \eqref{eq:construction-moment-reserve} for every candidate endpoint
+  $V\in[U,U+1]$. After selecting the integer endpoint and a matching
+  replacement, form the residual from this cell of $F_0$.
+  For the complete repairs of these initial residuals, the errors can be
+  chosen to satisfy
+  \begin{equation}
+    \sum_{n<N_{\mathrm{init}}}\varepsilon_n\le\tfrac18.
+    \label{eq:global-initial-budget}
+  \end{equation}
+
+  \item \textbf{Tail step.}
+  Suppose a finite prefix has been constructed through $F_n$, with
+  $n\ge N_{\mathrm{init}}$, and satisfies
+  \eqref{eq:global-invariant}. The next selected row satisfies the
+  endpoint conditions on $[L_n+1/2,L_n+1]$, and its cell functional
+  satisfies the variation inequality for every candidate endpoint in
+  this interval. After the integer replacement, the complete exterior error can be
+  bounded with
+  \begin{equation}
+    \varepsilon_n\le\frac1{64}(2+L_n)^{-4}.
+    \label{eq:global-tail-error}
+  \end{equation}
+  These conclusions hold uniformly over all $L_n\ge T$ after the
+  single lower bound on $K$ specified above.
+\end{enumerate}
+\end{lemma}
+
+The variation inequality controls the signed cell measure. The other
+condition in \eqref{eq:construction-moment-reserve}, positive integer
+total weight, follows after the endpoint rule is applied. The lemma
+therefore supplies precisely the hypotheses of
+Proposition~\ref{prop:construction-integer-matching}. In the initial
+stage, the large positive contribution at the upper end of each cell
+overcomes any negative contribution at lower energies. In the tail,
+the inductive bound supplies this moment reserve, while moment
+cancellation controls the effect of the repair on later cells.
+
+\paragraph{Starting the induction.}
+Every initial endpoint is at most $U+1$, whereas all initial repairs
+use the cutoff $2U+4$. Their exterior outputs therefore lie above
+every initial cell, and a direct replacement changes only its own
+cell. Thus, when an initial row is processed, its cell still has the
+continuous measure of $F_0$. Part~(i) of
+Lemma~\ref{lem:global-step-estimates} and
+Proposition~\ref{prop:construction-integer-matching} consequently
+establish all initial replacements and their common error bound.
+
+At an unprocessed energy, no earlier direct replacement contributes.
+Only the exterior outputs can change $\rho_0$ there, and an exterior
+output is zero through its cutoff. Hence, for every
+$0\le n\le N_{\mathrm{init}}$ and
+$\Ehat>f_{n,J}$ with $\Ehat\ge T$,
+\[
+  |\rho_{n,J}(\Ehat)-\rho^{(1)}_{a,J}(\Ehat)|
+    \le\left(\tfrac12+\sum_{m<n}\varepsilon_m\right)H_a(\Ehat)
+    \le\tfrac58H_a(\Ehat)<H_a(\Ehat).
+\]
+This proves \eqref{eq:global-invariant} throughout the initial stage,
+including the starting state for the tail recursion.
+
+\paragraph{Continuing the induction.}
+Suppose $F_n$ is defined and obeys \eqref{eq:global-invariant}, with
+$n\ge N_{\mathrm{init}}$. Part~(ii) of the lemma gives the endpoint
+and moment conditions for the next cell. Its integer replacement and
+complete repair therefore define $F_{n+1}$.
+
+The schedule gives a bound on the accumulated errors of any such
+finite prefix. For each integer $q\ge0$, at most $2(2q+1)$ tail
+cells have $L_m\in[q,q+1)$: only spins $|j_m|\le q$ can occur,
+and each row advances by at least $1/2$ on each visit.
+Consequently,
+\begin{equation}
+  \sum_{m=N_{\mathrm{init}}}^{n}\varepsilon_m
+    \le\frac1{64}\sum_{q\ge0}\frac{2(2q+1)}{(q+2)^4}
+    \le\tfrac1{32}.
+  \label{eq:global-tail-budget}
+\end{equation}
+At every energy still unprocessed in $F_{n+1}$, we may again sum only
+the exterior outputs. Equations~\eqref{eq:global-initial-reference},
+\eqref{eq:global-initial-budget} and \eqref{eq:global-tail-budget}
+then give
+\[
+  |\rho_{n+1,J}-\rho^{(1)}_{a,J}|
+    \le\left(\tfrac12+\tfrac18+\tfrac1{32}\right)H_a<H_a.
+\]
+The bound is thus preserved at the next step. This closes the
+induction and proves that the endpoint rule and integer replacement
+are defined throughout the infinite recursion.
+
+\subsection{Convergence and genus-one consistency}
+\label{sec:global-limit}
+
+We first show that the spectrum stabilizes on every bounded energy
+band. To control the full spectrum, we then prove absolute thermal
+convergence and use it to pass modular invariance to the limit.
+
+\paragraph{Finite stabilization of the spectrum.}
+Fix $W\ge0$. The least-endpoint schedule of
+Section~\ref{sec:construction-schedule} processes the band $[0,W]$
+in every spin row after finitely many steps. Only rows with
+$|J|\le W$ can have an endpoint below $W$. After the finite initial
+stage, each update advances its selected endpoint by at least $1/2$,
+so each of these rows requires only finitely many updates to reach
+$W$. Choose an integer $N(W)$ such that, after the first $N(W)$
+recursive steps, every row with $|J|\le W$ has been processed through
+energy $W$. The protection condition
+\eqref{eq:construction-protecting-cutoff} and the exact repair
+identities \eqref{eq:exact-repair-identities} then give
+\begin{equation}
+  \mu_n\big|_{[0,W]}=
+  \left.\left(\mu_0^{\mathrm{at}}+
+               \sum_{m=0}^{N(W)-1}Q_m\right)\right|_{[0,W]},
+  \qquad n\ge N(W).
+  \label{eq:global-finite-stabilization}
+\end{equation}
+All restrictions here and below include every spin row. The continuum
+has been removed from this band, and the remaining atoms are unchanged
+by all later steps.
+
+These compatible restrictions define the limiting spectral measure
+\begin{equation}
+  \mu_\infty=\mu_0^{\mathrm{at}}+\sum_{n=0}^{\infty}Q_n.
+  \label{eq:global-atomic-limit}
+\end{equation}
+Only finitely many cells contribute to any bounded band, and each
+contributes finitely many unit atoms. Thus $\mu_\infty$ is locally
+finite, counting multiplicity. Coincident atoms combine into positive
+integer weights, and every atom has integer spin and $\Ehat\ge|J|$.
+Finite stabilization also rules out accumulation at a finite energy.
+
+\paragraph{Absolute thermal convergence.}
+For a signed nonvacuum measure $\sigma$, define
+\begin{equation}
+  \|\sigma\|_\beta=
+  \sum_{J\in\Z}\int_{[|J|,\infty)}e^{-\beta\Ehat}
+                        \dd|\sigma_J|(\Ehat),
+  \qquad\beta>0.
+  \label{eq:global-thermal-norm}
+\end{equation}
+This norm includes a possible scalar threshold atom and sums the
+magnitudes of the spectral contributions with their Boltzmann weights.
+In this norm, positive and negative spectral contributions are counted
+without cancellation. Throughout this argument, $a$, $B$ and $\beta$
+are fixed.
+
+For $n\ge N_{\mathrm{init}}$, the remaining continuum lies above $T$.
+The decomposition \eqref{eq:construction-spectral-state} and the
+density bound \eqref{eq:global-invariant} give
+\[
+  \begin{aligned}
+    \|\mu_n\|_\beta
+      &=\|\mu_n^{\mathrm{at}}\|_\beta+
+        \sum_{J\in\Z}\int_{|J|}^\infty e^{-\beta\Ehat}
+          |\rho_{n,J}(\Ehat)|\dd\omega_J(\Ehat)\\
+      &\le\|\mu_n^{\mathrm{at}}\|_\beta+
+        \sum_{J\in\Z}\int_{\max\{T,|J|\}}^\infty e^{-\beta\Ehat}
+          \bigl(\rho^{(1)}_{a,J}(\Ehat)+H_a(\Ehat)\bigr)
+          \dd\omega_J(\Ehat).
+  \end{aligned}
+\]
+The atomic contribution is a finite sum at every finite stage.
+The sum of integrals in the upper bound is independent of $n$.
+It is the thermal norm of the positive comparison measure with spin
+components $(\rho^{(1)}_{a,J}+H_a)\dd\omega_J$, restricted to
+$\Ehat\ge T$. This norm is finite, including the sum over spins.
+The density $\rho^{(1)}_{a,J}+H_a$ with respect to $\dd\omega_J$
+grows at most exponentially in $\sqrt{\Ehat}$, and this growth is
+suppressed by any fixed Boltzmann factor. The scalar
+integral starts at $T>0$, while the square-root singularities at
+nonzero spin thresholds are integrable. The remaining spin sum
+converges exponentially.
+Appendix~\ref{app:global-thermal-comparison} gives the explicit
+integral and spin-sum bounds.
+
+The finitely many initial repairs have finite thermal norms by
+\eqref{eq:repair-thermal-convergence}. We now estimate the sum over
+the tail steps.
+
+For a tail cell $I_n=(L_n,V_n]$, the positive replacement $Q_n$
+has total weight
+$M_n=\mu_n^{\mathrm{cell}}(I_n)
+\le|\mu_n^{\mathrm{cell}}|(I_n)$.
+Its atoms all lie in $I_n$. Since $V_n-L_n\le1$, the Boltzmann
+factor varies by at most a factor $e^\beta$ across the cell, giving
+\[
+  \|Q_n\|_\beta
+    \le e^{-\beta L_n}M_n
+    \le e^\beta\|\mu_n^{\mathrm{cell}}\|_\beta.
+\]
+The triangle inequality for $\nu_n=Q_n-\mu_n^{\mathrm{cell}}$
+adds the thermal norm of the removed continuum, producing the factor
+$1+e^\beta$. Using the density bound \eqref{eq:global-invariant}
+on $I_n$, we obtain
+\begin{equation}
+  \|\nu_n\|_\beta\le(1+e^\beta)
+       \int_{I_n}e^{-\beta\Ehat}
+       \bigl(\rho^{(1)}_{a,j_n}(\Ehat)+H_a(\Ehat)\bigr)
+       \dd\omega_{j_n}(\Ehat).
+  \label{eq:global-direct-thermal-bound}
+\end{equation}
+The tail cells lie above $T$ and are disjoint within each spin row.
+Summing the integrals in \eqref{eq:global-direct-thermal-bound} over
+all tail steps therefore gives at most the finite thermal norm of
+the comparison measure, including all spins. The common factor
+$1+e^\beta$ is fixed, so the direct residuals are summable in
+thermal norm.
+
+The complete spectral change includes both the direct residual and
+the exterior repair:
+\begin{equation}
+  (\mu_{n+1}-\mu_n)_J=(\nu_n)_J+
+     \mathbf1_{(B_n,\infty)}\,
+       r_{B_n,J}[\nu_n]\dd\omega_J.
+  \label{eq:global-complete-step}
+\end{equation}
+For a tail step, the exterior term is bounded in absolute value by
+$\varepsilon_nH_a\dd\omega_J$ above $B_n>T$.
+Its thermal norm is therefore at most $\varepsilon_n$ times the
+finite thermal norm of the comparison measure. The budget
+\eqref{eq:global-tail-budget} then proves summability of these
+exterior terms in thermal norm.
+Together with the direct estimate
+\eqref{eq:global-direct-thermal-bound} and the finite initial
+contribution, this proves
+\begin{equation}
+  \sum_{n=0}^{\infty}\|\mu_{n+1}-\mu_n\|_\beta<\infty
+  \qquad\text{for every }\beta>0.
+  \label{eq:global-complete-thermal-sum}
+\end{equation}
+The vacuum estimates and the bounds on the finite initialization
+repairs and anchors also give $\|\mu_0\|_\beta<\infty$.
+Equation~\eqref{eq:global-complete-thermal-sum} therefore implies
+that $\mu_n$ converges in thermal norm for every $\beta>0$.
+
+To identify the limit, fix a bounded energy band $[0,W]$.
+On this band, total variation is bounded by $e^{\beta W}$ times
+the thermal norm, so the convergence also holds in total variation.
+By \eqref{eq:global-finite-stabilization},
+the restrictions of $\mu_n$ to this band eventually equal those
+of the atomic measure $\mu_\infty$ defined in
+\eqref{eq:global-atomic-limit}. Since this holds for every $W$,
+the thermal limit is $\mu_\infty$ on the full spectrum.
+In particular, $\|\mu_\infty\|_\beta<\infty$ for every $\beta>0$.
+
+\paragraph{The modular limit.}
+We return to the modular functions and define
+\begin{equation}
+  F_\infty=F_0+\sum_{n=0}^{\infty}\Repair_{B_n}[\nu_n],
+  \qquad
+  Z_\infty(\tau)=\frac{F_\infty(\tau)}
+                         {\sqrt y\,|\eta(\tau)|^2}.
+  \label{eq:global-modular-limit}
+\end{equation}
+Each summand is a complete modular repair with the spectral change
+\eqref{eq:global-complete-step}. These repairs preserve the vacuum
+and the scalar threshold coefficient. For a compact set
+$\mathcal K\subset\HH$, let $0<y_-\le y_+<\infty$ be the
+minimum and maximum of $\operatorname{Im}\tau$ on $\mathcal K$.
+The spectral transform \eqref{eq:construction-state-transform}
+gives
+\[
+  \sup_{\tau\in\mathcal K}
+       |\Repair_{B_n}[\nu_n](\tau)|
+    \le\sqrt{y_+}\,
+          \|\mu_{n+1}-\mu_n\|_{2\pi y_-}.
+\]
+Equation~\eqref{eq:global-complete-thermal-sum} therefore gives
+absolute and uniform convergence of the repair series on every
+compact subset of $\HH$. The image of such a set under either
+modular generator is again compact, so the finite-stage modular
+identities pass to $F_\infty$. The invariant prefactor in
+\eqref{eq:reduced-function} gives modular invariance of $Z_\infty$.
+
+The limiting nonvacuum spectrum lies entirely in the uncensored
+region. The vacuum remains unique, with multiplicity one.
+Local finiteness and positive integer multiplicities were established
+in \eqref{eq:global-atomic-limit}. Using $\Delta=a+\Ehat$, the
+thermal bound also gives \eqref{eq:thermal-convergence}. Hence
+$Z_\infty\in\mathcal U_c$.
+
+\subsection{Completion of the gap theorem}
+\label{sec:global-gaps}
+
+It remains to identify the first primary in the limit.
+Every $Q_n$ is supported at $\Ehat>L_n\ge B$, so
+\eqref{eq:global-atomic-limit} gives
+\begin{equation}
+  \mu_\infty\big|_{[0,B]}=\mu_0^{\mathrm{at}}.
+  \label{eq:global-prescribed-band}
+\end{equation}
+By Section~\ref{sec:construction-initial},
+$\mu_0^{\mathrm{at}}$ consists of one scalar primary of multiplicity one.
+
+For part~\ref{item:positive-fraction}, fix $0<\kappa<\kappa_0$
+as in Lemma~\ref{lem:global-step-estimates} and take
+$B=b_K=\kappa a_K$. For all sufficiently large $K$, the
+prescribed scalar at $b_K$ is the unique first primary, giving
+$\Ehat_1(Z_{K,\kappa})=b_K$. The dimension gap
+\eqref{eq:gap-bounds} and its limit \eqref{eq:asymptotic-gap}
+follow immediately.
+
+For part~\ref{item:finite-gap}, fix $\delta\ge0$ and choose a
+fixed $B>\delta$. Lemma~\ref{lem:global-step-estimates} supplies
+one threshold $K_0(B)$ valid for all $\delta\in[0,B)$, including
+zero. Taking $K_\delta=K_0(B)$,
+\eqref{eq:global-prescribed-band} gives
+$\Ehat_1(\widetilde Z_{K,\delta})=\delta$, with every other
+nonvacuum primary strictly above $B$. The limits
+\eqref{eq:finite-shifted-gap} follow from fixed $\delta$ and
+$a_K\to\infty$. Together with genus-one consistency from
+Section~\ref{sec:global-limit}, this completes the proof of
+Theorem~\ref{thm:analytic}.

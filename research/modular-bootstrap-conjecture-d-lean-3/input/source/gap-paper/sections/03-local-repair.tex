@@ -1,0 +1,663 @@
+% !TEX root = ../paper.tex
+\section{Exact local modular repair}
+\label{sec:local-repair}
+
+The construction requires a modular correction with a prescribed spectrum
+in a finite energy band. Completing the desired measure directly would
+also induce additional spectral weight in that band. We first solve for
+a seed whose complete low-energy output is the desired measure, and then
+use a threshold anchor to cancel its scalar threshold coefficient.
+This section gives the resulting repair formula and the estimates that
+control its exterior spectrum. The full technical proofs are deferred
+to Appendices~A and~B.
+
+Throughout this section, the measures are signed primary spectral
+measures for the reduced function $F$ of \eqref{eq:reduced-function}.
+We use $(\Ehat,J)$ as general spectral coordinates. When distinguishing
+input and output in a kernel, $(\Ehat,J)$ denotes the output and
+$(\Ehat',J')$ the input. Kernel indices and arguments are ordered with
+output first and input second. Both energy variables use the shifted
+convention of \eqref{eq:energies}. Fix $B>0$ and define
+\begin{equation}
+  \mathcal B_B=\{(\Ehat,J):0<\Ehat\le B,\ J\in\Z,
+    \ |J|\le\Ehat\}.
+  \label{eq:repair-band}
+\end{equation}
+We write $\mathcal M_B$ for the finite signed measures on this band,
+and $\nu_J$ for the spin-$J$ component of $\nu$. The total-variation
+norm is $\|\nu\|_{\TV}=\sum_J\|\nu_J\|_{\TV}$.\footnote{The
+decomposition $\nu_J=\nu_J^+-\nu_J^-$ into nonnegative measures
+concentrated on disjoint measurable sets defines the total-variation measure
+$|\nu_J|=\nu_J^++\nu_J^-$ and the norm
+$\|\nu_J\|_{\TV}=\int\dd|\nu_J|$.
+For a measure consisting of an energy density and atoms at distinct
+energies, this is the integral of the absolute density plus the sum
+of the absolute atomic weights.}
+We use $[\mu]_{\le B}$ for restriction to $\mathcal B_B$.
+The band includes its upper boundary $\Ehat=B$ and the nonzero-spin
+edges $\Ehat=|J|>0$. The scalar origin is treated separately.
+
+\subsection{Canonical modular completion}
+\label{sec:canonical-completion}
+
+\paragraph{The completed seed.}
+Let $\Gamma=PSL(2,\Z)$ and let $\Gamma_\infty$ be its translation
+subgroup. For $\Ehat'>0$ and integer $J'$ with $|J'|\le\Ehat'$, set
+\begin{equation}
+  \mathcal P_{\Ehat',J'}(\tau;s)
+  =\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}
+  (\operatorname{Im}\gamma\tau)^s
+  \exp\!\left[-2\pi\Ehat'\operatorname{Im}\gamma\tau
+       +2\pi iJ'\operatorname{Re}\gamma\tau\right],
+  \qquad \operatorname{Re}s>1.
+  \label{eq:poincare-seed}
+\end{equation}
+We use the canonical meromorphic continuation, regular at $s=1/2$,
+with the normalization of Keller--Maloney
+\cite[Secs.~3--4]{KellerMaloney2014}, and denote its value there by
+$\mathcal P_{\Ehat',J'}(\tau)$. Its direct term is
+$\sqrt y\exp(-2\pi y\Ehat'+2\pi ixJ')$.
+On each compact subset of $\HH$, the functions
+$\mathcal P_{\Ehat',J'}(\tau)$ are bounded uniformly for
+$(\Ehat',J')\in\mathcal B_B$. Since every $\sigma\in\mathcal M_B$
+has finite total variation, we may integrate the completed seeds against
+$\sigma$; the resulting function is well defined and modular invariant.
+All seed completions below use this canonical continuation.
+
+To describe the induced continuum, introduce the reference measures
+\begin{equation}
+  \dd\omega_J(\Ehat)=
+  \frac{\dd\Ehat}{\sqrt{\Ehat^2-J^2}},\qquad \Ehat>|J|.
+  \label{eq:repair-reference-measure}
+\end{equation}
+In particular, $\dd\omega_0=\dd\Ehat/\Ehat$.
+If $\dd\mu_J=\rho_J\dd\omega_J$, then $\rho_J$ is the density
+with respect to $\dd\omega_J$. The density with respect to $\dd\Ehat$ is
+$\rho_J/\sqrt{\Ehat^2-J^2}$. We abbreviate the collection of
+measures $\rho_J\dd\omega_J$ to $\rho\dd\omega$.
+Any atomic contributions are written separately from this continuous part.
+
+For a finite signed seed measure $\sigma$ with bounded uncensored support
+and no atom at the origin, the spectral measure of its canonical completion
+$\sum_{J'}\int\mathcal P_{\Ehat',J'}(\tau)\dd\sigma_{J'}(\Ehat')$
+is
+\begin{equation}
+  \sigma+(Q\sigma)\dd\omega+t(\sigma)\delta_{(0,0)},
+  \qquad
+  (Q\sigma)_J(\Ehat)
+  =\sum_{J'}\int Q_{J,J'}(\Ehat,\Ehat')\dd\sigma_{J'}(\Ehat'),
+  \label{eq:canonical-spectral-measure}
+\end{equation}
+Here $Q\sigma$ denotes the collection of induced densities with respect
+to the reference measures $\dd\omega_J$, and $(Q\sigma)\dd\omega$
+denotes the induced continuous measure. The scalar threshold coefficient is
+\begin{equation}
+  t(\sigma)=\sum_{J'} c_{J'}\int\dd\sigma_{J'},\qquad
+  c_0=-1,\qquad c_{J'}=2d(|J'|)\quad(J'\ne0).
+  \label{eq:completion-threshold}
+\end{equation}
+Here $d(n)$ is the number of positive divisors of $n$; the coefficients
+$c_{J'}$ are independent of the central charge.
+The induced measure has uncensored support. Its continuous part is
+defined on the open intervals $\Ehat>|J|$ and assigns zero weight to
+the points $\Ehat=|J|$. In particular, it produces no atoms at nonzero-spin
+edges. The sole induced atom is the scalar term in
+\eqref{eq:canonical-spectral-measure}.
+
+\paragraph{The induced kernel.}
+Define the Kloosterman sum and its continued zeta function by
+\begin{equation}
+  S(J,J';m)=\sum_{\substack{r\bmod m\\(r,m)=1}}
+       \exp\!\left[\frac{2\pi i}{m}(Jr+J'r^{-1})\right],
+  \qquad
+  \mathcal Z_{J,J'}(s)=\sum_{m=1}^{\infty}\frac{S(J,J';m)}{m^{2s}}.
+  \label{eq:repair-kloosterman}
+\end{equation}
+The second series is initially defined for $\operatorname{Re}s>1$
+and then continued; $r^{-1}$ is the inverse modulo $m$, and
+$S(J,J';1)=1$. The kernel producing the induced density with respect
+to $\dd\omega_J$ is
+\begin{align}
+  Q_{J,J'}(\Ehat,\Ehat')={}&
+    2\mathbf 1_{JJ'\ne0}\mathcal Z_{J,J'}(1/2)\nonumber\\
+  &+2\sum_{m=1}^{\infty}\frac{S(J,J';m)}m
+    \Biggl[
+    \cos\!\left(\frac{2\pi}{m}
+       \sqrt{(\Ehat'+J')(\Ehat+J)}\right)\nonumber\\[-2pt]
+  &\hspace{38mm}\times
+    \cos\!\left(\frac{2\pi}{m}
+       \sqrt{(\Ehat'-J')(\Ehat-J)}\right)-1
+    \Biggr].
+  \label{eq:repair-Q-kernel}
+\end{align}
+The first term is present only when $JJ'\ne0$.
+Each cosine of a square root is interpreted by its even entire power
+series. For fixed spins $J,J'$, the bracket is $O(m^{-2})$ uniformly
+on each compact set of complex energies $(\Ehat,\Ehat')$.
+Since $S(J,J';m)$ is a sum of at most $m$ phases of unit modulus,
+$|S(J,J';m)|\le m$. Each full summand is therefore also $O(m^{-2})$,
+uniformly on the same compact set.
+The sum over $m$ thus converges absolutely and uniformly on every
+such compact set and defines a function holomorphic in both energy
+variables. The subtraction of $1$ inside the bracket is essential
+for this $m^{-2}$ decay and must be retained in the sum.
+
+The Fourier calculation fixes both this normalization and the threshold
+coefficients in \eqref{eq:completion-threshold}. A joint bound on the
+continued arithmetic term gives, for an absolute constant $C$,
+\begin{equation}
+  |Q_{J,J'}(\Ehat,\Ehat')|
+    \le C\log(2+B)\sqrt{\Ehat\Ehat'},\qquad
+  0<\Ehat'\le B,\quad |J'|\le\Ehat',\quad |J|\le\Ehat.
+  \label{eq:repair-compact-kernel-bound}
+\end{equation}
+At scalar output, an additional bound controls the behavior near
+the threshold $\Ehat=0$:
+$|Q_{0,J'}(\Ehat,\Ehat')|\le C\Ehat\Ehat'$.
+These bounds make the continuous measure locally integrable, including
+at the scalar origin and the nonzero-spin edges, and give absolute
+thermal convergence after summing over output spins.
+The derivation and the joint arithmetic estimate are assigned to
+Appendix~A.
+
+\paragraph{The completion used for inversion.}
+We add a modular constant to the canonical completion so that the
+low-band operator has a positive quadratic form. Set
+\begin{equation}
+  \begin{aligned}
+    g_J(\Ehat)&=\delta_{J,0}\sqrt{\Ehat},\qquad
+    m_g(\sigma)=\int\sqrt{\Ehat'}\dd\sigma_0(\Ehat'),\\
+    R_{J,J'}(\Ehat,\Ehat')
+      &=Q_{J,J'}(\Ehat,\Ehat')+12g_J(\Ehat)g_{J'}(\Ehat').
+  \end{aligned}
+  \label{eq:repair-R-kernel}
+\end{equation}
+The corrected completion is
+\begin{equation}
+  \mathscr C[\sigma](\tau)
+    =\sum_{J'}\int\mathcal P_{\Ehat',J'}(\tau)\dd\sigma_{J'}(\Ehat')
+       +\frac{12}{\sqrt2}\,m_g(\sigma).
+  \label{eq:corrected-completion}
+\end{equation}
+The added constant represents a scalar continuum, as follows from
+\begin{equation}
+  \sqrt y\int_0^\infty (\Ehat)^{-1/2}
+                \exp(-2\pi y\Ehat)\dd\Ehat=\frac1{\sqrt2}.
+  \label{eq:constant-continuum}
+\end{equation}
+Thus this contribution replaces the kernel $Q$ by $R$ and carries
+no threshold atom. Writing $\mu_F$ for the spectral measure of a
+reduced function $F$, we obtain
+\begin{equation}
+  \mu_{\mathscr C[\sigma]}
+    =\sigma+(R\sigma)\dd\omega+t(\sigma)\delta_{(0,0)}.
+  \label{eq:corrected-completion-measure}
+\end{equation}
+The compact-input bound \eqref{eq:repair-compact-kernel-bound} holds
+for $R$ as well, after increasing $C$.
+
+\subsection{Inverting the low-energy band}
+\label{sec:band-inverse}
+
+The seed needed for a prescribed band measure $\nu$ must solve
+\begin{equation}
+  w+[(Rw)\dd\omega]_{\le B}=\nu,\qquad w\in\mathcal M_B.
+  \label{eq:band-equation}
+\end{equation}
+This equation concerns the positive-energy band; the threshold
+$t(w)$ will be handled in Section~\ref{sec:threshold-anchor}.
+We first invert the corresponding operator on functions that are
+square-integrable with respect to the reference measures $\dd\omega_J$,
+and then use that inverse to solve
+\eqref{eq:band-equation} for ordinary measures, including atoms.
+
+\paragraph{Positivity and the Hilbert-space inverse.}
+The relevant Hilbert space and operator are
+\begin{equation}
+  \mathcal H_B=\bigoplus_{|J|<B}
+       L^2\bigl((|J|,B),\dd\omega_J\bigr),\qquad
+  R_Bf=(R[f\dd\omega])_{\le B},\qquad P_B=I+R_B.
+  \label{eq:band-Hilbert-operator}
+\end{equation}
+Its norm is
+$\|f\|_{\mathcal H_B}^2=
+\sum_{|J|<B}\int_{|J|}^B|f_J|^2\dd\omega_J$;
+the associated inner product is linear in its second argument.
+For functions, the subscript $\le B$ restricts each spin component to
+the open interval $(|J|,B)$, with $|J|<B$; values at the interval
+endpoints do not affect the $L^2$ class. For measures, the same
+subscript retains atoms at $\Ehat=B$ and at the nonzero-spin
+edges $\Ehat=|J|>0$.
+
+Square integrability alone does not make $f\dd\omega$ a finite
+measure. In the scalar channel, $\dd\omega_0=\dd\Ehat/\Ehat$
+has infinite measure near zero, so $\int_0^B|f_0|\dd\omega_0$
+can diverge even for $f\in\mathcal H_B$. Nevertheless, the
+compact-input bound \eqref{eq:repair-compact-kernel-bound} supplies
+a factor $\sqrt{\Ehat'}$ in the kernel. Cauchy--Schwarz then
+ensures that the kernel integral defining $R_Bf$ converges absolutely.
+
+The kernel is real and symmetric, and the kernel bound above makes
+$R_B$ bounded and compact on $\mathcal H_B$. Thus $P_B=I+R_B$ is a
+bounded self-adjoint operator.
+The correction with coefficient $12$ cancels a negative term in a
+decomposition of the quadratic form. After this cancellation,
+$\langle f,P_Bf\rangle$ can be expressed as a sum and an integral of
+absolute squares, and is therefore nonnegative for every
+$f\in\mathcal H_B$.
+The following proposition strengthens this nonnegativity to a strictly
+positive lower bound, which ensures that $P_B$ has a bounded inverse.
+
+\begin{proposition}[Controlled band inverse]
+\label{prop:controlled-band-inverse}
+For every $B>0$, $P_B$ is boundedly invertible on $\mathcal H_B$.
+There is a finite constant $C_B$ such that
+\begin{equation}
+  \langle f,P_Bf\rangle\ge C_B^{-1}\|f\|_{\mathcal H_B}^2,
+  \qquad \|P_B^{-1}\|_{\mathcal H_B\to\mathcal H_B}\le C_B.
+  \label{eq:band-coercivity}
+\end{equation}
+For $B\ge2$, one may take $C_B\le\exp(CB)$ with an absolute
+constant $C$.
+\end{proposition}
+
+To obtain this strictly positive lower bound, we use the analytic
+dependence of the kernel on energy. Extend $f$ by zero to a larger band.
+A small value of
+$\langle f,P_Bf\rangle$ then forces the induced response $Rf$ to
+be small on an exterior interval. Analytic propagation bounds its
+size on the original band in terms of that exterior response.
+Together with $f=P_Bf-R_Bf$, this prevents the quadratic form
+from being arbitrarily small on unit vectors. Quantitative propagation
+gives the exponential bound in \eqref{eq:band-coercivity}.
+Appendix~B provides the representation of the quadratic form by absolute
+squares and the analytic estimates used in this argument.
+
+For $0<B<2$, the same conclusion follows by extending functions in
+$\mathcal H_B$ by zero into $\mathcal H_2$ and restricting the quadratic
+form of $P_2$. This proves invertibility of the actual operator $P_B$.
+The equation is solved on $\mathcal H_B$ itself; compressing
+$P_2^{-1}$ would in general give a different operator.
+Throughout this section, constants denoted by $C_B$ are finite
+at fixed $B$ and may increase between estimates. The exponential
+bounds for $B\ge2$ are stated separately because they will be
+needed when the repair cutoff grows with the central charge.
+
+\paragraph{The inverse on finite measures.}
+Define
+\begin{equation}
+  \mathscr R_B\nu=[(R\nu)\dd\omega]_{\le B},\qquad
+  u=P_B^{-1}(R\nu)_{\le B},\qquad
+  \mathcal I_B[\nu]=\nu-u\dd\omega.
+  \label{eq:ordinary-measure-inverse}
+\end{equation}
+Here $u$ is extended by zero outside the band. We must check that
+$\mathcal I_B[\nu]$ is a finite signed measure on the band.
+The kernel bounds give $(R\nu)_{\le B}\in\mathcal H_B$, so the
+inverse from Proposition~\ref{prop:controlled-band-inverse} defines
+$u\in\mathcal H_B$. Square integrability of $u$ does not by itself
+guarantee finite total variation of $u\dd\omega$, since the scalar
+reference measure $\dd\omega_0=\dd\Ehat/\Ehat$ has infinite measure
+near zero. The kernel bounds also show that $\mathscr R_B\nu$ and
+$(R_Bf)\dd\omega$ have finite total variation for every
+$f\in\mathcal H_B$. Taking $f=u$ and using
+$P_Bu=(R\nu)_{\le B}$, we obtain
+\begin{equation}
+  u\dd\omega=\mathscr R_B\nu-(R_Bu)\dd\omega
+      \in\mathcal M_B.
+  \label{eq:inverse-finite-variation}
+\end{equation}
+Since $\nu\in\mathcal M_B$, it follows that
+$\mathcal I_B[\nu]=\nu-u\dd\omega\in\mathcal M_B$.
+
+Substituting \eqref{eq:ordinary-measure-inverse} into
+\eqref{eq:band-equation} gives
+\begin{equation}
+  (I+\mathscr R_B)\mathcal I_B[\nu]=\nu,\qquad
+  \|\mathcal I_B[\nu]\|_{\TV}\le C_B\|\nu\|_{\TV}.
+  \label{eq:inverse-measure-bound}
+\end{equation}
+A homogeneous solution satisfies $w=-\mathscr R_Bw$, so it has a
+density $f\in\mathcal H_B$ with $w=f\dd\omega$ and vanishes by
+Proposition~\ref{prop:controlled-band-inverse}.
+Thus $\mathcal I_B=(I+\mathscr R_B)^{-1}$ on $\mathcal M_B$.
+For $B\ge2$, the constant in \eqref{eq:inverse-measure-bound}
+can again be chosen at most $\exp(CB)$.
+
+In each spin sector, the subtracted measure $u\dd\omega$ has the
+integrable density $u_J(\Ehat)/\sqrt{\Ehat^2-J^2}$ with respect to
+$\dd\Ehat$. Thus $\mathcal I_B$ changes only the part of $\nu$
+represented by energy densities. In particular, every atom of $\nu$
+in the band retains its position and weight, including atoms at
+$\Ehat=B$ or $\Ehat=|J|>0$. When $B$ is an integer, the rows
+$|J|=B$ have no open interval in $\mathcal H_B$, but their atoms
+are still included in the input measure $\nu$ and in the kernel
+integral defining $R\nu$.
+The inverse solves a signed cancellation equation. Positivity of
+the final atomic spectrum will come from the moment construction.
+
+An explicit operator representation is also available. Choose
+$\lambda_B>\|P_B\|_{\mathcal H_B\to\mathcal H_B}$.
+Appendix~B gives an explicit admissible choice from the kernel bounds.
+The strictly positive lower bound in
+Proposition~\ref{prop:controlled-band-inverse} then gives
+\begin{equation}
+  P_B^{-1}=\frac1{\lambda_B}
+      \sum_{r=0}^{\infty}(I-P_B/\lambda_B)^r,
+  \qquad \|I-P_B/\lambda_B\|<1.
+  \label{eq:band-inverse-series}
+\end{equation}
+The series converges in operator norm on $\mathcal H_B$.
+Applying this series to $(R\nu)_{\le B}$ gives the function $u$
+in \eqref{eq:ordinary-measure-inverse}. Numerical truncation and
+certified evaluation of this inverse are part of the later
+effective realization.
+
+\subsection{The threshold anchor}
+\label{sec:threshold-anchor}
+
+The completion of $w=\mathcal I_B[\nu]$ has the correct band measure
+but generally has threshold coefficient $t(w)$. To adjust that
+coefficient independently, we construct a modular function
+$\mathcal A_B$ whose spectral measure for $\Ehat\le B$ consists
+of a single unit atom at $(\Ehat,J)=(0,0)$.
+
+\paragraph{A seed outside the band.}
+Start with a scalar seed above $B$. Its induced low-band measure can
+be removed using $\mathcal I_B$. For a unit seed at $(\Ehat',J')$
+above the band, the threshold left after this removal is
+\begin{equation}
+  \zeta_B(\Ehat',J')=c_{J'}-
+    t\!\left(\mathcal I_B
+      \bigl[[R_{\cdot,J'}(\cdot,\Ehat')\dd\omega]_{\le B}\bigr]
+      \right).
+  \label{eq:anchor-response}
+\end{equation}
+The input to $\mathcal I_B$ is the finite signed measure induced
+in $\mathcal B_B$ by this unit seed.
+The formula also defines $\zeta_B$ for other positive
+uncensored inputs. For any finite seed $\psi$ with bounded support above $B$,
+linearity gives
+\begin{equation}
+  t\!\left(\psi-\mathcal I_B[\mathscr R_B\psi]\right)
+    =\sum_{J'}\int\zeta_B(\Ehat',J')\dd\psi_{J'}(\Ehat').
+  \label{eq:anchor-response-identity}
+\end{equation}
+In this equation, $\mathscr R_B\psi$ means the same low-output
+restriction as in \eqref{eq:ordinary-measure-inverse}, now with
+a bounded seed outside the band.
+
+To normalize the anchor, we need $\zeta_B(\Ehat',0)$ to be nonzero
+somewhere on $[2B,3B]$. Define $G_B(z)=\zeta_B(Bz^2,0)$ for real
+$z>0$. Appendix~B shows that $G_B$ extends analytically to the
+whole complex plane and satisfies $G_B(0)=-1$.
+If $\zeta_B(\Ehat',0)$ vanished throughout $[2B,3B]$, then $G_B$
+would vanish on $[\sqrt2,\sqrt3]$. The identity theorem would force
+$G_B$ to vanish identically, contradicting $G_B(0)=-1$.
+Since the scalar response is real and continuous on positive energies,
+we therefore have, for every $B>0$,
+\begin{equation}
+  N_B=\int_{2B}^{3B}\zeta_B(\Ehat',0)^2
+                           \frac{\dd\Ehat'}{\Ehat'}>0.
+  \label{eq:anchor-normalization-integral}
+\end{equation}
+
+\paragraph{Band cancellation and unit threshold.}
+Choose the signed scalar seed
+\begin{equation}
+  \dd\psi_{B,J'}(\Ehat')=
+    \delta_{J',0}\mathbf1_{[2B,3B]}(\Ehat')
+       \frac{\zeta_B(\Ehat',0)}{N_B}\frac{\dd\Ehat'}{\Ehat'},
+  \qquad
+  v_B=\mathcal I_B[\mathscr R_B\psi_B],\qquad
+  \theta_B=\psi_B-v_B.
+  \label{eq:anchor-seed-construction}
+\end{equation}
+The inverse equation \eqref{eq:inverse-measure-bound} gives
+$v_B+\mathscr R_Bv_B=\mathscr R_B\psi_B$.
+Since $\psi_B$ is supported on the scalar interval $[2B,3B]$ and
+$v_B$ is supported in $\mathcal B_B$, the band measure of the
+completion of $\theta_B$ is
+\begin{equation}
+  [\theta_B+(R\theta_B)\dd\omega]_{\le B}
+    =-v_B+\mathscr R_B\psi_B-\mathscr R_Bv_B=0.
+  \label{eq:anchor-band-cancellation}
+\end{equation}
+This cancellation holds in every spin sector, including the
+nonzero-spin components induced by the scalar seed $\psi_B$.
+
+For the threshold coefficient, applying
+\eqref{eq:anchor-response-identity} to $\psi_B$ and substituting
+its density from \eqref{eq:anchor-seed-construction} gives
+\begin{equation}
+  \begin{aligned}
+    t(\theta_B)
+      &=\int_{2B}^{3B}\zeta_B(\Ehat',0)\dd\psi_{B,0}(\Ehat')\\
+      &=\frac1{N_B}\int_{2B}^{3B}
+          \zeta_B(\Ehat',0)^2\frac{\dd\Ehat'}{\Ehat'}=1.
+  \end{aligned}
+  \label{eq:anchor-unit-threshold}
+\end{equation}
+The last equality uses the definition of $N_B$ in
+\eqref{eq:anchor-normalization-integral}.
+Thus the normalization fixes the threshold of the completed seed.
+It does not prescribe the total weight of $\psi_B$.
+
+The modular threshold anchor is
+\begin{equation}
+  \mathcal A_B=\mathscr C[\theta_B].
+  \label{eq:modular-threshold-anchor}
+\end{equation}
+The seed $\theta_B$ has an integrable density with respect to
+$\dd\Ehat$ in each spin sector: $\psi_B$ and $\mathscr R_B\psi_B$
+have such densities, and $\mathcal I_B$ preserves this property.
+It is supported in $\mathcal B_B$ together with the scalar interval
+$[2B,3B]$. Its completed spectrum has a unit atom at $(0,0)$
+and zero measure in $\mathcal B_B$. Above $B$, its spectral
+measure has an energy density in each spin sector and no atoms.
+All of this support is uncensored. The energy densities of
+$\theta_B$ and those of the completed anchor $\mathcal A_B$
+above $B$ may take either sign.
+
+We will need control of the cost of this normalization. Write the scalar
+density of the seed $\psi_B$ with respect to $\dd\omega_0$ as
+\begin{equation}
+  \rho_B^\psi(\Ehat)
+     =\mathbf1_{[2B,3B]}(\Ehat)\frac{\zeta_B(\Ehat,0)}{N_B},
+  \qquad
+  \dd\psi_{B,J}=\delta_{J,0}\rho_B^\psi\,\dd\omega_J.
+  \label{eq:anchor-direct-numerator}
+\end{equation}
+Appendix~B proves the following bound for every fixed $B>0$:
+\begin{equation}
+  \|\theta_B\|_{\TV}
+   +\sum_{J'}\int\sqrt{\Ehat'}\dd|\theta_{B,J'}|(\Ehat')
+   +\sup_{\Ehat}\bigl|\rho_B^\psi(\Ehat)\bigr|
+       \le C_B<\infty.
+  \label{eq:anchor-size-bound}
+\end{equation}
+For $B\ge2$, one may take $C_B\le\exp(CB)$, with a constant $C$
+independent of $B$.
+
+\subsection{Exact repair and exterior control}
+\label{sec:repair-exterior}
+
+\paragraph{The repair formula.}
+For a desired signed band change $\nu\in\mathcal M_B$, define
+\begin{equation}
+  w=\mathcal I_B[\nu],\qquad
+  \sigma_B[\nu]=w-t(w)\theta_B,\qquad
+  \Repair_B[\nu]=\mathscr C[\sigma_B[\nu]]
+                =\mathscr C[w]-t(w)\mathcal A_B.
+  \label{eq:exact-repair-formula}
+\end{equation}
+The inverse determines the positive-energy band and the anchor removes
+the resulting threshold coefficient. Both operations are linear in
+$\nu$.
+
+\begin{proposition}[Exact local modular repair]
+\label{prop:exact-local-repair}
+For every $B>0$ and $\nu\in\mathcal M_B$, the function
+$\Repair_B[\nu]$ is modular invariant and has spectral support only
+in the uncensored region $\Ehat\ge |J|$.
+Its band measure and scalar threshold are
+\begin{equation}
+  [\mu_{\Repair_B[\nu]}]_{\le B}=\nu,\qquad
+  \mu_{\Repair_B[\nu]}(\{(0,0)\})=0.
+  \label{eq:exact-repair-identities}
+\end{equation}
+Above $B$, its measure has a density with respect to $\dd\Ehat$
+in each spin sector.
+\end{proposition}
+
+The band and threshold identities \eqref{eq:exact-repair-identities}
+follow by substituting
+\eqref{eq:anchor-band-cancellation} and \eqref{eq:anchor-unit-threshold} into
+\eqref{eq:exact-repair-formula}:
+\begin{align*}
+  [\sigma_B[\nu]+(R\sigma_B[\nu])\dd\omega]_{\le B}
+    &=\nu-t(w)[\theta_B+(R\theta_B)\dd\omega]_{\le B}=\nu,\\
+  t(\sigma_B[\nu])&=t(w)-t(w)t(\theta_B)=0.
+\end{align*}
+Modularity follows from \eqref{eq:corrected-completion}.
+Both $w$ and $\theta_B$ have support only in $\Ehat\ge |J|$,
+and the completion preserves this support condition.
+Adding the repair to $F_{\mathrm{MWK}}$ therefore leaves the Virasoro vacuum
+contribution unchanged.
+Above $B$, both $w$ and $v_B$ have no support.
+The direct seed contribution there is therefore $-t(w)\psi_B$,
+which has an energy density in each spin sector.
+The induced measure $(R\sigma_B[\nu])\dd\omega$ also has an energy
+density in each spin sector.
+
+\paragraph{The complete exterior density.}
+For $\Ehat>B$, write
+$\dd\mu_{\Repair_B[\nu],J}=r_{B,J}[\nu](\Ehat)\dd\omega_J$.
+The full density with respect to $\dd\omega_J$ is
+\begin{equation}
+  r_{B,J}[\nu](\Ehat)
+    =-t(w)\delta_{J,0}\rho_B^\psi(\Ehat)
+       +(R\sigma_B[\nu])_J(\Ehat),\qquad
+       \Ehat>B,\quad\Ehat>|J|.
+  \label{eq:complete-repair-exterior}
+\end{equation}
+The first term is the direct anchor density on $[2B,3B]$; the second
+is the induced continuum of the complete correcting seed. Both enter
+the exterior estimates. The density with respect to $\dd\Ehat$
+is $r_{B,J}[\nu](\Ehat)/\sqrt{\Ehat^2-J^2}$.
+
+The inverse bound \eqref{eq:inverse-measure-bound} controls
+$\|w\|_{\TV}$. Since $|J'|\le B$ on the support of $w$, the
+definition of $t$ also gives $|t(w)|\le C_B\|\nu\|_{\TV}$.
+Combining these bounds with \eqref{eq:anchor-size-bound} yields
+\[
+  \sum_{J'}\int\sqrt{\Ehat'}\,
+    \dd|\sigma_{B,J'}[\nu]|(\Ehat')
+       \le C_B\|\nu\|_{\TV}.
+\]
+The seed has energies at most $3B$. Applying the kernel bound
+\eqref{eq:repair-compact-kernel-bound} to $R$ with input cutoff
+$3B$ therefore bounds the induced term by
+$C_B\|\nu\|_{\TV}\sqrt{\Ehat}$.
+The direct term is bounded by $C_B\|\nu\|_{\TV}$ using
+\eqref{eq:anchor-size-bound}. Since $\Ehat>B$, it satisfies the
+same square-root bound after increasing $C_B$.
+We therefore obtain the uniform-in-spin estimate
+\begin{equation}
+  |r_{B,J}[\nu](\Ehat)|
+     \le C_B\|\nu\|_{\TV}\sqrt{\Ehat},\qquad
+       \Ehat>B,\quad\Ehat>|J|.
+  \label{eq:general-exterior-bound}
+\end{equation}
+For $B\ge2$, $C_B$ can be taken at most $\exp(CB)$.
+
+For every fixed $\beta=2\pi\operatorname{Im}\tau>0$, the complete
+repair is absolutely thermally convergent:
+\begin{equation}
+  \sum_{J\in\Z}\int e^{-\beta\Ehat}\,
+    \dd|\mu_{\Repair_B[\nu],J}|(\Ehat)<\infty.
+  \label{eq:repair-thermal-convergence}
+\end{equation}
+The band contribution is bounded by $\|\nu\|_{\TV}$.
+For the exterior, writing $\Ehat=|J|+s$ and using
+\eqref{eq:general-exterior-bound} bounds each spin integral by
+$C_B\|\nu\|_{\TV}\sqrt{\pi/\beta}\,e^{-\beta|J|}$.
+The integral is finite at the spin edge, and the remaining spin sum
+is geometric. Appendix~A gives the integral estimate.
+
+This establishes convergence of each fixed repair. Convergence of the
+infinite recursion requires additional control of successive corrections,
+supplied by moment matching.
+
+\paragraph{How moment matching reduces the exterior change.}
+Suppose $\nu$ lies in a single input spin row $J'$ on a cell $(L,V]$
+with $0<L<V<B$ and $|J'|\le L$, and suppose
+\begin{equation}
+  u=\sqrt{\Ehat'-|J'|},\qquad
+  \int u^r\dd\nu_{J'}(\Ehat')=0\quad(0\le r\le k),\qquad k\ge1.
+  \label{eq:repair-zero-moments}
+\end{equation}
+By \eqref{eq:completion-threshold}, the zeroth-moment condition gives
+$t(\nu)=0$. The first-moment condition also cancels the scalar rank-one
+contribution in $R$.
+
+With $v_\nu=\mathcal I_B[\mathscr R_B\nu]$, equations
+\eqref{eq:inverse-measure-bound} and \eqref{eq:exact-repair-formula}
+give $w=\nu-v_\nu$, so the correcting seed takes the form
+\begin{equation}
+  \sigma_B[\nu]=\nu-v_\nu+t(v_\nu)\theta_B.
+  \label{eq:moment-repair-decomposition}
+\end{equation}
+Using \eqref{eq:inverse-measure-bound}, the definition of $t$, and
+\eqref{eq:anchor-size-bound}, we obtain
+\[
+  \|v_\nu\|_{\TV}+\|t(v_\nu)\theta_B\|_{\TV}
+     \le C_B\|\mathscr R_B\nu\|_{\TV}.
+\]
+This controls the total variation of the additional seed measure
+$\sigma_B[\nu]-\nu$. Its input energies are at most $3B$, so applying
+the kernel bound \eqref{eq:repair-compact-kernel-bound} to
+$R(\sigma_B[\nu]-\nu)$ bounds its induced density by
+$C_B\sqrt{\Ehat}\|\mathscr R_B\nu\|_{\TV}$.
+The direct anchor term in \eqref{eq:complete-repair-exterior} has
+coefficient $t(v_\nu)$ and satisfies the same bound for $\Ehat>B$,
+by \eqref{eq:anchor-size-bound}. Combining both contributions gives
+\begin{equation}
+  |r_{B,J}[\nu](\Ehat)|
+    \le |(R\nu)_J(\Ehat)|
+       +C_B\sqrt{\Ehat}\,\|\mathscr R_B\nu\|_{\TV},
+  \qquad \Ehat>B,\quad \Ehat>|J|.
+  \label{eq:moment-exterior-bound}
+\end{equation}
+We therefore need to control $R\nu$ both in the band, to estimate
+$\|\mathscr R_B\nu\|_{\TV}$, and above $B$, to estimate the
+remaining exterior term. The moment conditions give both estimates
+through polynomial approximation of the kernel.
+
+For fixed output $(\Ehat,J)$, regard the input kernel as a function
+of $u$ on the full closed interval
+$[u_-,u_+]=[\sqrt{L-|J'|},\sqrt{V-|J'|}]$. For every polynomial
+$p$ of degree at most $k$, the moment conditions
+\eqref{eq:repair-zero-moments} and the total-variation bound give
+\begin{equation}
+  \begin{aligned}
+    |(R\nu)_J(\Ehat)|
+      &=\left|\int_{(L,V]}
+          \bigl[R_{J,J'}(\Ehat,\Ehat')-p(u)\bigr]
+          \,\dd\nu_{J'}(\Ehat')\right|\\
+      &\le\|\nu\|_{\TV}
+        \sup_{u\in[u_-,u_+]}
+        \bigl|R_{J,J'}(\Ehat,|J'|+u^2)-p(u)\bigr|.
+  \end{aligned}
+  \label{eq:kernel-moment-approximation}
+\end{equation}
+For a fixed cell and output $(\Ehat,J)$, the analyticity of the
+kernel in $u$ yields polynomial approximations on $[u_-,u_+]$ whose
+errors decrease geometrically with $k$. Appendix~B gives quantitative
+bounds that track the dependence on the cell and output variables.
+
+We apply these approximation bounds to both terms in the exterior
+estimate \eqref{eq:moment-exterior-bound}.
+The recursive construction chooses the cell widths, moment degrees,
+and repair cutoffs together so that the resulting exterior corrections
+are summable, as proved in Appendix~D.

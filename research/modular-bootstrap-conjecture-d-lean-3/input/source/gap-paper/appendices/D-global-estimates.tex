@@ -1,0 +1,586 @@
+% !TEX root = ../paper.tex
+\section{Uniform estimates for the recursion}
+\label{app:global-estimates}
+
+We prove Lemma~\ref{lem:global-step-estimates} for the initialization
+and schedule of Section~\ref{sec:construction}. The local analytic
+inputs are the inverse, anchor and kernel estimates of
+Section~\ref{sec:local-repair}, whose proofs are assigned to
+Appendices~A and B. The polynomial comparison estimates used below
+are the elementary inputs to Appendix~C; we state their precise forms
+where they enter. All spectral densities are taken with respect to
+$\dd\omega_J$. Constants $c,C>0$ may change between estimates.
+A subscript $B$ permits dependence on the fixed initial cutoff but
+never on $a$ or the prescribed scalar $\delta$.
+
+\subsection{The vacuum reference and its remainder}
+\label{app:global-vacuum}
+
+The four vacuum seeds are $(-a,0)$, $(1-a,1)$, $(1-a,-1)$ and
+$(2-a,0)$, with coefficients $1,-1,-1,1$. In the $m=1$ summand
+of \eqref{eq:repair-Q-kernel}, the Kloosterman sum equals one.
+Writing $A_\pm=\cosh(2\pi\sqrt{a(\Ehat\pm J)})$ and
+$C_\pm=\cosh(2\pi\sqrt{(a-2)(\Ehat\pm J)})$ for this computation,
+the four terms combine to
+\[
+  2\bigl[(A_+A_--1)-(C_+A_--1)-(A_+C_--1)+(C_+C_--1)\bigr]
+     =2(A_+-C_+)(A_--C_-).
+\]
+This proves \eqref{eq:global-leading-density}. The superscript $(1)$
+refers to the arithmetic denominator $m=1$.
+
+For $a\ge100$ and $\Ehat\ge|J|$, the reference satisfies
+\begin{equation}
+  c_*(\Ehat^2-J^2)e^{8\sqrt{a\Ehat}}
+    \le\rho^{(1)}_{a,J}(\Ehat)
+    \le2e^{4\pi\sqrt{a\Ehat}},
+  \qquad c_*=\frac{2\pi^4}{625}.
+  \label{eq:global-leading-bounds}
+\end{equation}
+To retain the zero at the spin threshold, use
+\[
+  \begin{gathered}
+    D_a(z)=2\sinh(A\sqrt z)\sinh(C'\sqrt z),\qquad AC'=2\pi^2,\\
+    A=\pi(\sqrt a+\sqrt{a-2}),\qquad
+    C'=\pi(\sqrt a-\sqrt{a-2}).
+  \end{gathered}
+\]
+The elementary inequalities $\sinh x\ge(x/100)e^{19x/20}$ and
+$\sinh x\ge x$ for $x\ge0$ give
+$D_a(z)\ge(\pi^2/25)z e^{(19/20)A\sqrt z}$.
+Together with
+$\sqrt{2\Ehat}\le\sqrt{\Ehat+J}+\sqrt{\Ehat-J}\le2\sqrt{\Ehat}$,
+this proves the lower bound in \eqref{eq:global-leading-bounds};
+indeed $(19/20)\pi(1+\sqrt{0.98})\sqrt2>8$.
+The upper bound follows from $D_a(z)\le e^{2\pi\sqrt{az}}$.
+
+Let $\rho^{\mathrm{rem}}_{a,J}$ be the MWK continuous density after
+subtracting $\rho^{(1)}_{a,J}$. It obeys
+\begin{equation}
+  |\rho^{\mathrm{rem}}_{a,J}(\Ehat)|
+     \le Ca\Ehat e^{2\pi\sqrt{a\Ehat}},
+  \qquad \Ehat\ge\max\{1,|J|\}.
+  \label{eq:global-mwk-remainder-bound}
+\end{equation}
+For any vacuum seed, the two nonnegative hyperbolic arguments
+$u_m,v_m$ at denominator $m$ satisfy
+$u_m+v_m\le4\pi\sqrt{a\Ehat}/m$ and
+$u_m^2+v_m^2\le8\pi^2a\Ehat/m^2$. Thus
+\[
+  |\cosh u_m\cosh v_m-1|
+       \le\frac{Ca\Ehat}{m^2}e^{4\pi\sqrt{a\Ehat}/m}.
+\]
+Keeping the subtraction of one inside the bracket provides the
+summable $m^{-2}$ factor. Since $|S(J,J';m)|/m\le1$, summing over
+$m\ge2$ and the four vacuum seeds gives
+$Ca\Ehat e^{2\pi\sqrt{a\Ehat}}$.
+The separate arithmetic term in \eqref{eq:repair-Q-kernel} contributes
+at most $C|J|$, which is absorbed on the stated domain.
+For scalar output that term vanishes. Including $m=1$ in the same
+bracket estimate therefore also gives
+\begin{equation}
+  |\rho^{\mathrm{MWK}}_{a,0}(\Ehat)|
+     \le Ca\Ehat e^{4\pi\sqrt{a\Ehat}},\qquad \Ehat>0.
+  \label{eq:global-scalar-vacuum-bound}
+\end{equation}
+In particular, the scalar continuous measure is integrable at zero.
+This estimate is needed when the actual clearing cutoff is below one.
+
+\subsection{The complete initialization response}
+\label{app:global-initial-reference}
+
+Denote by $\rho^{\mathrm{resp}}_{a,B,J}$ the change in the continuous
+density produced by the initialization of
+Section~\ref{sec:construction-initial}, suppressing its dependence on
+the prescribed scalar. Above the initial cutoff,
+\begin{equation}
+  \rho_{0,J}(\Ehat)-\rho^{(1)}_{a,J}(\Ehat)
+    =\rho^{\mathrm{rem}}_{a,J}(\Ehat)
+     +\rho^{\mathrm{resp}}_{a,B,J}(\Ehat),
+  \qquad \Ehat>B,\quad\Ehat>|J|.
+  \label{eq:global-initial-decomposition}
+\end{equation}
+The response includes the clearing repair, the prescribed scalar,
+and all initialization anchors, including their direct density on
+$[2B,3B]$.
+
+To make this last contribution explicit, let $\alpha$ be the prescribed
+positive-energy unit atom, or zero in the threshold case, and let
+$r\in\{0,1\}$ be the prescribed threshold multiplicity. Set
+\[
+  \nu^{\mathrm{init}}=-[\mu_{\mathrm{MWK}}^{>0}]_{\le B}+\alpha,
+  \qquad w^{\mathrm{init}}=\mathcal I_B[\nu^{\mathrm{init}}],
+  \qquad s^{\mathrm{init}}=6+r-t(w^{\mathrm{init}}).
+\]
+The full response is
+\begin{equation}
+  \rho^{\mathrm{resp}}_{a,B,J}
+    =s^{\mathrm{init}}\delta_{J,0}\rho_B^\psi
+      +\bigl(R[w^{\mathrm{init}}+s^{\mathrm{init}}\theta_B]\bigr)_J.
+  \label{eq:global-response-formula}
+\end{equation}
+The coefficient six compensates the MWK threshold once, at
+initialization. It does not recur in the later zero-threshold repairs.
+
+The vacuum estimates, the compact-input kernel bound, and the inverse
+and anchor estimates imply
+\begin{equation}
+  |\rho^{\mathrm{resp}}_{a,B,J}(\Ehat)|\le
+  \begin{cases}
+    C_Ba\sqrt{\Ehat}\,e^{4\pi\sqrt{aB}},
+       & B>0\text{ fixed},\\[2pt]
+    Ca b^4\sqrt{\Ehat}\,e^{4\pi\sqrt{ab}+C_{\mathrm{ref}}b},
+       & B=b=\kappa a,\quad 2\le b<a/100,
+  \end{cases}
+  \label{eq:global-initial-response-bound}
+\end{equation}
+for $\Ehat>B$ and $\Ehat>|J|$.
+For fixed $B$, integrating the vacuum density through $B$ gives
+$\|[\mu_{\mathrm{MWK}}^{>0}]_{\le B}\|_{\TV}
+\le C_Ba e^{4\pi\sqrt{aB}}$. Equation~\eqref{eq:global-scalar-vacuum-bound}
+controls the scalar integral down to zero, and the nonzero-spin edges
+are integrable. The unit atom has total variation one and
+$\sqrt{\Ehat}$ moment at most $\sqrt B$, uniformly in its position.
+Applying the fixed-band inverse and anchor bounds to
+\eqref{eq:global-response-formula} proves the first line of
+\eqref{eq:global-initial-response-bound}. The direct term is covered
+because $\Ehat\ge2B$ on its support. No inverse power of $\delta$
+or $B-\delta$ enters, and the case $\delta=0$ uses $r=1$ instead of
+inverting an origin atom.
+
+For growing $b$, the same integration gives the loose bound
+$Ca b^{5/2}e^{4\pi\sqrt{ab}}$ for the low-band input.
+The inverse and anchor costs at cutoff $b\ge2$ are at most $e^{Cb}$.
+All input energies in \eqref{eq:global-response-formula} are at most
+$3b$. Applying the kernel bound and including the direct term yields
+the second line, with $C,C_{\mathrm{ref}}$ independent of $a,b,\kappa$.
+Polynomial factors in $b$ can be absorbed by increasing
+$C_{\mathrm{ref}}$; the fixed-$B$ constants are not used here.
+
+Dividing \eqref{eq:global-initial-decomposition} by $H_a$ now gives,
+at fixed $B$,
+\[
+  \frac{|\rho_{0,J}-\rho^{(1)}_{a,J}|}{H_a}
+    \le Ca\Ehat e^{-(7-2\pi)\sqrt{a\Ehat}}
+       +C_Ba\sqrt{\Ehat}\,
+                   e^{4\pi\sqrt{aB}-7\sqrt{a\Ehat}}.
+\]
+Both terms are eventually decreasing for $\Ehat\ge T$.
+With $T=5B^\sharp$,
+$7\sqrt T-4\pi\sqrt B\ge(7\sqrt5-4\pi)\sqrt{B^\sharp}>0$.
+Their supremum tends to zero uniformly in $\delta$ and output spin.
+For the growing cutoff, fix $R_0>5$ such that
+\begin{equation}
+  7\sqrt{R_0}>4\pi+C_{\mathrm{ref}}/10+1.
+  \label{eq:global-R0-choice}
+\end{equation}
+Since $b/a<1/100$, the exponent of the response divided by $H_a$
+at $T=R_0b$ is bounded above by
+$(4\pi+C_{\mathrm{ref}}/10-7\sqrt{R_0})\sqrt{ab}$.
+For each fixed $\kappa$, this overcomes all polynomial prefactors.
+The vacuum remainder is smaller because $7>2\pi$.
+This proves \eqref{eq:global-initial-reference} in both regimes.
+
+We also need the total variation of the initialized continuum through
+a finite energy $W$. The same estimates give
+\begin{equation}
+  \begin{aligned}
+  \sum_J\int_{\max\{B,|J|\}}^W
+             |\rho_{0,J}(\Ehat)|\dd\omega_J
+  &\le C_BaW^2e^{4\pi\sqrt{aW}},
+       && B\text{ fixed},\quad W\ge B^\sharp,\\
+  \sum_J\int_{\max\{b,|J|\}}^W
+             |\rho_{0,J}(\Ehat)|\dd\omega_J
+  &\le CW^2\left[a e^{4\pi\sqrt{aW}}
+              +a b^4e^{4\pi\sqrt{ab}+C_{\mathrm{ref}}b}\right],
+       && W\ge b\ge2.
+  \end{aligned}
+  \label{eq:global-initial-variation}
+\end{equation}
+A row with lower limit above $W$ contributes zero.
+To obtain these bounds, sum the elementary integrals of
+$\Ehat\dd\omega_J$ and $\sqrt{\Ehat}\dd\omega_J$ over
+$|J|\le W$; they are at most $CW^2$ and $CW^{3/2}$, respectively.
+For a fixed cutoff below one, treat the scalar vacuum integral near
+zero by \eqref{eq:global-scalar-vacuum-bound} and absorb the finite
+response integral starting at $B>0$ into $C_B$.
+These bounds include the direct anchor density, but exclude the
+prescribed atom from the continuous cell functionals.
+
+\subsection{Moment reserve in the initial cells}
+\label{app:global-initial-moments}
+
+For an initial row, put $L=\max\{B,|J|\}$, choose
+$V\in[U,U+1]$, and use $\xi=\sqrt{\Ehat-|J|}$.
+Write $I^\xi=[\sqrt{L-|J|},\sqrt{V-|J|}]$ and let $d$ be its
+length. A polynomial $p$ in the normalized coordinate of
+\eqref{eq:construction-cell-functional} becomes a polynomial
+$\widetilde p$ of the same degree on $I^\xi$; total variation is
+unchanged by this affine reparametrization.
+For $\widetilde p\ge0$ of degree at most $k$, let $S_+$ be its
+maximum on the upper half of $I^\xi$. The polynomial estimates of
+Appendix~C give
+\begin{equation}
+  \sup_{I^\xi}\widetilde p\le C6^kS_+,\qquad
+  \operatorname{Var}_{I^\xi}\widetilde p\le C(k+1)6^kS_+,\qquad
+  \int_{\text{upper half}}\widetilde p\dd\xi
+        \ge\frac{cd}{(k+1)^3}S_+.
+  \label{eq:global-upper-half-polynomials}
+\end{equation}
+Here the factor $6^k$ is the Chebyshev extrapolation bound from a
+half interval; the integral estimate follows by controlling the
+polynomial derivative near a maximum.
+
+In either regime, $|J|\le T\le U/16$ and $B\le U/16$.
+On the upper half of $I^\xi$, the energy is at least $V/4>T+1$,
+the length $d$ is bounded below by $c\sqrt V$, and
+$\Ehat-|J|\ge cV$. Since
+\[
+  \frac{\dd\mu_0^\xi}{\dd\xi}
+     =\frac{2\rho_{0,J}(|J|+\xi^2)}{\sqrt{\xi^2+2|J|}},
+\]
+\eqref{eq:global-leading-bounds} and
+\eqref{eq:global-initial-reference} give the lower bound
+$cV^{-1/2}e^{4\sqrt{aV}}$ for this ordinary density there.
+The continuous density in every initial row is positive above
+$T+1$ for sufficiently large $a$. Let $N_-$ be the combined
+negative variation of these rows below $T+1$.
+Equations~\eqref{eq:global-upper-half-polynomials} then yield
+\begin{equation}
+  \Lambda_{J,V}(p)\ge S_+
+     \left[\frac{ce^{4\sqrt{aV}}}{(k+1)^3}-CN_-6^k\right].
+  \label{eq:global-initial-moment-comparison}
+\end{equation}
+All functionals here use the continuous measure of $F_0$.
+
+For fixed $B$, \eqref{eq:global-initial-variation} bounds
+$N_-\le C_Ba e^{4\pi\sqrt{a(T+1)}}$.
+With $k=\lfloor\sqrt{aU}\rfloor$, the strict inequality
+\[
+  4-\log6-4\pi\sqrt{\frac{T+1}{U}}>1
+\]
+shows that the negative term in
+\eqref{eq:global-initial-moment-comparison} is eventually smaller
+than half the positive term. The estimate is uniform in $\delta$,
+$V$ and the initial row.
+
+For $B=b=\kappa a$, \eqref{eq:global-initial-variation} at $W=T+1$
+gives
+$\log(2+N_-)\le C_N\sqrt{ab}+O_\kappa(\log a)$,
+where $C_N$ is fixed after $R_0$ and $C_{\mathrm{ref}}$.
+Choose $R_{\mathrm{init}}\ge16R_0$ with
+$C_N/\sqrt{R_{\mathrm{init}}}\le1$.
+Then the logarithm of $N_-6^k$ is at most
+$(1+\log6)\sqrt{aU}+O_\kappa(\log a)$, whereas the positive
+exponent is at least $4\sqrt{aU}$. The same domination follows.
+In both regimes, therefore,
+\begin{equation}
+  \Lambda_{J,V}(p)\ge\beta_a\operatorname{Var}_{[0,1]}p,
+  \qquad
+  \beta_a\ge\frac{c\,e^{4\sqrt{aU}-k\log6}}{(k+1)^4}
+                 \longrightarrow\infty.
+  \label{eq:global-initial-reserve}
+\end{equation}
+The constant may depend on $B$ in the fixed-cutoff case.
+This proves the variation inequality for every allowed endpoint.
+Applying \eqref{eq:global-initial-moment-comparison} to $p=1$
+at $V=U$ also gives $m(U)>0$. On $[U,U+1]$, the density is
+positive almost everywhere and its integral exceeds one for large
+$a$, by the same leading lower bound. These are the three endpoint
+conditions required in Section~\ref{sec:construction-moments}.
+The integer endpoint rule then supplies positive integer total weight.
+
+\subsection{Complete exterior errors from the initial replacements}
+\label{app:global-initial-errors}
+
+For a matched cell, its residual $\nu=Q-\mu^{\mathrm{cell}}$ has
+zero moments through degree $k$ and obeys
+\begin{equation}
+  \|\nu\|_{\TV}\le2\|\mu^{\mathrm{cell}}\|_{\TV}.
+  \label{eq:global-signed-residual-bound}
+\end{equation}
+Indeed, $Q$ has total weight $\mu^{\mathrm{cell}}(I)>0$, which is
+at most the total variation of the signed cell measure.
+The completion estimates use the whole interval $[L,V]$ containing
+the residual. Restricting the nodes to the inset of
+Proposition~\ref{prop:construction-integer-matching} introduces
+no inverse power of that inset.
+
+We recall the quantitative approximation estimates used here.
+Fix $\varepsilon_{\mathrm{ell}}>0$, put
+$\gamma=2\pi\varepsilon_{\mathrm{ell}}$, and take
+$0<\tau_0\le\min\{\varepsilon_{\mathrm{ell}}^2,1/10\}$ with
+$2\gamma<7$. For an initial cell with
+$0<L<V\le\tau_0a$ and $|J'|\le L$, set
+\[
+  d_\xi=\sqrt{V-|J'|}-\sqrt{L-|J'|},\qquad
+  \varpi=1+\frac{\varepsilon_{\mathrm{ell}}\sqrt a}{d_\xi}\ge2.
+\]
+For a repair cutoff $C\ge2$ with $2V+2\le C\le2V+4$, the full
+exterior satisfies
+\begin{equation}
+  |r_{C,J}[\nu](\Ehat)|
+     \le C_*\|\nu\|_{\TV}\sqrt a\,\varpi^{-k}
+         e^{C_*C+\gamma\sqrt{aC}}
+         \sqrt{\Ehat}\,e^{\gamma\sqrt{a\Ehat}}.
+  \label{eq:global-long-completion}
+\end{equation}
+Here and in the short-cell estimate below, $\Ehat>C$ and
+$\Ehat>|J|$; the constants are uniform in output spin.
+The letter $C$ in $r_{C,J}$ denotes the cutoff, while $C_*$
+denotes an estimate constant.
+
+For completeness, the approximation argument proceeds in
+$\xi=\sqrt{\Ehat'-|J'|}$. On the Bernstein ellipse of parameter
+$\varpi$, its height is at most
+$\varepsilon_{\mathrm{ell}}\sqrt a/2$ and
+$|\xi|^2+2|J'|\le C_*a$.
+The inequalities
+$|\operatorname{Im}\sqrt{z^2+A}|\le|\operatorname{Im}z|$ and
+$|\sqrt{z^2+A}|^2\le|z|^2+A$ for $A\ge0$ bound the analytic
+cosine kernel there by
+$C_*\sqrt{a\Ehat}\,e^{\gamma\sqrt{a\Ehat}}$.
+The degree-$k$ polynomial approximation error gains $\varpi^{-k}$.
+The zero moments remove the approximating polynomial, as in
+\eqref{eq:kernel-moment-approximation}; the energy-independent
+arithmetic term and the scalar rank-one term vanish by the zeroth
+and first moments. Integration over the low band, followed by the
+inverse and anchor bounds, gives \eqref{eq:global-long-completion}.
+In particular, for $v_\nu=\mathcal I_C[\mathscr R_C\nu]$, all four
+terms
+\begin{equation}
+  r_{C,J}[\nu]
+     =(R\nu)_J-(Rv_\nu)_J
+       +t(v_\nu)(R\theta_C)_J
+       +t(v_\nu)\delta_{J,0}\rho_C^\psi
+  \label{eq:global-complete-moment-response}
+\end{equation}
+are included. The cosines are entire power series in $\xi$, and
+the scalar rank term is linear in $\xi$. Thus this argument remains
+valid when $0<L<2$, without a factor singular as $L$ tends to zero.
+
+For the initial cells, $C=B_n=2U+4$ and
+$\varpi\ge\varepsilon_{\mathrm{ell}}\sqrt{a/(U+1)}$.
+Dividing \eqref{eq:global-long-completion} by $H_a$ and taking the
+supremum above $B_n$ gives
+\begin{equation}
+  \varepsilon_n
+    \le C_*\|\nu_n\|_{\TV}\sqrt{aB_n}\,e^{C_*B_n}
+       \left(\varepsilon_{\mathrm{ell}}
+                      \sqrt{\frac a{U+1}}\right)^{-k_n},
+  \qquad n<N_{\mathrm{init}}.
+  \label{eq:global-initial-step-error}
+\end{equation}
+For sufficiently large $a$, the remaining function of $\Ehat$ is
+decreasing above $B_n$. Its value there contains the factor
+$e^{-(7-2\gamma)\sqrt{aB_n}}\le1$, which was discarded.
+
+Let $\mathfrak E_{\mathrm{init}}
+=\sum_{n<N_{\mathrm{init}}}\varepsilon_n$.
+At fixed $B$, take for example
+$\varepsilon_{\mathrm{ell}}=1/8$ and $\tau_0=1/64$.
+Once $a\ge256(U+1)$, the approximation factor is at least two
+and the initial-cell hypotheses hold.
+Equations~\eqref{eq:global-initial-variation},
+\eqref{eq:global-signed-residual-bound} and
+\eqref{eq:global-initial-step-error}, with fixed $U$ and a fixed
+number of initial rows, imply
+\begin{equation}
+  \log\mathfrak E_{\mathrm{init}}
+    \le-\tfrac12\sqrt{aU}\log a
+                 +O_B(\sqrt a+\log a)\longrightarrow-\infty.
+  \label{eq:global-fixed-initial-error}
+\end{equation}
+This is uniform in $\delta\in[0,B)$.
+
+For the growing cutoff put $\vartheta=R_{\mathrm{init}}\kappa$,
+so $U=\vartheta a$. The continuous source bound, the $e^{CB_n}$
+completion cost and the $O(a)$ initial rows instead give
+\begin{equation}
+  \begin{aligned}
+  \log\mathfrak E_{\mathrm{init}}
+  &\le C_0\sqrt{a(U+1)}+C_1U
+     -\lfloor\sqrt{aU}\rfloor
+       \log\!\left(\varepsilon_{\mathrm{ell}}
+                         \sqrt{\frac a{U+1}}\right)
+       +O_\kappa(\log a)\\
+  &\le a\sqrt\vartheta
+       \left[C_0+C_1\sqrt\vartheta
+          -\log\frac{\varepsilon_{\mathrm{ell}}}{\sqrt\vartheta}\right]
+       +O_\vartheta(\log a).
+  \end{aligned}
+  \label{eq:global-growing-initial-error}
+\end{equation}
+The constants $C_0,C_1$ are fixed independently of $\kappa,a$.
+A sufficient choice is
+\begin{equation}
+  \kappa_0=\min\left\{
+    \frac1{100},\frac{\tau_0}{R_{\mathrm{init}}},
+    \frac{\varepsilon_{\mathrm{ell}}^2}{4R_{\mathrm{init}}},
+    \frac{\varepsilon_{\mathrm{ell}}^2}{R_{\mathrm{init}}}
+                      e^{-2(C_0+C_1+1)}\right\}>0.
+  \label{eq:global-kappa-choice}
+\end{equation}
+For fixed $0<\kappa<\kappa_0$ and sufficiently large $a$, one has
+$U+1\le\tau_0a$, the approximation factor is at least two, and
+the bracket in \eqref{eq:global-growing-initial-error} is less than
+$-1$. Thus $\mathfrak E_{\mathrm{init}}\le1/8$ eventually in both
+regimes. This completes the estimates in part~(i) of
+Lemma~\ref{lem:global-step-estimates}. Equation~\eqref{eq:global-kappa-choice}
+is a sufficient analytic range, not an optimal endpoint.
+
+\subsection{Uniform estimates for a conditional tail step}
+\label{app:global-tail}
+
+Assume a finite prefix satisfies \eqref{eq:global-invariant}.
+For its next cell write $L=L_n\ge T\ge10$, $J'=j_n$,
+$V\in[L+1/2,L+1]$ and $k=\lceil A_{\mathrm{tail}}(a+L)\rceil$.
+In the coordinate $\xi=\sqrt{\Ehat-|J'|}$, the interval length
+satisfies $1/(4\sqrt{L+1})\le d\le1$. The reference lower bound
+retains the factor $\Ehat^2-J'^2=\xi^2(\xi^2+2|J'|)$.
+Consequently the current ordinary density obeys
+\begin{equation}
+  \frac{\dd\mu_n^\xi}{\dd\xi}
+    \ge c\sqrt L\,\xi^2e^{8\sqrt{aL}}
+          -CL^{-1/2}e^{7\sqrt{a(L+1)}}.
+  \label{eq:global-tail-coordinate-bound}
+\end{equation}
+This includes a cell starting at $L=|J'|$.
+
+For a nonnegative polynomial $\widetilde p$ of degree at most $k$
+on this interval, the polynomial estimates of Appendix~C are
+\[
+  \int\xi^2\widetilde p\dd\xi
+       \ge\frac{cd^2}{(k+1)^6}\int\widetilde p\dd\xi,
+  \qquad
+  \operatorname{Var}\widetilde p
+       \le\frac{C(k+1)^4}{d}\int\widetilde p\dd\xi.
+\]
+The first bound keeps a definite fraction of the integral away
+from the left edge, even when that edge is zero.
+Inserting these inequalities into
+\eqref{eq:global-tail-coordinate-bound} gives
+\[
+  \Lambda_n(p)\ge\frac1{\sqrt{L+1}}
+      \left[\frac{ce^{8\sqrt{aL}}}{(k+1)^6}
+                  -Ce^{7\sqrt{a(L+1)}}\right]
+                         \int\widetilde p\dd\xi.
+\]
+For $L\ge10$, the difference of the two exponents is at least
+$\sqrt{aL}/2$. The function
+$\sqrt{aL}/2-6\log(a+L)$ is increasing in $L$ for $a>12$,
+and tends to infinity at $L=10$ as $a\to\infty$.
+After fixing $A_{\mathrm{tail}}$, the positive term therefore
+dominates uniformly over every $L\ge T$.
+Using the variation bound and the lower bound on $d$ yields
+\begin{equation}
+  \Lambda_n(p)\ge
+  \frac{ce^{8\sqrt{aL_n}}}{(L_n+1)(k_n+1)^{10}}
+       \operatorname{Var}_{[0,1]}p,
+  \qquad p\in\Pi_{k_n},\quad p\ge0\text{ on }[0,1].
+  \label{eq:global-tail-reserve}
+\end{equation}
+To check the reserve uniformly, bound $k+1\le C_A(a+L)$.
+Even the stronger denominator $(L+1)[C_A(a+L)]^{11}$ gives a
+smooth lower bound whose logarithmic derivative is
+\[
+  \frac{4\sqrt a}{\sqrt L}-\frac1{L+1}-\frac{11}{a+L}
+       \ge\frac{4\sqrt{aL}-12}{L}>0
+\]
+for large $a$. Its value at $L=10$ tends to infinity.
+Thus one lower bound on $a$ makes the reserve exceed one for
+all tail cells, including when $T$ is fixed.
+
+The functional is strictly positive on every nonzero nonnegative
+polynomial, so the weight through $L+1/2$ is positive.
+On the movable interval $[L+1/2,L+1]$ one has
+$\Ehat-|J'|\ge1/2$. The leading term then dominates $H_a$
+pointwise, and its integral tends uniformly to infinity.
+The density is therefore positive almost everywhere there and the
+weight increment exceeds one. This proves the endpoint conditions.
+
+It remains to control the repair after the endpoint and matching
+nodes have been chosen. From the invariant, the upper vacuum bound
+and \eqref{eq:global-signed-residual-bound},
+$\log(2+\|\nu_n\|_{\TV})\le C_*(a+L_n)$.
+For sufficiently large $a$ in either regime, $U+2\le a$, and
+Table~\ref{tab:construction-cell-parameters} gives
+$B_n\le C_*(a+L_n)$.
+For a cell of width at most one, the Bernstein ellipse with fixed
+parameter two has height at most $3/8$ in the $\xi$ coordinate.
+The same kernel approximation and full completion argument as in
+\eqref{eq:global-long-completion} gives
+\begin{equation}
+  |r_{B_n,J}[\nu_n](\Ehat)|
+    \le C_*\|\nu_n\|_{\TV}\sqrt{B_n}\,2^{-k_n}
+           e^{C_*B_n}\sqrt{\Ehat}\,e^{C_2\sqrt{\Ehat}}.
+  \label{eq:global-short-completion}
+\end{equation}
+Its maximum relative to $H_a$ is at most
+\begin{equation}
+  \varepsilon_n\le
+    C_*\|\nu_n\|_{\TV}B_ne^{C_*B_n}2^{-k_n}.
+  \label{eq:global-tail-error-prefactor}
+\end{equation}
+The positive logarithmic costs are bounded by $C_*(a+L_n)$,
+whereas the moment factor contributes
+$-A_{\mathrm{tail}}(a+L_n)\log2$.
+Choose $A_{\mathrm{tail}}$ large enough to leave room for
+$4\log(2+L_n)+\log64$. This proves
+\eqref{eq:global-tail-error} uniformly for every $L_n\ge T$.
+Its constants are independent of $B,\delta,\kappa$ and $a$;
+the eventual lower bound on $a$ may depend on fixed $B$ or $\kappa$.
+Part~(ii) of Lemma~\ref{lem:global-step-estimates} follows.
+
+The order of choices is now explicit. Fix the local analytic and
+polynomial constants and the ellipse parameters; choose $R_0$ by
+\eqref{eq:global-R0-choice}, then $R_{\mathrm{init}}$ using $C_N$,
+and then the universal $A_{\mathrm{tail}}$.
+For growing cutoffs choose $0<\kappa<\kappa_0$ from
+\eqref{eq:global-kappa-choice}, then take $K$ sufficiently large.
+For fixed $B>0$, take the maximum of the finitely many lower bounds
+on $K$, uniformly in $\delta\in[0,B)$.
+The tail estimates already cover the full unbounded range of $L$.
+
+The admissible variations described in
+Section~\ref{sec:construction-schedule} obey the same estimates.
+A bounded offset in the initial degree changes the exponential
+comparison only by bounded multiples and lower-order logarithmic
+terms. For tail degrees between fixed admissible multiples of $a+L$,
+the upper multiple controls the polynomial reserve loss and the
+lower multiple controls the exterior decay. The endpoint estimates
+hold throughout each allowed window, and the residual bound uses
+only exact total weight and matched moments. Thus the same argument
+covers these choices after increasing the eventual lower bound on
+$K$ when necessary.
+
+\subsection{The thermal comparison measure}
+\label{app:global-thermal-comparison}
+
+For fixed $a$ and $\beta>0$, the upper bound in
+\eqref{eq:global-leading-bounds} gives a finite constant
+$C_{a,\beta}$ such that
+\[
+  e^{-\beta\Ehat}
+       \bigl(\rho^{(1)}_{a,J}(\Ehat)+H_a(\Ehat)\bigr)
+         \le C_{a,\beta}e^{-\beta\Ehat/2}.
+\]
+For $J\ne0$, writing $x=\Ehat-|J|$ bounds the remaining integral by
+\begin{equation}
+  \int_{|J|}^\infty e^{-\beta\Ehat/2}\dd\omega_J(\Ehat)
+    \le\frac{e^{-\beta|J|/2}}{\sqrt{2|J|}}
+            \int_0^\infty e^{-\beta x/2}x^{-1/2}\dd x
+    =\sqrt{\frac\pi{\beta|J|}}e^{-\beta|J|/2}.
+  \label{eq:global-spin-thermal-integral}
+\end{equation}
+This is summable over nonzero spins. The scalar integral is
+$\int_T^\infty e^{-\beta\Ehat/2}\dd\Ehat/\Ehat<\infty$
+because $T>0$. These bounds show that the positive measure with spin
+components $(\rho^{(1)}_{a,J}+H_a)\dd\omega_J$, restricted to
+$\Ehat\ge T$, has finite thermal norm after summing over all spins.
+This is the comparison measure used in
+Section~\ref{sec:global-limit}. The argument there then sums
+the direct cell residuals over disjoint cells and the complete
+exterior errors using \eqref{eq:global-initial-budget} and
+\eqref{eq:global-tail-budget}. No uniform thermal norm as $K$ grows
+is asserted.

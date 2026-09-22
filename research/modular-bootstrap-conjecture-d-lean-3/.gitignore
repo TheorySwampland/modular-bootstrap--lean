@@ -1,0 +1,14 @@
+.DS_Store
+.lake/
+**/.lake/
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.aux/
+**/.aux/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server

@@ -177,3 +177,5 @@ import ConjectureD.Construction.ReferenceErrorAbsorption
 import ConjectureD.Construction.PermanentSpectrum
 import ConjectureD.Construction.MarkerReferenceOutputSupport
 import ConjectureD.Construction.MarkerReferenceInverseBound
+import ConjectureD.Construction.InitialParameterChoice
+import ConjectureD.Construction.TailRepairBudget

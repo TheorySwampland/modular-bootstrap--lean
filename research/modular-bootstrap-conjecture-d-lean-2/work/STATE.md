@@ -47,6 +47,8 @@
 | C5 reference 误差的统一指数吸收及先选整数 `R₀>3` | [ReferenceErrorAbsorption](../output/ConjectureD/Construction/ReferenceErrorAbsorption.lean)；半径只依赖指数常数，界统一于 `b≤a, R₀b≤e` |
 | C1 实际 canonical local repair：阈值为零、全部低能输出严格等于输入、原子及真空保持、完整 modular/Fourier 输出 | [PoincareCanonicalLocalRepair](../output/ConjectureD/Analytic/Poincare/Repair/PoincareCanonicalLocalRepair.lean)；采用实际物理 spin set、已证明的 inverse 和普通 Fubini 归一化的 anchor，无外部可逆性或 anchor 阈值假设 |
 | 恰好指定数量的单位权节点 | [UnitNodes](../output/ConjectureD/Quadrature/UnitNodes.lean) 的 `exists_unit_nodes_of_variation_reserve` |
+| C6/C7 按顺序选择整数 `R,s,n₀` 的非空性、统一 initial reserve 与总 initial repair 预算 `1/8` | [InitialParameterChoice](../output/ConjectureD/Construction/InitialParameterChoice.lean)；使用实际 reference 正密度/负质量界作为应用输入，无未证明的 good-parameter 存在性 |
+| C6/C8 统一 tail 矩次数系数及所有无界层的 rational slot 预算 | [TailRepairBudget](../output/ConjectureD/Construction/TailRepairBudget.lean)；从 C2 多项式/平方根指数误差与普通 TV 界推出真实 `slotBudget(m)*H(e)`，整数 `K` 在 charge ratio 之前选定 |
 | C7 signed initial cell 的 `6^k` 外推、负质量损失、variation reserve、整数端点及真实物理单位节点 | [InitialCellPhysical](../output/ConjectureD/Construction/InitialCellPhysical.lean)；实际 reference 的密度界和数值 reserve 仍须验证 |
 | C10 永久单位节点谱的具体 list 接口、重合节点的正整数重数、局部有限性及 exact marker gap | [PermanentSpectrum](../output/ConjectureD/Construction/PermanentSpectrum.lean)；已证明该谱的实际 reduced numerator 等于节点变换，并在给定实际层热可和性与完整 modular 余项收敛时推出 `PureAdmissible`；这些递归输入尚待实例化 |
 | C10 实际全自旋热包络的普通热权可积性及短 cell 节点/残差热质量界 | [ThermalEnvelopeCell](../output/ConjectureD/Construction/ThermalEnvelopeCell.lean)；节点界因子 `exp(t)`，signed residual 界因子 `1+exp(t)`，可积性适用于每个 `t>0` |

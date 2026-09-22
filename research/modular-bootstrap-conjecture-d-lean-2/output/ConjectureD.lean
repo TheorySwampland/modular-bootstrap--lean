@@ -145,3 +145,7 @@ import ConjectureD.Analytic.Spatial.SpatialOrbitThresholdContinuity
 import ConjectureD.Analytic.Kernel.FullKernelResponseBound
 import ConjectureD.Analytic.Kernel.FullKernelSmoothingMeasure
 import ConjectureD.Analytic.Kernel.FullKernelSmoothingSignedMeasure
+import ConjectureD.Analytic.Poincare.Fourier.PoincareFullFourierOutput
+import ConjectureD.Analytic.Foundation.FullVacuumOutput
+import ConjectureD.Analytic.Foundation.FullVacuumRemainder
+import ConjectureD.Analytic.Foundation.FullVacuumIntegrability

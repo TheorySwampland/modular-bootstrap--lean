@@ -14,7 +14,10 @@
 | 非零整数自旋对的统一 central-zeta 界 `C |j J|` | [PoincareCentralJointBound](../output/ConjectureD/Analytic/Poincare/Arithmetic/PoincareCentralJointBound.lean) |
 | 任意实输入能量（含负能量）的固定分母 Fourier–Laplace 恒等式，使用实际 `referenceMeasure` 并证明普通可积性 | [CosRootReferenceLaplace](../output/ConjectureD/Analytic/Transform/CosRootReferenceLaplace.lean)；其 12 个 cosRoot 变换模块已从草稿接入正式工程 |
 | 实际阈值 seed 的完整逐频 Fourier–Laplace 公式（任意实输入能量、整数输入与输出自旋） | [PoincareFullFourierLaplace](../output/ConjectureD/Analytic/Poincare/Fourier/PoincareFullFourierLaplace.lean) 的 `generalThresholdFourierCoefficient_eq_full_laplace` |
+| 实际阈值 seed 的全自旋 Fourier–Laplace 重构、普通热权绝对收敛及圆周上一致重构 | [PoincareFullFourierOutput](../output/ConjectureD/Analytic/Poincare/Fourier/PoincareFullFourierOutput.lean) 的 `generalThresholdSeed_eq_full_fourier_laplace`、[FullKernelThermal](../output/ConjectureD/Analytic/Kernel/FullKernelThermal.lean) |
 | 精确 scalar 阈值系数、任意复能量的归一化 cusp 误差界、实际四 seed vacuum 的 `−6` | [PoincareScalarThresholdNormalization](../output/ConjectureD/Analytic/Poincare/Fourier/PoincareScalarThresholdNormalization.lean) |
+| 实际 modular vacuum 与指定 character vacuum、阈值 `−6`、全自旋实连续谱的精确等式 | [FullVacuumOutput](../output/ConjectureD/Analytic/Foundation/FullVacuumOutput.lean) 的 `vacuumReducedSeed_eq_character_fourier_laplace` |
+| vacuum 的完整 central-inclusive remainder 界、低能带普通 L1/L2 可积性及 denominator-one 精确因式分解 | [FullVacuumRemainder](../output/ConjectureD/Analytic/Foundation/FullVacuumRemainder.lean)、[FullVacuumIntegrability](../output/ConjectureD/Analytic/Foundation/FullVacuumIntegrability.lean)、[FullVacuumReality](../output/ConjectureD/Analytic/Foundation/FullVacuumReality.lean) |
 | higher kernel 的普通热权 L1 可积性、分母积分交换及全自旋绝对可和性 | [HigherKernelThermal](../output/ConjectureD/Analytic/Kernel/HigherKernelThermal.lean)、[HigherKernelThermalSpin](../output/ConjectureD/Analytic/Kernel/HigherKernelThermalSpin.lean) |
 | 实际 central-plus-higher-plus-rank-one kernel 的统一物理界与 scalar vanishing | [FullKernel](../output/ConjectureD/Analytic/Kernel/FullKernel.lean) |
 | 实际 `Q_phys` 的实余弦公式、与 `Q_hol` 的一致性、Hermitian symmetry | [FullKernelReality](../output/ConjectureD/Analytic/Kernel/FullKernelReality.lean)；实际 central-zeta 的实性与对称性没有额外假设 |
@@ -31,15 +34,15 @@
 
 ## 缺口
 
-1. 逐频 Fourier–Laplace 输出现已接入实际 `Q_hol`、阈值原子与物理参考测度，实核一致性已证明；还需完整全自旋热权收敛、Fourier 重构及普通有限 seed 叠加的输出识别。
+1. 单个实际 seed 的全自旋热权收敛与 Fourier 重构已证明；还需把普通有限 signed seed 叠加的输出识别接到同一实际变换。
 2. 建立阈值修正空间核的有限点正定性及能量侧配对。现有正性已到达开区间 `s > 1/2`，阈值实际核已定义且联合连续，但还需普通 Bochner source/operator 恒等式和局部平均的 Gram 极限。不能把全空间有界算子极限当作阈值点值核的证明。
 3. 完整有界自伴低能带算子、F7 的普通 L1/TV smoothing 及固定圆盘指数 response 界已建立；仍需结合正性与 propagation 证明 coercivity，构造实际 inverse 和 signed anchor。任意 Hilbert 向量没有被当作普通 L1 密度。
-4. 构造实际 local repair，证明 vacuum/reference/initial-cell/tail density bounds，并选择满足条件的参数。
+4. vacuum 的实际输出与 remainder 已证明；仍需构造实际 local repair、reference、initial-cell/tail density bounds，并选择满足条件的参数。
 5. 实例化有限槽递归，建立永久原子谱、节点计数和完整模输出到同一谱变换的收敛，得到 `MarkerFamilyExists`。
 
 ## 续作
 
-`generalThresholdFourierCoefficient_eq_full_laplace` 已证明每个普通水平 Fourier 系数等于直接 seed、scalar 阈值和 `sqrt y * ∫ exp(-2πye) Q_hol dω_j` 的和。分母积分交换使用已证明的 L1 范数可和性；没有以总化积分默认值代替收敛。其公理检查仅含 `propext`、`Classical.choice`、`Quot.sound`，没有 CAS 公理。这个逐频等式尚不等同于全自旋重构或完整谱构造。
+`generalThresholdSeed_eq_full_fourier_laplace` 已把逐频公式提升到实际 seed 的全自旋重构。分母积分、spin 求和与 Fourier 重构均使用已证明的普通绝对收敛。`vacuumReducedSeed_eq_character_fourier_laplace` 进一步识别四个负能量 seed 的实际真空输出。公理检查仅含 `propext`、`Classical.choice`、`Quot.sound`，没有 CAS 公理；普通 signed seed 叠加及完整谱构造仍需接续。
 
 空间 mean-zero resolvent 与实际 orbit operator 的交换、正性延拓和 Schur 一致性已接入正式工程。`s = 1/2` 的 multiplier 在谱原点奇异，不应要求全 modular L2 上的有界算子收敛；当前路线采用已有 weighted threshold evaluator，在紧观察集上构造实际核。下一步是用紧支撑归一化平均把正 Hilbert Gram 矩阵传到点值核，随后接入 Fourier/height difference 的能量恒等式。
 

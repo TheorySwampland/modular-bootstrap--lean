@@ -2,6 +2,14 @@
 
 本目录是独立的 Lake 项目，以 `ConjectureD.lean` 为总入口。公开谱接口位于 [Contract.lean](ConjectureD/Contract.lean)；[Reduction.lean](ConjectureD/Reduction.lean) 提供 `MarkerFamilyExists → ¬ UniformConjectureD` 的归约。
 
+实际反例族 `MarkerFamilyExists` 尚未建立。当前已证明完整有限 seed 输出、空间与能量正性、实际低能带强制性及有界逆；局部修复与无限谱构造仍在接续。
+
+## 计算假设
+
+[SpatialPointFourierLaplace.lean](ConjectureD/Analytic/Spatial/SpatialPointFourierLaplace.lean) 的 `SpatialPoint.pointKernel_fourierLaplace_cas` 是单点空间核的标量 Fourier–Laplace 积分计算公理，范围为 `Re s > 1`、正高度及任意实频率，包含两个普通可积性前提；这些可积性由 Lean 另行证明。空间 orbit 恒等式、解析延拓、正性和有界逆均不是公理。能量正性及其下游定理通过这一计算公理成立。
+
+Wolfram 15.0 的完整计算源码与记录随项目保留在 [ScalarFormula.wl](cas/SpatialPointFourierLaplace/ScalarFormula.wl) 和 [ScalarFormula.json](cas/SpatialPointFourierLaplace/ScalarFormula.json)。记录分别核对正频率、零频率、Gamma 常数及平移与频率反射的代数归一化。构建无需 Wolfram；使用 `WolframKernel -script cas/SpatialPointFourierLaplace/ScalarFormula.wl` 可重跑计算。
+
 ## 源码
 
 | 位置 | 内容 |

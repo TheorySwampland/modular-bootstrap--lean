@@ -14,6 +14,7 @@ import ConjectureD.Analytic.Kernel.FullKernelResponseBound
 import ConjectureD.Analytic.Kernel.FullKernelSmoothingMeasure
 import ConjectureD.Analytic.Kernel.FullKernelSmoothingSignedMeasure
 import ConjectureD.Analytic.Kernel.FullKernelCoercivityBound
+import ConjectureD.Analytic.Kernel.FullKernelInverse
 import ConjectureD.Analytic.Kernel.FullKernelResponseConjugation
 import ConjectureD.Analytic.Kernel.FullKernelInverseSmoothing
 import ConjectureD.Analytic.Kernel.FullKernelInverseCancellation

@@ -1,0 +1,471 @@
+% !TEX root = ../paper.tex
+\section{Constructing a discrete integer spectrum}
+\label{sec:construction}
+
+We now use the local repair to replace the MWK continuum by discrete
+primary levels. We first specify the initial spectral data, then solve
+the moment problem for one cell and insert the resulting atoms by a
+modular update. The final subsection fixes the order of cells and the
+parameters of each step. Throughout, $a=a_K$ and $c=12a+1$ are fixed
+during the recursion. The estimates that keep the recursion solvable
+and establish its limit are assigned to Section~5 and Appendix~D.
+
+\subsection{Initial spectra}
+\label{sec:construction-initial}
+
+We use $B>0$ for the energy through which the initial continuum is
+cleared. In part~\ref{item:positive-fraction} of
+Theorem~\ref{thm:analytic}, this cutoff is $B=b=\kappa a$;
+in part~\ref{item:finite-gap}, $B$ is fixed independently of $K$.
+The later repair cutoffs are denoted by $B_n$.
+All initializations use $F_B^{\mathrm{clear}}$ from
+\eqref{eq:band-clearing}.
+
+Let $\mu_0$ denote the nonvacuum primary spectral measure of the
+initialized function $F_0$. We write
+\begin{equation}
+  \mu_0=\mu_0^{\mathrm{at}}+\rho_0\dd\omega,
+  \label{eq:construction-initial-measure}
+\end{equation}
+where $\mu_0^{\mathrm{at}}$ is the sum of its Dirac contributions
+and $\rho_0\dd\omega$ is its continuous part, using the reference
+measures \eqref{eq:repair-reference-measure}. In each initialization
+below, the atomic part consists of one scalar primary of multiplicity one.
+
+\paragraph{A gap proportional to the central charge.}
+For fixed $0<\kappa<\kappa_0$, take $B=b=\kappa a$ and use
+\eqref{eq:positive-fraction-initialization}. Here
+$\mu_0^{\mathrm{at}}=\delta_{(b,0)}$.
+The remaining nonvacuum measure has energy densities above $b$,
+and the scalar threshold coefficient is zero. The prescribed atom
+lies at the closed upper boundary of the initial cleared band.
+
+\paragraph{A fixed positive shifted gap.}
+For $\delta>0$, choose $B>\delta$ independently of $K$ and use
+\eqref{eq:positive-gap-initialization}. Here
+$\mu_0^{\mathrm{at}}=\delta_{(\delta,0)}$, the scalar threshold
+coefficient is zero, and the remaining continuum lies above $B$.
+
+\paragraph{A primary at the scalar threshold.}
+For $\delta=0$, choose any fixed $B>0$ and use
+\eqref{eq:threshold-initialization}. The anchor supplies
+$\mu_0^{\mathrm{at}}=\delta_{(0,0)}$, while the positive-energy
+band through $B$ is empty. This origin atom belongs to the prescribed
+spectrum; it is never an input to the measure inverse.
+
+\paragraph{Data for the recursion.}
+In all three cases, $\rho_{0,J}(\Ehat)=0$ for $|J|<\Ehat\le B$.
+The initial densities above $B$ follow by adding the continuous
+spectral contributions of the terms defining $F_0$.
+The anchor contributes the direct density of
+\eqref{eq:anchor-direct-numerator} and its induced continuum;
+each repair contributes the full density
+\eqref{eq:complete-repair-exterior}. These contributions can have
+either sign.
+
+For each spin $J$, let $f_{n,J}$ denote the upper endpoint of the
+energy range already processed in that row before step $n$. Set
+\begin{equation}
+  f_{0,J}=\max\{B,|J|\},\qquad J\in\Z.
+  \label{eq:construction-initial-fronts}
+\end{equation}
+The continuum vanishes between the spin threshold and this endpoint.
+The prescribed scalar has energy at most $B$.
+
+\subsection{Integer moment matching on a cell}
+\label{sec:construction-moments}
+
+Consider the current continuous measure $\rho_j\dd\omega_j$ in
+one spin row $j$. Here $j$ denotes the selected spin $j_n$ with
+the step index suppressed. For this subsection, take a left endpoint
+$L\ge|j|$ with $L>0$, an allowed endpoint interval
+$[V^-,V^+]$ with $L<V^-<V^+$, and a moment degree $k\ge1$
+as given. The cell will be $I=(L,V]$, with $V$ chosen in that
+interval. We regard its measure as supported in the single spin row
+$j$ when combining it with measures on the full spectrum.
+
+\paragraph{An endpoint with integer weight.}
+Define
+\begin{equation}
+  m(v)=\int_{(L,v]}\rho_j(\Ehat)\dd\omega_j(\Ehat),
+  \qquad M=\lceil m(V^-)\rceil,
+  \qquad m(V)=M,\quad V\in[V^-,V^+].
+  \label{eq:construction-integer-endpoint}
+\end{equation}
+We require $m(V^-)>0$, $\rho_j>0$ almost everywhere on
+$[V^-,V^+]$, and $m(V^+)-m(V^-)>1$. The first condition makes
+$M$ a positive integer. The second makes $m$ strictly increasing
+on the endpoint interval; together with continuity and the third
+condition, this gives a unique solution of $m(V)=M$. If $m(V^-)$
+is already an integer, the rule selects $V=V^-$. Positivity is
+required only on the movable endpoint interval; the density
+elsewhere in the cell may still change sign.
+
+\paragraph{The finite moment functional.}
+Let $\mu^{\mathrm{cell}}$ be the restriction of
+$\rho_j\dd\omega_j$ to $I$. Normalize the square-root energy
+coordinate to the unit interval:
+\begin{equation}
+  \begin{aligned}
+    u_-&=\sqrt{L-|j|},\qquad u_+=\sqrt{V-|j|},\qquad
+    s(\Ehat)=\frac{\sqrt{\Ehat-|j|}-u_-}{u_+-u_-},\\
+    \Lambda(p)&=\int_{(L,V]}p\bigl(s(\Ehat)\bigr)
+                      \dd\mu^{\mathrm{cell}}(\Ehat).
+  \end{aligned}
+  \label{eq:construction-cell-functional}
+\end{equation}
+Write $\Pi_k$ for the real polynomials of degree at most $k$.
+Matching $\Lambda$ on $\Pi_k$ is equivalent to matching moments
+in $u=\sqrt{\Ehat-|j|}$ through degree $k$, since the change
+from $u$ to $s$ is affine. For these polynomials, define
+\begin{equation}
+  \operatorname{Var}_{[0,1]}p=\int_0^1|p'(s)|\dd s.
+  \label{eq:construction-polynomial-variation}
+\end{equation}
+The integer $M$ fixes the total multiplicity of the atomic
+replacement. We seek $M$ atoms of unit weight whose moments agree
+with $\Lambda$ through degree $k$, with every energy strictly
+above $L$. The following proposition gives a sufficient lower
+bound on $\Lambda(p)$ in terms of the polynomial variation.
+This bound provides the reserve needed both to obtain unit weights
+and to restrict the allowed positions to a closed interval
+separated from the left endpoint.
+
+\begin{proposition}[Unit-weight moment matching]
+\label{prop:construction-integer-matching}
+Let $k\ge1$ and let $\Lambda$ be a real linear functional on
+$\Pi_k$ satisfying
+\begin{equation}
+  \Lambda(1)=M\in\Z_{>0},\qquad
+  \Lambda(p)\ge\operatorname{Var}_{[0,1]}p
+  \quad\text{for every }p\in\Pi_k\text{ nonnegative on }[0,1].
+  \label{eq:construction-moment-reserve}
+\end{equation}
+Set $h=[64M(k+1)^3]^{-1}$. There are $M$ points
+$s_1,\ldots,s_M\in[h,1]$, with repetitions allowed, such that
+\begin{equation}
+  \sum_{\ell=1}^M p(s_\ell)=\Lambda(p)
+  \qquad\text{for every }p\in\Pi_k.
+  \label{eq:construction-unit-moments}
+\end{equation}
+\end{proposition}
+
+We outline the proof of Proposition~\ref{prop:construction-integer-matching},
+leaving the quantitative details to Appendix~C. First, consider the
+normalized moment vector $(\Lambda(s),\ldots,\Lambda(s^k))/M$.
+If it lay outside the convex hull of the curve $(s,\ldots,s^k)$,
+$0\le s\le1$, a separating hyperplane would give a polynomial
+$p\in\Pi_k$ that is nonnegative on $[0,1]$ but satisfies
+$\Lambda(p)<0$, contradicting \eqref{eq:construction-moment-reserve}.
+The vector is therefore a convex combination of points on this curve.
+This gives a positive atomic measure on $[0,1]$ with total weight $M$
+and the prescribed moments, even when the original cell density
+changes sign. The weights in this auxiliary representation need not
+be integers.
+
+Next, we seek a representing measure supported on $[h,1]$, so that
+the corresponding energies lie strictly above $L$. The functional
+$\Lambda$ remains that of the entire original cell, including $0<s<h$.
+To repeat the separation argument on $[h,1]$, we need $\Lambda(p)\ge0$
+for every $p\in\Pi_k$ nonnegative on this smaller interval.
+Such polynomials may be negative on $[0,h)$, so
+\eqref{eq:construction-moment-reserve} does not apply to them directly.
+
+A derivative estimate controls how far these polynomials can fall
+below zero on $[0,h)$. For the stated choice of $h$, this estimate
+and \eqref{eq:construction-moment-reserve} give the required positivity.
+Applying the separation argument on $[h,1]$ then supplies a positive
+representing measure with the same total weight $M$ and moments.
+
+Finally, we apply Kane's interval design theorem
+\cite[Prop.~20]{Kane2012} to this positive measure normalized by $M$.
+The quantitative variation bound retained on $[h,1]$ ensures that
+the theorem permits exactly $M$ points, which yield the unit-weight
+moment identities \eqref{eq:construction-unit-moments} after restoring
+total weight $M$.
+
+\paragraph{A definite choice of atomic positions.}
+For the functional \eqref{eq:construction-cell-functional}, form
+the compact set
+\begin{equation}
+  \mathcal X=
+  \left\{(s_1,\ldots,s_M)\in\R^M:
+    \begin{array}{l}
+      h\le s_1\le\cdots\le s_M\le1,\\[2pt]
+      \displaystyle\sum_{\ell=1}^M s_\ell^r=\Lambda(s^r),
+                       \quad 1\le r\le k
+    \end{array}\right\},
+  \qquad h=\frac1{64M(k+1)^3}.
+  \label{eq:construction-node-set}
+\end{equation}
+Proposition~\ref{prop:construction-integer-matching} makes this
+set nonempty. Choose its lexicographically least vector: minimize
+the first coordinate, then the second among vectors with the
+chosen first coordinate, and continue through all $M$ coordinates.
+Each minimum is attained on a nonempty compact set, so this fixes
+one vector uniquely. Define
+\begin{equation}
+  \Ehat_\ell=|j|+
+      \bigl[u_-+(u_+-u_-)s_\ell\bigr]^2,
+  \qquad
+  Q=\sum_{\ell=1}^M\delta_{(\Ehat_\ell,j)}.
+  \label{eq:construction-cell-atoms}
+\end{equation}
+Every new energy satisfies $L<\Ehat_\ell\le V$, including
+when $L=|j|$. Coincident positions give a primary multiplicity
+equal to their number of occurrences. An atom at $V$ belongs to
+this cell; the next cell in the same row excludes that endpoint.
+
+Any vector in $\mathcal X$ yields an atomic measure with the
+required support, positive integer multiplicities and moments.
+The value of $h$ in Proposition~\ref{prop:construction-integer-matching}
+is one sufficient choice for ensuring that this set is nonempty;
+Appendix~C gives the conditions under which $h$ can be varied.
+We fix this $h$ and the lexicographic rule to specify one atomic
+measure. Other admissible choices may change the individual
+energies and multiplicities.
+
+Numerical evaluation of the endpoint and the successive minima
+requires additional effective arguments, discussed in Section~5
+and Appendix~E.
+
+\subsection{The recursive update}
+\label{sec:construction-update}
+
+At step $n\ge0$, the state consists of $F_n$, its nonvacuum measure
+$\mu_n$, and the processed endpoints $f_{n,J}$. We maintain
+\begin{equation}
+  \mu_n=\mu_n^{\mathrm{at}}+\rho_n\dd\omega,
+  \qquad
+  \mu_n^{\mathrm{at}}=\mu_0^{\mathrm{at}}+
+       \sum_{m=0}^{n-1}Q_m,
+  \qquad
+  \rho_{n,J}(\Ehat)=0\quad(|J|<\Ehat\le f_{n,J}).
+  \label{eq:construction-spectral-state}
+\end{equation}
+The function and measure descriptions are related by
+\begin{equation}
+  F_n(\tau)=F_{\mathrm{vac}}(\tau)+
+    \sqrt y\sum_{J\in\Z}e^{2\pi ixJ}
+    \int_{[|J|,\infty)}e^{-2\pi y\Ehat}
+                       \dd\mu_{n,J}(\Ehat).
+  \label{eq:construction-state-transform}
+\end{equation}
+The measure integral includes the prescribed threshold atom when
+$\delta=0$; the continuous part uses $\dd\omega_J$ on
+$\Ehat>|J|$. At every finite stage, that continuum remains part
+of the modular function.
+
+Choose a spin row $j_n$ and set $L_n=f_{n,j_n}$. Applying
+Section~\ref{sec:construction-moments} with the prescribed
+endpoint interval and degree gives $V_n$, the cell
+$I_n=(L_n,V_n]$, and its replacement $Q_n$. The cell contains
+no earlier atom: all atoms previously inserted in this row have
+energy at most $L_n$, while the prescribed scalar has energy at
+most $B\le L_n$. Define the residual by
+\begin{equation}
+  \mu_n^{\mathrm{cell}}
+      =\bigl[\rho_{n,j_n}\dd\omega_{j_n}\bigr]_{I_n},
+  \qquad
+  \nu_n=Q_n-\mu_n^{\mathrm{cell}}.
+  \label{eq:construction-cell-residual}
+\end{equation}
+It is supported in the selected spin row and satisfies
+\begin{equation}
+  \begin{aligned}
+    \int (\Ehat-|j_n|)^{r/2}\dd\nu_n(\Ehat)&=0,
+                       &&0\le r\le k_n,\\
+    \|\nu_n\|_{\TV}&\le
+          2\|\mu_n^{\mathrm{cell}}\|_{\TV}.&&
+  \end{aligned}
+  \label{eq:construction-residual-properties}
+\end{equation}
+The second line follows because the positive measure $Q_n$ has
+total weight $M_n=\mu_n^{\mathrm{cell}}(I_n)$.
+The first line supplies exactly the cancellations used in
+\eqref{eq:repair-zero-moments}--\eqref{eq:kernel-moment-approximation}.
+
+\paragraph{Updating the function and spectrum.}
+Take a repair cutoff satisfying
+\begin{equation}
+  B_n>\max\{B,V_0,\ldots,V_n\}.
+  \label{eq:construction-protecting-cutoff}
+\end{equation}
+Then $\nu_n\in\mathcal M_{B_n}$.
+By Proposition~\ref{prop:exact-local-repair}, the update has
+the following spectral description:
+\begin{equation}
+  \begin{aligned}
+    F_{n+1}&=F_n+\Repair_{B_n}[\nu_n],\\
+    \mu_{n+1}^{\mathrm{at}}&=\mu_n^{\mathrm{at}}+Q_n,\\
+    \rho_{n+1,J}(\Ehat)
+      &=\bigl(1-\delta_{J,j_n}\mathbf1_{I_n}(\Ehat)\bigr)
+                                      \rho_{n,J}(\Ehat)\\
+      &\quad+\mathbf1_{(B_n,\infty)}(\Ehat)
+                                      r_{B_n,J}[\nu_n](\Ehat).
+  \end{aligned}
+  \label{eq:construction-full-update}
+\end{equation}
+Here $r_{B_n,J}[\nu_n]$ is the full exterior density
+\eqref{eq:complete-repair-exterior}, including the direct anchor
+term. The last term is zero for $\Ehat\le B_n$.
+The density identity holds almost everywhere with respect to
+$\dd\omega_J$. Finally, advance only the selected row:
+\begin{equation}
+  f_{n+1,J}=
+  \begin{cases}
+    V_n,&J=j_n,\\
+    f_{n,J},&J\ne j_n.
+  \end{cases}
+  \label{eq:construction-front-update}
+\end{equation}
+
+\subsection{Cell selection and schedule}
+\label{sec:construction-schedule}
+
+We use two sets of cell-selection rules, according to the step
+index $n$. The initial stage processes one cell in each spin row
+$|J|\le T$, so it consists of $N_{\mathrm{init}}=2\lfloor T\rfloor+1$
+steps, $0\le n<N_{\mathrm{init}}$. The tail stage,
+$n\ge N_{\mathrm{init}}$, uses cells of bounded energy width.
+
+Here $T$ sets the initial spin range, while $U$ places the initial
+right endpoints in $[U,U+1]$. Their values are specified below.
+Fix also a sufficiently large constant $A_{\mathrm{tail}}>0$.
+Table~\ref{tab:construction-cell-parameters} gives both sets of
+rules; $[V_n^-,V_n^+]$ is the interval in which
+\eqref{eq:construction-integer-endpoint} selects the right endpoint.
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\textwidth}{@{}lXX@{}}
+    \toprule
+    Quantity & Initial stage, $0\le n<N_{\mathrm{init}}$
+             & Tail stage, $n\ge N_{\mathrm{init}}$\\
+    \midrule
+    Spin $j_n$ & Next row with $|j_n|\le T$
+               & Row with least $f_{n,J}$\\
+    Left endpoint $L_n$ & $\max\{B,|j_n|\}$ & $f_{n,j_n}$\\
+    $[V_n^-,V_n^+]$ & $[U,U+1]$ & $[L_n+\tfrac12,L_n+1]$\\
+    Degree $k_n$ & $\lfloor\sqrt{aU}\rfloor$
+                 & $\lceil A_{\mathrm{tail}}(a+L_n)\rceil$\\
+    Cutoff $B_n$ & $2U+4$ & $2+\max\{U+2,L_n\}$\\
+    \bottomrule
+  \end{tabularx}
+  \caption{Cell parameters in the two stages of the construction.
+  The scales $T$ and $U$ are chosen by
+  \eqref{eq:construction-initial-scales}.}
+  \label{tab:construction-cell-parameters}
+\end{table}
+
+\paragraph{Initial scales.}
+We choose $T$ and $U$ by
+\begin{equation}
+  (T,U)=
+  \begin{cases}
+    (R_0b,R_{\mathrm{init}}b),&B=b=\kappa a,\\
+    (5B^\sharp,1024B^\sharp),&B\text{ fixed},
+  \end{cases}
+  \qquad B^\sharp=\max\{2,B\}.
+  \label{eq:construction-initial-scales}
+\end{equation}
+In the growing-cutoff case, $R_0>5$ and
+$R_{\mathrm{init}}\ge16R_0$ are fixed sufficiently large constants
+whose admissibility conditions are given in Section~5 and
+Appendix~D. The use of $B^\sharp$ in the fixed-cutoff case sets
+only these auxiliary scales: the band, inverse, anchor and initial
+row endpoints still use the actual $B$.
+
+The high-energy part of each initial cell supplies the moment
+reserve despite possible negative density at lower energies.
+Once these finitely many cells have been processed, bounded cell
+widths give uniform control of the polynomial approximation and
+the thermal cost of each subsequent replacement.
+
+\paragraph{Processing order and protection.}
+The initial rows $|J|\le T$ are processed in the order
+$0,-1,+1,-2,+2,\ldots$, once each. The other rows retain their
+initial endpoints $f_{0,J}=|J|$. Thereafter choose a row with the
+smallest $f_{n,J}$, breaking ties by increasing $|J|$ and then
+increasing $J$. This minimum exists because $f_{n,J}\ge|J|$,
+so only finitely many rows have an endpoint below any given
+energy. Each selected row is updated by
+\eqref{eq:construction-front-update}.
+
+For a tail cell, the endpoint interval gives
+$\tfrac12\le V_n-L_n\le1$. The lower bound prevents infinitely
+many such steps in one bounded energy interval. Together with
+the least-endpoint rule, it ensures that every bounded band is
+eventually processed. The upper bound controls the cell sizes
+used in the exterior and thermal estimates.
+
+Every initial endpoint is at most $U+1$. In the tail, selected
+left endpoints are nondecreasing; an earlier tail endpoint is
+therefore at most $L_n+1$. The cutoffs in
+Table~\ref{tab:construction-cell-parameters} consequently satisfy
+\eqref{eq:construction-protecting-cutoff}. They protect the
+processed intervals. The cutoffs themselves need not increase
+across the transition from the initial stage to the tail.
+
+\paragraph{Admissible choices.}
+The conditions needed at each step are the endpoint positivity
+and weight increment used in
+\eqref{eq:construction-integer-endpoint}, and the reserve
+\eqref{eq:construction-moment-reserve}. Section~5 and Appendix~D
+establish these conditions for the current densities throughout
+the recursion, together with summability of the complete exterior
+corrections. In the growing-cutoff case, the auxiliary constants
+are fixed first, then $0<\kappa<\kappa_0$, and finally a sufficiently
+large $K$ is chosen. For fixed $B>0$, one sufficiently large lower
+bound on $K$ works for all $\delta\in[0,B)$.
+The tail constant $A_{\mathrm{tail}}$ can be fixed independently
+of $B$, $\delta$, $\kappa$ and $K$.
+
+The rules above provide one admissible prescription. For example,
+the ceiling rule can be replaced by another fixed rule selecting
+an endpoint with positive integer total weight within the same
+allowed window. The moment degrees may also vary within the
+ranges justified by the estimates in Section~5 and Appendix~D,
+possibly after increasing the lower bound on $K$.
+
+Such alternatives must retain the local moment conditions and
+the estimates controlling the complete exterior corrections.
+The cell sizes, repair cutoffs and processing order must also
+ensure that earlier spectral data remain protected and every
+bounded energy band is eventually processed. These requirements
+constrain the choices jointly.
+
+The auxiliary parameters and selection rules therefore form
+part of the definition of a particular spectrum. Changing them
+can change individual energies and multiplicities while
+preserving the genus-one properties and the prescribed gap.
+Constants used only to prove estimates do not enter the selection
+of cells or atoms. The counting results in Section~6 distinguish
+conclusions that hold uniformly over admissible choices from
+those that depend on the specified prescription, including the
+near-gap counts.
+
+\paragraph{Construction summary.}
+For fixed admissible input parameters, the prescription is:
+\begin{enumerate}[label=\arabic*.,leftmargin=1.6em]
+  \item Form $F_0$ in the desired gap regime, extract
+    $\mu_0^{\mathrm{at}}$ and $\rho_0$, and initialize
+    $f_{0,J}=\max\{B,|J|\}$ and $n=0$.
+  \item Select $j_n$, $L_n$, $[V_n^-,V_n^+]$, $k_n$ and $B_n$
+    using Table~\ref{tab:construction-cell-parameters} and the
+    prescribed row order.
+  \item Use \eqref{eq:construction-integer-endpoint} to select
+    $M_n$ and $V_n$. Form the normalized moments of the entire
+    cell and choose $Q_n$ by
+    \eqref{eq:construction-node-set}--\eqref{eq:construction-cell-atoms}.
+  \item Set $\nu_n=Q_n-\mu_n^{\mathrm{cell}}$, apply
+    \eqref{eq:construction-full-update}, and advance $f_{n,j_n}$
+    to $V_n$. Repeat with $n+1$.
+\end{enumerate}
+These rules determine the sequence of modular functions and its
+accumulating atomic spectrum. Section~5 proves that the sequence
+has a limit in the required genus-one class. An effective
+implementation must evaluate this same prescription or justify
+an explicitly specified alternative; requesting finer numerical
+accuracy must only refine the output for the fixed member.

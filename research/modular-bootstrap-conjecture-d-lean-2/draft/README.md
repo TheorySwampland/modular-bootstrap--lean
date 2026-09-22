@@ -1,0 +1,16 @@
+# 未整合源码
+
+这里按 Poincare、Spatial、Modular、Transform 等主题保存 Lean 草稿及其本地 import 依赖，每个模块仅保留一份。它们不在默认构建中；完成情况见 [STATE.md](../work/STATE.md)。
+
+| 工作 | 源码入口 |
+|---|---|
+| 一般能量 Fourier unfolding | [PoincareGeneralFourierScratch](Poincare/Fourier/PoincareGeneralFourierScratch.lean) |
+| scalar normalization | [PoincareScalarThresholdIdentificationScratch](Poincare/PoincareScalarThresholdIdentificationScratch.lean)、[PoincareNonzeroScalarAsymptoticScratch](Poincare/PoincareNonzeroScalarAsymptoticScratch.lean) |
+| cosRoot half-Laplace 与固定分母公式 | [CosRootHalfLaplaceScratch](Transform/CosRootHalfLaplaceScratch.lean)、[CosRootFixedDenominatorScratch](Transform/CosRootFixedDenominatorScratch.lean) |
+| 空间核的 form domain、operator 和 `s > 1` 正性 | [SpatialOrbitFormOperatorScratch](Spatial/SpatialOrbitFormOperatorScratch.lean)、[SpatialOrbitPositiveGramScratch](Spatial/SpatialOrbitPositiveGramScratch.lean) |
+| 加权参数解析性 | [SpatialOrbitWeightedAnalyticScratch](Spatial/SpatialOrbitWeightedAnalyticScratch.lean) |
+| 点源恒等式与 mean-zero resolvent | [SpatialOrbitPointResolventScratch](Spatial/SpatialOrbitPointResolventScratch.lean)、[SpatialOrbitMeanZeroScratch](Spatial/SpatialOrbitMeanZeroScratch.lean) |
+
+部分依赖已有正式版本，仍在这里保留使用 Scratch 命名空间的副本，以维持草稿之间的引用。合入具体成果时可改接正式接口。
+
+使用时从表中的入口沿 imports 定位依赖；正式接口位于 `../output/ConjectureD/`。草稿的模块名相对于本目录，例如 `Spatial.SpatialOrbitPositiveGramScratch`；目录分组保留原有声明 namespace。

@@ -1,0 +1,44 @@
+% !TEX program = pdflatex
+% Standalone paper workspace. Current draft contains Sections 2--4.
+% Build: make -C paper pdf (from the repository root).
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\hypersetup{pdftitle={Discrete uncensored torus spectra: Sections 2--4 working draft},
+  pdfsubject={Gap families, BTZ entropy overview, local repair, and recursive construction}}
+
+\begin{document}
+\begin{center}
+  {\Large Discrete uncensored torus spectra\par}
+  \vspace{0.45em}
+  {\normalsize Working draft: Sections 2--4\par}
+  \vspace{0.35em}
+  {\small 20 September 2026\par}
+\end{center}
+
+\begin{draftnote}
+This excerpt presents a two-part exact-gap theorem and a separate leading
+BTZ entropy proposition for the fixed-cutoff family. The entropy
+derivation and the refinements previewed in Section~2.3 still require
+review of their construction inputs, uniformity, and asymptotic arguments.
+Their proofs are planned for Section~6 and Appendix~F.
+Section 3 develops the exact local modular repair used in the construction.
+Its complete technical proofs are reserved for Appendices A and B,
+which are not yet included. Section 4 gives the initialization, integer
+moment matching, recursive update and cell schedule. Its matching proof
+is reserved for Appendix C; the global control, admissible parameter
+bounds and limit will be developed in Section 5 and Appendix D.
+The effective realization and an actual table of unprescribed primary
+energies with complete exact multiplicities remain to be completed.
+Global first-level ordering and finite-$c$ DOS or entropy samples are
+optional extensions.
+The title is provisional.
+\end{draftnote}
+
+\setcounter{section}{1}
+\input{sections/02-setup}
+\input{sections/03-local-repair}
+\input{sections/04-construction}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

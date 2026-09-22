@@ -1,12 +1,12 @@
 import Kernel.KernelCompactGramScratch
-import Modular.ModularMeasureSupportScratch
+import ConjectureD.Analytic.Modular.ModularMeasureSupport
 import Spatial.SpatialOrbitQuadraticPositiveScratch
 
 /-! Actual modular-kernel finite Gram positivity, conditional only on positivity
 of its genuine integral operator in the real convergence half-plane. -/
 noncomputable section
 namespace ConjectureD.Analytic.SpatialPointScratch
-open MeasureTheory UpperHalfPlane KernelSupportScratch
+open MeasureTheory UpperHalfPlane KernelSupportScratch SpatialPoint
 open scoped ComplexOrder MatrixGroups
 
 /-- On the complete closed fundamental domain, the actual kernel inherits

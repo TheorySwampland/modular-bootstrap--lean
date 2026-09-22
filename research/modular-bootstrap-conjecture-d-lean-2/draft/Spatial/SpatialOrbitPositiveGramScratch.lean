@@ -1,11 +1,11 @@
 import Spatial.SpatialOrbitGramScratch
-import Spatial.SpatialOrbitPositiveScratch
+import ConjectureD.Analytic.Spatial.SpatialOrbitPositive
 
 /-! Unconditional positive semidefiniteness of the actual spatial orbit kernel
 in its real convergence half-plane. -/
 noncomputable section
 namespace ConjectureD.Analytic.SpatialPointScratch
-open UpperHalfPlane
+open UpperHalfPlane SpatialPoint
 open scoped ComplexOrder
 
 /-- Every finite matrix of the actual spatial kernel is positive semidefinite

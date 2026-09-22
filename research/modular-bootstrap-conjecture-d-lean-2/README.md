@@ -8,7 +8,7 @@
 |---|---|
 | [output/](output/README.md) | 可独立分发的正式 Lean 工程：源码、第三方库、许可证、工具链与依赖配置 |
 | [input/](input/source-map.md) | 题面、数学路线及采用的参考原文 |
-| [draft/](draft/README.md) | 按主题组织的未整合源码与必要依赖 |
+| [draft/](draft/README.md) | 未采用的备选证明、通用辅助接口与独立计算记录 |
 | [work/STATE.md](work/STATE.md) | 完成状态、证明入口、假设与构建记录 |
 
 `output/` 是 Lake 项目根目录，环境准备与构建命令见其 README。单独复制该目录即可分发正式项目；研究笔记、参考输入和草稿不属于项目的构建依赖。

@@ -1,4 +1,4 @@
-import Kernel.KernelSupportAverageScratch
+import ConjectureD.Analytic.Foundation.SupportAverage
 import Mathlib.MeasureTheory.Integral.Prod
 
 noncomputable section
@@ -38,7 +38,7 @@ theorem tendsto_kernel_setAverage_rectangles [BorelSpace X] [SecondCountableTopo
       ⨍ p in Metric.ball x r ×ˢ Metric.ball y r, K p.1 p.2 ∂μ.prod μ)
       (𝓝[>] (0 : ℝ)) (𝓝 (K x y)) := by
   simpa only [ball_prod_same, Function.uncurry] using
-    (tendsto_setAverage_ball (μ.prod μ)
+    (SupportAverage.tendsto_setAverage_ball_of_integrable (μ.prod μ)
       (integrable_continuous_bounded_kernel μ hK hB) hK.continuousAt
       (mem_support_prod_of_mem_support μ hx hy))
 

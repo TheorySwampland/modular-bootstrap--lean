@@ -1,4 +1,4 @@
-import Spatial.SpatialOrbitOperatorScratch
+import ConjectureD.Analytic.Spatial.SpatialOrbitOperator
 import Mathlib.Analysis.InnerProductSpace.Positive
 
 /-! Literal spatial-kernel quadratic tests of the actual positive Hilbert operator. -/
@@ -6,7 +6,7 @@ noncomputable section
 namespace ConjectureD.Analytic.SpatialPointScratch
 
 open Set Filter MeasureTheory UpperHalfPlane
-open SchurIntegralOperatorScratch SchurKernelPairingScratch
+open SpatialPoint SchurIntegralOperator SchurKernelPairing
 
 /-- Every actual L² test gives an ordinarily integrable product pairing with
 the literal spatial orbit kernel. -/

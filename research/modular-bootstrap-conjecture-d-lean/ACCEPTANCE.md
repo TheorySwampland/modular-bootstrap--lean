@@ -1,5 +1,7 @@
 # Acceptance contract
 
+Historical acceptance criteria for the original attempt, retained at the incomplete `bd33d69` checkpoint. This is not an active verification schedule; archive usage and the retained evidence are described in [README.md](README.md) and [work/STATE.md](work/STATE.md).
+
 The mathematical target and required bridges are defined in [input/statement.md](input/statement.md).
 
 ## Delivery

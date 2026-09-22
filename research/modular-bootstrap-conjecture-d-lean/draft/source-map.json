@@ -1,0 +1,1625 @@
+{
+  "description": "Byte-for-byte archived Lean source. source/ contains unintegrated mathematics; dependency/ contains the minimal historical raw-module import closure. External ConjectureD, vendor and pinned Mathlib imports remain in the main project.",
+  "file": [
+    {
+      "path": "dependency/AnalyticBallGlueScratch.lean",
+      "original": ".lake/poincare-compact-continuation-next/source/AnalyticBallGlueScratch.lean",
+      "sha256": "b3ed50593ca16467326ca8609ef94ee7e80549005167095074168184c2d109a2"
+    },
+    {
+      "path": "dependency/AnalyticDerivativeMeasurableScratch.lean",
+      "original": ".lake/signed-analytic-integral-next/AnalyticDerivativeMeasurableScratch.lean",
+      "sha256": "c857cf1879ad19a027619298e1eb93d46238a4c7b5d51dd809adc35b1ae02788"
+    },
+    {
+      "path": "dependency/AnalyticDominatedIntegralScratch.lean",
+      "original": ".lake/signed-analytic-integral-next/AnalyticDominatedIntegralScratch.lean",
+      "sha256": "b8aae3ada1c3f1d1d45747f021abea63f62993fc56946600b0c48f41ff68ce73"
+    },
+    {
+      "path": "dependency/BesselCoshLogIntegralScratch.lean",
+      "original": ".lake/bessel-mellin-next/source/BesselCoshLogIntegralScratch.lean",
+      "sha256": "147c7b29d87ac89d4ba606651c9daef091123c52713d52c3e307394e759c557c"
+    },
+    {
+      "path": "dependency/BesselCoshMajorantScratch.lean",
+      "original": ".lake/bessel-cosh-order-next/source/BesselCoshMajorantScratch.lean",
+      "sha256": "b6f7a01ded14f6dcff850a16cf666d8989bfec86b21933099548c49efe5db549"
+    },
+    {
+      "path": "dependency/BesselCoshOrderNonzeroScratch.lean",
+      "original": ".lake/bessel-cosh-order-next/source/BesselCoshOrderNonzeroScratch.lean",
+      "sha256": "411997b3c414d0c64d56cb343fa52392d588e43dec92287228a1645edaa7cf2d"
+    },
+    {
+      "path": "dependency/BesselCoshOrderScratch.lean",
+      "original": ".lake/bessel-cosh-order-next/source/BesselCoshOrderScratch.lean",
+      "sha256": "9260d0bb0238251b58d3ed59242020361e0decab9e0d5e97d002736f59c807a6"
+    },
+    {
+      "path": "dependency/BesselFourierNormalizationScratch.lean",
+      "original": ".lake/poincare-fourier-bessel-next/source/BesselFourierNormalizationScratch.lean",
+      "sha256": "e47535f698b15c023474586515d6ce754d9721c195fe6c853b950e9eff42d958"
+    },
+    {
+      "path": "dependency/BesselMellinExpScratch.lean",
+      "original": ".lake/bessel-mellin-next/source/BesselMellinExpScratch.lean",
+      "sha256": "56cbe3451fbd366de6269c9cb2f8572680c37ed1780b8b077969a84f835c65b5"
+    },
+    {
+      "path": "dependency/BesselMellinScaleScratch.lean",
+      "original": ".lake/bessel-mellin-next/source/BesselMellinScaleScratch.lean",
+      "sha256": "0b4c3ca2f5cb076f9bb552edaac1a6938fcb9f3d9679007fcae6c589dd20ed1d"
+    },
+    {
+      "path": "dependency/BesselMellinTransformScratch.lean",
+      "original": ".lake/bessel-mellin-next/source/BesselMellinTransformScratch.lean",
+      "sha256": "f3f2c1fa8f8bdf31a04990cea8b746cac8b4d173c87b2d414c3b92e1488b15ce"
+    },
+    {
+      "path": "dependency/ContinuousWeakZeroScratch.lean",
+      "original": ".lake/poincare-complement-equation-next/source/ContinuousWeakZeroScratch.lean",
+      "sha256": "198dde9da536d9d52f1a518431a00804e4293220bf64c2095bfd20773a804bd4"
+    },
+    {
+      "path": "dependency/CuspMeanZeroGlobalUnitScratch.lean",
+      "original": ".lake/cusp-schur-global-physical-next/source/CuspMeanZeroGlobalUnitScratch.lean",
+      "sha256": "9d7ca233d52a130e7e6a327b8890e270f6b3a1c110328af338a18b09b9a5a6f4"
+    },
+    {
+      "path": "dependency/CuspPoincareComplement.lean",
+      "original": ".lake/poincare-complement-next/source/CuspPoincareComplement.lean",
+      "sha256": "9c3276235726eb02a1a11ec703fa8655db4191ed8859be8ba7ed54d750582bfd"
+    },
+    {
+      "path": "dependency/CuspPoincareComplementFD.lean",
+      "original": ".lake/poincare-complement-next/source/CuspPoincareComplementFD.lean",
+      "sha256": "7172519823622bb75265dca30b18020a94280317ad7cde7b7edf17c2a643b0c0"
+    },
+    {
+      "path": "dependency/CuspResidualSpinBound.lean",
+      "original": ".lake/residual-spin-bound-next/source/CuspResidualSpinBound.lean",
+      "sha256": "df9f4000f742ca1eefb95a255b3823e8560756b6e51b43de09a25a51b455235f"
+    },
+    {
+      "path": "dependency/CuspResidualSpinNorm.lean",
+      "original": ".lake/residual-spin-bound-next/source/CuspResidualSpinNorm.lean",
+      "sha256": "5afae5446b4a6911ef18a87b32a1e6d2de4fc5df678e6bf858c5315b6f9bbf5a"
+    },
+    {
+      "path": "dependency/CuspResidualSpinTail.lean",
+      "original": ".lake/residual-spin-bound-next/source/CuspResidualSpinTail.lean",
+      "sha256": "35ef44ba1ca375f874dba923fd0bf136df8a57fb253c0b052994d31463cfa33a"
+    },
+    {
+      "path": "dependency/CuspSchurGlobalDenominatorScratch.lean",
+      "original": ".lake/cusp-schur-global-physical-next/source/CuspSchurGlobalDenominatorScratch.lean",
+      "sha256": "fc5fe4a86e9a99eb5b4c680e7d52303e65d66e3dc858983d51c56326757f23c6"
+    },
+    {
+      "path": "dependency/CuspSchurGlobalPhysicalScratch.lean",
+      "original": ".lake/cusp-schur-global-physical-next/source/CuspSchurGlobalPhysicalScratch.lean",
+      "sha256": "6d48dbe0c6cb42b4fc85c5072bacff55c72e8bd2f7be6eb50ba184ceaad6d0c1"
+    },
+    {
+      "path": "dependency/CuspSchurPhysicalAnalyticScratch.lean",
+      "original": ".lake/cusp-schur-physical-analytic-next/CuspSchurPhysicalAnalyticScratch.lean",
+      "sha256": "cac9734fab41ee24fc94e6a658ff10819353ae5aa9c645747f804c7ae6e5f35e"
+    },
+    {
+      "path": "dependency/CuspSchurPhysicalGraphAnalyticScratch.lean",
+      "original": ".lake/cusp-schur-physical-analytic-next/graph/CuspSchurPhysicalGraphAnalyticScratch.lean",
+      "sha256": "3403da3d553e822a9e3f65013f4c5b707c3daf2a7620e7aae4f85bdd4aa9663d"
+    },
+    {
+      "path": "dependency/CuspUnboundedFourierProfileSmooth.lean",
+      "original": ".lake/poincare-high-cusp-next/source/CuspUnboundedFourierProfileSmooth.lean",
+      "sha256": "91ec9cc044a169be239527cb8d5a4ddd69b7585f66ba75c3dd50a10222fb24f9"
+    },
+    {
+      "path": "dependency/CuspUnboundedProfileSmooth.lean",
+      "original": ".lake/modular-closed-weak-domain-next/dependency/source/CuspUnboundedProfileSmooth.lean",
+      "sha256": "432388b798e736612f4620da2b743ad320c0455b35522b8ffbb8e626171d8a4a"
+    },
+    {
+      "path": "dependency/FormTruncationLp.lean",
+      "original": ".lake/modular-closed-weak-domain-next/dependency/source/FormTruncationLp.lean",
+      "sha256": "fa87478d5a8327d477ade154f7aaa0a031edf6d8ace343ea8544a1e27b24a573"
+    },
+    {
+      "path": "dependency/FormTruncationScalar.lean",
+      "original": ".lake/modular-closed-weak-domain-next/dependency/source/FormTruncationScalar.lean",
+      "sha256": "cecfcc250e797deeccb580eec7c4f9d54b05149285daba09b320f966e2f23402"
+    },
+    {
+      "path": "dependency/HeightAwareCompositionScratch.lean",
+      "original": ".lake/poincare-higher-next/composition/source/HeightAwareCompositionScratch.lean",
+      "sha256": "ca64c9ebee35c0456b0b2176b715255591592479e4f093c95c0de904405f7158"
+    },
+    {
+      "path": "dependency/HyperbolicGreenTestScratch.lean",
+      "original": ".lake/poincare-green-test-next/source/HyperbolicGreenTestScratch.lean",
+      "sha256": "415f22dc80dd5a0cc8d66a66b4e413c64b2d42067d4c4f3f060dcf423ca96be4"
+    },
+    {
+      "path": "dependency/LaplacianConformalCompositionScratch.lean",
+      "original": ".lake/laplacian-covariance-next/source/LaplacianConformalCompositionScratch.lean",
+      "sha256": "1f489bc407d897825b4041090cbe0cfdd5557d0e40ab01feb3bb0ee72ad05231"
+    },
+    {
+      "path": "dependency/LaplacianConformalTraceScratch.lean",
+      "original": ".lake/laplacian-covariance-next/source/LaplacianConformalTraceScratch.lean",
+      "sha256": "dafe0ed65f4eacccdc43c666a2d418e20d4cfdceca3657c697debfb51740ecca"
+    },
+    {
+      "path": "dependency/LaplacianCoordinateScratch.lean",
+      "original": ".lake/laplacian-covariance-next/source/LaplacianCoordinateScratch.lean",
+      "sha256": "cc94fed56a741988586a1a85fe848a18d6dc1f7799001b878e030143b57cb18f"
+    },
+    {
+      "path": "dependency/LaplacianHolomorphicScratch.lean",
+      "original": ".lake/laplacian-covariance-next/source/LaplacianHolomorphicScratch.lean",
+      "sha256": "625eebf37905a1b0c0ef6078d8225955cca0623ffdda14036ec110844a82ec09"
+    },
+    {
+      "path": "dependency/LaplacianMobiusActionScratch.lean",
+      "original": ".lake/laplacian-covariance-next/source/LaplacianMobiusActionScratch.lean",
+      "sha256": "ec6bf48ccd596db96205a2a88352d8f4fb8fc0f44df95f6cea419dc8c57b534e"
+    },
+    {
+      "path": "dependency/LaplacianMobiusCovarianceScratch.lean",
+      "original": ".lake/laplacian-covariance-next/source/LaplacianMobiusCovarianceScratch.lean",
+      "sha256": "e9a31f25d2b4361f93364c893ad004696b06a925b88c88c2ac06445aec11f3cf"
+    },
+    {
+      "path": "dependency/LaplacianSecondChainScratch.lean",
+      "original": ".lake/laplacian-covariance-next/source/LaplacianSecondChainScratch.lean",
+      "sha256": "15e79d832749fb6a5da72bdcece6b202bd6e18a61702ce5169f7168081fd9ecf"
+    },
+    {
+      "path": "dependency/LaplacianSeedRadialScratch.lean",
+      "original": ".lake/laplacian-covariance-next/seed/source/LaplacianSeedRadialScratch.lean",
+      "sha256": "8c04e12f883ddb27e1c5e628abb69aeb0056648027347534768e1b005a39f039"
+    },
+    {
+      "path": "dependency/LaplacianSeedRepresentativeScratch.lean",
+      "original": ".lake/laplacian-covariance-next/seed/source/LaplacianSeedRepresentativeScratch.lean",
+      "sha256": "114b7d4c63a3fea3286576593eb37d7d88d311a60dca65a9beb66d89f41bd449"
+    },
+    {
+      "path": "dependency/LaplacianSeedResidualScratch.lean",
+      "original": ".lake/laplacian-covariance-next/seed/source/LaplacianSeedResidualScratch.lean",
+      "sha256": "3518434cd5eeb88f089701019ef4f120296fb670e08089042a8a71c48498dfdc"
+    },
+    {
+      "path": "dependency/LocalPoissonEvaluation.lean",
+      "original": ".lake/local-poisson-next/source/LocalPoissonEvaluation.lean",
+      "sha256": "6ffb941b65c031479eb6f8415a0094129646c7bb561509f420e51f4d06eb24be"
+    },
+    {
+      "path": "dependency/LocalPoissonJet.lean",
+      "original": ".lake/local-poisson-next/source/LocalPoissonJet.lean",
+      "sha256": "238e13253a770a74883dddb5fa95988d9d93af0288b6d24e71d56f2d6c5be95c"
+    },
+    {
+      "path": "dependency/LocalPoissonProjection.lean",
+      "original": ".lake/local-poisson-next/projection/source/LocalPoissonProjection.lean",
+      "sha256": "81e84c5ed8b78e931c0d542f9a4c7c90c824f9ec7cdf4a921969100a73b0340d"
+    },
+    {
+      "path": "dependency/LocalPoissonRegularity.lean",
+      "original": ".lake/local-poisson-next/source/LocalPoissonRegularity.lean",
+      "sha256": "bdae365aa9c9fd649fa2747c500f2ed261fc1c656dc54a50ec508075323e7e19"
+    },
+    {
+      "path": "dependency/LocalPoissonRegularityH1.lean",
+      "original": ".lake/local-poisson-next/source/LocalPoissonRegularityH1.lean",
+      "sha256": "071507e5a9a8881b09bb58138f472e47a44d3d66cd1565944c02a2149aa006eb"
+    },
+    {
+      "path": "dependency/LocalPoissonRegularityScalar.lean",
+      "original": ".lake/local-poisson-next/source/LocalPoissonRegularityScalar.lean",
+      "sha256": "6acf7ca3165acaf1625454a85617a13f4f7f6f1ee970ba127e478f2025d94458"
+    },
+    {
+      "path": "dependency/LocalSecondGreenScratch.lean",
+      "original": ".lake/poincare-green-test-next/source/LocalSecondGreenScratch.lean",
+      "sha256": "5b9ed42ee5c1ea718c5ad119002df237c1fb6b1c9103bbe9348d01e4cd539707"
+    },
+    {
+      "path": "dependency/LocalSmoothSeriesScratch.lean",
+      "original": ".lake/poincare-smooth-next/source/LocalSmoothSeriesScratch.lean",
+      "sha256": "283877ee9df1536e87b4ad315e53e7cc32c8c21a4a5d7b619f91298e283912a2"
+    },
+    {
+      "path": "dependency/MobiusHigherBoundScratch.lean",
+      "original": ".lake/poincare-higher-next/mobius/source/MobiusHigherBoundScratch.lean",
+      "sha256": "2b5e70c1de23243bb16fe1214c15a4c65f083f18798b6e2d3e8a48dd240fc742"
+    },
+    {
+      "path": "dependency/MobiusHigherDerivativeScratch.lean",
+      "original": ".lake/poincare-higher-next/mobius/source/MobiusHigherDerivativeScratch.lean",
+      "sha256": "6685c35fab3c7ae2b331953714aa2b1f1a725937d04a2faf5999cab47096e299"
+    },
+    {
+      "path": "dependency/MobiusHigherGeometryScratch.lean",
+      "original": ".lake/poincare-higher-next/mobius/source/MobiusHigherGeometryScratch.lean",
+      "sha256": "e2ff625b73427c6d64b45e6e89cfed4eceaba0f4261c6afd70a26ba0d9443b9b"
+    },
+    {
+      "path": "dependency/MobiusHigherRationalScratch.lean",
+      "original": ".lake/poincare-higher-next/mobius/source/MobiusHigherRationalScratch.lean",
+      "sha256": "b0acf158c62d20e2e2c11a11c89fea6de9ebaadc6cf13508f4c0801189a47583"
+    },
+    {
+      "path": "dependency/MobiusHigherRestrictionScratch.lean",
+      "original": ".lake/poincare-higher-next/mobius/source/MobiusHigherRestrictionScratch.lean",
+      "sha256": "307b3741c3f0fcbe5f4b09c3848d5c67d31e28ec147a99afa604ae7eda4af38e"
+    },
+    {
+      "path": "dependency/ModularCompactCorePeriodization.lean",
+      "original": ".lake/modular-closed-weak-domain-next/dependency/source/ModularCompactCorePeriodization.lean",
+      "sha256": "49c6c6f44fe7988ec929a11fa878ec2d3318174d384771b64fc0a74546bbcca2"
+    },
+    {
+      "path": "dependency/ModularCoreGreenTestScratch.lean",
+      "original": ".lake/modular-core-green-test-next/source/ModularCoreGreenTestScratch.lean",
+      "sha256": "d12196b7e710c8d8f124fa877e470c30de8f5cc66f0fb3309154e5049a98f585"
+    },
+    {
+      "path": "dependency/ModularCoreLaplacianDomainScratch.lean",
+      "original": ".lake/modular-core-weak-domain-next/source/ModularCoreLaplacianDomainScratch.lean",
+      "sha256": "ddfb792cee34c5ca0720e6ff05731f15989676e07882306d224a99934ed78b70"
+    },
+    {
+      "path": "dependency/ModularCoreWeakPairingScratch.lean",
+      "original": ".lake/modular-core-weak-domain-next/source/ModularCoreWeakPairingScratch.lean",
+      "sha256": "c69337e0ca91954e92beb8b29648a6a63932252adb930e413eb0c3247e3ffc3d"
+    },
+    {
+      "path": "dependency/ModularFiniteHeightCore.lean",
+      "original": ".lake/modular-closed-weak-domain-next/dependency/source/ModularFiniteHeightCore.lean",
+      "sha256": "3b00b399885dbbbaaa2e2aa5c80a72b008ac27a916911c7ca90e0b5060dee7f5"
+    },
+    {
+      "path": "dependency/ModularFormTruncation.lean",
+      "original": ".lake/modular-closed-weak-domain-next/dependency/source/ModularFormTruncation.lean",
+      "sha256": "1280b35ef48515e98218f98f63595797253b22dd95685f2aef363624d00b35dd"
+    },
+    {
+      "path": "dependency/ModularFormTruncationCore.lean",
+      "original": ".lake/modular-closed-weak-domain-next/dependency/source/ModularFormTruncationCore.lean",
+      "sha256": "70efc30a5133223bf63285e490a8bca8734592ba7df6b9e488943f969c4d9965"
+    },
+    {
+      "path": "dependency/ModularFormTruncationLp.lean",
+      "original": ".lake/modular-closed-weak-domain-next/dependency/source/ModularFormTruncationLp.lean",
+      "sha256": "b869179655d8126d97e4ae77cf99418ab6a6a0b24ec0b89c3d05ad3012ebdf47"
+    },
+    {
+      "path": "dependency/ModularLaplacianInvariantScratch.lean",
+      "original": ".lake/poincare-complement-equation-next/source/ModularLaplacianInvariantScratch.lean",
+      "sha256": "7806ddea38b17dfea7b63611b85889835c9b76d0c5c846bbcbe7589815722922"
+    },
+    {
+      "path": "dependency/ModularPeriodizationNormalizer.lean",
+      "original": ".lake/modular-closed-weak-domain-next/dependency/source/ModularPeriodizationNormalizer.lean",
+      "sha256": "bbde3f803c034e604d58c4eed9ed54e456f9cb333c25666086c17e6265888307"
+    },
+    {
+      "path": "dependency/ModularPositivePeriodization.lean",
+      "original": ".lake/modular-closed-weak-domain-next/dependency/source/ModularPositivePeriodization.lean",
+      "sha256": "883124559b83616abe99ff1ac8b20ef3a906db12dcb4de40654e5cc90d94b955"
+    },
+    {
+      "path": "dependency/ModularUpperCoreEvaluationScratch.lean",
+      "original": ".lake/poincare-common-region-next/source/ModularUpperCoreEvaluationScratch.lean",
+      "sha256": "85af98dc21143b2a73dabc889b355a7b8da92c3a04c1417d9c7b8e198820066a"
+    },
+    {
+      "path": "dependency/PoincareActionGradientScratch.lean",
+      "original": ".lake/poincare-gradient-next/source/PoincareActionGradientScratch.lean",
+      "sha256": "138776ef1e6e69d6aa87723dac119b4dfa32bc332d088b7f298af4a0d1e38f73"
+    },
+    {
+      "path": "dependency/PoincareCentralFactorScratch.lean",
+      "original": ".lake/poincare-central-factor-next/source/PoincareCentralFactorScratch.lean",
+      "sha256": "72d73f84230695023f4ada5c45e4b9fef1be449791421f79f73e20d9369d5a80"
+    },
+    {
+      "path": "dependency/PoincareCentralHeightCoherenceScratch.lean",
+      "original": ".lake/poincare-central-zeta-next/source/PoincareCentralHeightCoherenceScratch.lean",
+      "sha256": "9a37d6a0d87ef3f823c2dff71c9c6f70b33077193e1065756dd3bf52e6996190"
+    },
+    {
+      "path": "dependency/PoincareCentralNumeratorScratch.lean",
+      "original": ".lake/poincare-central-zeta-next/source/PoincareCentralNumeratorScratch.lean",
+      "sha256": "85a2bf913c27215329db69c1fbe222e15abe6359b475564354ba555da5768b35"
+    },
+    {
+      "path": "dependency/PoincareCentralQuotientScratch.lean",
+      "original": ".lake/poincare-central-zeta-next/source/PoincareCentralQuotientScratch.lean",
+      "sha256": "836bd58fe43c350fb9930ae40061ab1a5da46d59c2ed21c19348a484ab482143"
+    },
+    {
+      "path": "dependency/PoincareCommonRegionEvaluationScratch.lean",
+      "original": ".lake/poincare-common-region-next/source/PoincareCommonRegionEvaluationScratch.lean",
+      "sha256": "0fb9fa84ceedfa3487584ee0d3e164bcc467c5dbbae5bedcf8d8cd3f59fb1fc0"
+    },
+    {
+      "path": "dependency/PoincareCommonRegionResolventScratch.lean",
+      "original": ".lake/poincare-common-region-next/source/PoincareCommonRegionResolventScratch.lean",
+      "sha256": "fe46000afcb7de41179f7b90a2c2e46526cf7bcdc9065f18d94dab89dc5612e6"
+    },
+    {
+      "path": "dependency/PoincareCompactCoherenceScratch.lean",
+      "original": ".lake/poincare-canonical-threshold-next/source/PoincareCompactCoherenceScratch.lean",
+      "sha256": "8000ab13d3fb9f4d74c5cc52222b4da0bf6a5aee7e141ec36ab5ddebcfc2d652"
+    },
+    {
+      "path": "dependency/PoincareCompactContinuationScratch.lean",
+      "original": ".lake/poincare-compact-continuation-next/source/PoincareCompactContinuationScratch.lean",
+      "sha256": "771cc58c823b4161198be3a00486ca2573e811094149234b1f7586e39d297441"
+    },
+    {
+      "path": "dependency/PoincareCompactEnergyAnalyticScratch.lean",
+      "original": ".lake/poincare-energy-analytic-next/source/PoincareCompactEnergyAnalyticScratch.lean",
+      "sha256": "7a72b66c490aa29cff686902edaa7aad4338140922cc4a6e7c945b91372741ef"
+    },
+    {
+      "path": "dependency/PoincareCompactEnergyEntireScratch.lean",
+      "original": ".lake/poincare-energy-entire-next/source/PoincareCompactEnergyEntireScratch.lean",
+      "sha256": "e06c4dd0f54042ad3dc447cddd6c8c189a73500b2f5891e8c16d03c744338bc3"
+    },
+    {
+      "path": "dependency/PoincareCompactEnergyTermScratch.lean",
+      "original": ".lake/poincare-energy-analytic-next/source/PoincareCompactEnergyTermScratch.lean",
+      "sha256": "2c5a5b31f7becc7168c1f3e3db40a2a4e3d74335c4693f717f1507947f18c481"
+    },
+    {
+      "path": "dependency/PoincareCompactIntegralScratch.lean",
+      "original": ".lake/poincare-weak-next/source/PoincareCompactIntegralScratch.lean",
+      "sha256": "726f3f5e2bd6647d3d0962121c44771521975eea399cb2fd493893ff346b0e18"
+    },
+    {
+      "path": "dependency/PoincareCompactLaplacianIntegralScratch.lean",
+      "original": ".lake/poincare-weak-next/source/PoincareCompactLaplacianIntegralScratch.lean",
+      "sha256": "cc4e0c31eada2c80eed93a413d16e75b5e114b8c5b59c539434d914c3616ce67"
+    },
+    {
+      "path": "dependency/PoincareCompactMajorantScratch.lean",
+      "original": ".lake/poincare-weak-next/source/PoincareCompactMajorantScratch.lean",
+      "sha256": "db03a54734737ee00a1406c598498b5c7dddabbae7051588f7f01f6e7d1e28c3"
+    },
+    {
+      "path": "dependency/PoincareCompactMultiplierScratch.lean",
+      "original": ".lake/poincare-weak-next/source/PoincareCompactMultiplierScratch.lean",
+      "sha256": "71e82dd9a158c35cc3b7803cfba25f9005633ad2d1592ea35e8dff13a16c4bb6"
+    },
+    {
+      "path": "dependency/PoincareCompactSeriesAnalyticScratch.lean",
+      "original": ".lake/poincare-convergent-analytic-next/source/PoincareCompactSeriesAnalyticScratch.lean",
+      "sha256": "743b40b2c2c31d3d0d621c1c318a45add4f85c7152ff0637406487fc3d6a2c85"
+    },
+    {
+      "path": "dependency/PoincareCompactTermAnalyticScratch.lean",
+      "original": ".lake/poincare-convergent-analytic-next/source/PoincareCompactTermAnalyticScratch.lean",
+      "sha256": "6fae40cd787b8e61d14f007a1346b3c334940178a17d3d2e5b3c68a4d4a4a332"
+    },
+    {
+      "path": "dependency/PoincareComplementCoreScratch.lean",
+      "original": ".lake/poincare-complement-equation-next/source/PoincareComplementCoreScratch.lean",
+      "sha256": "4d3b8f72ffc53200f352171929cc3667c383a0b3a0270ae51c30eb4c1fdfdfba"
+    },
+    {
+      "path": "dependency/PoincareComplementCutoffResidualScratch.lean",
+      "original": ".lake/poincare-complement-equation-next/source/PoincareComplementCutoffResidualScratch.lean",
+      "sha256": "87cfaebf129e08af032c5cf97b7e816ebbb82c1960273fb8141f557a08fac78c"
+    },
+    {
+      "path": "dependency/PoincareComplementEquationScratch.lean",
+      "original": ".lake/poincare-complement-equation-next/source/PoincareComplementEquationScratch.lean",
+      "sha256": "50c53fcfee14962e1c69e74f32687b23e894bf55a31f68ae2b4dce92751a78b0"
+    },
+    {
+      "path": "dependency/PoincareComplementGradientScratch.lean",
+      "original": ".lake/poincare-complement-gradient-next/source/PoincareComplementGradientScratch.lean",
+      "sha256": "f8991b9b618ab6d74818b8784c76d5f40ac61d69f0136f72bcfd63bb3e4d2f64"
+    },
+    {
+      "path": "dependency/PoincareComplementResidualValueScratch.lean",
+      "original": ".lake/poincare-common-region-next/source/PoincareComplementResidualValueScratch.lean",
+      "sha256": "a459ba8fcc6f9f74146c9e8fe75d2c725dc5769155304aff5fd442e83eb81c3f"
+    },
+    {
+      "path": "dependency/PoincareComplementSmoothScratch.lean",
+      "original": ".lake/poincare-complement-smooth-next/source/PoincareComplementSmoothScratch.lean",
+      "sha256": "2c88eac9488e2db68c53ee56c558d879df95d0b8e66404005121e1ed618ff33a"
+    },
+    {
+      "path": "dependency/PoincareComplementStripScratch.lean",
+      "original": ".lake/poincare-complement-smooth-next/source/PoincareComplementStripScratch.lean",
+      "sha256": "3b754dd39745cc7d9faa831f1cdf74729891ee27af393587f660a79f0388a71d"
+    },
+    {
+      "path": "dependency/PoincareContinuationRegionScratch.lean",
+      "original": ".lake/poincare-canonical-threshold-next/source/PoincareContinuationRegionScratch.lean",
+      "sha256": "bd956e93442da8d5bcba032239a932fc270db867b4f53d2f5f93dae838c9ed3a"
+    },
+    {
+      "path": "dependency/PoincareCoprimeResidueScratch.lean",
+      "original": ".lake/poincare-fourier-arithmetic-next/source/PoincareCoprimeResidueScratch.lean",
+      "sha256": "05b799714fb47b484cee825f663505484902a3820357b416fad5134120aa71e0"
+    },
+    {
+      "path": "dependency/PoincareDirectRemnantGradientScratch.lean",
+      "original": ".lake/poincare-complement-gradient-next/source/PoincareDirectRemnantGradientScratch.lean",
+      "sha256": "ba0d552a3d6452abb6608bd47f728d52a68840d238583f6c080d0f59fd3af785"
+    },
+    {
+      "path": "dependency/PoincareEnergyContinuationScratch.lean",
+      "original": ".lake/poincare-general-threshold-next/source/PoincareEnergyContinuationScratch.lean",
+      "sha256": "d48d3a5d364b14414b3acbf377877ec8a6545abb7567a520dc9e0c1922560c6f"
+    },
+    {
+      "path": "dependency/PoincareEnergyFactorHigherScratch.lean",
+      "original": ".lake/poincare-energy-smooth-next/source/PoincareEnergyFactorHigherScratch.lean",
+      "sha256": "1c0db212b021f7153e8e439e2eb2a7463ddf17104aaf4dbf2cf874138c77e55c"
+    },
+    {
+      "path": "dependency/PoincareEnergyHigherScratch.lean",
+      "original": ".lake/poincare-energy-smooth-next/source/PoincareEnergyHigherScratch.lean",
+      "sha256": "ebe7334933ce11a41074fccbabcd8d2d678a4abc3761acbff62bd296c5b5ddcb"
+    },
+    {
+      "path": "dependency/PoincareEnergyIdentificationScratch.lean",
+      "original": ".lake/poincare-energy-identification-next/source/PoincareEnergyIdentificationScratch.lean",
+      "sha256": "ce6f58e4138d5b39498628564a772fc8601018c566d6e96a51afb3d2349f69ca"
+    },
+    {
+      "path": "dependency/PoincareEnergySeedBasicScratch.lean",
+      "original": ".lake/poincare-energy-smooth-next/source/PoincareEnergySeedBasicScratch.lean",
+      "sha256": "c31216b737fd25227e296bb71044199db1b8b01e16d9e3129dce0a44d8561985"
+    },
+    {
+      "path": "dependency/PoincareEnergySeedHigherScratch.lean",
+      "original": ".lake/poincare-energy-smooth-next/source/PoincareEnergySeedHigherScratch.lean",
+      "sha256": "df64880426f13fc0d063f4ffb96a855d0eeba5df59e1f2847a00a28488319d0a"
+    },
+    {
+      "path": "dependency/PoincareEnergySeriesSmoothScratch.lean",
+      "original": ".lake/poincare-energy-smooth-next/source/PoincareEnergySeriesSmoothScratch.lean",
+      "sha256": "425a2fae1c94c960ca1ace95dfea2659725919d69c74e79b430f9cc932ebdb38"
+    },
+    {
+      "path": "dependency/PoincareFourierBesselTransformScratch.lean",
+      "original": ".lake/poincare-fourier-bessel-next/source/PoincareFourierBesselTransformScratch.lean",
+      "sha256": "6ae1a646bae4b2af7bf393efb9d39e233639dd7c3e0d3b2cc20e1d5514b7219e"
+    },
+    {
+      "path": "dependency/PoincareFourierCentralFactorScratch.lean",
+      "original": ".lake/poincare-fourier-remainder-next/source/PoincareFourierCentralFactorScratch.lean",
+      "sha256": "52cd17ac9c7a6507f497d5b5730d6a2a7ee2fd7be91a428bc64829f0422bf975"
+    },
+    {
+      "path": "dependency/PoincareFourierCentralPowerScratch.lean",
+      "original": ".lake/poincare-fourier-bessel-next/source/PoincareFourierCentralPowerScratch.lean",
+      "sha256": "79a8d9ac4a8193c0403011eb6f13ed3a1481cf150dc52df8dcbd10fca52f3359"
+    },
+    {
+      "path": "dependency/PoincareFourierCentralSplitScratch.lean",
+      "original": ".lake/poincare-fourier-remainder-next/source/PoincareFourierCentralSplitScratch.lean",
+      "sha256": "8fefbd9c8e0771eeab33f0da042bef888168202efd90b475d3faaf245d3b5216"
+    },
+    {
+      "path": "dependency/PoincareFourierContinuationScratch.lean",
+      "original": ".lake/poincare-fourier-continuation-next/source/PoincareFourierContinuationScratch.lean",
+      "sha256": "7fd02d8d3ad289856f37d26f4b566ad1af85623876f06850db8856d2684ee455"
+    },
+    {
+      "path": "dependency/PoincareFourierCoordinateScratch.lean",
+      "original": ".lake/poincare-fourier-unfold-next/source/PoincareFourierCoordinateScratch.lean",
+      "sha256": "7b5ce41b772c6953c4027767996af668f04548d175d0dd5a14c0552e465ac250"
+    },
+    {
+      "path": "dependency/PoincareFourierDenominatorScratch.lean",
+      "original": ".lake/poincare-fourier-regroup-next/source/PoincareFourierDenominatorScratch.lean",
+      "sha256": "7af0b274f4fc4542c2a1c8b546b679be584b427fc35e1eba467245159d67a38d"
+    },
+    {
+      "path": "dependency/PoincareFourierIdentityScratch.lean",
+      "original": ".lake/poincare-fourier-integral-next/source/PoincareFourierIdentityScratch.lean",
+      "sha256": "10777fc75043796291481bf452c7c3421afaaacd8d3ff4019ec8e2fa340896f2"
+    },
+    {
+      "path": "dependency/PoincareFourierIndexScratch.lean",
+      "original": ".lake/poincare-fourier-regroup-next/source/PoincareFourierIndexScratch.lean",
+      "sha256": "0cefad5688772bf2c1918082a58ad2dda7e5d32cb25787d4979e3b3640bce452"
+    },
+    {
+      "path": "dependency/PoincareFourierIntegralScratch.lean",
+      "original": ".lake/poincare-fourier-integral-next/source/PoincareFourierIntegralScratch.lean",
+      "sha256": "4e66b83dce05894bba9591074cac8297f922415b118544f44d4fef869dd5dd59"
+    },
+    {
+      "path": "dependency/PoincareFourierKernelScratch.lean",
+      "original": ".lake/poincare-fourier-unfold-next/source/PoincareFourierKernelScratch.lean",
+      "sha256": "0516d369c5b604797ba3feed613d30b2b70e0b9ab0122bbac1b3ace235e0d50d"
+    },
+    {
+      "path": "dependency/PoincareFourierMatrixScratch.lean",
+      "original": ".lake/poincare-fourier-integral-next/source/PoincareFourierMatrixScratch.lean",
+      "sha256": "eeac02d15f073a51ac70ca828b6b4cd845cef2f024a9775be10129be7d645687"
+    },
+    {
+      "path": "dependency/PoincareFourierNonidentityScratch.lean",
+      "original": ".lake/poincare-fourier-regroup-next/source/PoincareFourierNonidentityScratch.lean",
+      "sha256": "28f49ea1b684611ece285b7ae64cbae689da3e327ac097aaf862cab24bcbaacc"
+    },
+    {
+      "path": "dependency/PoincareFourierPrimitiveScratch.lean",
+      "original": ".lake/poincare-fourier-integral-next/source/PoincareFourierPrimitiveScratch.lean",
+      "sha256": "34f0ca91c64b1643ed33b659a04ce9521b5d04b0d4f0f95665467e424be95a12"
+    },
+    {
+      "path": "dependency/PoincareFourierRegroupScratch.lean",
+      "original": ".lake/poincare-fourier-regroup-next/source/PoincareFourierRegroupScratch.lean",
+      "sha256": "4f1864601c10cfc8d78a7cbb71a6b02b8e3ce5b47d1951a05362962d7436715a"
+    },
+    {
+      "path": "dependency/PoincareFourierRemainderBoundScratch.lean",
+      "original": ".lake/poincare-fourier-remainder-next/source/PoincareFourierRemainderBoundScratch.lean",
+      "sha256": "ff74d5c704a5943a628479a6cfb5efb44ac3e6e08aca7b794c9377603c26555a"
+    },
+    {
+      "path": "dependency/PoincareFourierRemainderEstimateScratch.lean",
+      "original": ".lake/poincare-fourier-remainder-next/source/PoincareFourierRemainderEstimateScratch.lean",
+      "sha256": "710a784a1bcc24b0900e471f420d4258f2732c3f94efed3083f430dfaf2636e2"
+    },
+    {
+      "path": "dependency/PoincareFourierRemainderKernelScratch.lean",
+      "original": ".lake/poincare-fourier-remainder-next/source/PoincareFourierRemainderKernelScratch.lean",
+      "sha256": "2ba932378cfdd294eae70585c9dcde83665e5da39d02d25a1c2f048c97169e25"
+    },
+    {
+      "path": "dependency/PoincareFourierRemainderSeriesScratch.lean",
+      "original": ".lake/poincare-fourier-remainder-next/source/PoincareFourierRemainderSeriesScratch.lean",
+      "sha256": "11fcaad92983e95b60a8b9c83ae4a3c2f15519720c6b7fd9e63e30fc628d8431"
+    },
+    {
+      "path": "dependency/PoincareFourierRemainderThresholdScratch.lean",
+      "original": ".lake/poincare-fourier-remainder-next/source/PoincareFourierRemainderThresholdScratch.lean",
+      "sha256": "4f0f17f3caefaa37717131ef4020f9adb5fd3f68f59920132d92fcb2950200cf"
+    },
+    {
+      "path": "dependency/PoincareFourierUnfoldScratch.lean",
+      "original": ".lake/poincare-fourier-unfold-next/source/PoincareFourierUnfoldScratch.lean",
+      "sha256": "985493d8fd71596fc7b483c6233a15f4fa80c991ffa9aedb75a7012f54988b63"
+    },
+    {
+      "path": "dependency/PoincareFullConvergenceIdentificationScratch.lean",
+      "original": ".lake/poincare-full-convergence-next/source/PoincareFullConvergenceIdentificationScratch.lean",
+      "sha256": "9c145d2cc488be321e299066701137afac1881389846f7f63c428a663c934f96"
+    },
+    {
+      "path": "dependency/PoincareGammaGaussianIntegrableScratch.lean",
+      "original": ".lake/poincare-gamma-gaussian-next/source/PoincareGammaGaussianIntegrableScratch.lean",
+      "sha256": "724089256d3643bf21ba370e80f9611272082b1381ff3e47b592b268605bfa42"
+    },
+    {
+      "path": "dependency/PoincareGammaGaussianSliceScratch.lean",
+      "original": ".lake/poincare-gamma-gaussian-next/source/PoincareGammaGaussianSliceScratch.lean",
+      "sha256": "a063cf5722001774cb48a1c7767f7e2bb89050b2a7cb3b1a6b57508d04b93226"
+    },
+    {
+      "path": "dependency/PoincareGammaGaussianTransformScratch.lean",
+      "original": ".lake/poincare-gamma-gaussian-next/source/PoincareGammaGaussianTransformScratch.lean",
+      "sha256": "b53f7024fce94175fab97d2ea6f8f56761c001efcf9ec5eec02fb03a1878a6c1"
+    },
+    {
+      "path": "dependency/PoincareGammaRateScratch.lean",
+      "original": ".lake/poincare-gamma-gaussian-next/source/PoincareGammaRateScratch.lean",
+      "sha256": "9295e03e224009d96b079b661592d568afa3fd6be428fa0d9b811bcd3da4e01a"
+    },
+    {
+      "path": "dependency/PoincareGaussianFourierScratch.lean",
+      "original": ".lake/poincare-gamma-gaussian-next/source/PoincareGaussianFourierScratch.lean",
+      "sha256": "74ec7a909d42eb86301cd212983d3e43e7f6e9057415ec083dce13921bbd961f"
+    },
+    {
+      "path": "dependency/PoincareGeneralThresholdScratch.lean",
+      "original": ".lake/poincare-general-threshold-next/source/PoincareGeneralThresholdScratch.lean",
+      "sha256": "15bee970b822bce7e3cdab277042cb38afd66b5a67bd17bc6f66de7d59194a4f"
+    },
+    {
+      "path": "dependency/PoincareHighCuspBoundScratch.lean",
+      "original": ".lake/poincare-high-cusp-next/source/PoincareHighCuspBoundScratch.lean",
+      "sha256": "fabb526609ba56bd2d0ac088417e8d62ffe27db515ff04990dfab736cbaba7e3"
+    },
+    {
+      "path": "dependency/PoincareHighCuspComplexAnalyticScratch.lean",
+      "original": ".lake/poincare-high-cusp-analytic-next/source/PoincareHighCuspComplexAnalyticScratch.lean",
+      "sha256": "18fcc76555f5f554257bedae721634f724b443db5df97fc4ccbddefbebbbe26f"
+    },
+    {
+      "path": "dependency/PoincareHighCuspFiniteScratch.lean",
+      "original": ".lake/poincare-high-cusp-analytic-next/source/PoincareHighCuspFiniteScratch.lean",
+      "sha256": "1a5c7e70f4da9e7a2be157db513278823c08a391929aa554e454f3ae87260bf7"
+    },
+    {
+      "path": "dependency/PoincareHighCuspLiftScratch.lean",
+      "original": ".lake/poincare-high-cusp-next/source/PoincareHighCuspLiftScratch.lean",
+      "sha256": "086fd9507db4a1b4c05b436d6d02aa47493517bac9cbe33ccfa174b37ac8fcd0"
+    },
+    {
+      "path": "dependency/PoincareHighCuspNormAnalyticScratch.lean",
+      "original": ".lake/poincare-high-cusp-analytic-next/source/PoincareHighCuspNormAnalyticScratch.lean",
+      "sha256": "b5b6a81cbb4914656a9b28b3c66eaccad882ac210f7af0275d3bb715b303ea57"
+    },
+    {
+      "path": "dependency/PoincareHighCuspSplitScratch.lean",
+      "original": ".lake/poincare-high-cusp-next/source/PoincareHighCuspSplitScratch.lean",
+      "sha256": "291b60f3e276d31e1307ebb98a85076ca4de48505d21477b4b69d168e4cec0bb"
+    },
+    {
+      "path": "dependency/PoincareHighCuspTermAnalyticScratch.lean",
+      "original": ".lake/poincare-high-cusp-analytic-next/source/PoincareHighCuspTermAnalyticScratch.lean",
+      "sha256": "138c33cddc0ad5174c50e3cfbce9e18e4f4d98f86c7b233251e0779d657cf4dd"
+    },
+    {
+      "path": "dependency/PoincareHigherActionScratch.lean",
+      "original": ".lake/poincare-higher-next/composition/source/PoincareHigherActionScratch.lean",
+      "sha256": "970ad857f8a510120d0bf0a1c752782a2a712551cbec5d7ccb4311ab615b2599"
+    },
+    {
+      "path": "dependency/PoincareHigherCompositionScratch.lean",
+      "original": ".lake/poincare-higher-next/composition/source/PoincareHigherCompositionScratch.lean",
+      "sha256": "7d9ff34d2033dbc08def70915c9d4d36b34f91085c658e8b96bb277f6842e22f"
+    },
+    {
+      "path": "dependency/PoincareHigherMajorantScratch.lean",
+      "original": ".lake/poincare-higher-next/composition/source/PoincareHigherMajorantScratch.lean",
+      "sha256": "5017292d4577b48dec808d3c9c1efc909b255b17c3ee3ee450cf687510e97f20"
+    },
+    {
+      "path": "dependency/PoincareHigherRowScratch.lean",
+      "original": ".lake/poincare-higher-next/composition/source/PoincareHigherRowScratch.lean",
+      "sha256": "a4b389ce3ab0c8bdf34c008e6525f06701fcf6695b420a25b4d0edb343e7348d"
+    },
+    {
+      "path": "dependency/PoincareHorizontalFunctionalScratch.lean",
+      "original": ".lake/poincare-fourier-continuation-next/source/PoincareHorizontalFunctionalScratch.lean",
+      "sha256": "3fa03a25a85099296a694e43b684d4488b029765a483ec8f0c7182b2b8e56cb9"
+    },
+    {
+      "path": "dependency/PoincareHyperbolicIntegralSeriesScratch.lean",
+      "original": ".lake/poincare-weak-pde-next/source/PoincareHyperbolicIntegralSeriesScratch.lean",
+      "sha256": "153adf517c7ffe5575d04d3e2858486e6cb33b78c539230fce90f903a3d7b084"
+    },
+    {
+      "path": "dependency/PoincareLaplacianTestScratch.lean",
+      "original": ".lake/poincare-weak-next/source/PoincareLaplacianTestScratch.lean",
+      "sha256": "23c514ab737713c48817997164d30342f8b8e9b74e9072b7442cbc445ccab872"
+    },
+    {
+      "path": "dependency/PoincareMatrixResiduePhaseScratch.lean",
+      "original": ".lake/poincare-fourier-arithmetic-next/source/PoincareMatrixResiduePhaseScratch.lean",
+      "sha256": "90bdbb7de9d1b8040deb02583ee91e0b8884376a98ce816699d51544abf25142"
+    },
+    {
+      "path": "dependency/PoincareModularSmoothTransportScratch.lean",
+      "original": ".lake/poincare-complement-smooth-next/source/PoincareModularSmoothTransportScratch.lean",
+      "sha256": "1b2b7e7dca0ed5f6caf933b727f89fba97d67e5c0acf81df060ac35a24a958c1"
+    },
+    {
+      "path": "dependency/PoincareNonidentityGradientBoundScratch.lean",
+      "original": ".lake/poincare-complement-gradient-next/source/PoincareNonidentityGradientBoundScratch.lean",
+      "sha256": "5ab19d81c6da661a270db9f540cf33399ab0f898919d36d575da1f945fd52540"
+    },
+    {
+      "path": "dependency/PoincarePhysicalResponseScratch.lean",
+      "original": ".lake/poincare-physical-response-next/PoincarePhysicalResponseScratch.lean",
+      "sha256": "a65b9bd650114922083581bea9a8bac6435b10a4c4c7e82f07e3e2449cba87e8"
+    },
+    {
+      "path": "dependency/PoincarePositiveCosetScratch.lean",
+      "original": ".lake/poincare-fourier-regroup-next/source/PoincarePositiveCosetScratch.lean",
+      "sha256": "7e6777c6df30a5b6669eab32e9931614091b7c08251fb19c1c9b62d65c29a15b"
+    },
+    {
+      "path": "dependency/PoincarePositiveRowScratch.lean",
+      "original": ".lake/poincare-fourier-regroup-next/source/PoincarePositiveRowScratch.lean",
+      "sha256": "fdc8bea416541c82496b902f2ccec6f93847fc6883f2cdd3c065e0496d03cda4"
+    },
+    {
+      "path": "dependency/PoincarePowerHigherScratch.lean",
+      "original": ".lake/poincare-higher-next/seed/source/PoincarePowerHigherScratch.lean",
+      "sha256": "fd0e1bc9584b673c5195ab0b2f547798548b333b6f265a1dc29a08ae96660dbe"
+    },
+    {
+      "path": "dependency/PoincarePrimitiveSpinScratch.lean",
+      "original": ".lake/poincare-fourier-integral-next/source/PoincarePrimitiveSpinScratch.lean",
+      "sha256": "5e1785cec4ca0bec013242945e70248b059c36fad3d0353c56d6ffd82d1befcb"
+    },
+    {
+      "path": "dependency/PoincareRemainderAnalyticScratch.lean",
+      "original": ".lake/poincare-fourier-remainder-next/source/PoincareRemainderAnalyticScratch.lean",
+      "sha256": "894e71c4ae5f6ee062ebc9e6409edd8d3724eacbfb5d08b43ef79afde9d69e22"
+    },
+    {
+      "path": "dependency/PoincareRemainderRadialScratch.lean",
+      "original": ".lake/poincare-fourier-remainder-next/source/PoincareRemainderRadialScratch.lean",
+      "sha256": "31fac663a2d4e02cfd3e62fc7a1e68393b9b9c642a5ccb194bd800da2070cd00"
+    },
+    {
+      "path": "dependency/PoincareResidualContinuationScratch.lean",
+      "original": ".lake/poincare-compact-continuation-next/source/PoincareResidualContinuationScratch.lean",
+      "sha256": "6cce46aa7279f5ddb9aca2883c74317e41f6928907e1afbcf8229a9a98034efc"
+    },
+    {
+      "path": "dependency/PoincareResidualGradientScratch.lean",
+      "original": ".lake/poincare-complement-gradient-next/source/PoincareResidualGradientScratch.lean",
+      "sha256": "cd104b2293e26c45fb1733e9dc03077f2cbb525365a927b677259b1c40ae3926"
+    },
+    {
+      "path": "dependency/PoincareResidueRowScratch.lean",
+      "original": ".lake/poincare-fourier-unfold-next/source/PoincareResidueRowScratch.lean",
+      "sha256": "11fd7fc321c7a0c21c3271659729e9786e8c88faff0915a26f71917c8aeff1bb"
+    },
+    {
+      "path": "dependency/PoincareScalarIdentificationScratch.lean",
+      "original": ".lake/poincare-scalar-identification-next/PoincareScalarIdentificationScratch.lean",
+      "sha256": "9985de51130633654fa5fb538fda91395387566e572b82fd97d7efb9503cd438"
+    },
+    {
+      "path": "dependency/PoincareSeedGradientScratch.lean",
+      "original": ".lake/poincare-gradient-next/source/PoincareSeedGradientScratch.lean",
+      "sha256": "013926b07fae9b4bbd53d9a3fca5f680594cc073dfd900fe170f90e206abc045"
+    },
+    {
+      "path": "dependency/PoincareSeedHigherScratch.lean",
+      "original": ".lake/poincare-higher-next/seed/source/PoincareSeedHigherScratch.lean",
+      "sha256": "20b77825412a432012a2fbbc960cd0e6b5a4b254aaeef8e93019711d43137ad3"
+    },
+    {
+      "path": "dependency/PoincareSeriesC1Scratch.lean",
+      "original": ".lake/poincare-c1-next/source/PoincareSeriesC1Scratch.lean",
+      "sha256": "77ec9fc1d408d3d0501a07bfca6f58ad57a47ec559fc741c1ca7311386491729"
+    },
+    {
+      "path": "dependency/PoincareSeriesDifferentiableScratch.lean",
+      "original": ".lake/poincare-c1-next/source/PoincareSeriesDifferentiableScratch.lean",
+      "sha256": "d4be64cfa011a9cfd984f0390b78ed7a18df54d514ceaf418c0ada18ef6f2c3c"
+    },
+    {
+      "path": "dependency/PoincareSeriesPointwiseScratch.lean",
+      "original": ".lake/poincare-complement-equation-next/source/PoincareSeriesPointwiseScratch.lean",
+      "sha256": "6ab3409afaf558a9e42bf59fe56e35859ff295c9a2b0eca2b90f687875f811f2"
+    },
+    {
+      "path": "dependency/PoincareSeriesSmoothScratch.lean",
+      "original": ".lake/poincare-smooth-next/source/PoincareSeriesSmoothScratch.lean",
+      "sha256": "09a2bf530ced50a23cb4d5295efa6a82768ec136c3c4c12ba3efdd1240d2a305"
+    },
+    {
+      "path": "dependency/PoincareSeriesWeakEquationScratch.lean",
+      "original": ".lake/poincare-weak-pde-next/source/PoincareSeriesWeakEquationScratch.lean",
+      "sha256": "f393dd569e95a6ba4acec283e1cbca443e9ff38f68a5591a7c8784558a7f3be1"
+    },
+    {
+      "path": "dependency/PoincareTermGradientScratch.lean",
+      "original": ".lake/poincare-gradient-next/source/PoincareTermGradientScratch.lean",
+      "sha256": "953ae6a2376ddac7d6e106125d54dd9d9c98dea2ae21451351c27f8d530e9019"
+    },
+    {
+      "path": "dependency/PoincareTermIntegralResidualScratch.lean",
+      "original": ".lake/poincare-weak-pde-next/source/PoincareTermIntegralResidualScratch.lean",
+      "sha256": "5d0db0fdffd7f45671330cb40a72aa372000ccb1ab3190496da0b4f59e0ad842"
+    },
+    {
+      "path": "dependency/PoincareTermRegularityScratch.lean",
+      "original": ".lake/poincare-c1-next/source/PoincareTermRegularityScratch.lean",
+      "sha256": "1f0d6a1b992aa030397fe6a67220b980babb5ada111a16a7f2667a15b174a2e5"
+    },
+    {
+      "path": "dependency/PoincareThresholdModularScratch.lean",
+      "original": ".lake/poincare-canonical-threshold-next/source/PoincareThresholdModularScratch.lean",
+      "sha256": "2333e75bb94380b5d6826f15c3cba1e06083ba04dfed298badc700f216637af1"
+    },
+    {
+      "path": "dependency/PoincareThresholdValueScratch.lean",
+      "original": ".lake/poincare-canonical-threshold-next/source/PoincareThresholdValueScratch.lean",
+      "sha256": "ea4ed42c48758fea66d8471ef06de61e88c98305b1cb0d7533cbde960b48330f"
+    },
+    {
+      "path": "dependency/RealSecondChainScratch.lean",
+      "original": ".lake/spatial-point-kernel-next/RealSecondChainScratch.lean",
+      "sha256": "d8650619a91660fe317a0e2cbae84d4352ef996b4cdc940c0f2169db8737840d"
+    },
+    {
+      "path": "dependency/SpatialCayleyGeometryScratch.lean",
+      "original": ".lake/spatial-point-mass-next/SpatialCayleyGeometryScratch.lean",
+      "sha256": "b67894dff9c1f29dc47f8d6ee425bea76c6d1494079fa49482602ab4d1e74f13"
+    },
+    {
+      "path": "dependency/SpatialDiskIntegralScratch.lean",
+      "original": ".lake/spatial-point-mass-next/SpatialDiskIntegralScratch.lean",
+      "sha256": "c3b26970b185077962b5005762f297947feb246fabe1d9aa3fde590e5080e26c"
+    },
+    {
+      "path": "dependency/SpatialIntegrableSeriesScratch.lean",
+      "original": ".lake/spatial-orbit-l1-next/SpatialIntegrableSeriesScratch.lean",
+      "sha256": "55a0d5f286ffc9bf7fbfa8d201226af41c6f050e3ce246667495cd6ff743b36c"
+    },
+    {
+      "path": "dependency/SpatialOrbitContinuityScratch.lean",
+      "original": ".lake/spatial-orbit-schur-input-next/SpatialOrbitContinuityScratch.lean",
+      "sha256": "7f2584ee0cfc79e34e99d01830496a4989fe6078382c71b353c30b5e1ca2df36"
+    },
+    {
+      "path": "dependency/SpatialOrbitKernelBasicScratch.lean",
+      "original": ".lake/spatial-orbit-l1-next/SpatialOrbitKernelBasicScratch.lean",
+      "sha256": "237445bb857cdba537053e41a4bda5385fc9e6a97bbe6ccb38e25c07b8b95123"
+    },
+    {
+      "path": "dependency/SpatialOrbitNormalScratch.lean",
+      "original": ".lake/spatial-orbit-normal-next/SpatialOrbitNormalScratch.lean",
+      "sha256": "0c4dd757cc1551ad0ffd8ed098af82eccd723f079b4d04f5581556e37a3b1499"
+    },
+    {
+      "path": "dependency/SpatialOrbitRealScratch.lean",
+      "original": ".lake/spatial-orbit-schur-input-next/SpatialOrbitRealScratch.lean",
+      "sha256": "d1aebd42c81b6b80d0dc74dc1eae8a4829c6ae988cc13cf8829a916dd14302df"
+    },
+    {
+      "path": "dependency/SpatialOrbitSummableScratch.lean",
+      "original": ".lake/spatial-orbit-normal-next/SpatialOrbitSummableScratch.lean",
+      "sha256": "39dfcb52e43717a211088c10e214947bdb1147eb89a8dd5fceb76b32a7ff3f12"
+    },
+    {
+      "path": "dependency/SpatialPointKernelBasicScratch.lean",
+      "original": ".lake/spatial-point-kernel-next/SpatialPointKernelBasicScratch.lean",
+      "sha256": "8fdf72b65dced980dfa6434ad1539cc1172635f06ef44c9363848d1baa26ccd4"
+    },
+    {
+      "path": "dependency/SpatialPointKernelComplexIntegrableScratch.lean",
+      "original": ".lake/spatial-orbit-l1-next/SpatialPointKernelComplexIntegrableScratch.lean",
+      "sha256": "0167648e20135a6cc0a2de6cf43e82bc229b78d0558afed827af2d8f3f40a076"
+    },
+    {
+      "path": "dependency/SpatialPointKernelCovarianceScratch.lean",
+      "original": ".lake/spatial-point-covariance-next/SpatialPointKernelCovarianceScratch.lean",
+      "sha256": "f17d8baff00ac2f108ff888a048c643956f0d14a5d6859fddc1dd01d0e6672b5"
+    },
+    {
+      "path": "dependency/SpatialPointKernelLocalComparisonScratch.lean",
+      "original": ".lake/spatial-point-comparison-next/source/SpatialPointKernelLocalComparisonScratch.lean",
+      "sha256": "548706df247d86f08074cf7f86762a1bddc3351294165cb5fd2000b687b3ac29"
+    },
+    {
+      "path": "dependency/SpatialPointKernelMassAllScratch.lean",
+      "original": ".lake/spatial-point-mass-next/SpatialPointKernelMassAllScratch.lean",
+      "sha256": "be58e9f8c63e0c9007ec9c107f6e4d168e564e5177803d98ff9f9fe8cdd22a78"
+    },
+    {
+      "path": "dependency/SpatialPointKernelMassInvariantScratch.lean",
+      "original": ".lake/spatial-point-covariance-next/SpatialPointKernelMassInvariantScratch.lean",
+      "sha256": "3006a71c2feecdf85ba8b5a4ef57eb53b8d0d396c2705c86bb94b5614d5da551"
+    },
+    {
+      "path": "dependency/SpatialPointKernelMassScratch.lean",
+      "original": ".lake/spatial-point-mass-next/SpatialPointKernelMassScratch.lean",
+      "sha256": "88d304d62d7ddf749255596e388c8231dd1a31eb11cabfaa3d1a8d28348efe88"
+    },
+    {
+      "path": "dependency/SpatialPointKernelRecurrenceScratch.lean",
+      "original": ".lake/spatial-point-kernel-next/SpatialPointKernelRecurrenceScratch.lean",
+      "sha256": "d5b5973fca0543d6902f6e683beff71a5372a3d115d27d9211b89f1361fcb86b"
+    },
+    {
+      "path": "dependency/SpatialPointParameterDerivScratch.lean",
+      "original": ".lake/spatial-point-kernel-next/SpatialPointParameterDerivScratch.lean",
+      "sha256": "7ed146796b010d2437a61cf5b216999e3080213cf1bc8cc35a4beff91768d972"
+    },
+    {
+      "path": "dependency/SpatialRadialIntegralScratch.lean",
+      "original": ".lake/spatial-point-mass-next/SpatialRadialIntegralScratch.lean",
+      "sha256": "da52ccd72e78b2052cdb58ae477c298e2d8401bd9f479984ff0c2b7e3bc99883"
+    },
+    {
+      "path": "dependency/SpatialRadialPowerScratch.lean",
+      "original": ".lake/spatial-point-kernel-next/SpatialRadialPowerScratch.lean",
+      "sha256": "f4160ba00a45b50d3ac1291861b8ecf8600513bbe374dd9316ab3611c174b665"
+    },
+    {
+      "path": "dependency/SpatialSummabilityTopologyScratch.lean",
+      "original": ".lake/spatial-orbit-normal-next/SpatialSummabilityTopologyScratch.lean",
+      "sha256": "947979a522ff276151aebd969a402c55f002d4253d3ecb98df7dc2141e166fdc"
+    },
+    {
+      "path": "dependency/UpperCutoffCommonHeight.lean",
+      "original": ".lake/upper-weighted-next/field/UpperCutoffCommonHeight.lean",
+      "sha256": "6ca03dedc567735ea2b1245706919a81d64000b7a7d864e869d007a082d435e6"
+    },
+    {
+      "path": "dependency/UpperPoissonActualJetScratch.lean",
+      "original": ".lake/upper-weighted-next/actual-jet/UpperPoissonActualJetScratch.lean",
+      "sha256": "83d3ac96e6fd01665e2795062f645c364e30dbd68cd14820f078a4b9e517deeb"
+    },
+    {
+      "path": "dependency/UpperPoissonSourceOperatorScratch.lean",
+      "original": ".lake/upper-weighted-next/root/source/UpperPoissonSourceOperatorScratch.lean",
+      "sha256": "d798be330c2f6a707e2b124eabf4c19d48a0ccfdc14f3034c3c72d3a8443e77b"
+    },
+    {
+      "path": "dependency/UpperWeightedJetContinuationScratch.lean",
+      "original": ".lake/upper-weighted-next/root/source/UpperWeightedJetContinuationScratch.lean",
+      "sha256": "4cc95e523cea565be2ce5c3afb77f1ad45cb82272caf8dfdac586b9506d7ab45"
+    },
+    {
+      "path": "dependency/UpperWeightedPoissonJetScratch.lean",
+      "original": ".lake/upper-weighted-next/root/source/UpperWeightedPoissonJetScratch.lean",
+      "sha256": "c989671a218adb01db953a3867e4372f06963a76f85f52cd32c821a7d7e2ac98"
+    },
+    {
+      "path": "dependency/UpperWeightedSchurEvaluationScratch.lean",
+      "original": ".lake/upper-weighted-next/root/source/UpperWeightedSchurEvaluationScratch.lean",
+      "sha256": "2030418eac700874301a3a991cc097fd4274df937129724b0ef2ac33377264e0"
+    },
+    {
+      "path": "dependency/UpperWeightedSchurField.lean",
+      "original": ".lake/upper-weighted-next/field/UpperWeightedSchurField.lean",
+      "sha256": "0f33b7a59943f297e96a489ef46f800ef1d9afc9b5360f34a5897fddf25a28bd"
+    },
+    {
+      "path": "source/AnalyticL2FamilyScratch.lean",
+      "original": ".lake/spatial-orbit-weighted-analytic-next/source/AnalyticL2FamilyScratch.lean",
+      "sha256": "922063db54b532a06f48d09e4fda21bbc022675b48af5f43f2f4e16fddb1ea05"
+    },
+    {
+      "path": "source/BesselSmoothMomentBoundScratch.lean",
+      "original": "/private/tmp/BesselSmoothMomentBoundScratch.lean",
+      "sha256": "326b2a4c8f7a48125704115e629b8600225253b20efe0c800db2a0c8ca135cf1"
+    },
+    {
+      "path": "source/C1ModularFiniteFormScratch.lean",
+      "original": ".lake/spatial-orbit-form-next/source/C1ModularFiniteFormScratch.lean",
+      "sha256": "a906e78cb6bfe7bda80e5d4eb19365d7aaf960ab5d168940bf0bb54545c64f0f"
+    },
+    {
+      "path": "source/C1ModularFormScratch.lean",
+      "original": ".lake/spatial-orbit-form-next/source/C1ModularFormScratch.lean",
+      "sha256": "bbf9f886233579de38ff71dbb1f364f315fc814e87e80949cb535ff6cab90180"
+    },
+    {
+      "path": "source/C1ModularSeedScratch.lean",
+      "original": ".lake/spatial-orbit-form-next/source/C1ModularSeedScratch.lean",
+      "sha256": "21cae5aa04529a66a4a0a02ef08b43301998d23274076ba7584fea0ab7bec0c4"
+    },
+    {
+      "path": "source/C1ModularTruncationLpScratch.lean",
+      "original": ".lake/spatial-orbit-form-next/source/C1ModularTruncationLpScratch.lean",
+      "sha256": "0b46b0e10bf6b61251de136b4337593640169fe2485a15d0b0d28907306c3e6d"
+    },
+    {
+      "path": "source/C1ModularTruncationScratch.lean",
+      "original": ".lake/spatial-orbit-form-next/source/C1ModularTruncationScratch.lean",
+      "sha256": "8005d251ccee042f51c59d7dfe9bb6597555a718aa16c05df2be7cbeca911b1f"
+    },
+    {
+      "path": "source/C1PeriodizationGraphScratch.lean",
+      "original": ".lake/spatial-orbit-form-next/source/C1PeriodizationGraphScratch.lean",
+      "sha256": "e6ee7137478f478e39d146cdf98656176f38782bece25594a4e93509ab8f4c2b"
+    },
+    {
+      "path": "source/C1PeriodizationGraphScratchBasic.lean",
+      "original": ".lake/spatial-orbit-form-next/source/C1PeriodizationGraphScratchBasic.lean",
+      "sha256": "abf1feb188fa91e8b56ad174dea31e083dcb7d9202334f4cde5216bcf0edc7ae"
+    },
+    {
+      "path": "source/C1PeriodizationGraphScratchBound.lean",
+      "original": ".lake/spatial-orbit-form-next/source/C1PeriodizationGraphScratchBound.lean",
+      "sha256": "b43b901a40fb9706a434b6d18b6573976c7f3dd8c589f77b425dd81f3e32a194"
+    },
+    {
+      "path": "source/C1PeriodizationGraphScratchLimit.lean",
+      "original": ".lake/spatial-orbit-form-next/source/C1PeriodizationGraphScratchLimit.lean",
+      "sha256": "1a0bb1369b431b97c83a8bdae99c5320a90f7f42e3358ad9c34205545a3f2594"
+    },
+    {
+      "path": "source/C1PeriodizationGraphScratchLp.lean",
+      "original": ".lake/spatial-orbit-form-next/source/C1PeriodizationGraphScratchLp.lean",
+      "sha256": "d1d7e90ba44a68692aba6a89df53a57b75fc0318a088bfe970f6c9930bf57324"
+    },
+    {
+      "path": "source/CompactC1UpperApproximationScratch.lean",
+      "original": ".lake/spatial-orbit-form-next/source/CompactC1UpperApproximationScratch.lean",
+      "sha256": "49fd43550877d043c394a298d201c4d8b2d2eb427d059d7451bc4bd5b2659d96"
+    },
+    {
+      "path": "source/CompactTestUniformIntegralScratch.lean",
+      "original": ".lake/spatial-orbit-weak-next/CompactTestUniformIntegralScratch.lean",
+      "sha256": "b71d67c84ccee0fa92c0927df665d9b3ab041ccb832f3304224c072b9105c110"
+    },
+    {
+      "path": "source/CosRootConvolutionCoordinateScratch.lean",
+      "original": ".lake/cosroot-fixed-denominator-next/source/CosRootConvolutionCoordinateScratch.lean",
+      "sha256": "dd0f8875a5863570298d8b903674199921a6f85b799bf28f9d30b0ecb6328265"
+    },
+    {
+      "path": "source/CosRootConvolutionScratch.lean",
+      "original": ".lake/cosroot-fixed-denominator-next/source/CosRootConvolutionScratch.lean",
+      "sha256": "233ef8650cd19d607887bc65926c968085f3c7515efe33f9a784684f16b27956"
+    },
+    {
+      "path": "source/CosRootFixedDenominatorScratch.lean",
+      "original": ".lake/cosroot-fixed-denominator-next/source/CosRootFixedDenominatorScratch.lean",
+      "sha256": "8b5b59cf89336d9386d147a6feb67c22ad77859971b8000b88c5062d0c6491f0"
+    },
+    {
+      "path": "source/CosRootFourierInversionScratch.lean",
+      "original": ".lake/cosroot-fixed-denominator-next/source/CosRootFourierInversionScratch.lean",
+      "sha256": "d88f381173ca6003460e2874b8e6c322a4830e06fa82916286b7b55af201e6a1"
+    },
+    {
+      "path": "source/CosRootFourierProductScratch.lean",
+      "original": ".lake/cosroot-fixed-denominator-next/source/CosRootFourierProductScratch.lean",
+      "sha256": "d1c5f3fd75c6d81ae90234e21364d6d2c1fa2ebf7bc7d19b2a4fa1b570519b4d"
+    },
+    {
+      "path": "source/CosRootGaussianScratch.lean",
+      "original": ".lake/cosroot-half-laplace-next/source/CosRootGaussianScratch.lean",
+      "sha256": "d1d9ade15c7b99aa57ff509aec1266b1954119154c8a3d92b1c95cd64a6cba07"
+    },
+    {
+      "path": "source/CosRootHalfFourierScratch.lean",
+      "original": ".lake/cosroot-fixed-denominator-next/source/CosRootHalfFourierScratch.lean",
+      "sha256": "a03a089be889e617d4165aa6cd7623ee5d8136c0a434b6722d351860bb4e9b5b"
+    },
+    {
+      "path": "source/CosRootHalfLaplaceScratch.lean",
+      "original": ".lake/cosroot-half-laplace-next/source/CosRootHalfLaplaceScratch.lean",
+      "sha256": "95fa7ec489e48eaab5f34894951bc590dd4028863456449ba393e005128f86a3"
+    },
+    {
+      "path": "source/CosRootHalfProfileBoundScratch.lean",
+      "original": ".lake/cosroot-fixed-denominator-next/source/CosRootHalfProfileBoundScratch.lean",
+      "sha256": "a40bdc62d1100a96994c81f062d9cdefd875f670604c5cb2dd77b3203772604d"
+    },
+    {
+      "path": "source/CosRootHalfProfileScratch.lean",
+      "original": ".lake/cosroot-fixed-denominator-next/source/CosRootHalfProfileScratch.lean",
+      "sha256": "2496c6f6cd0880e3f4e8f28857dd10c6a11e823691bd166b4c23f3e515c1411d"
+    },
+    {
+      "path": "source/CosRootHigherFourierScratch.lean",
+      "original": ".lake/cosroot-fixed-denominator-next/source/CosRootHigherFourierScratch.lean",
+      "sha256": "1a96b9d0e9651c035ac02b9fa6d25c952e4fdc276ddbd9db246461203990d92a"
+    },
+    {
+      "path": "source/CosRootReferenceLaplaceScratch.lean",
+      "original": ".lake/cosroot-fixed-denominator-next/source/CosRootReferenceLaplaceScratch.lean",
+      "sha256": "70ddf6fa512ad9c927572ff13ef6fbf927a9050c3cb8f0892365646ef0d136ef"
+    },
+    {
+      "path": "source/CuspFourierCutoffFactorScratch.lean",
+      "original": "/private/tmp/CuspFourierCutoffFactorScratch.lean",
+      "sha256": "45ec7d13237369d61f9f158b6a3dc866fd7e716f3da39f3e450c85463800a397"
+    },
+    {
+      "path": "source/CuspGreenLiftSmoothCheck.lean",
+      "original": "/private/tmp/CuspGreenLiftSmoothCheck.lean",
+      "sha256": "933fece2c4170694cf17cfc27b26b947156cae2118604a9bf878346f4a973be1"
+    },
+    {
+      "path": "source/CuspLogCrossIntegrable.lean",
+      "original": "/private/tmp/CuspLogCrossIntegrable.lean",
+      "sha256": "32b9770eb4c73926a6ee186bb36195add4f8d8aa12b69306d9b0ab9a7d7f6710"
+    },
+    {
+      "path": "source/CuspProjectionAlgebraCheck.lean",
+      "original": "/private/tmp/CuspProjectionAlgebraCheck.lean",
+      "sha256": "abafa2a1f63211471e701b750a6f88df665308fd2e13b66a50d6f2603ad72628"
+    },
+    {
+      "path": "source/EllipticTestDerivativeScratch.lean",
+      "original": "/private/tmp/EllipticTestDerivativeScratch.lean",
+      "sha256": "b6fa475b1ca2aed6429cac82f262fbdb95c0b437aec26d5f83751fdc025f7333"
+    },
+    {
+      "path": "source/KernelCompactGramScratch.lean",
+      "original": ".lake/spatial-orbit-gram-next/source/KernelCompactGramScratch.lean",
+      "sha256": "15eb915378b585af26e62b8846bfb349c6116a646ad94940a804cf630c77cee3"
+    },
+    {
+      "path": "source/KernelIntegralGramScratch.lean",
+      "original": ".lake/kernel-integral-gram-next/source/KernelIntegralGramScratch.lean",
+      "sha256": "43c61cffce79ba86fc2c9191c433f81cff643047252b84d1ce065cce12ea31a8"
+    },
+    {
+      "path": "source/KernelLocalizedQuadraticScratch.lean",
+      "original": ".lake/kernel-integral-gram-next/source/KernelLocalizedQuadraticScratch.lean",
+      "sha256": "f8024434d4ed113000922831df60342a8091ea7ed9de479f49d53710cb2302cf"
+    },
+    {
+      "path": "source/KernelSupportAverageScratch.lean",
+      "original": ".lake/kernel-integral-gram-next/source/KernelSupportAverageScratch.lean",
+      "sha256": "70b726640f2994a1138960dd9e8969101d59d582b9190cdb35dac8742c01f209"
+    },
+    {
+      "path": "source/KernelSupportProductScratch.lean",
+      "original": ".lake/kernel-integral-gram-next/source/KernelSupportProductScratch.lean",
+      "sha256": "b34449b5953aa01ccd8524761b19c8495c585c9377fb0a3d4805cb4888ef830e"
+    },
+    {
+      "path": "source/L2DominatedDerivativeScratch.lean",
+      "original": ".lake/spatial-orbit-weighted-analytic-next/source/L2DominatedDerivativeScratch.lean",
+      "sha256": "7ee6c282c97d0e760db97307683161fb2a5783adbb0f20cc8517c0f4c239398d"
+    },
+    {
+      "path": "source/LpUniformBoundedConvergenceScratch.lean",
+      "original": ".lake/spatial-orbit-strong-approximation-next/source/LpUniformBoundedConvergenceScratch.lean",
+      "sha256": "36449dc3e2808660d1b9b2e86b8e226bd8e038e107e5d5cfb01a94e9b337d482"
+    },
+    {
+      "path": "source/ModularClosedWeakDomainScratch.lean",
+      "original": ".lake/modular-closed-weak-domain-next/source/ModularClosedWeakDomainScratch.lean",
+      "sha256": "b04725674646f73ee5a387f73e7f391ecaeb20a8aa7e19e073481a882f9ca54f"
+    },
+    {
+      "path": "source/ModularCompletedGreenTestScratch.lean",
+      "original": ".lake/modular-continuous-weak-domain-next/source/ModularCompletedGreenTestScratch.lean",
+      "sha256": "9e9e0f867609c0df80fd49b58c3eb4398780c7c45c0e6c9ba374b0b88af027b6"
+    },
+    {
+      "path": "source/ModularContinuousTestPairingScratch.lean",
+      "original": ".lake/modular-continuous-weak-domain-next/source/ModularContinuousTestPairingScratch.lean",
+      "sha256": "7a18df0736ae7b89cc13f8460d5d0f649a86d403e167fd2d5d8e35ef9c03a753"
+    },
+    {
+      "path": "source/ModularContinuousWeakDomainScratch.lean",
+      "original": ".lake/modular-continuous-weak-domain-next/source/ModularContinuousWeakDomainScratch.lean",
+      "sha256": "009324ddc174789093c4631406bd17d4dd1a5b10820219df43aad6c68ee0e241"
+    },
+    {
+      "path": "source/ModularHeightPowerLpScratch.lean",
+      "original": ".lake/spatial-orbit-source-next/ModularHeightPowerLpScratch.lean",
+      "sha256": "64637a7e9c8c0ccca9af06508f58cd9620ecae812343f4f934c52d14d1593375"
+    },
+    {
+      "path": "source/ModularInvariantBCFDensityScratch.lean",
+      "original": ".lake/spatial-orbit-strong-approximation-next/source/ModularInvariantBCFDensityScratch.lean",
+      "sha256": "d751228d17cc07de0dfa80ba25c8a96f76cbe8872cc6fafe2db9afa27b592e77"
+    },
+    {
+      "path": "source/ModularMeanZeroResolventBasicScratch.lean",
+      "original": ".lake/modular-mean-zero-resolvent-checkpoint/source/ModularMeanZeroResolventBasicScratch.lean",
+      "sha256": "69a0612855c718f5fed65856ef5d48b1db3a023b12d20d2bf3b532f2f8f61f0d"
+    },
+    {
+      "path": "source/ModularMeanZeroResolventCommuteScratch.lean",
+      "original": ".lake/modular-mean-zero-resolvent-checkpoint/source/ModularMeanZeroResolventCommuteScratch.lean",
+      "sha256": "1005329998daf64660fbf9fc3fdb7b8242b38c6f706c244bd182eff8358ef880"
+    },
+    {
+      "path": "source/ModularMeasureSupportScratch.lean",
+      "original": ".lake/spatial-orbit-gram-next/source/ModularMeasureSupportScratch.lean",
+      "sha256": "3c4446d665f528272e838b22e0f25e23e3632ca6e2efea10456342b546f2fd05"
+    },
+    {
+      "path": "source/ModularPositiveResolventBasicScratch.lean",
+      "original": ".lake/modular-positive-resolvent-next/source/ModularPositiveResolventBasicScratch.lean",
+      "sha256": "8dd59d3772a92c4c9b8472b9f14b6042acd91a571c7390333527b0398accf51c"
+    },
+    {
+      "path": "source/ModularPositiveResolventCommuteScratch.lean",
+      "original": ".lake/modular-positive-resolvent-next/source/ModularPositiveResolventCommuteScratch.lean",
+      "sha256": "0ec0a1e2095bfee0a7cf27d6abed3e9d520cbabfc70b0bb4a57a2447cb8cd1af"
+    },
+    {
+      "path": "source/ModularPositiveResolventOrderScratch.lean",
+      "original": ".lake/modular-positive-resolvent-next/source/ModularPositiveResolventOrderScratch.lean",
+      "sha256": "8266b8d9bc83878c3535e0e5f9d4def5e532b616fb3b8dc35b480dc0c07ba1a2"
+    },
+    {
+      "path": "source/ModularPositiveResolventRecurrenceScratch.lean",
+      "original": ".lake/modular-positive-resolvent-next/source/ModularPositiveResolventRecurrenceScratch.lean",
+      "sha256": "246c28e40a938655a27237182b4349dcc8a7c5e1240162560a89f5bea78358e6"
+    },
+    {
+      "path": "source/PoincareEnergyFourierFunctionalScratch.lean",
+      "original": ".lake/poincare-energy-fourier-next/source/PoincareEnergyFourierFunctionalScratch.lean",
+      "sha256": "86573f1b6906e028f104dbbbc46bc7a8cfb3bf29077f447f16738d5cb490cf58"
+    },
+    {
+      "path": "source/PoincareEnergyFourierKernelScratch.lean",
+      "original": ".lake/poincare-energy-fourier-next/source/PoincareEnergyFourierKernelScratch.lean",
+      "sha256": "a243e40266ec345aefa410a45453993f42da7156d113b9fc1db1f5b7db5da5ef"
+    },
+    {
+      "path": "source/PoincareEnergyFourierRegroupScratch.lean",
+      "original": ".lake/poincare-energy-fourier-next/source/PoincareEnergyFourierRegroupScratch.lean",
+      "sha256": "a90ef4823da37082a25c6352f84f0ab683aef8603c0471842f8147deaf038739"
+    },
+    {
+      "path": "source/PoincareEnergyFourierTailBoundScratch.lean",
+      "original": ".lake/poincare-scalar-normalization-next/source/PoincareEnergyFourierTailBoundScratch.lean",
+      "sha256": "4f9e6bec9dd85b940b08a17770e25f7bb93b379fd1b9e0ff78f3e3fe32ee1f5a"
+    },
+    {
+      "path": "source/PoincareEnergyFourierTailSumScratch.lean",
+      "original": ".lake/poincare-scalar-normalization-next/source/PoincareEnergyFourierTailSumScratch.lean",
+      "sha256": "9f89491f3582b2d4747dd87823655784d404d8b068739a43b91e05a00b9df2f1"
+    },
+    {
+      "path": "source/PoincareEnergyFourierThresholdScratch.lean",
+      "original": ".lake/poincare-energy-fourier-next/source/PoincareEnergyFourierThresholdScratch.lean",
+      "sha256": "7be208e75be708b844edc5782333e0e93469ade882678c93b03d91c8d2b20264"
+    },
+    {
+      "path": "source/PoincareEnergyFourierUnfoldScratch.lean",
+      "original": ".lake/poincare-energy-fourier-next/source/PoincareEnergyFourierUnfoldScratch.lean",
+      "sha256": "f2e84567e9be6e47223f17fc11ed7563877f7e43e692c0564dd7b2cd3965a6e7"
+    },
+    {
+      "path": "source/PoincareGeneralFourierScratch.lean",
+      "original": ".lake/poincare-energy-fourier-next/source/PoincareGeneralFourierScratch.lean",
+      "sha256": "dcf75b5339e57f673d4c8c8e0b44e1c877ce9c5456053fbd966e4baeef2b4931"
+    },
+    {
+      "path": "source/PoincareNonzeroScalarAsymptoticScratch.lean",
+      "original": ".lake/poincare-nonzero-scalar-normalization-next/source/PoincareNonzeroScalarAsymptoticScratch.lean",
+      "sha256": "87d31cc3b5d0d5c7e46b383431341d8c461f2e600830946bc6921c43273690d4"
+    },
+    {
+      "path": "source/PoincareScalarCentralIntegralScratch.lean",
+      "original": ".lake/poincare-nonzero-scalar-normalization-next/source/PoincareScalarCentralIntegralScratch.lean",
+      "sha256": "32ac8ca61bf7538fa1cdc2a996fab390bc3c3d7f4411101e0fece9f1707045b4"
+    },
+    {
+      "path": "source/PoincareScalarFourierAsymptoticScratch.lean",
+      "original": ".lake/poincare-scalar-normalization-next/source/PoincareScalarFourierAsymptoticScratch.lean",
+      "sha256": "f7cf1aa887702e813bcb2658e154e56885219470d388e9e0496a90ae1e5b9d31"
+    },
+    {
+      "path": "source/PoincareScalarFourierPhysicalScratch.lean",
+      "original": ".lake/poincare-nonzero-scalar-normalization-next/source/PoincareScalarFourierPhysicalScratch.lean",
+      "sha256": "161995d930ebb89fa8fe122f681403e4df37d3da5625778d602f75aa66a62c39"
+    },
+    {
+      "path": "source/PoincareScalarFourierZeroScratch.lean",
+      "original": ".lake/poincare-scalar-normalization-next/source/PoincareScalarFourierZeroScratch.lean",
+      "sha256": "d10ac7cf8ee31033aaf1d6dc60f7fd408eac08fcb6c27048c6365ee5f06e81a2"
+    },
+    {
+      "path": "source/PoincareScalarThresholdIdentificationScratch.lean",
+      "original": ".lake/poincare-nonzero-scalar-normalization-next/source/PoincareScalarThresholdIdentificationScratch.lean",
+      "sha256": "090b9d5a219a9edc423f2097759f40c2a6c70c64bd2d3c99e60de4deb69d50fd"
+    },
+    {
+      "path": "source/PoincareZeroFrequencyGammaLimitScratch.lean",
+      "original": ".lake/poincare-nonzero-scalar-normalization-next/source/PoincareZeroFrequencyGammaLimitScratch.lean",
+      "sha256": "a0e7385cb7b8abe7d5c395547db71705637546a23242dd2ebaa67365f89e0eaf"
+    },
+    {
+      "path": "source/PositiveContractionProductScratch.lean",
+      "original": ".lake/positive-resolvent-recurrence-next/source/PositiveContractionProductScratch.lean",
+      "sha256": "e2d0d33fe653707f7e34311c11395113cee432a66ea8fff7ef0abb066ef1b6e7"
+    },
+    {
+      "path": "source/PositiveRecurrenceLimitScratch.lean",
+      "original": ".lake/positive-resolvent-recurrence-next/source/PositiveRecurrenceLimitScratch.lean",
+      "sha256": "59a39e4e3bca5dd10771be9f64e220d6297c37f49db61875a0cffb3c10b76d27"
+    },
+    {
+      "path": "source/PositiveResolventContractionScratch.lean",
+      "original": ".lake/positive-resolvent-recurrence-next/source/PositiveResolventContractionScratch.lean",
+      "sha256": "d0e356071d691442d4015f5421891f1ce47916b84635f5125a243c0f33c52b3e"
+    },
+    {
+      "path": "source/PositiveResolventRecurrenceScratch.lean",
+      "original": ".lake/positive-resolvent-recurrence-next/source/PositiveResolventRecurrenceScratch.lean",
+      "sha256": "3d9449c24f2f785f47eb73e5c55ee68d294addb5bdd23297548bc3dd0f84405a"
+    },
+    {
+      "path": "source/PositiveStrongLimitScratch.lean",
+      "original": ".lake/positive-resolvent-recurrence-next/source/PositiveStrongLimitScratch.lean",
+      "sha256": "6164a87086b4e7d653cfd078cf577c0739233ed17ac0d15f062384ba1f49d8b3"
+    },
+    {
+      "path": "source/SchurIntegralOperatorScratch.lean",
+      "original": ".lake/spatial-orbit-operator-next/source/SchurIntegralOperatorScratch.lean",
+      "sha256": "14f734990b267ad747cb2cf0f6e6b1a831aec25b15f9a635ae13ceeadc6c9fa0"
+    },
+    {
+      "path": "source/SchurIntegralSelfAdjointScratch.lean",
+      "original": ".lake/spatial-orbit-operator-next/source/SchurIntegralSelfAdjointScratch.lean",
+      "sha256": "fb9b21532a60131ac37b04152b7fcf2a440a30be2a6f09f308c2265e71bbe376"
+    },
+    {
+      "path": "source/SchurKernelMassScratch.lean",
+      "original": ".lake/spatial-orbit-operator-next/source/SchurKernelMassScratch.lean",
+      "sha256": "9a7aa12d7d8b0fe3eeebec62f081b33733a3445923ad0a2873ee324d26429e74"
+    },
+    {
+      "path": "source/SchurKernelPairingScratch.lean",
+      "original": ".lake/spatial-orbit-operator-next/source/SchurKernelPairingScratch.lean",
+      "sha256": "8bbfe181adeff990bd975c79195724e8a3e4133637683a4ab7980c804f51b058"
+    },
+    {
+      "path": "source/SchurWeightedCauchyScratch.lean",
+      "original": ".lake/spatial-orbit-operator-next/source/SchurWeightedCauchyScratch.lean",
+      "sha256": "14dfd604540175caecc88ec342db1e4dbbddba752fa0b9915096597eecc08ef4"
+    },
+    {
+      "path": "source/SpatialCayleyInverseScratch.lean",
+      "original": ".lake/spatial-point-approximation-next/source/SpatialCayleyInverseScratch.lean",
+      "sha256": "4099b764a3ff609bc40c0d156e0ae98fed36a2d1e20004c1d2c027eb072620ea"
+    },
+    {
+      "path": "source/SpatialCayleyPointIntegralScratch.lean",
+      "original": ".lake/spatial-point-approximation-next/source/SpatialCayleyPointIntegralScratch.lean",
+      "sha256": "624269be142cfb965aca99baf4facd0fc6439d558906e5727cfaadc1ae679a80"
+    },
+    {
+      "path": "source/SpatialDiskApproximationScratch.lean",
+      "original": ".lake/spatial-point-approximation-next/source/SpatialDiskApproximationScratch.lean",
+      "sha256": "23a75b53229a41869444dd44e352a5d4b1ea8e3399cff5fd0a02e03a1d7948f1"
+    },
+    {
+      "path": "source/SpatialDiskTailScratch.lean",
+      "original": ".lake/spatial-disk-tail-next/source/SpatialDiskTailScratch.lean",
+      "sha256": "3ce7de5c47f48eeb90700b374af0587c42659aad42bf9f18b54ae250c98e4151"
+    },
+    {
+      "path": "source/SpatialModularBoundedEmbeddingScratch.lean",
+      "original": ".lake/spatial-orbit-bounded-bridge-next/source/SpatialModularBoundedEmbeddingScratch.lean",
+      "sha256": "6302770a9336d52b82013495d59f731af655eb5d7194001ea19d031989adc1d5"
+    },
+    {
+      "path": "source/SpatialOrbitBoundedBridgeScratch.lean",
+      "original": ".lake/spatial-orbit-bounded-bridge-next/source/SpatialOrbitBoundedBridgeScratch.lean",
+      "sha256": "53dfdfa8c8865c2a7b128e30f83e18c442039b44a0171e2aff5426ccf44d2391"
+    },
+    {
+      "path": "source/SpatialOrbitBoundedUnfoldScratch.lean",
+      "original": ".lake/spatial-orbit-bounded-bridge-next/source/SpatialOrbitBoundedUnfoldScratch.lean",
+      "sha256": "1ff10903ae319857aa908059d73d50c313eef6c58960917f68fdf5256305677f"
+    },
+    {
+      "path": "source/SpatialOrbitCompactIntegralScratch.lean",
+      "original": ".lake/spatial-orbit-weak-next/SpatialOrbitCompactIntegralScratch.lean",
+      "sha256": "1a93ffcbfb85b4717e8f0a99beec3aa52f231d1aad030c07c80baf4655b3d352"
+    },
+    {
+      "path": "source/SpatialOrbitConstantModeScratch.lean",
+      "original": ".lake/spatial-orbit-mean-zero-next/source/SpatialOrbitConstantModeScratch.lean",
+      "sha256": "997c8eefa3b92489bd165ee9712457801a46f518192926f0639fe981a5d82937"
+    },
+    {
+      "path": "source/SpatialOrbitContractionScratch.lean",
+      "original": ".lake/spatial-orbit-strong-approximation-next/source/SpatialOrbitContractionScratch.lean",
+      "sha256": "d0f719c26fe4bf181620665d3d9c8601cc4b6b861ad566da99dc0f84d094012f"
+    },
+    {
+      "path": "source/SpatialOrbitFirstBoundScratch.lean",
+      "original": ".lake/spatial-orbit-first-next/source/SpatialOrbitFirstBoundScratch.lean",
+      "sha256": "d25d736787233be1e7a12f37cd124ae638eaac2e1f632c65857d847c2854dfc2"
+    },
+    {
+      "path": "source/SpatialOrbitFirstDerivativeScratch.lean",
+      "original": ".lake/spatial-orbit-first-next/source/SpatialOrbitFirstDerivativeScratch.lean",
+      "sha256": "ab11449d7e96e4fb42729fa4db91d7b6e720d954376489a1c28b5d741e849b84"
+    },
+    {
+      "path": "source/SpatialOrbitFormOperatorScratch.lean",
+      "original": ".lake/spatial-orbit-form-next/source/SpatialOrbitFormOperatorScratch.lean",
+      "sha256": "85b3f84d080851d103e8c93b4cb3b868f402461bdb950a0ac8574013e56092a4"
+    },
+    {
+      "path": "source/SpatialOrbitFrameMeasurableScratch.lean",
+      "original": ".lake/spatial-orbit-gradient-next/source/SpatialOrbitFrameMeasurableScratch.lean",
+      "sha256": "c35cf5f86a67f6503c2ae0cfdfca7f761784232774771af54b9b85c46f9afe53"
+    },
+    {
+      "path": "source/SpatialOrbitGradientIdentificationScratch.lean",
+      "original": ".lake/spatial-orbit-gradient-next/source/SpatialOrbitGradientIdentificationScratch.lean",
+      "sha256": "a61aeae44e5902ae7179c92d8d9c4ac53668e4be826dfff96006a405290a4b73"
+    },
+    {
+      "path": "source/SpatialOrbitGradientOperatorScratch.lean",
+      "original": ".lake/spatial-orbit-gradient-next/source/SpatialOrbitGradientOperatorScratch.lean",
+      "sha256": "0e78c7b85d09a4550ffe033d5107530f3fdfeb18f07ed774e9ef5c2003f8c18d"
+    },
+    {
+      "path": "source/SpatialOrbitGramScratch.lean",
+      "original": ".lake/spatial-orbit-gram-next/source/SpatialOrbitGramScratch.lean",
+      "sha256": "8094cfd2699decb1a74f4a964fcb05513d742fa1949de93ca352fb43374d30a3"
+    },
+    {
+      "path": "source/SpatialOrbitIntegralDerivativeScratch.lean",
+      "original": ".lake/spatial-orbit-gradient-next/source/SpatialOrbitIntegralDerivativeScratch.lean",
+      "sha256": "6ce6860501a3a0d25838bc9c7c0651ee01b8ea61a66fc9c66000b8bfef65e32a"
+    },
+    {
+      "path": "source/SpatialOrbitLaplacianFromFormScratch.lean",
+      "original": ".lake/spatial-orbit-positive-next/source/SpatialOrbitLaplacianFromFormScratch.lean",
+      "sha256": "d36f91dadd00664233c58c503c1f10a4e1152e36dc48b4fafcd4c8792742934a"
+    },
+    {
+      "path": "source/SpatialOrbitLaplacianScratch.lean",
+      "original": ".lake/spatial-orbit-positive-next/source/SpatialOrbitLaplacianScratch.lean",
+      "sha256": "a18a3dc0f744d30ff97315101105b2a40fe30f2cd617119f1e14dc7ab1ae97db"
+    },
+    {
+      "path": "source/SpatialOrbitMeanZeroScratch.lean",
+      "original": ".lake/spatial-orbit-mean-zero-next/source/SpatialOrbitMeanZeroScratch.lean",
+      "sha256": "b108998617845774a71bd19c49e440c8113f1029d9c05c9faa07ebfcf0ba683c"
+    },
+    {
+      "path": "source/SpatialOrbitOperatorFubiniScratch.lean",
+      "original": ".lake/spatial-orbit-operator-weak-next/SpatialOrbitOperatorFubiniScratch.lean",
+      "sha256": "8157c87bca7a68333819ab8bd2f87879c041a8fc11195733b8f51b8c0428931e"
+    },
+    {
+      "path": "source/SpatialOrbitOperatorScratch.lean",
+      "original": ".lake/spatial-orbit-operator-next/source/SpatialOrbitOperatorScratch.lean",
+      "sha256": "98266bfce9faa6000b47594e9e658c2309d00d4abbc77cc90c0c8174e4529659"
+    },
+    {
+      "path": "source/SpatialOrbitOperatorWeakPlaneScratch.lean",
+      "original": ".lake/spatial-orbit-operator-weak-next/SpatialOrbitOperatorWeakPlaneScratch.lean",
+      "sha256": "ec58e93c19d54ef55be58d647e1996a150c66b3abcd5e93b8d951a50fda68706"
+    },
+    {
+      "path": "source/SpatialOrbitOperatorWeakScratch.lean",
+      "original": ".lake/spatial-orbit-operator-weak-next/SpatialOrbitOperatorWeakScratch.lean",
+      "sha256": "6b414cf86d2366e037678a9564031ceda97bc231da77fa3eeab35f9e55ba01fd"
+    },
+    {
+      "path": "source/SpatialOrbitParameterAnalyticScratch.lean",
+      "original": ".lake/spatial-orbit-source-next/SpatialOrbitParameterAnalyticScratch.lean",
+      "sha256": "b6469d84ad928e3bacf20c6906f740c3f4d15cda8cc42c35b47943a741e2ac09"
+    },
+    {
+      "path": "source/SpatialOrbitPointFormScratch.lean",
+      "original": ".lake/spatial-orbit-point-identity-next/source/SpatialOrbitPointFormScratch.lean",
+      "sha256": "229bd13554efe50d7315c4255b3da4dc63bb18c6e685a6084ea64d95be653ad5"
+    },
+    {
+      "path": "source/SpatialOrbitPointLaplacianScratch.lean",
+      "original": ".lake/spatial-orbit-point-identity-next/source/SpatialOrbitPointLaplacianScratch.lean",
+      "sha256": "e2e05c2066739c3ff2e01ad61df08d8433f7be7d837accf350d4e38d2d5a965c"
+    },
+    {
+      "path": "source/SpatialOrbitPointResolventScratch.lean",
+      "original": ".lake/spatial-orbit-point-identity-next/source/SpatialOrbitPointResolventScratch.lean",
+      "sha256": "831277b3c50a14366b48dae7229d58686d9c1d51f6dd923637b57f84fa6a381e"
+    },
+    {
+      "path": "source/SpatialOrbitPositiveGramScratch.lean",
+      "original": ".lake/spatial-orbit-positive-gram-next/source/SpatialOrbitPositiveGramScratch.lean",
+      "sha256": "1020a1e17575c596bbc53497c3840d98e0c286778438fb32d9428210572c4425"
+    },
+    {
+      "path": "source/SpatialOrbitPositiveScratch.lean",
+      "original": ".lake/spatial-orbit-positive-next/source/SpatialOrbitPositiveScratch.lean",
+      "sha256": "f16d43e2a469d012dd075902c55fd78a30e2ef485b22f8fa9f82179584ff1fae"
+    },
+    {
+      "path": "source/SpatialOrbitProductMeasurableScratch.lean",
+      "original": ".lake/spatial-orbit-operator-weak-next/SpatialOrbitProductMeasurableScratch.lean",
+      "sha256": "4cac6d56fff79e910894d76bc181ce9f5f20c435164ba93b60aa6d7a5fcf6206"
+    },
+    {
+      "path": "source/SpatialOrbitQuadraticPositiveScratch.lean",
+      "original": ".lake/spatial-orbit-gram-next/source/SpatialOrbitQuadraticPositiveScratch.lean",
+      "sha256": "b26c93dd2d05d4d232ea9dadcef88deeb89ce4a1be02b94c30c5a09219fa3221"
+    },
+    {
+      "path": "source/SpatialOrbitResolventFromFormScratch.lean",
+      "original": ".lake/spatial-orbit-positive-next/source/SpatialOrbitResolventFromFormScratch.lean",
+      "sha256": "e445d939b94122363be69bb2ef1ba72a99fc530b56e6def96d92221c312b78b3"
+    },
+    {
+      "path": "source/SpatialOrbitResolventRecurrenceScratch.lean",
+      "original": ".lake/spatial-orbit-positive-next/source/SpatialOrbitResolventRecurrenceScratch.lean",
+      "sha256": "c9e06bf83b263b9fda7016d6eb4f819db09dbf0f67226bf747aacdc4a3cb2014"
+    },
+    {
+      "path": "source/SpatialOrbitRowIntegrableScratch.lean",
+      "original": ".lake/spatial-orbit-gradient-next/source/SpatialOrbitRowIntegrableScratch.lean",
+      "sha256": "84a201aa415469381c652b891a5db3cd2619a02898bf59dd5c2b224a05af4a5f"
+    },
+    {
+      "path": "source/SpatialOrbitSourceBoundScratch.lean",
+      "original": ".lake/spatial-orbit-source-next/SpatialOrbitSourceBoundScratch.lean",
+      "sha256": "4bdab8d1ed39258e1fdcea792d986aeca7dbff9835c2ec094574ee814b1e597d"
+    },
+    {
+      "path": "source/SpatialOrbitStrongApproximationScratch.lean",
+      "original": ".lake/spatial-orbit-strong-approximation-next/source/SpatialOrbitStrongApproximationScratch.lean",
+      "sha256": "0614033812a03380d0f6dff13337dfd669ad63a123d8e9230b4d4b9f82154383"
+    },
+    {
+      "path": "source/SpatialOrbitTestProductScratch.lean",
+      "original": ".lake/spatial-orbit-operator-weak-next/SpatialOrbitTestProductScratch.lean",
+      "sha256": "ab79532dc55b80a3c86f5ad46095f41a39de5eb3c1f5aefc89cac58aa3f1dcc7"
+    },
+    {
+      "path": "source/SpatialOrbitWeakScratch.lean",
+      "original": ".lake/spatial-orbit-weak-next/SpatialOrbitWeakScratch.lean",
+      "sha256": "05eb0eab2136228aead80a67c82d466ca7b7727e071d6c71a590a3318f325d18"
+    },
+    {
+      "path": "source/SpatialOrbitWeightedAnalyticScratch.lean",
+      "original": ".lake/spatial-orbit-weighted-analytic-next/source/SpatialOrbitWeightedAnalyticScratch.lean",
+      "sha256": "9601d05d599823482d5f1c2a2284aa73e9fcc6ddcf6fa1193aafd55839d7cc38"
+    },
+    {
+      "path": "source/SpatialOrbitWeightedSourceScratch.lean",
+      "original": ".lake/spatial-orbit-source-next/SpatialOrbitWeightedSourceScratch.lean",
+      "sha256": "a54666fb4a25836db134245d4a0124d68739a8f30bbf299bcde85ebe3288cc41"
+    },
+    {
+      "path": "source/SpatialPointApproximationScratch.lean",
+      "original": ".lake/spatial-point-approximation-next/source/SpatialPointApproximationScratch.lean",
+      "sha256": "d20b69733b41a47fec15e86878860e18bc76a480e74269232e11f1ba34691eda"
+    },
+    {
+      "path": "source/SpatialPointCenterTransportScratch.lean",
+      "original": ".lake/spatial-point-approximation-next/source/SpatialPointCenterTransportScratch.lean",
+      "sha256": "75bd0586ea97b78dbe9d7a9407b89271ef679574c3bc5771071f22dfdf7223e2"
+    },
+    {
+      "path": "source/SpatialPointFirstBoundScratch.lean",
+      "original": ".lake/spatial-point-first-next/source/SpatialPointFirstBoundScratch.lean",
+      "sha256": "e3a61ea8308ecd8c2a0dda164a9292b8f59e85b2322436839f402b47604ea40b"
+    },
+    {
+      "path": "source/SpatialPointKernelTailScratch.lean",
+      "original": ".lake/spatial-point-approximation-next/source/SpatialPointKernelTailScratch.lean",
+      "sha256": "ebdf1a629cf1cac8e2e011b5e346a7cea6c84f4a4d3e0e00f559339603a3ea7f"
+    },
+    {
+      "path": "source/SpatialPointKernelTestScratch.lean",
+      "original": ".lake/spatial-point-approximation-next/source/SpatialPointKernelTestScratch.lean",
+      "sha256": "5d5fdff2d0daaf6b6b277b74130c0a47eaf226b615e3b3dac1a2b11b76b59734"
+    },
+    {
+      "path": "source/SpatialPointKernelWeakScratch.lean",
+      "original": ".lake/spatial-orbit-weak-next/SpatialPointKernelWeakScratch.lean",
+      "sha256": "087be8c326c2c02fbbd0415fd04a8e32839bb9c1455a050028fd677d6265cf09"
+    },
+    {
+      "path": "source/SpatialPointParameterFrameScratch.lean",
+      "original": ".lake/spatial-point-first-next/source/SpatialPointParameterFrameScratch.lean",
+      "sha256": "1e08da317014f8630559c91805e62a0b54ceb9b475b14ae672a419dc0698d126"
+    },
+    {
+      "path": "source/SpatialPointPartialBoundScratch.lean",
+      "original": ".lake/spatial-point-first-next/source/SpatialPointPartialBoundScratch.lean",
+      "sha256": "7e84ac9b17ca0e98d0a3afe26478a59c225324d71bb8349221a66e3d8d65a1c8"
+    },
+    {
+      "path": "source/SpatialRadialFirstBoundScratch.lean",
+      "original": ".lake/spatial-point-first-next/source/SpatialRadialFirstBoundScratch.lean",
+      "sha256": "ca4cadeaaffb3f9ead3b7f24634c43294427751236069b2f94130b30cb56abb2"
+    },
+    {
+      "path": "source/SpatialTestMeasureScratch.lean",
+      "original": ".lake/spatial-orbit-weak-next/SpatialTestMeasureScratch.lean",
+      "sha256": "6b3219c592e2cbcccab4efcbb37b3617e5daa3038e9f2e5af3dc3ea44bd59dce"
+    },
+    {
+      "path": "source/SpatialUpperTestScratch.lean",
+      "original": ".lake/spatial-orbit-weak-next/SpatialUpperTestScratch.lean",
+      "sha256": "38d741aa2c420a5c0e8f2b943573d29c25578f5ea8a11d180956b1f0ce744955"
+    },
+    {
+      "path": "source/StrongOperatorDensityScratch.lean",
+      "original": ".lake/spatial-orbit-strong-approximation-next/source/StrongOperatorDensityScratch.lean",
+      "sha256": "c3ffa458831110d4f2aaca3fa2b25233798c270ec759080015ed438b6bd5d102"
+    }
+  ]
+}

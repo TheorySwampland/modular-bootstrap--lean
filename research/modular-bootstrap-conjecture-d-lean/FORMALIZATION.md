@@ -1,6 +1,6 @@
 # Formalization reference
 
-Optional engineering guidance for the [task](ENTRY.md).
+Historical engineering guidance for the [original task](ENTRY.md), retained as context for the archived proof choices. Library candidates, local tool paths and calculation policies below describe that attempt; current archive usage is in [README.md](README.md).
 
 ## Local tool
 

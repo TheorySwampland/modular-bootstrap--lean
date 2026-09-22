@@ -44,4 +44,4 @@ The actual quarter response is positive, including its ordinary modular constant
 
 ## Verification
 
-The geometric and integrated estimates, measure bridge, completed-space argument, constants, and quarter consequences passed independent semantic reviews. All component builds passed without warnings. The integrated root imports every module and the full acceptance audit supplies the complete declaration and transitive-axiom evidence in [the report](verification/report.json). The actual counterexample family remains unconstructed.
+The geometric and integrated estimates, measure bridge, completed-space argument, constants, and quarter consequences passed independent semantic reviews. All component builds passed without warnings. The integrated root imports every module and the full acceptance audit supplies the complete declaration and transitive-axiom evidence in [the report](https://github.com/ACACIA0047/modular-bootstrap/blob/8f86588fa0b002208c89af552e860147fe6413ba/research/modular-bootstrap-conjecture-d-lean/work/verification/report.json). The actual counterexample family remains unconstructed.

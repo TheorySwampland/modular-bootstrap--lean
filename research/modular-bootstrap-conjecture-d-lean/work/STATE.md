@@ -1,39 +1,19 @@
-# Execution state
+# Archive state
 
-## Status
+## Result
 
-The delivery is **incomplete**. The concrete admissible family and unconditional negation of D have not been proved. No new mathematical axiom, external computational input, or trusted native evaluation has been adopted. The `kernel_complete` objective is paused on Owner’s instruction after this batch; it is not complete.
+This historical unit ends at `bd33d69` (2026-09-20). The result is **incomplete**: the concrete admissible family and unconditional negation of D were not proved. The endpoint reduction remains `ConjectureD.MarkerFamilyExists → ¬ ConjectureD.UniformConjectureD`, with the family-existence hypothesis unresolved. Subsequent development is in [lean-2](../../modular-bootstrap-conjecture-d-lean-2/README.md).
 
-Pushed commit `1872447` contains the preceding 109-module compact continuation checkpoint and its explicitly interrupted full audit. The next fixed **181 proof modules** (85 canonical-seed modules plus 96 arithmetic/spatial modules) are now integrated. Their nine covering leaf builds and both successive root builds passed. The subsequent clean pinned build passed; exhaustive export was then stopped on Owner’s instruction and the legacy verifier honestly finalized as **failed** (export `143`, verifier `1`). Separate readable checks and a bounded safety repair are recorded below.
+The original import root covers 904 project proof modules, the root itself, five Brouwer modules and 139 elliptic modules: **1,049 local modules**. Lean is `leanprover/lean4:v4.34.0`; mathlib is pinned at `5ed2965256430c3649e86755f9576b54eca72435`. The formal sources and locked dependencies are preserved at their original paths.
 
-Lean is `leanprover/lean4:v4.34.0`; mathlib is pinned at `5ed2965256430c3649e86755f9576b54eca72435`. Shared path overrides remain `.lake/package-overrides.json`. The five-module MIT-licensed [Brouwer source](../vendor/fixed-point/README.md) and 139-module Apache-2.0 [elliptic source](../vendor/elliptic/README.md) retain their checked source identities.
+## Mathematical scope
 
-## Current work
+* [Canonical Poincaré seed](poincare-canonical-seed.md): an actual modular, spatially real smooth threshold seed for every complex energy and integer spin, compact norm-analytic continuation agreeing with the literal series for `Re s > 1`, and ordinary signed finite-input superposition.
+* [Spinning Fourier coefficient](poincare-spinning-fourier.md): ordinary zero-energy horizontal Fourier unfolding and identification of the continued threshold coefficient. This does not establish termwise convergence of the original denominator sum at threshold.
+* [Central Kloosterman zeta](poincare-central-zeta.md): local continuation, height coherence, Bessel factorization and one actual uniform estimate `‖centralZeta j J 0‖ ≤ C |j J|` for nonzero signed pairs.
+* [Spatial orbit kernel](spatial-orbit-kernel.md): the literal point kernel, smoothness, covariance, recurrence and mass; absolute and joint normal convergence of the orbit sum for `Re s > 1`. Threshold positivity and the full counterexample do not follow from this result.
 
-* [Canonical Poincaré seed](poincare-canonical-seed.md): an actual modular, spatially real `C∞` threshold seed for every complex energy and integer spin. Its compact observations are norm analytic on the connected continuation region and agree with the literal original series throughout `Re s>1`. Ordinary signed finite-input superposition is proved, with genuine integrability and compact norm analyticity.
-* [Spinning Fourier coefficient](poincare-spinning-fourier.md): actual ordinary zero-energy horizontal Fourier unfolding into the convergent Kloosterman integral series, with the exact sign quotient and convergence. The actual canonical zero-energy threshold coefficient is identified with its compact analytic continuation. This does not assert termwise convergence of the original denominator sum at threshold.
-* [Central Kloosterman zeta](poincare-central-zeta.md): the actual local continuation at threshold, height coherence and Bessel factorization. The actual spin-one closed-fundamental-domain bound and finite Selberg identity prove one `C>0` with `‖centralZeta j J 0‖ ≤ C |j J|` for every nonzero signed pair. The final estimate has no estimate or continuation premise.
-* [Spatial orbit kernel](spatial-orbit-kernel.md): the actual point kernel with factor `1/4`, its smoothness, covariance, recurrence and exact mass; the half-weighted `SL(2,ℤ)` orbit sum converges absolutely at every pair for `Re s>1`, normally on joint parameter/spatial neighborhoods. Actual continuity and row/column norm masses are proved. No operator or threshold-kernel positivity follows from this batch alone.
-
-The previous [compact continuation](poincare-compact-continuation.md), genuine complementary weak equation, common-region Laplacian-domain identification, and weighted compact Schur evaluation remain inputs. The sealed applications changed only their recorded identifier tokens: 406 in the 85-module plan and 459 in the 96-module plan. A later disclosed safety repair replaces one recursive definition with explicit `Nat.rec` and adds one definitionally equal downstream `change` step. The public type and both defining equations remain unchanged. Frozen packages and application receipts are preserved; no proof or dependency is replaced by an oracle.
-
-The root now covers 904 project proof modules, the root itself, five Brouwer modules and 139 elliptic modules: **1,049 local modules**, with no excluded project source. The stopped verifier recorded **1,080** source identities and passed its before/after comparison. A separate final [source delta](promotion-181/safety-repair/source-delta.json) identifies exactly the two subsequent safety-repair files; the other 1,078 identities are unchanged.
-
-## Verification
-
-[Owner’s current policy](verification-policy.md) uses pinned incremental builds, readable actual theorem/hypothesis and semantic-definition inspection, and transitive axiom checks. It supersedes the older exhaustive-text schedule. No new giant export or audit framework is required.
-
-The fixed integration passed its exact source/token/provider checks, nine covering leaf builds and two root builds. [The promotion receipt](promotion-181/preaudit.json) preserves their scope. Root SHA256 remains `53bf8eb3a79cef543fa1c3e291e53697fa8d14c115345caaa2e54720e8cfa43a`.
-
-Run `8701e3d066df4ba5bb64773f24af4e99` completed the clean pinned build (693.669 seconds, exit `0`) and source/dependency comparisons. Owner stopped its exhaustive export (exit `143`, no captured export bytes). [The final legacy report](verification/report.json) is **failed**, exit `1`; its missing export-dependent checks stay failed and actual endpoints stay unrun. [The stop receipt](promotion-181/owner-stop-result.json) binds that unchanged report. This successful clean build applies to the pre-repair identities.
-
-The first [readable check](promotion-181/targeted-check/first-attempt/command.json) inspected 21 actual theorem types and four semantic definitions, then found only the standard three axioms across 15,252 local declarations. It correctly failed the separate safety gate for generated `weakSobolev._unsafe_rec`. [The repair](promotion-181/safety-repair/README.md) removes that partial companion through explicit recursion, retaining the same zero/successor equations; one downstream proof goal is restated definitionally. The final incremental root build passes. The final [readable check](promotion-181/targeted-check/command.json) and its review record pass for **15,248** local declarations: standard three axioms only, no unsafe/partial declarations, exact 1,049-module source coverage. No post-repair clean-build claim is made.
-
-The already installed line-parser change passed **91** production artifact/query/journal/parser tests. It changes temporary decoding allocation and preserves strict validity behavior; it does not establish a fix for the earlier Python crash. No further verifier framework is added.
-
-Historical evidence remains separate. Commit `1872447` preserves the 109-module interruption and [four-type supplement](verification-recovery/type-supplement/manifest.json); that audit was never promoted to a pass. The last completed full audit at `096483a`, report SHA256 `4c3ad4da9ed89be507ab19b0d4252d1160d902c9fdd158b6bc4d8475eb29f21f`, passed its 22 implemented gates but returned incomplete/exit `2` because `ACTUAL_ENDPOINTS` was empty. It does not cover later sources.
-
-Only `propext`, `Classical.choice` and `Quot.sound` are allowed; unsafe/partial local declarations remain rejected. The mathematical acceptance endpoint is unchanged. See [the current guide](verification-guide.md) for the bounded workflow and final identity requirements.
+Earlier analytic and construction components are described in the retained mathematical notes and [OWNER-REVIEW.md](../OWNER-REVIEW.md). The final fixed batch integrated 181 proof modules: 85 canonical-seed and 96 arithmetic/spatial modules.
 
 ## Remaining obligation
 
@@ -45,12 +25,26 @@ Only `propext`, `Classical.choice` and `Quot.sound` are allowed; unsafe/partial 
 * C9–C10: instantiate the actual finite-slot recursion, prove its permanent atomic spectrum and quantitative node counts, and show convergence of complete modular outputs to the same spectral transform.
 * Final delivery: construct `MarkerFamilyExists`, derive unconditional `¬ UniformConjectureD`, designate and inspect the actual endpoint types/semantic definitions, and pass complete acceptance on the delivered identities.
 
-## Excluded continuation
+These are the gaps at the archived checkpoint, not a new work schedule. Later unintegrated proof sources and their historical review status are retained in [draft/](../draft/README.md).
 
-Later frozen scratch packages include general-energy Fourier corrections, scalar normalizations, genuine fixed-denominator cosRoot transforms, actual orbit form/domain identification, resolvent recurrence and unconditional finite Gram positivity for real `s>1`. Further weighted analyticity, point-source and mean-zero packets retain explicitly pending reviews. **All remain excluded from this fixed 181-module integration.** Threshold corrected-kernel positivity and the full inverse-Laplace assembly remain open. [The pause handoff](pause-handoff.md) records exact local checkpoint manifests.
+## Historical verification
 
-## Next action
+* Before the final two-file safety repair, the clean pinned build passed in 693.669 seconds. The [original build log](verification/log/344-clean-project-build.log) and [stop receipt](promotion-181/owner-stop-result.json) are retained.
+* Owner stopped the subsequent exhaustive export (exit `143`). The legacy verifier finalized **failed**, exit `1`; export-dependent checks remained failed and actual endpoints were not run. The full report is preserved in Git at `bd33d69`, not as a current report.
+* The explicit-recursion [safety repair](promotion-181/safety-repair/README.md) changed exactly two files. Its [patch](promotion-181/safety-repair/repair.patch), [source delta](promotion-181/safety-repair/source-delta.json) and passing [incremental root build](promotion-181/safety-repair/build.json) are retained. There was no post-repair clean-build result.
+* The final [readable check](promotion-181/targeted-check/command.json), [actual output](promotion-181/targeted-check/stdout.log) and [review](promotion-181/targeted-check/review.json) passed for 15,248 local declarations. They record only `propext`, `Classical.choice` and `Quot.sound`, with no unsafe/partial local declarations. The output contains 21 actual theorem types and four semantic definitions.
+* The earlier 109-module audit at `1872447` remained interrupted; its four-type supplement did not complete that audit. The older full audit at `096483a` passed its 22 implemented gates but returned incomplete/exit `2` because actual construction endpoints were absent. Neither result extends to later sources.
 
-**Paused after the current batch.** All agent work and command handles have stopped. Resume only on a new Owner instruction; do not start the next promotion, export or mathematical task automatically.
+These are historical observations on their recorded source identities. The retained JSON records are original bytes; paths and hashes inside them may refer to removed reports or scripts available in Git at `bd33d69`. They are not an executable verification bundle for the cleaned directory. Current build instructions are in [README.md](../README.md).
 
-[Execution history](execution-history.md) and [historical Owner review](owner-review-history.md) preserve the exact preceding records, including `1872447` and `096483a`.
+## Cleanup
+
+On 2026-09-23, this unit was organized as a historical archive. The cleanup preserves the formal proof contents and project layout, the frozen input, third-party provenance and compatibility patches, mathematical notes, selected final verification records, and distinct unfinished sources with their required historical dependencies. Eleven pinned reference originals were extracted from the old source-content captures into [input/source/](../input/source/README.md); every recovered original matches its recorded Git blob.
+
+The retired verifier and its tests, repeated reports and type exports, intermediate promotion/recovery packets, temporary logs and local build backups have been removed. Useful sources were extracted from `.lake/` before clearing it. An optional shared-dependency template is retained in `config/package-overrides.json`. Removed files were sent to Trash; Git history and shared dependencies were not cleaned.
+
+The unit occupied 30,373,896 KiB before cleanup (about 29 GiB) and about 13 MiB afterward, excluding repository Git storage and shared dependencies. The draft contains 130 mathematical/interface modules and 194 required historical dependency modules (324 unchanged Lean files), including six original formulations recovered from `/tmp/`.
+
+File-content comparison confirmed unchanged formal Lean sources, toolchain and dependency locks, vendored proof/provenance/patch contents, and the original input files except the source-map navigation update. All 324 draft copies match their original bytes and have their local import sources available. The frozen-comment check passed. This cleanup does not add proofs or promote the archive to a completed result; no new Lean build was run.
+
+The same-day temporary-directory cleanup removed 2,919 confirmed old-unit files or directories from `/tmp/` and the system temporary directory, totaling 4,448,244 KiB (about 4.24 GiB), by moving them to Trash. Source identity and ownership were checked before removal, and live open-file paths, running Lean search paths, modification times and inode identities were checked again before moving. Recent files, other research sources and entries of uncertain ownership were retained. Six distinct or more general mathematical drafts were copied unchanged into `draft/source/`; no new Lean build was run.

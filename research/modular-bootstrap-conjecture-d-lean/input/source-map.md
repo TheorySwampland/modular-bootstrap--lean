@@ -12,7 +12,7 @@
 
 ## Local access
 
-Local repository paths are in the manifest's `local_access` section. S is in Git history, not the current working tree. Read sources at their recorded commits and verify their blob hashes; the remote URLs remain fallbacks.
+The [archived originals](source/README.md) contain all eleven repository sources listed in the manifest, recovered from the historical source-content captures during cleanup. Their bytes match the recorded Git blob identities. The manifest's `local_access` section preserves the original external checkout locations; those checkouts are no longer needed to read these copies. The remote URLs remain source references.
 
 To verify the comment's local integrity, run `uv run python script/check-source.py` from the unit root. The check compares the snapshot with its recorded metadata; it does not verify mathematics or compile Lean.
 

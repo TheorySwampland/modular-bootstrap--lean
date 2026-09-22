@@ -2,9 +2,9 @@
 
 ## Status
 
-The pinned Brouwer candidate has been ported and kernel checked against the unit's Lean 4.34.0 and mathlib `5ed2965256430c3649e86755f9576b54eca72435`. The verified five-file closure is now [vendored in the project](../vendor/fixed-point/README.md), and [the fixed-point correction lemma](../ConjectureD/Quadrature/FixedPoint.lean) applies it. The source and scratch evidence below record the port independently of the authoritative [project audit](verification/report.json). This theorem does not supply a continuous quadrature map or prove C4 by itself.
+The pinned Brouwer candidate was ported and kernel checked against the unit's Lean 4.34.0 and mathlib `5ed2965256430c3649e86755f9576b54eca72435`. The verified five-file closure is [vendored in the project](../vendor/fixed-point/README.md), and [the fixed-point correction lemma](../ConjectureD/Quadrature/FixedPoint.lean) applies it. The source and scratch evidence below record the historical port; the archived project's later verification is described in [STATE.md](STATE.md). This theorem does not supply a continuous quadrature map or prove C4 by itself.
 
-The final scratch checkout is `/tmp/conjecture-d-fixedpoint-probe`; its proof sources are frozen at the hashes below. Project adoption and its build audit are separate from this probe.
+The historical scratch checkout was `/tmp/conjecture-d-fixedpoint-probe`; the hashes below identify the tested proof sources, which are retained in the vendor directory. Project adoption and its build audit were separate from this probe.
 
 ## Source
 
@@ -94,4 +94,4 @@ lake build FixedPointTheorems.brouwer
 lake env lean BrouwerAudit.lean
 ```
 
-The project retains the five-file closure, license, exact source hashes and patch. Its main verifier checks upstream Git identity and patch reproduction as well as the clean build and axiom closure. The port does not complete the finite-moment or prescribed-count quadrature construction.
+The project retains the five-file closure, license, exact source hashes and patch. Its historical verifier checked upstream Git identity and patch reproduction as well as builds and axiom closure; that tooling is now retained in [Git history](https://github.com/ACACIA0047/modular-bootstrap/blob/bd33d69598701c2a3000b313eec8c512ee690796/research/modular-bootstrap-conjecture-d-lean/script/verify.py). The port alone does not complete the finite-moment or prescribed-count quadrature construction.

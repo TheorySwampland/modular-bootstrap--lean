@@ -1,0 +1,714 @@
+% !TEX TS-program = pdflatex
+% Standalone source: the bibliography is included below.
+% Repository build: make pdf (from the repository root).
+% From this directory: make -C ../.. pdf
+% The PDF is written beside this source; build intermediates stay external.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage{enumitem,booktabs,tabularx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,
+  urlcolor=MidnightBlue,pdfencoding=auto,psdextra]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Conjectures on Optimal Large-c Modular Bootstrap Bounds},
+  pdfsubject={Virasoro gap bounds and torus spectra for pure gravity}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Ac}{\mathcal A_c}
+\newcommand{\Tc}{\mathcal T_c}
+\newcommand{\PN}{\mathcal P_N}
+\newcommand{\Vc}{\mathcal V_c}
+\newcommand{\Bder}{B_{\mathrm{der}}}
+\newcommand{\Gtor}{G_{\mathrm{torus}}}
+\newcommand{\btor}{b_{\mathrm{torus}}}
+\newcommand{\Gpure}{G_{\mathrm{pure}}}
+\newcommand{\bpure}{b_{\mathrm{pure}}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\spanR}{span_{\R}}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\newtheorem*{conjecturesharp}{Conjecture C-sharp}
+\newtheorem*{conjecturedsharp}{Conjecture D-sharp}
+\newtheorem{proposition}{Proposition}[section]
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+
+\begin{document}
+\begin{center}
+  {\LARGE Conjectures on Optimal Large-$c$\\[0.15em]
+  Modular Bootstrap Bounds\par}
+  \vspace{0.65em}
+  13 September 2026
+\end{center}
+\vspace{-0.25em}
+\begin{abstract}
+We formulate two distinct optimization problems for Virasoro primary gaps:
+the spinless modular bootstrap with positive spectral measures, and the
+torus problem with a discrete spectrum, integer multiplicities, and full
+modular invariance. Conjectures A and B concern the asymptotic coefficient
+and sharpness of the first problem. Conjectures C and C-sharp concern an
+upper bound at the BTZ scale and its sharpness for the second problem.
+Conjectures D and D-sharp ask the corresponding dimension-gap questions
+within the subclass whose nonvacuum primaries all satisfy a specified
+twist threshold for pure gravity.
+The conjectures stated here organize open questions; they are not established
+results or claims that the corresponding spectra are realized by CFTs.
+\end{abstract}
+
+\section{Conventions and the spinless spectrum problem}
+\label{sec:spinless}
+
+Throughout, the two central charges are
+\begin{equation}
+  c_L=c_R=c>1,\qquad c_{\mathrm{tot}}=2c,
+  \qquad \Delta=h+\bar h,\qquad J=h-\bar h.
+\end{equation}
+The gap always refers to \emph{nonidentity Virasoro primaries of any spin}.
+We fix one vacuum and exclude nonidentity chiral primaries. All nonvacuum
+terms therefore use nondegenerate left and right Virasoro characters.
+The word \emph{spinless} refers to setting the angular potential to zero;
+it does not restrict the operators to spin zero.
+
+Set
+\begin{equation}
+  a_c=\frac{c-1}{12},\qquad
+  y=\frac{\beta}{2\pi}>0,\qquad
+  K_{c,\Delta}(y)=\sqrt y\,e^{-2\pi y(\Delta-a_c)},
+  \label{eq:kernel}
+\end{equation}
+where $\beta$ is the inverse temperature on a circle of circumference
+$2\pi$ and $\tau=iy$. The reduced vacuum contribution is
+\begin{align}
+  K_{c,\mathrm{vac}}(y)
+  &=K_{c,0}(y)-2K_{c,1}(y)+K_{c,2}(y) \notag\\
+  &=\sqrt y\,e^{2\pi a_cy}(1-e^{-2\pi y})^2.
+  \label{eq:vacuum}
+\end{align}
+These kernels follow by multiplying the character partition function by
+$\sqrt y\,|\eta(iy)|^2$, where $\eta$ is the Dedekind eta function;
+see \cite[Sec.~4.1]{AJHT2019}.
+
+\begin{definition}[Admissible positive measure]
+\label{def:measure}
+Let $\Ac$ be the set of nonnegative, locally finite Borel measures $\mu$
+on $(0,\infty)$ such that
+\begin{equation}
+  \int_0^\infty e^{-s\Delta}\,d\mu(\Delta)<\infty
+  \quad\text{for every }s>0,
+  \label{eq:laplace}
+\end{equation}
+and such that
+\begin{equation}
+  \widehat Z_{c,\mu}(y)
+  :=K_{c,\mathrm{vac}}(y)+\int_0^\infty K_{c,\Delta}(y)\,d\mu(\Delta)
+  =\widehat Z_{c,\mu}(1/y)
+  \quad (y>0).
+  \label{eq:thermal-crossing}
+\end{equation}
+The separate vacuum term has multiplicity one.
+\end{definition}
+
+The thermal condition \eqref{eq:laplace} permits finite temperature
+derivatives to pass through the spectral integral. Define the primal optimum
+by
+\begin{equation}
+  G(c):=\sup\Bigl(\{0\}\cup
+  \bigl\{g>0:\exists\mu\in\Ac,\ \supp\mu\subseteq[g,\infty)\bigr\}\Bigr).
+  \label{eq:G}
+\end{equation}
+This problem does not impose discreteness, integer multiplicities, integer
+spin, modular invariance away from the imaginary axis, or OPE consistency.
+The supremum need not be attained.
+
+\section{The derivative hierarchy and Conjectures A and B}
+\label{sec:AB}
+
+\subsection{An exact functional optimization}
+
+Let $L_n$ be the ordinary Laguerre polynomial, normalized by
+\begin{equation}
+  L_n(z)=\sum_{k=0}^n\binom nk\frac{(-z)^k}{k!}.
+\end{equation}
+For an integer $N\geq1$, define
+\begin{equation}
+  \PN=\spanR\{L_1(2x),L_3(2x),\ldots,L_{2N-1}(2x)\}.
+  \label{eq:polynomial-space}
+\end{equation}
+Here $N$ counts the odd Laguerre polynomials retained. The vacuum functional
+on this space is
+\begin{align}
+  \Vc[p]={}&p(-2\pi a_c)
+  -2e^{-2\pi}p\bigl(2\pi(1-a_c)\bigr) \notag\\
+  &+e^{-4\pi}p\bigl(2\pi(2-a_c)\bigr).
+  \label{eq:vacuum-functional}
+\end{align}
+For $p\in\PN$, the derivative crossing equation reads
+\begin{equation}
+  \Vc[p]+\int_0^\infty e^{-2\pi\Delta}
+  p\bigl(2\pi(\Delta-a_c)\bigr)\,d\mu(\Delta)=0.
+  \label{eq:polynomial-crossing}
+\end{equation}
+The Laguerre basis is the standard one used in
+\cite[Eqs.~(4.8)--(4.13)]{AJHT2019}; Appendix~\ref{app:fourier} records
+the generating-function normalization.
+
+Define
+\begin{equation}
+ B_N(c):=\inf\left\{g>0:
+ \begin{array}{l}
+   \exists p\in\PN\text{ with }\Vc[p]=1,\\[2pt]
+   p(x)\geq0\text{ for every }x\geq2\pi(g-a_c)
+ \end{array}\right\},
+ \label{eq:BN}
+\end{equation}
+where $\inf\varnothing=+\infty$, and set
+\begin{equation}
+  \Bder(c):=\inf_{N\geq1}B_N(c)=\lim_{N\to\infty}B_N(c).
+  \label{eq:Bder}
+\end{equation}
+The limit in \eqref{eq:Bder} exists by nesting of the polynomial spaces.
+The half-line positivity condition in \eqref{eq:BN} is exact. Equivalently,
+with $x_*=2\pi(g-a_c)$, it can be imposed through
+$p(x)=s_0(x)+(x-x_*)s_1(x)$, where $s_0,s_1$ are sums of squares of real
+polynomials.
+
+\begin{proposition}[Weak duality]
+\label{prop:weak-duality}
+For every $c>1$ and $N\geq1$,
+\begin{equation}
+  G(c)\leq\Bder(c)\leq B_N(c).
+  \label{eq:weak-duality}
+\end{equation}
+\end{proposition}
+\begin{proof}
+A polynomial admissible in \eqref{eq:BN} makes the first term of
+\eqref{eq:polynomial-crossing} equal to one and the spectral integral
+nonnegative for a spectrum supported above $g$. This contradicts crossing.
+Taking the relevant infima gives \eqref{eq:weak-duality}.
+\end{proof}
+
+No equality between the primal and derivative optima is assumed.
+Finite-truncation primal--dual optimality alone does not construct a measure
+satisfying \eqref{eq:thermal-crossing} at every temperature.
+
+\subsection{Asymptotic coefficient and sharpness}
+
+\begin{conjecture}[Optimized derivative limit]
+\label{conj:A}
+There exists $b_V\in\R$ with
+\begin{equation}
+  \frac{109}{1000}<b_V<\frac{112}{1000}
+\end{equation}
+such that
+\begin{equation}
+  \boxed{\lim_{c\to\infty}\frac{\Bder(c)}c=b_V.}
+  \label{eq:conj-A}
+\end{equation}
+\end{conjecture}
+
+The proposed interval is not a verified confidence interval. Its numerical
+motivation is the spinless extrapolation near $b_V\approx0.1101$, often
+written $1/9.08$ \cite[Sec.~5.2 and Table~1]{AJHT2019}. Neither that decimal
+nor its reciprocal is proposed as an exact constant. The analytic slope
+near $0.1176008$ in \cite[Sec.~7.3]{HMR2019} is an upper bound from a
+particular functional construction, not a determination of $b_V$.
+
+The order of limits is essential:
+\begin{equation}
+  b_V=\lim_{c\to\infty}\frac1c\left[\inf_{N\geq1}B_N(c)\right].
+\end{equation}
+At fixed sufficient derivative order, the familiar leading slope is
+$1/6$ \cite[Sec.~3.2]{FriedanKeller2013}. Upper certificates resolving
+\eqref{eq:conj-A} may require the order to grow with $c$.
+
+\begin{conjecture}[Sharpness for positive spinless spectra]
+\label{conj:B}
+Conjecture~\ref{conj:A} holds, and
+\begin{equation}
+  \boxed{\lim_{c\to\infty}\frac{G(c)}c=b_V.}
+  \label{eq:conj-B}
+\end{equation}
+\end{conjecture}
+
+Equivalently, there exists $b_V$ in the interval of
+Conjecture~\ref{conj:A} such that for every $0<\varepsilon<b_V$ there is
+$c_0$ for which \emph{every real} $c\geq c_0$ admits both:
+\begin{enumerate}[label=(\roman*)]
+  \item An \textbf{upper certificate}: a finite $N$ and $p\in\PN$ with
+  $\Vc[p]=1$ and
+  \begin{equation}
+    p(x)\geq0\quad\text{for all }
+    x\geq2\pi\bigl((b_V+\varepsilon)c-a_c\bigr).
+  \end{equation}
+  \item A \textbf{lower witness}: a measure $\mu_{c,\varepsilon}\in\Ac$
+  satisfying exact crossing at every $y>0$, with
+  \begin{equation}
+    \supp\mu_{c,\varepsilon}
+    \subseteq[(b_V-\varepsilon)c,\infty).
+  \end{equation}
+\end{enumerate}
+The lower witness establishes that the coefficient cannot be improved
+using the same admissible class. It is stronger than a list of atoms
+solving finitely many derivative equations. Conjecture~\ref{conj:B} does
+not require discrete measures, integer weights, or actual CFTs.
+
+\section{Discrete spectra with full modular invariance}
+\label{sec:torus}
+
+We now retain the angular potential and impose discreteness and integer
+multiplicities. This defines a different problem. The central-charge,
+vacuum, and no-chiral-primary assumptions of Section~\ref{sec:spinless}
+remain in force. We consider bosonic partition functions with no
+gravitational anomaly and impose no parity symmetry.
+
+For $\tau\in\HH$, where $\HH$ is the upper half-plane, set
+$q=e^{2\pi i\tau}$ and use the characters
+\begin{equation}
+  \chi_0^{(c)}(\tau)=\frac{q^{-(c-1)/24}(1-q)}{\eta(\tau)},
+  \qquad
+  \chi_h^{(c)}(\tau)=\frac{q^{h-(c-1)/24}}{\eta(\tau)}\quad(h>0).
+  \label{eq:characters}
+\end{equation}
+The character decomposition and full modular crossing are reviewed in
+\cite[Sec.~2.1]{CLY2016}.
+
+\begin{definition}[Discrete integer torus spectra]
+\label{def:torus}
+Let $\Tc$ consist of partition functions
+\begin{equation}
+  Z(\tau,\bar\tau)=|\chi_0^{(c)}(\tau)|^2+
+  \sum_a d_a\chi_{h_a}^{(c)}(\tau)
+  \overline{\chi_{\bar h_a}^{(c)}(\tau)},
+  \label{eq:torus-spectrum}
+\end{equation}
+with distinct pairs $(h_a,\bar h_a)$ and $h_a,\bar h_a>0$, satisfying:
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Discreteness:} only finitely many pairs have
+  $h_a+\bar h_a\leq D$ for any finite $D$.
+  \item \textbf{Integer multiplicities:} $d_a\in\Z_{>0}$.
+  \item \textbf{Thermal convergence:}
+  \begin{equation}
+    \sum_a d_a e^{-2\pi y(h_a+\bar h_a)}<\infty
+    \quad\text{for every }y>0.
+  \end{equation}
+  \item \textbf{Full modular invariance:} for every $\tau\in\HH$,
+  \begin{align}
+    Z(-1/\tau,-1/\bar\tau)&=Z(\tau,\bar\tau),\notag\\
+    Z(\tau+1,\bar\tau+1)&=Z(\tau,\bar\tau).
+    \label{eq:ST}
+  \end{align}
+\end{enumerate}
+\end{definition}
+
+The transformations $S$ and $T$ in \eqref{eq:ST} generate
+$PSL(2,\Z)$. In this setting $T$-invariance is equivalent to
+$J_a=h_a-\bar h_a\in\Z$; it does not quantize $\Delta_a$.
+Integer spin together with imaginary-axis $S$ crossing is insufficient
+for full modular invariance. Exact $S,T$ invariance already implies
+$ST$ invariance, although a finite derivative truncation can benefit from
+constraints at an $ST$ fixed point.
+
+Integer multiplicities and thermal convergence ensure finite state counts
+below every finite dimension. The explicit discrete sum also excludes a
+continuous spectral component. Discreteness alone, with real weights,
+does not impose integrality. Definition~\ref{def:torus} specifies torus
+data; it does not supply consistent OPE coefficients or higher-genus data.
+
+For $Z\in\Tc$, define
+\begin{equation}
+  \Delta_1(Z)=\min_a(h_a+\bar h_a),\qquad
+  \Gtor(c)=\sup\bigl(\{0\}\cup
+  \{\Delta_1(Z):Z\in\Tc\}\bigr).
+  \label{eq:Gtorus}
+\end{equation}
+The minimum exists: the vacuum term alone is not $S$-invariant, and
+discreteness makes the set of primaries at or below any chosen primary dimension
+finite and nonempty. The gap can also be extracted directly from $Z$.
+Writing $\Delta_a=h_a+\bar h_a$, set
+\begin{align}
+  P_Z(y)&:=e^{-2\pi a_cy}|\eta(iy)|^2Z(iy,-iy)
+  -(1-e^{-2\pi y})^2\notag\\
+  &=\sum_a d_a e^{-2\pi y\Delta_a}.
+  \label{eq:primary-laplace}
+\end{align}
+Let $D_1=\sum_{\Delta_a=\Delta_1(Z)}d_a$. Thermal convergence permits
+dominated convergence, giving
+\[
+  e^{2\pi y\Delta_1(Z)}P_Z(y)\longrightarrow D_1\in(0,\infty)
+  \qquad(y\to\infty).
+\]
+Hence
+\begin{equation}
+  \Delta_1(Z)=-\lim_{y\to\infty}\frac{\log P_Z(y)}{2\pi y},
+  \label{eq:gap-extraction}
+\end{equation}
+so the gap is determined by $Z$ itself.
+
+Let $G_{\mathrm{full,disc},+}(c)$ be the analogous supremum with positive
+real weights in place of integer multiplicities, and let
+$G_{\mathrm{full},+}(c)$ further allow positive spectral measures at integer
+spins, with the same convergence condition and full modular invariance.
+Let $G_{\mathrm{CFT}}(c)$ denote the supremum over actual CFTs satisfying
+the same vacuum and no-current assumptions. All use the zero convention
+for an empty class. Restriction to $\tau=iy$ and forgetting spin gives
+\begin{equation}
+\begin{split}
+  G_{\mathrm{CFT}}(c)&\leq\Gtor(c)
+  \leq G_{\mathrm{full,disc},+}(c)\\
+  &\leq G_{\mathrm{full},+}(c)\leq G(c)\leq\Bder(c).
+\end{split}
+\label{eq:hierarchy}
+\end{equation}
+
+These inequalities need not be strict. Full modular constraints improve
+finite-$c$ numerical bounds \cite[Sec.~2.4]{CLY2016}, while integrality
+eliminates some positive-weight candidates \cite[Secs.~4--6]{FitzpatrickLi2023}.
+Neither observation determines the large-$c$ slope of $\Gtor$.
+The positive fully modular construction of
+\cite{DiUbaldoPerlmutter2023} has a continuous black-hole spectrum and
+does not provide a lower witness in $\Tc$.
+
+\section{Conjectures C and C-sharp at the BTZ scale}
+\label{sec:C}
+
+Define the asymptotic invariant
+\begin{equation}
+  \btor:=\limsup_{c\to\infty}\frac{\Gtor(c)}c.
+  \label{eq:btorus}
+\end{equation}
+The zero convention in \eqref{eq:Gtorus} and the use of a limsup avoid
+assuming that $\Tc$ is nonempty for every sufficiently large real $c$.
+If Conjecture~\ref{conj:A} holds, \eqref{eq:hierarchy} implies
+$\btor\leq b_V$. Assigning the spinless numerical estimate to $\btor$
+would require additional evidence.
+
+\begin{conjecture}[BTZ-scale upper bound]
+\label{conj:C}
+The discrete integer torus optimum satisfies
+\begin{equation}
+  \boxed{\btor\leq\frac1{12}.}
+  \label{eq:conj-C}
+\end{equation}
+Equivalently, for every $\varepsilon>0$ there is $C_\varepsilon$ such that
+for every real $c\geq C_\varepsilon$ and every $Z\in\Tc$,
+\begin{equation}
+  \Delta_1(Z)\leq\left(\frac1{12}+\varepsilon\right)c.
+\end{equation}
+\end{conjecture}
+
+This is a separate proposed conjecture motivated by the BTZ threshold.
+It is not established by adding the conditions in
+Definition~\ref{def:torus}, and it does not follow from
+Conjecture~\ref{conj:A} or \ref{conj:B}.
+
+\begin{conjecturesharp}[Asymptotic saturation]
+Conjecture~\ref{conj:C} holds, and there are $c_n\to\infty$ and
+$Z_n\in\mathcal T_{c_n}$ such that
+\begin{equation}
+  \frac{\Delta_1(Z_n)}{c_n}\longrightarrow\frac1{12}.
+  \label{eq:Csharp}
+\end{equation}
+\end{conjecturesharp}
+
+Together, the upper bound and these lower witnesses say
+$\btor=1/12$. The witnesses are required only along an unbounded sequence
+of central charges. A limit over all admissible $c$, or the realization of
+the witnesses by actual CFTs, would be a further conjecture.
+
+Conjecture B includes A, and C-sharp includes C. The two pairs concern
+different admissible classes and can consistently have different optimal
+coefficients. In particular, B and C are not contradictory.
+
+\section{Conjectures D and D-sharp for pure gravity}
+\label{sec:D}
+
+We now impose the spectral condition that every nonvacuum Virasoro
+primary lies in the black-hole region, retaining all torus assumptions
+of Definition~\ref{def:torus}. We adopt the character threshold
+\begin{equation}
+  \xi_c:=\frac{c-1}{24}=\frac{a_c}{2}.
+  \label{eq:xi-pure}
+\end{equation}
+This specifies an exact finite-$c$ hypothesis. The classical BTZ
+condition uses $c/24$ instead; the order-one shift and its one-loop
+interpretation are discussed in \cite[Sec.~5.1]{Maxfield2019}.
+
+\begin{definition}[Torus spectra for pure gravity]
+\label{def:pure}
+For $c>1$, define
+\begin{equation}
+  \mathcal T_c^{\mathrm{pure}}
+  :=\bigl\{Z\in\Tc:\min(h_a,\bar h_a)\geq\xi_c
+  \text{ for every }a\bigr\}.
+  \label{eq:pure-class}
+\end{equation}
+Equivalently, every nonvacuum primary has $h_a,\bar h_a\geq\xi_c$, or
+\begin{equation}
+  t_{\mathrm{gap}}(Z):=\inf_a\bigl(\Delta_a-|J_a|\bigr)
+  =2\inf_a\min(h_a,\bar h_a)\geq a_c.
+  \label{eq:pure-twist}
+\end{equation}
+\end{definition}
+
+The infimum need not be attained. The condition holds at every spin,
+including spins growing with $c$; a bound on $\Delta_a$ alone is weaker.
+The vacuum module, including boundary gravitons, is retained unchanged.
+Membership specifies spectral data at genus one and does not require
+an OPE or a higher-genus completion.
+
+We optimize the \emph{dimension} gap within this subclass:
+\begin{equation}
+\begin{split}
+  \Gpure(c)&:=\sup\bigl(\{0\}\cup
+  \{\Delta_1(Z):Z\in\mathcal T_c^{\mathrm{pure}}\}\bigr),\\
+  \bpure&:=\limsup_{c\to\infty}\frac{\Gpure(c)}c.
+\end{split}
+\label{eq:Gpure}
+\end{equation}
+This is distinct from optimizing the twist gap itself. The lightcone
+modular theorem bounds the twist gap by $(c-1)/12$ under a positive
+twist-gap assumption \cite[Thm.~3.1]{PalQiaoRychkov2022}; it does not
+bound the least total dimension by the same quantity.
+
+\begin{conjecture}[BTZ-scale upper bound for pure-gravity torus spectra]
+\label{conj:D}
+The restricted dimension-gap optimum satisfies
+\begin{equation}
+  \boxed{\bpure\leq\frac1{12}.}
+  \label{eq:conj-D}
+\end{equation}
+Equivalently, for every $\varepsilon>0$ there is $C_\varepsilon>1$ such
+that every real $c\geq C_\varepsilon$ and every
+$Z\in\mathcal T_c^{\mathrm{pure}}$ obey
+\begin{equation}
+  \Delta_1(Z)\leq\left(\frac1{12}+\varepsilon\right)c.
+\end{equation}
+\end{conjecture}
+
+The inclusion $\mathcal T_c^{\mathrm{pure}}\subseteq\Tc$ gives
+\begin{equation}
+  0\leq\Gpure(c)\leq\Gtor(c),\qquad
+  \text{C}\Longrightarrow\text{D}.
+  \label{eq:C-implies-D}
+\end{equation}
+D is a weaker upper-bound statement than C and does not assert that
+the pure-gravity class is nonempty. In particular, eventual emptiness
+would give $\bpure=0$ and satisfy D.
+
+\begin{conjecturedsharp}[Asymptotic saturation by pure-gravity torus spectra]
+Conjecture~\ref{conj:D} holds, and there are real central charges
+$c_n>1$ with $c_n\to\infty$ and
+$Z_n\in\mathcal T_{c_n}^{\mathrm{pure}}$ such that
+\begin{equation}
+  \boxed{\frac{\Delta_1(Z_n)}{c_n}\longrightarrow\frac1{12}.}
+  \label{eq:Dsharp}
+\end{equation}
+\end{conjecturedsharp}
+
+Membership retains the exact finite-$c$ requirement
+$h_a,\bar h_a\geq(c_n-1)/24$ at every spin; this requirement has not
+been replaced by a limiting twist coefficient. The witnesses satisfy
+\begin{equation}
+  \frac{1-1/c_n}{12}\leq\frac{\Delta_1(Z_n)}{c_n}
+  \leq\frac{\Gpure(c_n)}{c_n}.
+  \label{eq:D-lower}
+\end{equation}
+Under D, these inequalities force the middle term to converge to $1/12$.
+Thus D-sharp is equivalent to D together with nonemptiness of
+$\mathcal T_c^{\mathrm{pure}}$ at arbitrarily large real $c$.
+It gives $\bpure=1/12$. The witnesses are required only along an
+unbounded sequence, not at every sufficiently large real $c$.
+
+The same witnesses also belong to $\Tc$, so
+\begin{equation}
+  \text{D-sharp}\Longrightarrow\btor\geq\frac1{12},\qquad
+  \text{C and D-sharp}\Longrightarrow\text{C-sharp}.
+  \label{eq:CD-sharp}
+\end{equation}
+C-sharp does not impose the twist restriction, while D-sharp does not
+assert C's upper bound on the larger class $\Tc$. These are upper-bound
+and spectral-witness statements; no strong-duality theorem for the
+integer-spectrum problem is assumed.
+
+The existence part of D-sharp is a strong hypothesis.
+Lightcone modular-bootstrap arguments
+suggest a twist-gap upper bound $(c-1)/16$
+\cite[Sec.~5 and App.~C]{BOSW2019}. If proved under the assumptions of
+Definition~\ref{def:torus}, that bound would make
+$\mathcal T_c^{\mathrm{pure}}$ empty and rule out D-sharp, while D would
+hold vacuously. The cited argument leaves control of the near-extremal
+double limit unresolved. The positive modular spectrum of
+\cite{DiUbaldoPerlmutter2023} is not a witness for D-sharp: it contains
+primaries below the twist threshold as well as a continuous black-hole
+spectrum.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Statement & Spectral problem & Additional claim\\
+\midrule
+A & Spinless derivative hierarchy & A limiting slope in $(0.109,0.112)$\\[3pt]
+B & Positive spinless measures & Exact spectra asymptotically attain A\\[3pt]
+C & Discrete integer full torus spectra & Universal leading coefficient at most $1/12$\\[3pt]
+C-sharp & The same full torus class & A sequence asymptotically attains $1/12$\\[3pt]
+D & Pure-gravity torus class & Universal leading coefficient at most $1/12$\\[3pt]
+D-sharp & The same pure-gravity class & A sequence asymptotically attains $1/12$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What these conjectures say about massless BTZ}
+\label{sec:BTZ}
+
+With AdS radius $\ell$, the classical BTZ dictionary is
+\begin{equation}
+  M\ell=\Delta-\frac c{12},\qquad J=h-\bar h.
+\end{equation}
+Thus a classical massless, nonrotating BTZ solution lies at
+\begin{equation}
+  M=J=0,\qquad h=\bar h=\frac c{24},\qquad\Delta=\frac c{12}.
+  \label{eq:BTZ-threshold}
+\end{equation}
+The distinction between this threshold and a universal upper bound on
+the first primary is discussed in \cite[Sec.~5.1]{AJHT2019}.
+
+Conjecture A gives an upper bound with $b_V>1/12$. A spectrum containing
+a nonvacuum primary at $\Delta=c/12$ does not violate that bound.
+Under B, spectra whose gaps approach $b_Vc$ do exclude such a primary
+at sufficiently large $c$, but this is a property of spectra approaching
+the maximal gap, not of every admissible spectrum.
+
+Conjectures C and C-sharp also do not force an exact massless BTZ state.
+They constrain the dimension gap over all spins and only its leading
+large-$c$ coefficient. A more direct scalar observable is
+\begin{equation}
+  N_{0,Z}(I):=\sum_{a:J_a=0}d_a\,\mathbf 1_I(\Delta_a),
+\end{equation}
+where $I\subset(0,\infty)$ is a Borel set and $\mathbf 1_I$ its indicator.
+An exact-threshold question asks whether
+$N_{0,Z}(\{c/12\})>0$; an approximate statement must specify a window
+around $c/12$ and its width as $c$ grows.
+
+D and D-sharp likewise do not require a scalar primary at $\Delta=c/12$
+or at $(c-1)/12$. The twist condition \eqref{eq:pure-twist} is a lower
+bound, not a requirement that any primary occupy the boundary of the
+allowed region.
+
+The character scale $(c-1)/12$ differs from the classical threshold by
+an order-one shift. Its one-loop gravitational interpretation is discussed
+in \cite[Sec.~5.1]{Maxfield2019}. The leading coefficients alone do not
+determine such shifts or establish a gravitational dual.
+Even a universal gap bound strictly below $c/12$ would force a lighter
+primary, rather than forbid a massless BTZ state from coexisting with it.
+
+\appendix
+\section{Normalization and the Fourier formulation}
+\label{app:fourier}
+
+For a formal variable $t$ near zero and $y=(1+t)/(1-t)$,
+\begin{equation}
+ \frac1{1-t}\exp\left[-x\frac{1+t}{1-t}\right]
+ =e^{-x}\sum_{n=0}^\infty L_n(2x)t^n.
+\end{equation}
+Multiplication of the reduced kernel by $(1+y)/(2\sqrt y)$ gives this
+generating function. That factor is invariant under $y\mapsto1/y$;
+extracting odd powers of $t$ therefore produces
+\eqref{eq:polynomial-crossing}, including the three vacuum terms.
+
+For $p\in\bigcup_{N\geq1}\PN$, define the entire function
+$H_p(u)=e^{-\pi u}p(\pi u)$, $u\in\mathbb C$, and the radial function
+$f_p(z)=H_p(|z|^2)$ for $z\in\R^2$. With Fourier convention
+\begin{equation}
+  \mathcal Ff(\xi)=\int_{\R^2}e^{-2\pi i z\cdot\xi}f(z)\,d^2z,
+  \qquad\xi\in\R^2,
+\end{equation}
+the odd Laguerre indices give $\mathcal Ff_p=-f_p$.
+The vacuum condition becomes
+\begin{equation}
+  H_p(-2a_c)-2H_p(2-2a_c)+H_p(4-2a_c)
+  =e^{2\pi a_c}\Vc[p]>0.
+\end{equation}
+For a proposed gap $g\geq a_c$, the positivity condition is
+\begin{equation}
+  f_p(z)\geq0\qquad\text{whenever }|z|\geq\sqrt{2(g-a_c)}.
+\end{equation}
+The Fourier interpretation is developed in \cite[Sec.~2.4]{HMR2019}.
+The negative arguments are meaningful here because $H_p$ is entire;
+arbitrary Schwartz functions need not admit this continuation.
+
+Under A, $R_c:=\sqrt{2(\Bder(c)-a_c)}$ is defined for sufficiently large
+$c$ and obeys
+\begin{equation}
+  \frac{R_c}{\sqrt c}\longrightarrow
+  \sqrt{2\left(b_V-\frac1{12}\right)}\approx0.232,
+\end{equation}
+where the decimal uses the numerical estimate for $b_V$.
+The Fourier dimension in this Virasoro problem stays equal to two.
+The $U(1)^c$ problem instead has Fourier dimension $2c$, so its
+high-dimensional coefficients cannot be transferred to the present problem.
+
+\begin{thebibliography}{9}
+\small
+\raggedright
+\bibitem{FriedanKeller2013}
+D.~Friedan and C.~A.~Keller,
+\emph{Constraints on 2d CFT partition functions} (2013),
+\href{https://arxiv.org/abs/1307.6562}{arXiv:1307.6562}.
+
+\bibitem{CLY2016}
+S.~Collier, Y.-H.~Lin, and X.~Yin,
+\emph{Modular Bootstrap Revisited} (2016),
+\href{https://arxiv.org/abs/1608.06241}{arXiv:1608.06241}.
+
+\bibitem{AJHT2019}
+N.~Afkhami-Jeddi, T.~Hartman, and A.~Tajdini,
+\emph{Fast Conformal Bootstrap and Constraints on 3d Gravity} (2019),
+\href{https://arxiv.org/abs/1903.06272}{arXiv:1903.06272}.
+
+\bibitem{HMR2019}
+T.~Hartman, D.~Maz\'a\v{c}, and L.~Rastelli,
+\emph{Sphere Packing and Quantum Gravity} (2019),
+\href{https://arxiv.org/abs/1905.01319}{arXiv:1905.01319}.
+
+\bibitem{Maxfield2019}
+H.~Maxfield,
+\emph{Quantum corrections to the BTZ black hole extremality bound
+from the conformal bootstrap} (2019),
+\href{https://arxiv.org/abs/1906.04416}{arXiv:1906.04416}.
+
+\bibitem{DiUbaldoPerlmutter2023}
+G.~Di Ubaldo and E.~Perlmutter,
+\emph{AdS$_3$ Pure Gravity and Stringy Unitarity} (2023),
+\href{https://arxiv.org/abs/2308.01787}{arXiv:2308.01787}.
+
+\bibitem{FitzpatrickLi2023}
+A.~L.~Fitzpatrick and W.~Li,
+\emph{Improving Modular Bootstrap Bounds with Integrality} (2023),
+\href{https://arxiv.org/abs/2308.08725}{arXiv:2308.08725}.
+
+\bibitem{BOSW2019}
+N.~Benjamin, H.~Ooguri, S.-H.~Shao, and Y.~Wang,
+\emph{Lightcone Modular Bootstrap and Pure Gravity} (2019),
+\href{https://arxiv.org/abs/1906.04184}{arXiv:1906.04184}.
+
+\bibitem{PalQiaoRychkov2022}
+S.~Pal, J.~Qiao, and S.~Rychkov,
+\emph{Twist accumulation in conformal field theory.
+A rigorous approach to the lightcone bootstrap} (2022),
+\href{https://arxiv.org/abs/2212.04893}{arXiv:2212.04893}.
+\end{thebibliography}
+
+\end{document}

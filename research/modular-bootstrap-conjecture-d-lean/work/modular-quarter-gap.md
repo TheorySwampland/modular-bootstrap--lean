@@ -10,4 +10,6 @@ This module does not exclude an eigenvector at `a=1/4` or itself construct a res
 
 ## Evidence
 
-The preserved five-endpoint type/axiom audit and independent review are retained unchanged in [ModularQuarterGapScratchEvidence.json](../.lake/threshold-next/evidence/ModularQuarterGapScratchEvidence.json) and [its complete audit log](../.lake/threshold-next/audit/ModularQuarterGapScratchAudit.log). They record exit 0 and only `propext`, `Classical.choice` and `Quot.sound`. Source comparison confirms that promotion changes imports/comments rather than mathematical statements or proof steps. The current source passed independent scope review; no duplicate export was generated for this note. Root's clean integrated audit remains the authoritative evidence for the promoted source manifest.
+The historical five-endpoint type/axiom audit and independent review recorded exit 0 and only `propext`, `Classical.choice` and `Quot.sound`. Source comparison confirmed that promotion changed imports and comments rather than mathematical statements or proof steps.
+
+The one-off evidence and complete audit log formerly under `.lake/threshold-next/` were removed during archive cleanup. This note preserves their historical conclusion; the final integrated build and readable-check scope are recorded in [STATE.md](STATE.md#historical-verification).

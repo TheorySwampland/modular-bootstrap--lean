@@ -1,6 +1,0 @@
-Validating the retained declaration shards and original reconstructed hash.
-Traceback (most recent call last):
-  File "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/poincare-continuation-promotion/audit-crash/recover_artifacts.py", line 40, in <module>
-    assert not forbidden and not unsafe and not omissions
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

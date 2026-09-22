@@ -1,19 +1,51 @@
-# Conjecture D: Lean formalization task
+# Conjecture D: archived Lean formalization
 
-Start at [ENTRY.md](ENTRY.md).
+This unit preserves the first formalization attempt through commit `bd33d69` (2026-09-20). Its result is **incomplete**: substantial analytic and construction components were proved, but the actual counterexample family and unconditional negation of D remain absent. Subsequent work is in [lean-2](../modular-bootstrap-conjecture-d-lean-2/README.md).
 
-The implementation is **incomplete**. [ConjectureD.lean](ConjectureD.lean) imports all current proofs; [the generated declaration view](work/verification/declaration.md) exposes their actual types and hypotheses. Run `uv run python script/verify.py --module ConjectureD` for a clean project build, source/dependency checks, and axiom/type export. Exit `2` records passing implemented checks with the concrete construction still absent. See [the Owner review packet](OWNER-REVIEW.md) and [execution state](work/STATE.md) for scope and remaining work.
+## Material
 
-| File | Purpose |
+| Location | Retained content |
 |---|---|
-| [ENTRY.md](ENTRY.md) | Task, execution permissions, and workspace boundaries |
-| [ACCEPTANCE.md](ACCEPTANCE.md) | Completion criteria, verification evidence, and trust classifications |
-| [OWNER-REVIEW.md](OWNER-REVIEW.md) | Final review packet to populate with the delivered result |
-| [FORMALIZATION.md](FORMALIZATION.md) | Optional library, representation, and calculation guidance |
-| [lakefile.toml](lakefile.toml) | Lean package and pinned mathlib dependency |
-| [input/statement.md](input/statement.md) | Exact mathematical target and public semantic contract |
-| [input/source-map.md](input/source-map.md) | Frozen/default source, pinned English expansion, and construction differences |
-| [input/foundation.md](input/foundation.md) | Analytic proof route, types, and normalization boundaries |
-| [input/construction.md](input/construction.md) | Marker, local repair, moments, integer layers, and limiting spectrum |
-| [input/source-manifest.json](input/source-manifest.json) | Source identities, snapshot integrity, and candidate-library scope |
-| [work/STATE.md](work/STATE.md) | Current progress, decisions, and next action |
+| [ENTRY.md](ENTRY.md) | Archive scope and original task |
+| [ConjectureD.lean](ConjectureD.lean), `ConjectureD/` | Original formal project: 904 proof modules and the import root |
+| [OWNER-REVIEW.md](OWNER-REVIEW.md) | Implemented statements, mathematical meaning and remaining limitations |
+| [work/STATE.md](work/STATE.md) | Archived progress, verification scope and cleanup record |
+| `work/` | Mathematical notes, selected historical verification records and port background |
+| [draft/](draft/README.md) | Distinct unintegrated proof sources recovered from temporary workspaces |
+| [input/source-map.md](input/source-map.md) | Original source references, frozen comment and construction differences |
+| `vendor/` | Pinned third-party proof sources, provenance, licence and compatibility patch |
+| [ACCEPTANCE.md](ACCEPTANCE.md), [FORMALIZATION.md](FORMALIZATION.md) | Original acceptance criteria and engineering guidance, retained as history |
+
+The 2026-09-23 cleanup keeps the formal source layout and proof contents. Build caches, repeated reports, temporary logs and the retired full-export verification framework have been removed after extracting useful drafts. Original tracked process records remain available in Git at `bd33d69`; earlier checkpoints include `1872447` and `096483a`. Historical notes may mention those removed artifacts or commands; these are records of earlier work, not current usage instructions.
+
+## Build
+
+The Lake project remains at this unit's root. It uses `leanprover/lean4:v4.34.0`, mathlib `5ed2965256430c3649e86755f9576b54eca72435`, and the dependency versions in [lake-manifest.json](lake-manifest.json). From this directory:
+
+```sh
+elan toolchain install leanprover/lean4:v4.34.0
+lake build ConjectureD
+```
+
+Lake obtains the locked external dependencies. The vendored compatibility patches are already applied. The formal build does not import `draft/` or depend on historical reports. Successful compilation establishes the implemented statements, including their hypotheses; it does not supply the missing counterexample.
+
+To reuse an existing matching shared mathlib checkout, adjust the paths in [config/package-overrides.json](config/package-overrides.json), then generate the local configuration:
+
+```sh
+uv run python - <<'PYTHON'
+import json, os
+from pathlib import Path
+data = json.loads(Path("config/package-overrides.json").read_text())
+for package in data["packages"]:
+    package["dir"] = os.path.expandvars(package["dir"])
+Path(".lake").mkdir(exist_ok=True)
+Path(".lake/package-overrides.json").write_text(json.dumps(data, indent=2) + "\n")
+PYTHON
+lake build ConjectureD
+```
+
+The shared checkout must match the pinned versions. The template is optional; it is not required for a normal Lake build.
+
+## Source check
+
+`uv run python script/check-source.py` checks the frozen comment's identity and bytes against its metadata. The original source manifest and snapshot are preserved. This small check does not compile Lean or assess the mathematics.

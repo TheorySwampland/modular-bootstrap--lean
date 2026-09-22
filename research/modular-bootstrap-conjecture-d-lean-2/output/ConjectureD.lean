@@ -179,3 +179,7 @@ import ConjectureD.Construction.MarkerReferenceOutputSupport
 import ConjectureD.Construction.MarkerReferenceInverseBound
 import ConjectureD.Construction.InitialParameterChoice
 import ConjectureD.Construction.TailRepairBudget
+import ConjectureD.Analytic.Poincare.Repair.PoincareAnchorExteriorBound
+import ConjectureD.Construction.MarkerReferenceThermalSummability
+import ConjectureD.Construction.LayerScheduleEnvelope
+import ConjectureD.Construction.ScheduledPermanentSpectrum

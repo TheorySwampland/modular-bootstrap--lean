@@ -2,7 +2,7 @@
 
 `modular-bootstrap-conjecture-d-lean-3` 基于 `lean-2` 完成参考论文 Theorem 2.2 的两类精确 gap 谱族，包括任意充分小的固定正实数比例以及任意固定非负 shifted gap。正式项目及使用说明见 [output/README.md](output/README.md)，完整陈述见 [output/HUMAN-REVIEW.md](output/HUMAN-REVIEW.md)，验证记录见 [STATE.md](work/STATE.md)。任务入口为 [ENTRY.md](ENTRY.md)。
 
-当前推进 Proposition 2.3 的平滑 BTZ 熵形式化。在同一个 Lake 项目中使用独立的 `BTZEntropy` 库，按需依赖 `ConjectureD`。新目标见 [entropy.md](input/entropy.md)，文件职责和证明连接见 [entropy-architecture.md](work/entropy-architecture.md)。新库的可编译基础与尚未闭合的目标在状态文档中分别记录。
+Proposition 2.3 的平滑 BTZ 熵形式化也已完成，最终入口为 [SmoothEntropy.lean](output/BTZEntropy/SmoothEntropy.lean)。在同一个 Lake 项目中使用独立的 `BTZEntropy` 库，按需依赖 `ConjectureD`。完整目标见 [entropy.md](input/entropy.md)，文件职责和证明连接见 [entropy-architecture.md](work/entropy-architecture.md)。最终声明、证明连接与验证记录见状态文档。
 
 | 位置 | 职责 |
 |---|---|
@@ -10,7 +10,7 @@
 | [input/entropy.md](input/entropy.md) | Proposition 2.3 的完整量词、观测量及一致性要求 |
 | [work/entropy-architecture.md](work/entropy-architecture.md) | 独立熵库的文件架构、依赖方向及证明接口 |
 | [output/HUMAN-REVIEW.md](output/HUMAN-REVIEW.md) | 已完成 Theorem 2.2 的完整陈述与继承定义的说明 |
-| [output/ENTROPY-REVIEW.md](output/ENTROPY-REVIEW.md) | Proposition 2.3 的新定义、当前证明和待补连接 |
+| [output/ENTROPY-REVIEW.md](output/ENTROPY-REVIEW.md) | Proposition 2.3 的完整陈述、定义与证明连接 |
 | [output/README.md](output/README.md) | 正式 Lean 工程的源码入口、依赖恢复、构建与公理核验 |
 | [input/](input/source-map.md) | 题面、数学路线及采用的参考原文 |
 | [draft/](draft/README.md) | 未采用的备选证明、通用辅助接口与独立计算记录 |

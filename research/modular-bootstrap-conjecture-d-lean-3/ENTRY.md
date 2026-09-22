@@ -1,8 +1,8 @@
 # Gap 与 BTZ 熵的 Lean 形式化
 
-本任务基于 `lean-2` 的已有工程推进参考论文的 Lean 形式化。[Theorem 2.2](input/theorem.md) 两部分已完成；当前目标是 [Proposition 2.3：Smooth BTZ entropy](input/entropy.md)。最终在 `output/` 交付一份架构清楚、能够独立构建和分发的项目。
+本任务基于 `lean-2` 的已有工程推进参考论文的 Lean 形式化。[Theorem 2.2](input/theorem.md) 两部分及 [Proposition 2.3：Smooth BTZ entropy](input/entropy.md) 的形式化已完成。最终在 `output/` 交付一份架构清楚、能够独立构建和分发的项目。
 
-Owner 已确认在同一个 Lake 项目中新增独立的 `BTZEntropy` 库、目录、命名空间和审计入口，与 Theorem 2.2 所在的 `ConjectureD` 分开组织。新库可以按需引用已有定义、解析证明和构造部件，依赖方向为 `BTZEntropy` 到 `ConjectureD`。文件职责与当前待补接口见 [熵证明架构](work/entropy-architecture.md)。
+Owner 已确认在同一个 Lake 项目中新增独立的 `BTZEntropy` 库、目录、命名空间和审计入口，与 Theorem 2.2 所在的 `ConjectureD` 分开组织。新库可以按需引用已有定义、解析证明和构造部件，依赖方向为 `BTZEntropy` 到 `ConjectureD`。文件职责与证明连接见 [熵证明架构](work/entropy-architecture.md)。
 
 Owner 负责确认最终定理的实际完整陈述是否符合原题，证明的正确性交给 Lean。交付时把陈述整理得便于阅读，说明其中自定义概念的含义，并明示采用的 CAS 公理等额外假设。最终项目需要通过构建，必要源码、修改过的第三方代码、工具链和依赖的版本与恢复说明随项目保留，使它能够离开研究目录使用。
 

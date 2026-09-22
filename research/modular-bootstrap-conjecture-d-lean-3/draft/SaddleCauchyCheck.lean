@@ -1,0 +1,15 @@
+import BTZEntropy.Analytic.SaddlePhase
+import Mathlib.Analysis.Complex.Liouville
+#check AnalyticOnNhd.differentiableOn
+#check AnalyticAt.differentiableAt
+#check DifferentiableOn.diffContOnCl
+#check DiffContOnCl
+#check Complex.inv_re
+#check Complex.normSq_eq_norm_sq
+#check Complex.sq_norm
+#check Complex.norm_re_le_norm
+#check DifferentiableAt.cexp
+#check DifferentiableOn.mono
+#check Metric.closure_ball
+#check Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le
+#check differentiableOn_iff_differentiableAt

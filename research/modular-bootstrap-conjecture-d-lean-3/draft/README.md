@@ -24,8 +24,12 @@
 
 [ScalarFormula.wl](SpatialPointFourierLaplace/ScalarFormula.wl) 与 [ScalarFormula.json](SpatialPointFourierLaplace/ScalarFormula.json) 保存一份独立符号计算及其原始结果。
 
+## 熵草稿
+
+[LogSqrtHint.lean](LogSqrtHint.lean) 保存固定 cutoff 启动时使用的平方根与对数增长比较。[SaddleCauchyCheck.lean](SaddleCauchyCheck.lean)、[SaddleRealDerivativeCheck.lean](SaddleRealDerivativeCheck.lean) 和 [SaddleWholeCheck.lean](SaddleWholeCheck.lean) 保存实际鞍点分析的 mathlib 接口探查；[SaddleCauchyAudit.lean](SaddleCauchyAudit.lean) 保留相应定向公理检查。正式证明已进入 `output/BTZEntropy/Analytic/`，这些探查文件不属于项目构建入口，个别 `#check` 可记录当时不存在的接口。
+
 ## 使用
 
-九份 Lean 文件均位于正式 Lake 构建之外。复用时使用正式项目锁定的工具链和依赖，并将正式项目的编译产物及草稿编译目录加入 Lean 的模块搜索路径。草稿模块名相对于本目录，例如 `Spatial.SpatialOrbitPositiveGramScratch`；按 imports 顺序编译即可。共用辅助引理直接引用正式接口，不再保留依赖副本。
+本目录的 Lean 文件均位于正式 Lake 构建之外。复用时使用正式项目锁定的工具链和依赖，并将正式项目的编译产物及草稿编译目录加入 Lean 的模块搜索路径。草稿模块名相对于本目录，例如 `Spatial.SpatialOrbitPositiveGramScratch`；按 imports 顺序编译即可。共用辅助引理直接引用正式接口，不再保留依赖副本。
 
 最终定理与独立分发的 `output/` 不依赖本目录。

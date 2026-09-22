@@ -181,6 +181,6 @@ Theorem 2.2 的两项公开结论已经完成。现有 [FixedGapSpectrum.lean](.
 
 ## 原文完整性
 
-固定快照已保存 §6，但只归档了 Appendix D，没有 Appendix F。原文 `draftnote` 明示 Appendix F 尚未收入，完整组装证明仍待审查；§6 将全阶系数的一般微分算子与递推、非主导逆变换轮廓、平滑 cutoff、自旋边缘、descendant 尾部等技术估计交给该附录。上述事项因此仍需从现有数学材料推导并形式化，不能把缺失附录视为已经证明的依赖。
+固定快照已保存 §6，但只归档了 Appendix D，没有 Appendix F。原文 `draftnote` 明示 Appendix F 尚未收入，完整组装证明仍待审查；§6 将全阶系数的一般微分算子与递推、非主导逆变换轮廓、平滑 cutoff、自旋边缘、descendant 尾部等技术估计交给该附录。上述事项已在本项目的独立 `BTZEntropy` 库中推导并形式化，未把缺失附录视为已经证明的依赖。最终定理与完整核验说明见 [ENTROPY-REVIEW.md](../output/ENTROPY-REVIEW.md)。
 
 这是来源现状，不是额外的任务边界或取材限制。§6 另有 Gaussian 核、sharp window 和固定总自旋的结果；它们与 Proposition 2.3 的非负紧支撑光滑核、全自旋目标具有不同的假设或精度，不能用来替换本命题的完整陈述。

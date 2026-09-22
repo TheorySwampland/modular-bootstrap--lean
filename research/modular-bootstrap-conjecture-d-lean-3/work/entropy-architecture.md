@@ -1,6 +1,6 @@
 # BTZ 熵证明架构
 
-2026-09-23，Owner 确认在现有 Lake 项目中新增独立的 `BTZEntropy` 库，用于 Proposition 2.3。Theorem 2.2 的 `ConjectureD` 库已经完成；新库可以单向引用它的定义、解析证明和构造部件。原有开发方式、依赖恢复和 CAS 许可继续适用，见 [ENTRY.md](../ENTRY.md)。
+2026-09-23，按 Owner 确认的架构，在现有 Lake 项目中建立独立 `BTZEntropy` 库并完成 Proposition 2.3。Theorem 2.2 的 `ConjectureD` 库已经完成；新库可以单向引用它的定义、解析证明和构造部件。原有开发方式、依赖恢复和 CAS 许可继续适用，见 [ENTRY.md](../ENTRY.md)。
 
 ## 文件
 
@@ -14,16 +14,16 @@
 | `BTZEntropy/Construction/` | 接入实际参考 seed、单元矩、递归与永久谱，建立固定 cutoff 的统一构造界 |
 | `BTZEntropy/Comparison/` | 多项式逼近、单元替换与自旋和后裔求和，将离散观测量比较到连续参考 |
 | `BTZEntropy/Analytic/` | 参考变换、eta 因子、鞍点展开、轮廓余项及取对数 |
-| `BTZEntropy/SmoothEntropy.lean` | 完整最终定理的组装入口，证明闭合后建立 |
+| `BTZEntropy/SmoothEntropy.lean` | 已闭合最终定理 `smoothBTZFamily_fixedCutoff` 与存在性表述 |
 | `BTZEntropy.lean`、`EntropyAudit.lean` | 当前可编译模块入口、实际类型与公理检查 |
 
-这是按证明职责划分的架构。尚未开始的目录和最终定理不以空文件或占位定理冒充实现；当前实物和编译状态见 [STATE.md](STATE.md)。一般解析部件按需引用已有 `ConjectureD` 基础，具体谱构造的适配集中在新库的 `Construction/`。
+全部目录及最终入口均已有实际证明；当前实物和验证记录见 [STATE.md](STATE.md)。一般解析部件按需引用已有 `ConjectureD` 基础，具体谱构造的适配集中在新库的 `Construction/`。
 
 ## 观测量
 
 现有 `Spectrum` 记录不同非真空 primary 权重对及其重数。新观测量还需要左右后裔层数、各层的分拆重数以及独立真空模。非真空后裔的 cylinder energy 为 `dimension p + nL + nR - c/12`；真空模取 `nL + nR - c/12`，其分拆不含部件 1。
 
-完整计数、真实光滑核、有限有效求和及其与 character 展开的精确热生成函数等价已经证明。取对数所需的大中心荷严格正性仍在渐近接口中显式保留。
+完整计数、真实光滑核、有限有效求和及其与 character 展开的精确热生成函数等价已经证明。取对数所需的大中心荷严格正性已由实际参考计数展开和谱比较推出，并保留在公开结论中。
 
 ## 构造连接
 
@@ -35,16 +35,16 @@
 
 ## 证明连接
 
-证明分为三条可以并行推进的线：
+证明按三条线组织：
 
 * 构造线建立固定 `B` 的实际谱族及一致单元、矩阶数、自旋开口和初始包估计。
 * 比较线从精确矩恒等式和光滑多项式逼近得到任意固定逆幂精度，再控制自旋、后裔和参考比较。
 * 解析线证明连续参考的变换恰为指定 BTZ 配分函数，再给出一致鞍点展开及对数展开。
 
-系数先从同一个 BTZ 振幅独立定义；它们不以未知谱的熵反向定义。有限形式展开算法与真正逆 Laplace 积分之间的联系是后续分析定理的职责。固定版本原文缺少 Appendix F，因此正文指定的轮廓余项与统一估计仍需补齐，不能把引用该附录视为完成证明。
+系数先从同一个 BTZ 振幅独立定义；它们不以未知谱的熵反向定义。有限形式展开算法与真正逆 Laplace 积分之间的联系已在 `Analytic/SaddleExpansionUniform.lean` 证明。固定版本原文缺少 Appendix F；所需轮廓余项与统一估计已由本项目补齐。
 
-抽象的余项和构造接口可先验证，但最终结论必须接回实际构造。尤其要明确允许的节点选择类及其共同界，避免空的选择类使统一命题变成空真。当前阶段不会把一个待满足的条件接口记成 Proposition 2.3 已证明。
+最终结论已接回同一实际构造：`Construction/FixedFamilyActual.lean` 给出非空允许类及共同界，`Comparison/ReferenceLowBandActual.lean` 接到完整整数参考，`Comparison/SpinComparison.lean` 接到实际 BTZ 计数，`SmoothEntropy.lean` 完成统一取对数与最终声明。
 
 ## 文档
 
-[input/entropy.md](../input/entropy.md) 保存完整数学目标及来源；[STATE.md](STATE.md) 记录已实现的源码、实际验证和剩余连接；项目内部的 [ENTROPY-REVIEW.md](../output/ENTROPY-REVIEW.md) 展开新定义与原文的对应。Theorem 2.2 的 [人工核验说明](../output/HUMAN-REVIEW.md) 与既有公理审计继续描述已完成结果。
+[input/entropy.md](../input/entropy.md) 保存完整数学目标及来源；[STATE.md](STATE.md) 记录最终源码及实际验证；项目内部的 [ENTROPY-REVIEW.md](../output/ENTROPY-REVIEW.md) 展开新定义与原文的对应。Theorem 2.2 的 [人工核验说明](../output/HUMAN-REVIEW.md) 与既有公理审计继续描述已完成结果。

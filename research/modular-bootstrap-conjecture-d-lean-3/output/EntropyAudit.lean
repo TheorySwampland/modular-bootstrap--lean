@@ -1,8 +1,13 @@
 import BTZEntropy
+import BTZEntropy.Comparison.ReferenceMassDescendant
 
-/-! The observable and target audit for the developing entropy library.
-Printing the target does not prove it. This file will also audit the actual
-final theorem when its construction and analytic proof have been completed. -/
+/-! Proposition 2.3: actual final statements, their definitions, and the
+axiom dependencies of the completed construction and analytic proof. -/
+
+#print BTZEntropy.smoothBTZFamily_fixedCutoff
+#print BTZEntropy.smoothBTZFamily_exists
+#print axioms BTZEntropy.smoothBTZFamily_fixedCutoff
+#print axioms BTZEntropy.smoothBTZFamily_exists
 
 #print BTZEntropy.SmoothKernel
 #check BTZEntropy.standardKernel
@@ -56,3 +61,5 @@ final theorem when its construction and analytic proof have been completed. -/
 #print axioms BTZEntropy.Comparison.fixedFamily_discreteReference_uniformRemainder
 #print axioms BTZEntropy.Comparison.integerLeadingSmoothCount_cutoff_uniformRemainder
 #print axioms BTZEntropy.Comparison.fixedFamily_fullIntegerReference_uniformRemainder
+#print axioms BTZEntropy.integerLeadingSmoothCount_sub_btz_saddleScale
+#print axioms BTZEntropy.fixedFamily_btz_uniformRelativeMatching

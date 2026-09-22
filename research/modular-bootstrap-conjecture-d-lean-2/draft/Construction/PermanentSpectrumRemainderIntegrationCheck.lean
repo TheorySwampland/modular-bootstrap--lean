@@ -1,5 +1,0 @@
-import ConjectureD.Construction.PermanentSpectrumRemainderStateEndpoint
-import ConjectureD.Construction.FiniteRepairStateFourier
-import ConjectureD.Construction.FiniteRepairStateAtomicFourier
-
-#check ConjectureD.Construction.PermanentSpectrumData.pureAdmissible_and_hasGap_of_repairState

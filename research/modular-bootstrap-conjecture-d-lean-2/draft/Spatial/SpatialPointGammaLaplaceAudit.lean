@@ -1,5 +1,0 @@
-import ConjectureD.Analytic.Spatial.SpatialPointGammaLaplace
-#print axioms ConjectureD.Analytic.SpatialPoint.integral_gammaLaplaceIntegrand
-#print axioms ConjectureD.Analytic.SpatialPoint.integrableOn_pointGammaLaplaceProduct
-#print axioms ConjectureD.Analytic.SpatialPoint.pointKernel_eq_double_gammaLaplace
-#print axioms ConjectureD.Analytic.SpatialPoint.pointKernel_eq_quadrant_gammaLaplace

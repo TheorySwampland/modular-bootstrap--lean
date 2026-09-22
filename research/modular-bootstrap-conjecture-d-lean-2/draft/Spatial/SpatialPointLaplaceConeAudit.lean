@@ -1,4 +1,0 @@
-import ConjectureD.Analytic.Spatial.SpatialPointLaplaceCone
-#print axioms ConjectureD.Analytic.SpatialPoint.pointKernel_one_half_eq_frequency_laplace
-#print axioms ConjectureD.Analytic.SpatialPoint.integrableOn_pointConeDensity
-#print axioms ConjectureD.Analytic.SpatialPoint.integrable_pointConeDensity_frequency

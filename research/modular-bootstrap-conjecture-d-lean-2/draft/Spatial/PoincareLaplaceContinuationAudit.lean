@@ -1,6 +1,0 @@
-import ConjectureD.Analytic.Poincare.Continuation.PoincareLaplaceContinuation
-#print axioms ConjectureD.Analytic.PoincareEnergyContinuation.exists_continuedSeedOn_physical_compact_norm_bound
-#print axioms ConjectureD.Analytic.PoincareEnergyContinuation.analyticOnNhd_laplaceSeedOn
-#print axioms ConjectureD.Analytic.PoincareEnergyContinuation.laplaceSeedOn_eq_original
-#print axioms ConjectureD.Analytic.PoincareEnergyContinuation.laplaceSeedOn_one_half_apply_reference
-#print axioms ConjectureD.Analytic.PoincareEnergyContinuation.laplaceSeedOn_tendsto_one_half

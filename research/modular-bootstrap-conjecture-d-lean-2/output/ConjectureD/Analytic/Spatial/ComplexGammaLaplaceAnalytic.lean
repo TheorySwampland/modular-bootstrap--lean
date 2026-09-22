@@ -8,7 +8,7 @@ import ConjectureD.Analytic.Foundation.AnalyticDominatedIntegral
 On the positive energy axis the norm of the complex power depends only on
 the real part of its exponent. A disk of radius `Re r / 2` around a positive
 real-part rate has one ordinary Gamma majorant. This proves integrability
-and analytic dependence on the rate without any transform identity or CAS input.
+and analytic dependence on the rate by dominated integration.
 -/
 
 noncomputable section

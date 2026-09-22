@@ -82,7 +82,7 @@ theorem integral_pointConePositiveDensity_eq (s : ℂ) (hs : 1 < s.re) (Y J : �
     simp [pointConePositiveDensity, max_eq_left hbase, hcone, Complex.zero_cpow hp]
 
 /-- The ordinary cone Fourier density is continuous at every real frequency,
-including zero. This theorem has no Fourier-transform or CAS dependency. -/
+including zero, by dominated convergence on a fixed integration domain. -/
 theorem continuous_pointConeFrequencyIntegral (s : ℂ) (hs : 1 < s.re)
     (Y : ℝ) (hY : 0 < Y) :
     Continuous (fun J : ℝ => ∫ E : ℝ in Ioi |J|,

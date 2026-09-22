@@ -11,14 +11,17 @@ import BTZEntropy.Comparison.CellMomentSupport
 import BTZEntropy.Comparison.SpectrumTestSmooth
 import BTZEntropy.Comparison.ReferenceMassDescendant
 import BTZEntropy.Comparison.InitialPacketFamily
+import BTZEntropy.Analytic.SaddleExpansionUniform
+import BTZEntropy.Analytic.SaddleRelative
 
 /-!
 # Smooth BTZ entropy
 
 This independent library exports the full-state observable and its exact
 character transform, the continuous reference transform, the BTZ amplitude
-and coefficient algorithm, an actual uniform fixed-cutoff family, and the
-uniform target predicates. Proposition
+and coefficient algorithm, an actual uniform fixed-cutoff family, smooth
+cell comparison bounds, and the actual all-order BTZ saddle expansion.
+Proposition
 2.3 has not yet been proved. The completed gap-family theorems remain in
 the separate `ConjectureD` library.
 -/

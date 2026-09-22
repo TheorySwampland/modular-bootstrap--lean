@@ -45,7 +45,11 @@ $$
 
 已证明 `C₀` 等于原文明式，非零振幅时 `u₀=1`，以及 `C₁=u₁`、`C₂=u₂-u₁²/2`。`entropyCoefficient_one` 在 `λ>0` 且鞍点振幅非零时，将算法的一阶系数化为原文给出的导数公式。
 
-这份有限算法直接来自原文 §6.2 指定的相位和振幅。[Amplitude.lean](BTZEntropy/Analytic/Amplitude.lean) 已证明实际无穷乘积收敛、振幅为正及其正实轴上的 `C∞` 性质，因此一阶公式对每个正能量比成立，无需附加振幅非零假设。[ComplexKernel.lean](BTZEntropy/Analytic/ComplexKernel.lean) 给出核变换的整函数延拓。逆 Laplace 积分的全阶渐近与轮廓余项仍在整合；有限算法本身不替代实际观测量的展开证明。
+这份有限算法直接来自原文 §6.2 指定的相位和振幅。[Amplitude.lean](BTZEntropy/Analytic/Amplitude.lean) 已证明实际无穷乘积收敛、振幅为正及其正实轴上的 `C∞` 性质，因此一阶公式对每个正能量比成立，无需附加振幅非零假设。[ComplexKernel.lean](BTZEntropy/Analytic/ComplexKernel.lean) 给出核变换的整函数延拓。
+
+[SaddleExpansionUniform.lean](BTZEntropy/Analytic/SaddleExpansionUniform.lean) 现已证明实际收敛逆 Laplace 积分 `btzCount` 的全阶一致展开，计数系数严格等于上述算法。`uniformSaddleCountExpansion_btzCount` 对每个核、每阶 `P`、每个正能量紧区间成立，余项为 `D/c^(P+1)`，无需调用者提供轮廓或逼近估计。证明包含实际复振幅、局部 Taylor 积分余项、Gaussian 矩、奇数阶消去、系数截断稳定性和非局部轮廓控制。
+
+[SaddleEntropyUniform.lean](BTZEntropy/Analytic/SaddleEntropyUniform.lean) 已证明从计数展开到正计数及指定熵系数的统一对数转移。最终仍须把同一构造的离散光滑计数接到这个实际参考积分。
 
 [ReferenceAssembly.lean](BTZEntropy/Analytic/ReferenceAssembly.lean) 已从真实连续自旋 primary 密度积分证明精确热变换，再结合两侧后裔 Euler 乘积、cylinder shift 和 eta 反演得到指定 BTZ 配分函数。整数自旋的误差控制以及热变换到平滑计数的反演是另外的待闭合连接。
 
@@ -96,3 +100,5 @@ lake env lean EntropyAudit.lean
 固定 cutoff 实际构造的定向构建成功（5530 个任务），加入公开入口后的构建成功（5551 个任务）。`EntropyAudit.lean` 已检查实际闭合谱族定理、selector 非空性及初始质量界，均仅含三个标准公理。
 
 比较基础批次的四个入口定向构建成功（5568 个任务），公开入口与更新后的独立审计直接编译成功。实际单元误差、永久谱拆分、初始包界和双后裔参考质量四项接口的公理审计均仅含三个标准公理。
+
+实际鞍点展开与对数转移批次的各模块、公开入口和独立审计直接编译通过。`uniformSaddleCountExpansion_btzCount` 的闭合类型已打印核验，公理仅标准三项；它证明实际参考积分的展开，最终离散谱的比较连接仍在后续批次完成。

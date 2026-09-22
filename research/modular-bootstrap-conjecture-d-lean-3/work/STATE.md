@@ -4,12 +4,12 @@
 
 2026-09-23，Owner 在已完成 Theorem 2.2 的基础上启动 Proposition 2.3（Smooth BTZ entropy）的形式化，并确认在同一个 Lake 项目中使用独立的 `BTZEntropy` 库，按需单向引用 `ConjectureD`。任务入口已更新为 [ENTRY.md](../ENTRY.md)，新目标见 [entropy.md](../input/entropy.md)，文件职责与具体依赖缺口见 [entropy-architecture.md](entropy-architecture.md)。原有开发方式、CAS 许可和草稿留存约定继续有效。
 
-独立库、观测量、指定 BTZ 系数算法、一致展开的目标类型及独立审计入口已经建立。完整态的 character 等价、连续参考的精确 BTZ 变换和振幅的光滑性现已闭合；实际光滑计数比较与全阶鞍点分析正在整合。Proposition 2.3 尚未证明；下方 Theorem 2.2 的完成和验证记录只适用于既有 gap 结果。
+独立库、实际固定 cutoff 谱族、完整态 character 等价、精确 BTZ 参考变换及实际逆 Laplace 积分的全阶一致展开现已闭合。当前集中整合真实离散计数、整数自旋参考与该连续参考之间的比较。Proposition 2.3 尚未证明；下方 Theorem 2.2 的完成和验证记录只适用于既有 gap 结果。
 
 ## 熵实现
 
 * [Observable.lean](../output/BTZEntropy/Observable.lean) 定义非负、归一化、紧支撑的光滑核，以及含全部左右后裔和真空模的 cylinder energy 计数。非真空重数用整数分拆数，真空排除含部件 1 的分拆；已经证明真空分拆差分恒等式、有限有效求和、可和性、非负性、正项给出正计数以及能量和自旋约定。[Kernel.lean](../output/BTZEntropy/Kernel.lean) 构造支撑在半径二内的真实归一化光滑核，并给出 `Nonempty SmoothKernel`。
-* [Coefficient.lean](../output/BTZEntropy/Coefficient.lean) 从指定 BTZ 振幅定义独立于谱的有限 Taylor–Gaussian 和形式对数算法，给出每一阶系数。已经证明 `C₀` 等于原文明式、`C₁=u₁`、`C₂=u₂-u₁²/2`，以及正能量比、非零振幅时算法的 `C₁` 等于原文明示导数公式。它不是从未知谱熵反向选择的系数序列；算法与实际逆 Laplace 渐近的对应仍需分析证明。
+* [Coefficient.lean](../output/BTZEntropy/Coefficient.lean) 从指定 BTZ 振幅定义独立于谱的有限 Taylor–Gaussian 和形式对数算法，给出每一阶系数。已经证明 `C₀` 等于原文明式、`C₁=u₁`、`C₂=u₂-u₁²/2`，以及一阶导数公式。算法现已与实际逆 Laplace 渐近严格对应，没有从未知谱熵反向选择系数。
 * [Contract.lean](../output/BTZEntropy/Contract.lean) 定义固定 cutoff 谱条件、非空 selector 类、对正能量比紧区间和 `δ ∈ [0,B)` 一致的正计数及余项，覆盖 `P=0` 和 `c^(-P-1)` 精度。`SmoothBTZFamily` 的熵展开部分仍待闭合。
 * [FixedFamilyActual.lean](../output/BTZEntropy/Construction/FixedFamilyActual.lean) 的 `actual_uniformFixedCutoffFamily B hB` 已给出真实非空固定 cutoff 谱族，门槛对全部允许 selector 和 `δ ∈ [0,B)` 一致。数据保留实际初始单元、tail selector、参考密度、矩阶数、修补历史及同一永久谱；允许类固定真实参考和共同构造界，没有用单元素类替代全部符合这些条件的选择。
 * [Descendant.lean](../output/BTZEntropy/Descendant.lean) 从真实整数分拆生成函数证明全部态的热和精确等于 `ConjectureD.partitionFunction`，包括真空一级 null state 的扣除、Euler 乘积的收敛和 eta 因子。
@@ -18,6 +18,8 @@
 * [CellMomentSupport.lean](../output/BTZEntropy/Comparison/CellMomentSupport.lean) 将真实单元节点包与真实密度积分的误差控制到每个指定逆幂阶。光滑多项式逼近已经证明；不接触平移核支撑的单元与后裔 pair 严格删除，余项仅涉及相关 pair 的 `∫|ρ|`，不要求密度在自旋开口处为正。
 * [SpectrumTestSmooth.lean](../output/BTZEntropy/Comparison/SpectrumTestSmooth.lean) 将真实永久谱的完整平滑计数精确拆成有限前缀、初始包和同一递归的实际单元。[InitialPacketFamily.lean](../output/BTZEntropy/Comparison/InitialPacketFamily.lean) 已对全部允许 selector 证明初始包、marker、全部后裔和真空贡献一致为 `O(exp(D√c))`。
 * [ReferenceMassDescendant.lean](../output/BTZEntropy/Comparison/ReferenceMassDescendant.lean) 给出整数自旋参考质量及真实左右分拆求和的上界，保留精确主指数 `exp(4π√(aX))`；后裔能量通过固定正热参数的衰减求和。
+* [SaddleExpansionUniform.lean](../output/BTZEntropy/Analytic/SaddleExpansionUniform.lean) 的 `uniformSaddleCountExpansion_btzCount` 已证明实际收敛逆 Laplace 积分的全阶计数展开，对所有实 `c≥1` 和每个正能量比紧区间一致，系数严格等于指定算法。证明包括实际复振幅、局部 Cauchy–Taylor 积分余项、Gaussian 矩、奇数阶消去及非局部轮廓余项。
+* [SaddleEntropyUniform.lean](../output/BTZEntropy/Analytic/SaddleEntropyUniform.lean) 从真实计数展开推出正计数及精确 `P+1` 阶对数余项；[SaddleRelative.lean](../output/BTZEntropy/Analytic/SaddleRelative.lean) 将以显式鞍点主尺度归一的比较误差转成相对于实际参考计数的误差。两者待实际离散比较接入即可使用。
 * [BTZEntropy.lean](../output/BTZEntropy.lean) 与 [EntropyAudit.lean](../output/EntropyAudit.lean) 是新库的入口和类型、公理检查。定义能编译与最终熵定理成立是不同状态。
 
 2026-09-23，本批 `lake build BTZEntropy` 成功（3477 个任务），默认 `lake build` 同时构建两个库成功（5677 个任务），`lake env lean EntropyAudit.lean` 成功。独立审计展开目标的实际类型，并检查九项已完成基础引理；它们均只依赖 `propext`、`Classical.choice`、`Quot.sound`。新代码没有 `sorry` 或新增公理。检查确认 `ConjectureD` 没有反向 import `BTZEntropy`；本批相关文档的本地链接均可定位，`output/` 文档链接保持目录内自足。
@@ -30,13 +32,15 @@
 
 单元替换、永久谱前缀、初始包与参考质量批次的四个入口定向构建成功（5568 个任务）；公开入口和更新后的 `EntropyAudit.lean` 直接编译成功，新增四项接口均仅含三个标准公理。
 
+实际鞍点展开及对数转移批次全部模块已直接编译，公开入口与更新后的独立审计通过；闭合定理 `uniformSaddleCountExpansion_btzCount` 及两个一致转移接口均仅含三个标准公理。尚未以这一参考展开替代最终离散谱定理。
+
 | 连接 | 当前缺口 |
 | --- | --- |
 | 完整态与 character | 已闭合真实分拆热和及其与 eta character 配分函数的解析等价 |
 | 固定 cutoff 实际谱族 | 已闭合固定 `B` 初始化、无增长射线条件的尾部启动、共同界和非空允许 selector 类 |
 | 光滑比较 | 单元全阶替换、支撑筛选、真实永久谱前缀、初始包和参考质量已闭合；正在组装实际总误差及整数自旋到连续自旋的比较 |
 | BTZ 参考 | 精确热变换与有限 shift 消去已闭合；仍需接入真实平滑计数的反演及整数自旋比较 |
-| 全阶展开 | 正实轴振幅分析性质已闭合；实际逆 Laplace 鞍点、轮廓余项、系数对应及一致取对数正在整合 |
+| 全阶展开 | 实际 BTZ 逆 Laplace 全阶一致展开、指定系数对应、轮廓余项及对数转移均已闭合 |
 | 最终声明 | 实际非空构造类满足 `SmoothBTZFamily`，并把固定原文的允许 selector 与此类对应 |
 
 固定原文保存了 §6，但没有 Appendix F；该附录被引用的技术估计属于待推导和形式化的工作。当前新增代码不以计算公理假设这些整条分析或构造结论。

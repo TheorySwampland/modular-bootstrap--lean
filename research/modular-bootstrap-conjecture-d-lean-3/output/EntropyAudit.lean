@@ -40,3 +40,8 @@ final theorem when its construction and analytic proof have been completed. -/
 #print axioms BTZEntropy.Comparison.smoothCount_uniform_initial_add_cell
 #print axioms BTZEntropy.Comparison.fixedFamily_initial_vacuum_uniform_sqrt_bound
 #print axioms BTZEntropy.Comparison.leadingMass_descendant_le_exp
+#check BTZEntropy.uniformSaddleCountExpansion_btzCount
+#print BTZEntropy.UniformSaddleCountExpansion
+#print axioms BTZEntropy.uniformSaddleCountExpansion_btzCount
+#print axioms BTZEntropy.uniformSmoothEntropyExpansion_of_saddleCountExpansion
+#print axioms BTZEntropy.uniformRelativeMatching_of_saddleScale_error

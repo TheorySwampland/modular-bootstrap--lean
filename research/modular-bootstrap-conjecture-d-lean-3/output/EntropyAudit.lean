@@ -26,3 +26,9 @@ final theorem when its construction and analytic proof have been completed. -/
 #print axioms BTZEntropy.smoothCount_eq_finite_sum
 #print axioms BTZEntropy.entropyCoefficient_one
 #print axioms BTZEntropy.entropyCoefficient_two_eq_count
+#print axioms BTZEntropy.hasSum_fullState_partitionFunction
+#print axioms BTZEntropy.integral_continuousSpinLeading_eq
+#print axioms BTZEntropy.referenceFullTransform_eq_btz
+#print axioms BTZEntropy.amplitude_pos
+#print axioms BTZEntropy.entropyCoefficient_one_smoothKernel
+#print axioms BTZEntropy.analyticAt_complexKernelTransform

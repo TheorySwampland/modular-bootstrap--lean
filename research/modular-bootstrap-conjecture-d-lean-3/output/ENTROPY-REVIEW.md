@@ -1,6 +1,6 @@
 # 平滑 BTZ 熵核验说明
 
-`BTZEntropy` 是 Proposition 2.3 的独立证明库，单向引用同项目的 `ConjectureD`。当前已实现全态观测量、指定 BTZ 系数算法及一致展开目标；Proposition 2.3 尚未闭合。Theorem 2.2 的完成记录仍见 [HUMAN-REVIEW.md](HUMAN-REVIEW.md)。
+`BTZEntropy` 是 Proposition 2.3 的独立证明库，单向引用同项目的 `ConjectureD`。当前已实现全态观测量、完整 character 等价、连续参考的精确 BTZ 变换、指定系数算法及一致展开目标；Proposition 2.3 尚未闭合。Theorem 2.2 的完成记录仍见 [HUMAN-REVIEW.md](HUMAN-REVIEW.md)。
 
 原题采用 upstream `c4e141e2159d44db5008f6993bbd9e0cd71212c9` 的 [Proposition 2.3](https://github.com/chimingchang/modular-bootstrap/blob/c4e141e2159d44db5008f6993bbd9e0cd71212c9/paper/sections/02-setup.tex)，标签 `prop:btz-entropy`；观测量及证明路线位于 [§6.1–6.2](https://github.com/chimingchang/modular-bootstrap/blob/c4e141e2159d44db5008f6993bbd9e0cd71212c9/paper/sections/06-entropy.tex)。固定原文尚未提供它引用的 Appendix F。
 
@@ -27,7 +27,7 @@
 
 在 `TorusAdmissible c s` 下，`smoothTerm_hasFiniteSupport` 证明任意固定 `E` 只有有限多个标签能贡献非零值；`smoothTerm_summable` 和 `smoothCount_eq_finite_sum` 因而使计数确为有限和。`smoothCount_nonneg` 给出非负性，`smoothCount_pos_of_term_pos` 可由一个正贡献得到正性。最终大中心荷区域的一致严格正性尚未证明，它在目标类型中显式列出。
 
-这些定义采用原题所指定的 Virasoro 模分拆重数。其热生成函数与 `ConjectureD.partitionFunction` 的 eta character 展开的解析等价仍是后续证明事项。
+这些定义采用原题所指定的 Virasoro 模分拆重数。[Descendant.lean](BTZEntropy/Descendant.lean) 的 `hasSum_fullState_partitionFunction` 已证明真实态热和等于 `ConjectureD.partitionFunction` 的 eta character 展开。证明包含分拆 Euler 乘积的收敛、真空 null state 扣除和全部态求和的绝对可和性。
 
 ## 系数
 
@@ -45,7 +45,9 @@ $$
 
 已证明 `C₀` 等于原文明式，非零振幅时 `u₀=1`，以及 `C₁=u₁`、`C₂=u₂-u₁²/2`。`entropyCoefficient_one` 在 `λ>0` 且鞍点振幅非零时，将算法的一阶系数化为原文给出的导数公式。
 
-这份有限算法直接来自原文 §6.2 指定的相位和振幅。无穷乘积收敛、振幅的分析性质、逆 Laplace 积分的鞍点渐近与轮廓余项尚未证明，因而目前不能将算法定义视为实际 BTZ 观测量或离散谱熵已经具有该渐近展开。
+这份有限算法直接来自原文 §6.2 指定的相位和振幅。[Amplitude.lean](BTZEntropy/Analytic/Amplitude.lean) 已证明实际无穷乘积收敛、振幅为正及其正实轴上的 `C∞` 性质，因此一阶公式对每个正能量比成立，无需附加振幅非零假设。[ComplexKernel.lean](BTZEntropy/Analytic/ComplexKernel.lean) 给出核变换的整函数延拓。逆 Laplace 积分的全阶渐近与轮廓余项仍在整合；有限算法本身不替代实际观测量的展开证明。
+
+[ReferenceAssembly.lean](BTZEntropy/Analytic/ReferenceAssembly.lean) 已从真实连续自旋 primary 密度积分证明精确热变换，再结合两侧后裔 Euler 乘积、cylinder shift 和 eta 反演得到指定 BTZ 配分函数。整数自旋的误差控制以及热变换到平滑计数的反演是另外的待闭合连接。
 
 ## 目标类型
 
@@ -84,3 +86,5 @@ lake env lean EntropyAudit.lean
 2026-09-23，上述两条命令执行成功；独立库构建完成 3477 个任务。默认 `lake build` 同时构建两个库也成功，完成 5677 个任务。`EntropyAudit.lean` 检查的九项基础引理均只依赖 `propext`、`Classical.choice`、`Quot.sound`，新增源码没有 `sorry` 或新增计算公理。
 
 `EntropyAudit.lean` 当前检查基础引理并展开目标，不会以 `#print` 或 `#check` 一个命题定义冒充该命题的证明。这些验证证明本批基础代码可用，尚不是 Proposition 2.3 的最终公理审计。
+
+2026-09-23，加入完整态 character 等价、连续参考变换及振幅分析后，`lake build +BTZEntropy` 成功（3984 个任务），更新后的 `EntropyAudit.lean` 成功。新增六项真实接口的公理审计仅含三个标准公理；该批没有 `sorry` 或新增公理。

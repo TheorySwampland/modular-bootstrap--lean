@@ -4,26 +4,31 @@
 
 2026-09-23，Owner 在已完成 Theorem 2.2 的基础上启动 Proposition 2.3（Smooth BTZ entropy）的形式化，并确认在同一个 Lake 项目中使用独立的 `BTZEntropy` 库，按需单向引用 `ConjectureD`。任务入口已更新为 [ENTRY.md](../ENTRY.md)，新目标见 [entropy.md](../input/entropy.md)，文件职责与具体依赖缺口见 [entropy-architecture.md](entropy-architecture.md)。原有开发方式、CAS 许可和草稿留存约定继续有效。
 
-本批建立独立库、观测量、指定 BTZ 系数算法、一致展开的目标类型及独立审计入口。Proposition 2.3 尚未证明；下方 Theorem 2.2 的完成和验证记录只适用于既有 gap 结果。
+独立库、观测量、指定 BTZ 系数算法、一致展开的目标类型及独立审计入口已经建立。完整态的 character 等价、连续参考的精确 BTZ 变换和振幅的光滑性现已闭合；实际光滑计数比较与全阶鞍点分析正在整合。Proposition 2.3 尚未证明；下方 Theorem 2.2 的完成和验证记录只适用于既有 gap 结果。
 
 ## 熵实现
 
 * [Observable.lean](../output/BTZEntropy/Observable.lean) 定义非负、归一化、紧支撑的光滑核，以及含全部左右后裔和真空模的 cylinder energy 计数。非真空重数用整数分拆数，真空排除含部件 1 的分拆；已经证明真空分拆差分恒等式、有限有效求和、可和性、非负性、正项给出正计数以及能量和自旋约定。[Kernel.lean](../output/BTZEntropy/Kernel.lean) 构造支撑在半径二内的真实归一化光滑核，并给出 `Nonempty SmoothKernel`。
 * [Coefficient.lean](../output/BTZEntropy/Coefficient.lean) 从指定 BTZ 振幅定义独立于谱的有限 Taylor–Gaussian 和形式对数算法，给出每一阶系数。已经证明 `C₀` 等于原文明式、`C₁=u₁`、`C₂=u₂-u₁²/2`，以及正能量比、非零振幅时算法的 `C₁` 等于原文明示导数公式。它不是从未知谱熵反向选择的系数序列；算法与实际逆 Laplace 渐近的对应仍需分析证明。
 * [Contract.lean](../output/BTZEntropy/Contract.lean) 定义固定 cutoff 谱条件、非空 selector 类、对正能量比紧区间和 `δ ∈ [0,B)` 一致的正计数及余项，覆盖 `P=0` 和 `c^(-P-1)` 精度。`SmoothBTZFamily` 是待证性质，尚未给出实际构造见证或闭合定理。
+* [Descendant.lean](../output/BTZEntropy/Descendant.lean) 从真实整数分拆生成函数证明全部态的热和精确等于 `ConjectureD.partitionFunction`，包括真空一级 null state 的扣除、Euler 乘积的收敛和 eta 因子。
+* [ReferenceAssembly.lean](../output/BTZEntropy/Analytic/ReferenceAssembly.lean) 从实际连续自旋锥域积分得到 primary 参考变换，并通过 eta 反演得到完整 BTZ 变换 `exp(π²c/(3β)) V(4π²/β)`；两处有限 shift 显式保留后精确消去。
+* [Amplitude.lean](../output/BTZEntropy/Analytic/Amplitude.lean) 证明真实核变换与 BTZ 振幅为正，在正实轴为 `C∞`；[ComplexKernel.lean](../output/BTZEntropy/Analytic/ComplexKernel.lean) 证明核变换的整函数延拓和各阶实际导数积分。`entropyCoefficient_one_smoothKernel` 因而只需正能量比，不再要求调用者提供振幅非零。
 * [BTZEntropy.lean](../output/BTZEntropy.lean) 与 [EntropyAudit.lean](../output/EntropyAudit.lean) 是新库的入口和类型、公理检查。定义能编译与最终熵定理成立是不同状态。
 
 2026-09-23，本批 `lake build BTZEntropy` 成功（3477 个任务），默认 `lake build` 同时构建两个库成功（5677 个任务），`lake env lean EntropyAudit.lean` 成功。独立审计展开目标的实际类型，并检查九项已完成基础引理；它们均只依赖 `propext`、`Classical.choice`、`Quot.sound`。新代码没有 `sorry` 或新增公理。检查确认 `ConjectureD` 没有反向 import `BTZEntropy`；本批相关文档的本地链接均可定位，`output/` 文档链接保持目录内自足。
 
 ## 熵待完成
 
+2026-09-23，完整态、参考变换及振幅批次的公开入口 `lake build +BTZEntropy` 成功（3984 个任务），`lake env lean EntropyAudit.lean` 成功。新增六项接口审计均仅含三个标准公理；本批未使用 CAS 公理或 `sorry`。
+
 | 连接 | 当前缺口 |
 | --- | --- |
-| 完整态与 character | 分拆重数的生成函数及其与已有 eta character 配分函数的解析等价 |
+| 完整态与 character | 已闭合真实分拆热和及其与 eta character 配分函数的解析等价 |
 | 固定 cutoff 实际谱族 | 固定 `B` 的初始化、尾部启动、统一构造界及允许的节点选择类；现有增长 cutoff 族不能直接代入 |
 | 光滑比较 | 单元矩匹配、多项式逼近、自旋边缘、后裔和初始包求和；每个指定逆幂阶的一致误差 |
-| BTZ 参考 | 连续自旋参考的精确变换、descendant 与 eta 因子、两处有限中心荷 shift 的精确消去 |
-| 全阶展开 | BTZ 振幅的分析性质、实际逆 Laplace 鞍点与轮廓余项、有限系数算法的对应及取对数 |
+| BTZ 参考 | 精确热变换与有限 shift 消去已闭合；仍需接入真实平滑计数的反演及整数自旋比较 |
+| 全阶展开 | 正实轴振幅分析性质已闭合；实际逆 Laplace 鞍点、轮廓余项、系数对应及一致取对数正在整合 |
 | 最终声明 | 实际非空构造类满足 `SmoothBTZFamily`，并把固定原文的允许 selector 与此类对应 |
 
 固定原文保存了 §6，但没有 Appendix F；该附录被引用的技术估计属于待推导和形式化的工作。当前新增代码不以计算公理假设这些整条分析或构造结论。

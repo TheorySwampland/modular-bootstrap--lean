@@ -21,6 +21,7 @@ import ConjectureD.Analytic.Foundation.FullVacuumRemainder
 import ConjectureD.Analytic.Foundation.FullVacuumIntegrability
 import ConjectureD.Analytic.Spatial.SpatialOrbitMeanZeroSchur
 import ConjectureD.Analytic.Spatial.SpatialOrbitThresholdContinuity
+import ConjectureD.Analytic.Spatial.SpatialOrbitPointGram
 import ConjectureD.Analytic.Poincare.Fourier.PoincareLaplaceDifference
 import ConjectureD.Analytic.Transform.LaplaceKernelPairing
 import ConjectureD.Analytic.Transform.LaplaceRankReference

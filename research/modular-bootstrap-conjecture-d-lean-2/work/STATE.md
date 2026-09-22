@@ -28,7 +28,8 @@
 | 实际紧支撑 signed seed（输入能量至 `3B`）的 `B^(5/2)` Hilbert 界、`B^3` 普通 TV 界及无原子的 signed 输出测度 | [FullKernelSmoothingSignedMeasure](../output/ConjectureD/Analytic/Kernel/FullKernelSmoothingSignedMeasure.lean)、[FullKernelSmoothingSeed](../output/ConjectureD/Analytic/Kernel/FullKernelSmoothingSeed.lean) |
 | `Re s > 1` 的空间 orbit sum 收敛及质量公式 | [SpatialOrbitSummable](../output/ConjectureD/Analytic/Spatial/SpatialOrbitSummable.lean)、[SpatialOrbitReal](../output/ConjectureD/Analytic/Spatial/SpatialOrbitReal.lean) |
 | 实际 mean-zero 空间 continuation 在所有实数 `s > 1/2` 的正性、与实际 Schur resolvent 的一致性 | [SpatialOrbitMeanZeroSchur](../output/ConjectureD/Analytic/Spatial/SpatialOrbitMeanZeroSchur.lean)、[SpatialOrbitMeanZeroContinuation](../output/ConjectureD/Analytic/Spatial/SpatialOrbitMeanZeroContinuation.lean) |
-| 实际阈值修正核 `spatialThresholdKernel`、紧观察集上的参数解析性及阈值核的联合连续性 | [SpatialOrbitThresholdEvaluation](../output/ConjectureD/Analytic/Spatial/SpatialOrbitThresholdEvaluation.lean)、[SpatialOrbitThresholdContinuity](../output/ConjectureD/Analytic/Spatial/SpatialOrbitThresholdContinuity.lean)；尚未断言阈值正定性 |
+| 实际阈值修正核、紧观察集上的参数解析性及阈值核的联合连续性 | [SpatialOrbitThresholdEvaluation](../output/ConjectureD/Analytic/Spatial/SpatialOrbitThresholdEvaluation.lean)、[SpatialOrbitThresholdContinuity](../output/ConjectureD/Analytic/Spatial/SpatialOrbitThresholdContinuity.lean) |
+| 实际 canonical 阈值核 `+6` 在整个上半平面的有限点正定性及全矩阵 PSD | [SpatialOrbitPointGram](../output/ConjectureD/Analytic/Spatial/SpatialOrbitPointGram.lean) 的 `spatialThresholdCorrectedKernel_posSemidef`；包括实际 Bochner source 等式、局部平均 Gram 极限及双变量 modularity |
 | 实际 Fourier/height-difference 的原子消去、能量配对普通绝对可积性及空间常数 `+6` 与能量 rank `+12` 的精确匹配 | [PoincareLaplaceDifference](../output/ConjectureD/Analytic/Poincare/Fourier/PoincareLaplaceDifference.lean)、[LaplaceKernelPairing](../output/ConjectureD/Analytic/Transform/LaplaceKernelPairing.lean)、[LaplaceRankReference](../output/ConjectureD/Analytic/Transform/LaplaceRankReference.lean) |
 | 实际单点空间核在 `s = 1/2` 的普通双重 Laplace 积分与精确常数 | [SpatialPointLaplace](../output/ConjectureD/Analytic/Spatial/SpatialPointLaplace.lean)；完整 orbit 配对尚待接入 |
 | 恰好指定数量的单位权节点 | [UnitNodes](../output/ConjectureD/Quadrature/UnitNodes.lean) 的 `exists_unit_nodes_of_variation_reserve` |
@@ -38,7 +39,7 @@
 ## 缺口
 
 1. F3 的单 seed 与普通有限 signed seed 输出识别已完成：固定频率、全自旋重构、热权 TV 绝对收敛以及实际修正输出测度相互一致。递归中无限多个完整修正的极限仍属于第 5 项。
-2. 建立阈值修正空间核的有限点正定性及能量侧配对。现有正性已到达开区间 `s > 1/2`，阈值实际核已定义且联合连续，但还需普通 Bochner source/operator 恒等式和局部平均的 Gram 极限。不能把全空间有界算子极限当作阈值点值核的证明。
+2. 阈值修正空间核的有限点正定性已证明；仍需同参数 orbit Fourier–Laplace 配对及其阈值延拓，将空间正性传到实际能量算子。未假设全 modular L2 上的阈值有界算子极限。
 3. 完整有界自伴低能带算子、F7 的普通 L1/TV smoothing 及固定圆盘指数 response 界已建立；仍需结合正性与 propagation 证明 coercivity，构造实际 inverse 和 signed anchor。任意 Hilbert 向量没有被当作普通 L1 密度。
 4. vacuum 的实际输出与 remainder 已证明；仍需构造实际 local repair、reference、initial-cell/tail density bounds，并选择满足条件的参数。
 5. 实例化有限槽递归，建立永久原子谱、节点计数和完整模输出到同一谱变换的收敛，得到 `MarkerFamilyExists`。
@@ -47,7 +48,7 @@
 
 `generalThresholdSeed_eq_full_fourier_laplace` 已把逐频公式提升到实际 seed 的全自旋重构。`hasSum_finiteSeedSuperposition_add_scalarMoment_output` 又将有限 signed 输入与真实修正输出测度连接，分母积分、spin 求和与 Fourier 重构均使用已证明的普通绝对收敛。`vacuumReducedSeed_eq_character_fourier_laplace` 识别四个负能量 seed 的实际真空输出。这些端点的公理检查仅含 `propext`、`Classical.choice`、`Quot.sound`，没有 CAS 公理；无限递归谱构造仍需接续。
 
-空间 mean-zero resolvent 与实际 orbit operator 的交换、正性延拓和 Schur 一致性已接入正式工程。`s = 1/2` 的 multiplier 在谱原点奇异，不应要求全 modular L2 上的有界算子收敛；当前路线采用已有 weighted threshold evaluator，在紧观察集上构造实际核。下一步是用紧支撑归一化平均把正 Hilbert Gram 矩阵传到点值核，随后接入 Fourier/height difference 的能量恒等式。
+空间端点已经用紧支撑归一化平均把正 Hilbert Gram 矩阵传到实际点值核，并用已证明的双变量 modularity 覆盖整个上半平面。`s = 1/2` 的 multiplier 在谱原点奇异；证明只在紧观察集上取解析 evaluator 极限，不要求全 modular L2 上的有界算子收敛。空间正定端点的公理检查仅含标准逻辑公理。下一步接入 Fourier/height difference 的能量恒等式。
 
 空间—能量变换已证明单点的普通象限 Laplace 公式、实际能量配对的绝对可积性和 rank 常数匹配。仍需 cone 坐标替换、整数频率 periodization、同参数 orbit 恒等式及阈值延拓；不能把这些局部公式视为已证明的完整能量正性。
 

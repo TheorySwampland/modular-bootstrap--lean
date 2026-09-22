@@ -12,6 +12,7 @@
 | 紧集参数延拓及普通有限输入叠加 | [PoincareFiniteContinuation](../output/ConjectureD/Analytic/Poincare/Continuation/PoincareFiniteContinuation.lean)、[PoincareFiniteSuperposition](../output/ConjectureD/Analytic/Poincare/Continuation/PoincareFiniteSuperposition.lean) |
 | 零能量 Fourier unfolding 与阈值延拓 | [PoincareFourierContinuation](../output/ConjectureD/Analytic/Poincare/Fourier/PoincareFourierContinuation.lean) |
 | 非零整数自旋对的统一 central-zeta 界 `C |j J|` | [PoincareCentralJointBound](../output/ConjectureD/Analytic/Poincare/Arithmetic/PoincareCentralJointBound.lean) |
+| 任意实输入能量（含负能量）的固定分母 Fourier–Laplace 恒等式，使用实际 `referenceMeasure` 并证明普通可积性 | [CosRootReferenceLaplace](../output/ConjectureD/Analytic/Transform/CosRootReferenceLaplace.lean)；其 12 个 cosRoot 变换模块已从草稿接入正式工程 |
 | `Re s > 1` 的空间 orbit sum 收敛及质量公式 | [SpatialOrbitSummable](../output/ConjectureD/Analytic/Spatial/SpatialOrbitSummable.lean)、[SpatialOrbitReal](../output/ConjectureD/Analytic/Spatial/SpatialOrbitReal.lean) |
 | 恰好指定数量的单位权节点 | [UnitNodes](../output/ConjectureD/Quadrature/UnitNodes.lean) 的 `exists_unit_nodes_of_variation_reserve` |
 
@@ -27,10 +28,10 @@
 
 ## 续作
 
-完整 Fourier–Laplace 输出已有几组可以衔接的材料：正式代码中的零能量 Fourier 延拓，以及 [草稿](../draft/README.md) 中的 general-energy Fourier、scalar normalization 和 cosRoot 积分变换。它们还未组成 [解析基础 F1–F5](../input/foundation.md) 所需的完整输出，接口和适用条件的衔接是一个续作切入点。
+完整 Fourier–Laplace 输出已有几组可以衔接的材料：正式代码中的零能量 Fourier 延拓和固定分母 cosRoot 积分变换，以及 [草稿](../draft/README.md) 中的 general-energy Fourier 与 scalar normalization。固定分母恒等式的准确归一化为 `2 * sqrt y / c`；接入全部分母仍需证明 Laplace 侧 L1 范数的可和性及积分交换。它们还未组成 [解析基础 F1–F5](../input/foundation.md) 所需的完整输出。
 
 空间核的 operator、domain 和实数 `s > 1` 正性也有未整合源码。加权解析性、点源恒等式和 mean-zero 分支的核对尚未完成，阈值修正核的正性仍是缺口。
 
 ## 构建状态
 
-正式项目位于 `output/`，草稿未合入正式入口。此次目录重组仅调整文件路径和 import，声明 namespace 与证明正文未改动；本次交接未运行 Lean 构建，重组后的编译结果尚未确认。
+正式项目位于 `output/`。已通过增量构建：`CosRootReferenceLaplace`（含 12 个新接入的变换模块）、`HigherKernelResponseBound`、`LowBandOperator`。整个项目在目录重组后的总构建仍待确认。续作正在整合 general-energy Fourier、scalar normalization、完整 kernel 和空间 mean-zero continuation；尚未通过的源码不能视为已完成结论。

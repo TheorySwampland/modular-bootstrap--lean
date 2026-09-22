@@ -170,3 +170,7 @@ import ConjectureD.Construction.InitialCellPhysical
 import ConjectureD.Construction.TailCellExistence
 import ConjectureD.Analytic.Poincare.Repair.PoincareCanonicalLocalRepair
 import ConjectureD.Construction.ThermalEnvelopeCell
+import ConjectureD.Analytic.Kernel.FullKernelInputColumnStripBound
+import ConjectureD.Analytic.Kernel.FullKernelResponseFunctional
+import ConjectureD.Analytic.Kernel.FullKernelScalarAnchorMeasureBound
+import ConjectureD.Construction.ReferenceErrorAbsorption

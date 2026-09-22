@@ -41,6 +41,9 @@
 | 实际 Fourier/height-difference 的原子消去、能量配对普通绝对可积性及空间常数 `+6` 与能量 rank `+12` 的精确匹配 | [PoincareLaplaceDifference](../output/ConjectureD/Analytic/Poincare/Fourier/PoincareLaplaceDifference.lean)、[LaplaceKernelPairing](../output/ConjectureD/Analytic/Transform/LaplaceKernelPairing.lean)、[LaplaceRankReference](../output/ConjectureD/Analytic/Transform/LaplaceRankReference.lean) |
 | 实际单点空间核在 `s = 1/2` 的普通双重 Laplace 积分与精确常数 | [SpatialPointLaplace](../output/ConjectureD/Analytic/Spatial/SpatialPointLaplace.lean) |
 | 实际同参数空间 orbit Fourier–Laplace 恒等式、阈值解析延拓及完整空间—能量配对 | [SpatialLaplaceEnergyPairing](../output/ConjectureD/Analytic/Spatial/SpatialLaplaceEnergyPairing.lean) 的 `spatialLaplacePairing_eq_laplaceEnergyPairing`；普通 Fubini、全核及 rank 常数均已连接 |
+| C2 任意输入 spin 的实际 holomorphic H/L1 列、逆列和阈值质量；保留锐利 `exp(4πr√e)` 的水平条带界 | [FullKernelInputColumnStripBound](../output/ConjectureD/Analytic/Kernel/FullKernelInputColumnStripBound.lean)、[FullKernelResponseFunctional](../output/ConjectureD/Analytic/Kernel/FullKernelResponseFunctional.lean)；条带实中心只产生多项式损失 |
+| 实际高能带 `Ψ` 的普通 TV、半能量矩及直接 numerator 的统一指数界 | [FullKernelScalarAnchorMeasureBound](../output/ConjectureD/Analytic/Kernel/FullKernelScalarAnchorMeasureBound.lean)；已消去外部正性前提 |
+| C5 reference 误差的统一指数吸收及先选整数 `R₀>3` | [ReferenceErrorAbsorption](../output/ConjectureD/Construction/ReferenceErrorAbsorption.lean)；半径只依赖指数常数，界统一于 `b≤a, R₀b≤e` |
 | C1 实际 canonical local repair：阈值为零、全部低能输出严格等于输入、原子及真空保持、完整 modular/Fourier 输出 | [PoincareCanonicalLocalRepair](../output/ConjectureD/Analytic/Poincare/Repair/PoincareCanonicalLocalRepair.lean)；采用实际物理 spin set、已证明的 inverse 和普通 Fubini 归一化的 anchor，无外部可逆性或 anchor 阈值假设 |
 | 恰好指定数量的单位权节点 | [UnitNodes](../output/ConjectureD/Quadrature/UnitNodes.lean) 的 `exists_unit_nodes_of_variation_reserve` |
 | C7 signed initial cell 的 `6^k` 外推、负质量损失、variation reserve、整数端点及真实物理单位节点 | [InitialCellPhysical](../output/ConjectureD/Construction/InitialCellPhysical.lean)；实际 reference 的密度界和数值 reserve 仍须验证 |

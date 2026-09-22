@@ -27,6 +27,7 @@ structure InitialReferenceCell (j : ℤ) (L U : ℝ) (k : ℕ) (q : ℝ → ℝ)
   count_pos : 0 < count
   node : Fin count → ℝ
   node_mem : ∀ i, node i ∈ Icc L right
+  node_strict : ∀ i, node i ∈ Ioo L right
   density_integrable : IntegrableOn q (Ioo L right) (referenceMeasure j)
   mass_eq : (∫ E in Ioo L right, q E ∂referenceMeasure j) = (count : ℝ)
   residual_mass : cellResidualMeasure j L right q node univ = 0
@@ -133,11 +134,13 @@ theorem nonempty_initialReferenceCell_of_reserve
     count := N
     count_pos := hN
     node := node
-    node_mem := hnode
+    node_mem := fun i => Ioo_subset_Icc_self (hnode i)
+    node_strict := hnode
     density_integrable := hqV
     mass_eq := hmass
     residual_mass := ?_
-    residual_support := cellResidualMeasure_variation_compl_Icc j L V node hqV hnode
+    residual_support := cellResidualMeasure_variation_compl_Icc j L V node hqV
+      (fun i => Ioo_subset_Icc_self (hnode i))
     moment := ?_ }⟩
   · rw [cellResidualMeasure_univ j L V node hqV, hmass, sub_self]
   · intro p hp

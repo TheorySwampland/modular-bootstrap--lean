@@ -55,6 +55,27 @@ theorem sum_eval_eq_of_unitNodeMoment {k N : ℕ} (hN : 0 < N)
 /-- A continuous exactly-`N` node family with a variation-controlled moment
 error yields actual exact polynomial quadrature. Constructing this family from
 the polynomial reserve remains a separate analytic task. -/
+theorem exists_unit_nodes_of_continuous_family_with_property {k N : ℕ} (hN : 0 < N)
+    (a b : ℝ) (L : ℝ[X] →ₗ[ℝ] ℝ) (hL : L 1 = (N : ℝ))
+    {ρ : ℝ} (hρ : 0 ≤ ρ)
+    (node : ((fun w => (fun i : Fin k => L (X ^ (i.val + 1)) / N) + w) ''
+        variationReserveBall k a b ρ) → Fin N → ℝ)
+    (hcontinuous : Continuous node)
+    (P : (Fin N → ℝ) → Prop) (hproperty : ∀ z, P (node z))
+    (herror : ∀ z, unitNodeMoment k (node z) - (z : MomentVector k) ∈
+      variationReserveBall k a b ρ) :
+    ∃ x : Fin N → ℝ, P x ∧
+      ∀ p : ℝ[X], p.natDegree ≤ k → ∑ j, p.eval (x j) = L p := by
+  let center : MomentVector k := fun i => L (X ^ (i.val + 1)) / N
+  let Q : C((fun w => center + w) '' variationReserveBall k a b ρ, MomentVector k) :=
+    ⟨fun z => unitNodeMoment k (node z), by
+      unfold unitNodeMoment
+      fun_prop⟩
+  obtain ⟨z, hz⟩ := exists_eq_center_of_variation_error a b center hρ Q herror
+  refine ⟨node z, hproperty z, fun p hp => ?_⟩
+  exact sum_eval_eq_of_unitNodeMoment hN L hL (node z) hz p hp
+
+/-- The closed-interval specialization of the property-preserving construction. -/
 theorem exists_unit_nodes_of_continuous_family {k N : ℕ} (hN : 0 < N)
     (a b : ℝ) (L : ℝ[X] →ₗ[ℝ] ℝ) (hL : L 1 = (N : ℝ))
     {ρ : ℝ} (hρ : 0 ≤ ρ)
@@ -65,14 +86,8 @@ theorem exists_unit_nodes_of_continuous_family {k N : ℕ} (hN : 0 < N)
     (herror : ∀ z, unitNodeMoment k (node z) - (z : MomentVector k) ∈
       variationReserveBall k a b ρ) :
     ∃ x : Fin N → ℝ, (∀ j, x j ∈ Set.Icc a b) ∧
-      ∀ p : ℝ[X], p.natDegree ≤ k → ∑ j, p.eval (x j) = L p := by
-  let center : MomentVector k := fun i => L (X ^ (i.val + 1)) / N
-  let Q : C((fun w => center + w) '' variationReserveBall k a b ρ, MomentVector k) :=
-    ⟨fun z => unitNodeMoment k (node z), by
-      unfold unitNodeMoment
-      fun_prop⟩
-  obtain ⟨z, hz⟩ := exists_eq_center_of_variation_error a b center hρ Q herror
-  refine ⟨node z, hinterval z, fun p hp => ?_⟩
-  exact sum_eval_eq_of_unitNodeMoment hN L hL (node z) hz p hp
+      ∀ p : ℝ[X], p.natDegree ≤ k → ∑ j, p.eval (x j) = L p :=
+  exists_unit_nodes_of_continuous_family_with_property hN a b L hL hρ node hcontinuous
+    (fun x => ∀ j, x j ∈ Set.Icc a b) hinterval herror
 
 end ConjectureD.Quadrature

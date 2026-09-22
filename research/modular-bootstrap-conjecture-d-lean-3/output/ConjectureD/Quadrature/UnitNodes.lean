@@ -57,6 +57,19 @@ theorem midpointQuantileNode_mem {N : ℕ} {a b : ℝ} {ρ : ℝ → ℝ} (hab :
     midpointQuantileNode hab hρ hpos hmass j ∈ Icc a b :=
   quantile_mem hab hρ hpos hmass _
 
+/-- Midpoint sampling never places a quadrature node at either endpoint. -/
+theorem midpointQuantileNode_mem_Ioo {N : ℕ} {a b : ℝ} {ρ : ℝ → ℝ} (hab : a ≤ b)
+    (hρ : ContinuousOn ρ (Icc a b)) (hpos : ∀ x ∈ Icc a b, 0 < ρ x)
+    (hmass : (∫ x in a..b, ρ x) = 1) (j : Fin N) :
+    midpointQuantileNode hab hρ hpos hmass j ∈ Ioo a b := by
+  apply quantile_mem_Ioo hab hρ hpos hmass
+  have hN : (0 : ℝ) < N := by exact_mod_cast (Nat.zero_lt_of_lt j.isLt)
+  have hj : (j.val : ℝ) + 1 ≤ N := by exact_mod_cast j.isLt
+  constructor
+  · exact div_pos (by positivity) hN
+  · rw [div_lt_one hN]
+    linarith
+
 theorem midpointQuantileNode_continuous {P : Type*}
     [TopologicalSpace P] [CompactSpace P] [T2Space P]
     {N : ℕ} {a b : ℝ} {ρ : P → ℝ → ℝ} (hab : a ≤ b)
@@ -98,13 +111,13 @@ theorem midpointQuantileNode_error {k N : ℕ} (hN : 0 < N) {a b : ℝ} {ρ : �
 /-- Exactly the prescribed number of unit nodes realizes the finite moments.
 The hypotheses concern only the original polynomial functional and its reserve;
 no density, approximate quadrature, or continuous node family is assumed. -/
-theorem exists_unit_nodes_of_variation_reserve {k N : ℕ} {a b β : ℝ}
+theorem exists_interior_unit_nodes_of_variation_reserve {k N : ℕ} {a b β : ℝ}
     (hab : a < b) (hN : 0 < N) (hβ : 1 / 2 < β)
     (L : ℝ[X] →ₗ[ℝ] ℝ) (hL : L 1 = (N : ℝ))
     (hreserve : ∀ p : ℝ[X], p.natDegree ≤ k →
       (∀ x ∈ Icc a b, 0 ≤ p.eval x) →
         β * (eVariationOn p.eval (Icc a b)).toReal ≤ L p) :
-    ∃ node : Fin N → ℝ, (∀ j, node j ∈ Icc a b) ∧
+    ∃ node : Fin N → ℝ, (∀ j, node j ∈ Ioo a b) ∧
       ∀ p : ℝ[X], p.natDegree ≤ k → ∑ j, p.eval (node j) = L p := by
   let center : MomentVector k := fun i => L (X ^ (i.val + 1)) / N
   let radius : ℝ := 1 / (2 * (N : ℝ))
@@ -137,12 +150,26 @@ theorem exists_unit_nodes_of_variation_reserve {k N : ℕ} {a b β : ℝ}
     midpointQuantileNode hab.le (density_slice_continuousOn hρ z) (hpos z) (hmass z)
   have hcontinuous : Continuous node :=
     midpointQuantileNode_continuous (N := N) hab.le hρ hpos hmass
-  apply exists_unit_nodes_of_continuous_family hN a b L hL hradius node hcontinuous
+  apply exists_unit_nodes_of_continuous_family_with_property hN a b L hL hradius node
+    hcontinuous (fun x => ∀ j, x j ∈ Ioo a b)
   · intro z j
-    exact midpointQuantileNode_mem hab.le (density_slice_continuousOn hρ z)
+    exact midpointQuantileNode_mem_Ioo hab.le (density_slice_continuousOn hρ z)
       (hpos z) (hmass z) j
   · intro z
     exact midpointQuantileNode_error hN hab.le (density_slice_continuousOn hρ z)
       (hpos z) (hmass z) z.val (hmoment z)
+
+/-- The inherited closed-interval interface follows from strict interior nodes. -/
+theorem exists_unit_nodes_of_variation_reserve {k N : ℕ} {a b β : ℝ}
+    (hab : a < b) (hN : 0 < N) (hβ : 1 / 2 < β)
+    (L : ℝ[X] →ₗ[ℝ] ℝ) (hL : L 1 = (N : ℝ))
+    (hreserve : ∀ p : ℝ[X], p.natDegree ≤ k →
+      (∀ x ∈ Icc a b, 0 ≤ p.eval x) →
+        β * (eVariationOn p.eval (Icc a b)).toReal ≤ L p) :
+    ∃ node : Fin N → ℝ, (∀ j, node j ∈ Icc a b) ∧
+      ∀ p : ℝ[X], p.natDegree ≤ k → ∑ j, p.eval (node j) = L p := by
+  obtain ⟨node, hnode, hmoment⟩ :=
+    exists_interior_unit_nodes_of_variation_reserve hab hN hβ L hL hreserve
+  exact ⟨node, fun j => Ioo_subset_Icc_self (hnode j), hmoment⟩
 
 end ConjectureD.Quadrature

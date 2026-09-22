@@ -51,7 +51,7 @@ theorem exists_physical_initialCell_unit_nodes
     (hN : 0 < N) (hmass : (∫ E in Ioo L V, q E ∂referenceMeasure j) = (N : ℝ))
     (hreserve : 1 / 2 < initialCellVariationReserve (rootCoord |(j : ℝ)| L)
       (rootCoord |(j : ℝ)| V) A Nminus k) :
-    ∃ node : Fin N → ℝ, (∀ i, node i ∈ Icc L V) ∧
+    ∃ node : Fin N → ℝ, (∀ i, node i ∈ Ioo L V) ∧
       ∀ p : Polynomial ℝ,
         IntegrableOn (fun E => q E * p.eval (rootCoord |(j : ℝ)| E))
           (Ioo L V) (referenceMeasure j) ∧
@@ -67,13 +67,15 @@ theorem exists_physical_initialCell_unit_nodes
     (intervalIntegral_cellCoordinateDensity j hL hLV.le q).trans hmass
   obtain ⟨node, hnode, hmoment⟩ := exists_initialCell_unit_nodes hcoord hA
     (cellCoordinateDensity j q) hf hnegative' hupper hN hmass' hreserve
-  refine ⟨physicalCellNode |(j : ℝ)| node, physicalCellNode_mem hL (hL.trans hLV.le) node hnode, ?_⟩
+  refine ⟨physicalCellNode |(j : ℝ)| node,
+    physicalCellNode_mem_Ioo hL (hL.trans hLV.le) node hnode, ?_⟩
   intro p
   constructor
   · apply (cellCoordinateDensity_mul_intervalIntegrable_iff j hL hLV.le q p.eval).1
     simpa only [mul_comm] using hf.continuousOn_mul p.continuous.continuousOn
   · intro hp
-    rw [physicalCellNode_test_sum node hnode p.eval, hmoment p hp]
+    rw [physicalCellNode_test_sum node (fun i => Ioo_subset_Icc_self (hnode i)) p.eval,
+      hmoment p hp]
     simpa only [mul_comm] using intervalIntegral_cellCoordinateDensity_mul j hL hLV.le q p.eval
 
 /-- A terminal physical mass increment and the shortest initial-cell reserve
@@ -90,7 +92,7 @@ theorem exists_physical_initialCell_integer_endpoint_unit_nodes
       (rootCoord |(j : ℝ)| U) A Nminus k) :
     ∃ V ∈ Icc U W, ∃ N : ℕ, 0 < N ∧
       (∫ E in Ioo L V, q E ∂referenceMeasure j) = (N : ℝ) ∧
-      ∃ node : Fin N → ℝ, (∀ i, node i ∈ Icc L V) ∧
+      ∃ node : Fin N → ℝ, (∀ i, node i ∈ Ioo L V) ∧
         ∀ p : Polynomial ℝ,
           IntegrableOn (fun E => q E * p.eval (rootCoord |(j : ℝ)| E))
             (Ioo L V) (referenceMeasure j) ∧
@@ -115,14 +117,14 @@ theorem exists_physical_initialCell_integer_endpoint_unit_nodes
   have hV := energyCoord_mem_Icc |(j : ℝ)| hU hW hv
   have hLV : L ≤ energyCoord |(j : ℝ)| v := hLU.le.trans hV.1
   have hrootV := rootCoord_energyCoord |(j : ℝ)| hv0
-  have hnode' : ∀ i, node i ∈ Icc (rootCoord |(j : ℝ)| L)
+  have hnode' : ∀ i, node i ∈ Ioo (rootCoord |(j : ℝ)| L)
       (rootCoord |(j : ℝ)| (energyCoord |(j : ℝ)| v)) := by
     simpa only [hrootV] using hnode
   have hfV := (cellCoordinateDensity_intervalIntegrable_iff j hL hLV q).2
     (hq.mono_set (Ioo_subset_Ioo le_rfl hV.2))
   refine ⟨energyCoord |(j : ℝ)| v, hV, N, hN, ?_,
     physicalCellNode |(j : ℝ)| node,
-    physicalCellNode_mem hL (hL.trans hLV) node hnode', ?_⟩
+    physicalCellNode_mem_Ioo hL (hL.trans hLV) node hnode', ?_⟩
   · have ht := intervalIntegral_cellCoordinateDensity j hL hLV q
     rw [hrootV] at ht
     exact ht.symm.trans hmass
@@ -131,7 +133,8 @@ theorem exists_physical_initialCell_integer_endpoint_unit_nodes
     · apply (cellCoordinateDensity_mul_intervalIntegrable_iff j hL hLV q p.eval).1
       simpa only [mul_comm] using hfV.continuousOn_mul p.continuous.continuousOn
     · intro hp
-      rw [physicalCellNode_test_sum node hnode' p.eval, hmoment p hp]
+      rw [physicalCellNode_test_sum node (fun i => Ioo_subset_Icc_self (hnode' i)) p.eval,
+        hmoment p hp]
       have ht := intervalIntegral_cellCoordinateDensity_mul j hL hLV q p.eval
       rw [hrootV] at ht
       simpa only [mul_comm] using ht

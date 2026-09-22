@@ -48,7 +48,7 @@ theorem exists_initialCell_integer_endpoint_unit_nodes
     (hincrement : 1 < ∫ x in u..w, q x)
     (hreserve : 1 / 2 < initialCellVariationReserve a u A Nminus k) :
     ∃ V ∈ Icc u w, ∃ N : ℕ, 0 < N ∧ (∫ x in a..V, q x) = (N : ℝ) ∧
-      ∃ node : Fin N → ℝ, (∀ i, node i ∈ Icc a V) ∧
+      ∃ node : Fin N → ℝ, (∀ i, node i ∈ Ioo a V) ∧
         ∀ p : Polynomial ℝ, p.natDegree ≤ k →
           ∑ i, p.eval (node i) = ∫ x in a..V, p.eval x * q x := by
   have hqu : IntervalIntegrable q volume a u := hq.mono_set (by

@@ -127,13 +127,14 @@ theorem exists_initialCell_unit_nodes {a b A Nminus : ℝ} {k N : ℕ}
     (hupper : ∀ x ∈ Icc ((a + b) / 2) b, A ≤ q x)
     (hN : 0 < N) (hmass : (∫ x in a..b, q x) = (N : ℝ))
     (hreserve : 1 / 2 < initialCellVariationReserve a b A Nminus k) :
-    ∃ node : Fin N → ℝ, (∀ i, node i ∈ Icc a b) ∧
+    ∃ node : Fin N → ℝ, (∀ i, node i ∈ Ioo a b) ∧
       ∀ p : Polynomial ℝ, p.natDegree ≤ k →
         ∑ i, p.eval (node i) = ∫ x in a..b, p.eval x * q x := by
   have hmargin : 0 ≤ initialCellMomentMargin a b A Nminus k := by
     have hpos : 0 < initialCellVariationReserve a b A Nminus k := lt_trans (by norm_num) hreserve
     exact ((div_pos_iff_of_pos_right (by positivity)).mp hpos).le
-  apply exists_unit_nodes_of_variation_reserve hab hN hreserve (signedDensityFunctional a b q hq)
+  apply exists_interior_unit_nodes_of_variation_reserve hab hN hreserve
+    (signedDensityFunctional a b q hq)
   · simpa only [signedDensityFunctional, LinearMap.coe_mk, AddHom.coe_mk,
       Polynomial.eval_one, one_mul] using hmass
   · intro p hdeg hpos

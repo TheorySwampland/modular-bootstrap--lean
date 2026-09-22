@@ -153,6 +153,18 @@ theorem quantile_strictMonoOn {ρ : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
   exact (cumulativeOrderIso hab hρ hpos hmass).symm.strictMono
       (show (⟨x, hx⟩ : Icc (0 : ℝ) 1) < ⟨y, hy⟩ from hxy)
 
+/-- Interior probability coordinates give strictly interior spatial nodes. -/
+theorem quantile_mem_Ioo {ρ : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hρ : ContinuousOn ρ (Icc a b)) (hpos : ∀ x ∈ Icc a b, 0 < ρ x)
+    (hmass : ∫ t in a..b, ρ t = 1) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
+    quantile hab hρ hpos hmass t ∈ Ioo a b := by
+  have hmono := quantile_strictMonoOn hab hρ hpos hmass
+  constructor
+  · simpa only [quantile_zero] using
+      hmono (left_mem_Icc.mpr zero_le_one) (Ioo_subset_Icc_self ht) ht.1
+  · simpa only [quantile_one] using
+      hmono (Ioo_subset_Icc_self ht) (right_mem_Icc.mpr zero_le_one) ht.2
+
 private lemma affine_mem {a b x t : ℝ} (hx : x ∈ Icc a b) (ht : t ∈ Icc (0 : ℝ) 1) :
     (x - a) * t + a ∈ Icc a b := by
   constructor

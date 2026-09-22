@@ -187,3 +187,6 @@ import ConjectureD.Analytic.Poincare.Repair.PoincareExteriorMeasureOutput
 import ConjectureD.Analytic.Poincare.Repair.PoincareInitialExteriorEstimate
 import ConjectureD.Analytic.Poincare.Repair.PoincareTailExteriorEstimate
 import ConjectureD.Analytic.Poincare.Repair.PoincareSingleSpinRepair
+import ConjectureD.Construction.InitialReferenceCell
+import ConjectureD.Construction.MarkerReferenceDensityOutput
+import ConjectureD.Analytic.Poincare.Repair.PoincareExteriorRegularity

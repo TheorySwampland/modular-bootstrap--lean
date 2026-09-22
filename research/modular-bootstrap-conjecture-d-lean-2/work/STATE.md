@@ -51,20 +51,22 @@
 | 恰好指定数量的单位权节点 | [UnitNodes](../output/ConjectureD/Quadrature/UnitNodes.lean) 的 `exists_unit_nodes_of_variation_reserve` |
 | C6/C7 按顺序选择整数 `R,s,n₀` 的非空性、统一 initial reserve 与总 initial repair 预算 `1/8` | [InitialParameterChoice](../output/ConjectureD/Construction/InitialParameterChoice.lean)；使用实际 reference 正密度/负质量界作为应用输入，无未证明的 good-parameter 存在性 |
 | C6/C8 统一 tail 矩次数系数及所有无界层的 rational slot 预算 | [TailRepairBudget](../output/ConjectureD/Construction/TailRepairBudget.lean)；从 C2 多项式/平方根指数误差与普通 TV 界推出真实 `slotBudget(m)*H(e)`，整数 `K` 在 charge ratio 之前选定 |
+| C5/C7 实际 canonical reference 密度的 exterior 误差、低自旋最终正性、ordinary 负质量及紧带质量界 | [MarkerReferenceDensityMass](../output/ConjectureD/Construction/MarkerReferenceDensityMass.lean)、[MarkerReferenceDensityOutput](../output/ConjectureD/Construction/MarkerReferenceDensityOutput.lean)；实际 thermal 输出恰为 marker 加该普通密度，并有 combined negative-mass 对数界 |
+| C7 实际 canonical reference 所有初始自旋行的整数端点及恰好指定数量的单位节点 | [InitialReferenceCell](../output/ConjectureD/Construction/InitialReferenceCell.lean)；已实例化实际密度、负质量、reserve；残差保留真实 TV 界及全部 sqrt 矩，单一阈值覆盖所有初始行 |
 | C7 signed initial cell 的 `6^k` 外推、负质量损失、variation reserve、整数端点及真实物理单位节点 | [InitialCellPhysical](../output/ConjectureD/Construction/InitialCellPhysical.lean)；实际 reference 的密度界和数值 reserve 仍须验证 |
 | C9 字面整数自旋顺序、每行两槽、实际 guarded fold、前沿归纳和只在未处理区域的 `161/256` envelope | [LayerScheduleEnvelope](../output/ConjectureD/Construction/LayerScheduleEnvelope.lean)、[ScheduledPermanentSpectrum](../output/ConjectureD/Construction/ScheduledPermanentSpectrum.lean)；节点从同一实际 scheduled state 导出；具体 reference/repair 状态与 one-cell 合同仍待实例化 |
 | C10 永久单位节点谱的具体 list 接口、重合节点的正整数重数、局部有限性及 exact marker gap | [PermanentSpectrum](../output/ConjectureD/Construction/PermanentSpectrum.lean)；已证明该谱的实际 reduced numerator 等于节点变换，并在给定实际层热可和性与完整 modular 余项收敛时推出 `PureAdmissible`；这些递归输入尚待实例化 |
 | C10 实际全自旋热包络的普通热权可积性及短 cell 节点/残差热质量界 | [ThermalEnvelopeCell](../output/ConjectureD/Construction/ThermalEnvelopeCell.lean)；节点界因子 `exp(t)`，signed residual 界因子 `1+exp(t)`，可积性适用于每个 `t>0` |
 | C8 统一所有 tail layer 的整数端点、矩匹配单位节点与普通 signed residual TV/节点数指数界 | [TailCellExistence](../output/ConjectureD/Construction/TailCellExistence.lean)；采用已证明的 eventual 参数阈值，要求当前未处理 density 的实际 envelope 界 |
 
-单位节点定理已接入 initial/tail cell 的普通物理矩接口。Tail cell 已有统一 eventual 参数选择及残差 TV 界；initial cell 仍需将实际 reference 的密度、负质量界与 reserve 条件连接。其余部件的数学接口按 [解析基础](../input/foundation.md) 和 [构造](../input/construction.md) 定位。
+单位节点定理已接入 initial/tail cell 的普通物理矩接口。Tail cell 已有统一 eventual 参数选择及残差 TV 界；initial cell 已将实际 reference 的密度、负质量界与 reserve 条件连接，实际单位节点及残差存在性已建立。其余部件的数学接口按 [解析基础](../input/foundation.md) 和 [构造](../input/construction.md) 定位。
 
 ## 缺口
 
 1. F3 的单 seed 与普通有限 signed seed 输出识别已完成：固定频率、全自旋重构、热权 TV 绝对收敛以及实际修正输出测度相互一致。递归中无限多个完整修正的极限仍属于第 5 项。
 2. F4–F5 的实际空间正性与完整空间—能量配对已完成，已推出实际 corrected low-band 算子正性。单点 Fourier 积分采用下述一个明确的 CAS 计算公理。
 3. F6–F7 的实际指数 coercivity、有界逆、普通 L1 保持已完成。F8 已用普通 Hilbert/L1 Bochner 叠加与 Fubini 将 `∫ζ dΨ = 1` 识别为完整 signed anchor 的阈值；canonical anchor 和 C1 local repair 均已完成。任意 Hilbert 向量没有被当作普通 L1 密度。
-4. vacuum 的实际输出与 remainder 已证明；C1 实际 local repair 已完成；实际 canonical reference 的构造、modularity、全部低能消去和唯一 marker 原子也已完成；C2 实际外区测度识别及 initial/tail 矩消去估计已完成；剩余为 reference/initial-cell 的实际估计应用、完整参数阈值汇合及具体有限递归实例化。
+4. vacuum 的实际输出与 remainder 已证明；C1 实际 local repair 已完成；实际 canonical reference 的构造、modularity、全部低能消去和唯一 marker 原子也已完成；C2 实际外区测度识别及 initial/tail 矩消去估计已完成；reference/initial-cell 的实际估计及初始单位节点存在性也已完成；剩余为完整参数阈值汇合、实际 initial 修复状态及具体有限递归实例化。
 5. 实例化有限槽递归，建立永久原子谱、节点计数和完整模输出到同一谱变换的收敛，得到 `MarkerFamilyExists`。
 
 ## 续作

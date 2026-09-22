@@ -1,8 +1,8 @@
 # Conjecture D Lean 项目
 
-本目录是独立的 Lake 项目，以 `ConjectureD.lean` 为总入口。公开谱接口位于 [Contract.lean](ConjectureD/Contract.lean)；[Reduction.lean](ConjectureD/Reduction.lean) 提供 `MarkerFamilyExists → ¬ UniformConjectureD` 的归约。
+本目录是独立的 Lake 项目，以 `ConjectureD.lean` 为总入口。[Counterexample.lean](ConjectureD/Counterexample.lean) 已证明实际反例族存在及 `¬ UniformConjectureD`。完整数学陈述、自定义概念及额外假设见 [THEOREM.md](THEOREM.md)，公开谱定义见 [Contract.lean](ConjectureD/Contract.lean)。
 
-实际反例族 `MarkerFamilyExists` 尚未建立。当前已证明完整有限 seed 输出、空间与能量正性、实际低能带强制性及有界逆、实际 canonical 局部修复及 marker reference。无限谱构造所需的外区误差、初始 cell 估计和实际递推衔接仍在推进。
+结论给出固定整数 `M > 100` 和 `n₀`：每个 `n ≥ n₀` 都存在中心荷 `c = 12Mn + 1`、精确 gap 为 `(M + 1)n` 的可容许 pure 谱。实际单位节点、永久谱、正整数重数、热收敛和模不变性均已构造并证明；最终定理只依赖 Lean 的标准公理及下述一个已披露的积分计算公理。
 
 ## 计算假设
 
@@ -15,7 +15,7 @@ Wolfram 15.0 的完整计算源码与记录随项目保留在 [ScalarFormula.wl]
 | 位置 | 内容 |
 |---|---|
 | `ConjectureD.lean` | 正式项目总入口 |
-| `ConjectureD/` | 公共定义、character、重数整理和最终归约 |
+| `ConjectureD/` | 公共定义、character、重数整理、实际反例和最终否定 |
 | `ConjectureD/Analytic/` | 按 Cusp、Poincare、Modular、Bessel、Spatial 等主题分组的解析证明 |
 | `ConjectureD/Quadrature/` | 有限矩与指定数量单位节点 |
 | `ConjectureD/Construction/` | 局部修补、整数层和谱构造部件 |
@@ -31,9 +31,12 @@ Wolfram 15.0 的完整计算源码与记录随项目保留在 [ScalarFormula.wl]
 ```sh
 elan toolchain install leanprover/lean4:v4.34.0
 lake build ConjectureD
+lake env lean Audit.lean
 ```
 
-日常开发可使用 `lake build +<module>` 只构建指定模块及其必要依赖，例如 `lake build +ConjectureD.Reduction`。Lake 自动复用仍有效的编译结果；需要构建整个项目时，`lake build ConjectureD` 也采用增量方式。保留 `.lake/` 中的构建缓存即可，无需在每次改动后清理重建。
+`Audit.lean` 打印三个公开结论的实际公理依赖。日常开发可使用 `lake build +<module>` 只构建指定模块及其必要依赖，例如 `lake build +ConjectureD.Counterexample`。Lake 自动复用仍有效的编译结果；需要构建整个项目时，`lake build ConjectureD` 也采用增量方式。保留 `.lake/` 中的构建缓存即可，无需在每次改动后清理重建。
+
+2026-09-22，完整构建通过（5598 jobs，退出码 0）；三个公开定理的公理审计均仅列出 `propext`、`Classical.choice`、`Quot.sound` 和上述唯一 CAS 计算公理。
 
 mathlib 固定为 `5ed2965256430c3649e86755f9576b54eca72435`，其余依赖版本见 `lake-manifest.json`。标准 Lake 命令按锁定配置取得依赖；本项目不依赖所在研究单元的其他目录。vendor 中的补丁已经应用，无需再次执行。
 

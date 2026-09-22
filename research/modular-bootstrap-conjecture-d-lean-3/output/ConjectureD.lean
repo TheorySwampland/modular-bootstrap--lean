@@ -42,3 +42,7 @@ import ConjectureD.Analytic.Foundation.SignedDensityNegativeMass
 import ConjectureD.Analytic.Spatial.SpatialOrbitPhysicalEvaluation
 import ConjectureD.Construction.FiniteRepairStateAtomicFourier
 import ConjectureD.Construction.FiniteRepairStateFourier
+import ConjectureD.GapFamilyLimit
+import ConjectureD.NodeFirstPrimary
+import ConjectureD.SpectralClass
+import ConjectureD.GapSpectrumConvention

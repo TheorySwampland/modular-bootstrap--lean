@@ -1,6 +1,6 @@
 # Theorem 2.2 研究单元
 
-`modular-bootstrap-conjecture-d-lean-3` 从 `lean-2` 完整复制，目标是参考论文 Theorem 2.2 的两类精确 gap 谱族。当前尚未新增 Lean 证明。任务与工作方式见 [ENTRY.md](ENTRY.md)。
+`modular-bootstrap-conjecture-d-lean-3` 从 `lean-2` 完整复制，目标是参考论文 Theorem 2.2 的两类精确 gap 谱族。已开始实参数构造、严格内部求积节点和阈值 marker 的推广；两族完整存在性仍在证明中。任务与工作方式见 [ENTRY.md](ENTRY.md)，已验证结果和剩余连接见 [STATE.md](work/STATE.md)。
 
 | 位置 | 职责 |
 |---|---|

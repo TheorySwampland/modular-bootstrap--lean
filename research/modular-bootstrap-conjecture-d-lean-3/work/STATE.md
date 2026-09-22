@@ -2,20 +2,31 @@
 
 ## 任务阶段
 
-2026-09-23，已从 `modular-bootstrap-conjecture-d-lean-2` 完整复制并完成启动文档适配。当前处于 Theorem 2.2 的形式化启动阶段，尚未新增或修改 Lean 证明。具体目标见 [theorem.md](../input/theorem.md)，继承来源和旧验证记录见 [baseline.md](baseline.md)。
+2026-09-23，已从继承工程进入实际证明阶段。Theorem 2.2 两族完整存在性尚未闭合。具体目标见 [theorem.md](../input/theorem.md)，继承来源和旧验证记录见 [baseline.md](baseline.md)。
 
-`output/` 已有三个闭合公开定理：`markerFamilyExists`、`counterexample_above_every_charge`、`not_uniformConjectureD`。它们证明旧固定整数比例反例族及 Conjecture D 的否定；它们不是完整 Theorem 2.2，也没有固定任意 shifted gap 或首能级单位重数的公开结论。
+`output/` 的三个旧闭合公开定理继续保留：`markerFamilyExists`、`counterexample_above_every_charge`、`not_uniformConjectureD`。它们证明旧固定整数比例反例族及 Conjecture D 的否定，不是完整 Theorem 2.2。
+
+## 已验证推进
+
+* [GapFamilyContract.lean](../output/ConjectureD/GapFamilyContract.lean) 定义精确的 `a_K = 100K/31`、`c_K = 12a_K+1`、两族完整谱性质及极限量词。`HasUnitScalarGap` 显式包含达到的 gap、标量首态、重数一及首态唯一性。这里的两族命题仍是目标定义。
+* [GapFamilyLimit.lean](../output/ConjectureD/GapFamilyLimit.lean) 证明精确序列上的全部所需极限，并由每个充分大整数处的实际谱见证选取完整谱族。归约保留未消去的谱存在性前提，不能据此宣告目标完成。
+* `Quantile`、`MomentMatching`、`UnitNodes` 已证明严格内部单位节点；`InitialCellMoment`、`InitialCellEndpoint`、`InitialCellPhysical`、`CellCoordinateNodes` 将严格性传到实际能量节点，`InitialReferenceCell` 新增 `node_strict` 字段并保留闭区间接口。
+* [NodeFirstPrimary.lean](../output/ConjectureD/NodeFirstPrimary.lean) 从严格最低的标量 marker 推出 `HasUnitScalarGap`。重数一来自真实节点纤维的 `Nat.card = 1`，没有另选重数。
+* [SpectralClass.lean](../output/ConjectureD/SpectralClass.lean) 和 [GapSpectrumConvention.lean](../output/ConjectureD/GapSpectrumConvention.lean) 核对按重数计数的有限性、正热参数的两种约定以及重复 primary 与加权支撑热和的等价性。
+
+上述模块已通过定向构建。`lake env lean GapAudit.lean` 已通过，六项公理检查均只列出 `propext`、`Classical.choice`、`Quot.sound`。初次接手时本单元没有 `.lake/`，已按模板恢复本机共享依赖覆盖；继承主证明的首次缓存构建正在进行。构建命令及新增公理检查见 [output/README.md](../output/README.md) 与 [GapAudit.lean](../output/GapAudit.lean)。本批新增证明未引入 CAS 公理或 `sorry`。
 
 ## 待完成
 
 | 目标 | 当前差距 |
 |---|---|
-| Theorem 2.2(i) | 推广 `a = R * s² * n`、`b = n` 的参数与调度，覆盖 `a_K = 100K/31` 上每个充分小的固定实数 `κ`，保持辅助常数先于 `κ` 固定 |
-| Theorem 2.2(ii) | 分离 marker 位置 `δ` 与固定 cutoff `B`，补齐固定 cutoff 的初始化、估计和递归；单独处理 `δ = 0` 的阈值原子 |
-| 首能级 | 将节点严格位置约束传到最终有限纤维重数，证明唯一标量 primary 且重数为一 |
-| 公开结论 | 将两族接入完整可容许性，证明原文精确 gap 与极限，核对定义及公理依赖 |
+| Theorem 2.2(i) | 实参数初始 cell、精确中心荷和取整 degree 已有新模块；仍需闭合有序辅助参数、初始预算及实际递归的连接 |
+| Theorem 2.2(ii) | 正在实现 marker 转移：在 cutoff `2B` 修补 `marker δ − marker B`；零端点省去直接原点输入，通过阈值系数保留单位原子。仍需完整参考密度估计、初始化和递归 |
+| 首能级 | 通用真实有限纤维证明已完成；正在把实际构造的严格节点界传到最终永久谱 |
+| 递归与极限谱 | 实参数 tail cell、预算、通用有限状态调度、永久节点及参考 seed 的 Fourier 接口正在推广，最终全部前提尚未消去 |
+| 公开结论 | 极限算术归约已完成；仍须给出两族实际谱存在性、完整可容许性和最终公理审计 |
 
-现有求积内部采用 midpoint quantile，但公开节点界主要是闭区间成员关系；可先检查能否加强接口取得严格内部节点。现有实参数解析估计、局部修补、有限状态、谱重组和热收敛框架应优先复用。具体实现顺序可随实际依赖调整。
+实参数推广采用固定辅助比例、实数能量和自然数取整 moment degree；不能把 `κ` 限制为整数倒数。固定 gap 可以先使用随中心荷增长的清除 cutoff 再转移 marker，只要对每个固定 `δ` 覆盖所有充分大 `K`；原文较强的固定 cutoff 统一门槛接口不等同于 Theorem 2.2(ii)，尚未完成。
 
 ## 来源
 
@@ -29,4 +40,4 @@ Theorem 2.2 以 upstream `c4e141e2159d44db5008f6993bbd9e0cd71212c9` 为准，新
 
 初始化检查确认 1601 个原跟踪文件全部保留，仅适配其中 10 份 Markdown 控制文档；12 份适配或新增控制文档中的 103 个本地链接可定位，25 份新增参考文件逐字节吻合固定 upstream 提交，论文的本地 TeX 输入依赖齐全。原 `lean-2` 的跟踪文件保持不变。
 
-当前 `Audit.lean` 仅覆盖旧三个公开定理。新目标有实际声明后，再补充其公开入口、人工核验说明及公理检查，并按开发模块进行增量构建。
+`Audit.lean` 继续覆盖旧三个公开定理。`GapAudit.lean` 打印新目标实际类型并检查已经完成的通用归约和重数证明；它尚不证明两族存在性。后续应把最终闭合的 Theorem 2.2 加入主入口和公理检查。

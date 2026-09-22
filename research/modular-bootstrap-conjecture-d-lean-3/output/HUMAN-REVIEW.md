@@ -1,6 +1,10 @@
 # Theorem 2.2 人工核验指南
 
-本单元目标是 [Theorem 2.2](../input/theorem.md)，当前公开 Lean 定理仍是继承的 Conjecture D 反例结果。以下先列新增目标的核验项，再保留旧定义和结论的核验说明；新的两族实现后，应把其实际声明及定义位置补入本文。
+本单元目标是 [Theorem 2.2](../input/theorem.md)，当前闭合的谱族存在性仍是继承的 Conjecture D 反例结果。新目标的实际类型已写入 [GapFamilyContract.lean](ConjectureD/GapFamilyContract.lean)，两族构造仍在推进；定义一个命题及证明其极限归约不表示该命题已经证明。
+
+`gapFamilyShift K = 100 K / 31`，`gapFamilyCharge K = 12 * gapFamilyShift K + 1`；`K` 用自然数表示，门槛显式至少为一，因此结论覆盖所有充分大的正整数。`RealizesGap K g s` 要求同一个谱 `s` 完整可容许，并在总维数 `gapFamilyShift K + g` 有唯一重数为一的标量首能级。`firstShiftedEnergy` 是 `firstDimension - shift c`，不是 cylinder energy。
+
+`ProportionalGapFamilyExists` 先取正实数 `κ₀`，再遍历每个 `0 < κ < κ₀`，然后取门槛与谱族；`FixedGapFamilyExists` 遍历全部 `δ ≥ 0`，没有排除零。两者中的谱族定义在所有自然数上，仅在门槛以后要求可容许性；有限的前缀不影响极限。具体辅助构造常数的固定次序还须随最终构造定理核对，不能只由这两个谱性质命题推出。
 
 ## 新目标核验
 

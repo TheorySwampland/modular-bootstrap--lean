@@ -51,7 +51,9 @@ $$
 
 [SaddleEntropyUniform.lean](BTZEntropy/Analytic/SaddleEntropyUniform.lean) 已证明从计数展开到正计数及指定熵系数的统一对数转移。最终仍须把同一构造的离散光滑计数接到这个实际参考积分。
 
-[ReferenceAssembly.lean](BTZEntropy/Analytic/ReferenceAssembly.lean) 已从真实连续自旋 primary 密度积分证明精确热变换，再结合两侧后裔 Euler 乘积、cylinder shift 和 eta 反演得到指定 BTZ 配分函数。整数自旋的误差控制以及热变换到平滑计数的反演是另外的待闭合连接。
+[ReferenceAssembly.lean](BTZEntropy/Analytic/ReferenceAssembly.lean) 已从真实连续自旋 primary 密度积分证明精确热变换，再结合两侧后裔 Euler 乘积、cylinder shift 和 eta 反演得到指定 BTZ 配分函数。
+
+[ReferenceInversion.lean](BTZEntropy/Analytic/ReferenceInversion.lean) 的 `physicalSmoothCount_eq_btzCount` 进一步证明真实连续自旋密度及两侧后裔的平滑计数，严格等于同一 `btzCount` 逆 Laplace 积分。证明包含实际光滑核的 Fourier 反演、绝对可积性及 Fubini、复参数 Gaussian 变换和复分拆生成函数。剩余参考连接是整数自旋相对于连续自旋的误差控制。
 
 ## 目标类型
 
@@ -102,3 +104,5 @@ lake env lean EntropyAudit.lean
 比较基础批次的四个入口定向构建成功（5568 个任务），公开入口与更新后的独立审计直接编译成功。实际单元误差、永久谱拆分、初始包界和双后裔参考质量四项接口的公理审计均仅含三个标准公理。
 
 实际鞍点展开与对数转移批次的各模块、公开入口和独立审计直接编译通过。`uniformSaddleCountExpansion_btzCount` 的闭合类型已打印核验，公理仅标准三项；它证明实际参考积分的展开，最终离散谱的比较连接仍在后续批次完成。
+
+连续参考反演批次各模块、公开入口及独立审计直接编译通过。真实平滑计数与 `btzCount` 的等式、显式后裔积分版本及复参数变换三项审计均仅含标准公理。

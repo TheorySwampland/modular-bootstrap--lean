@@ -20,6 +20,7 @@
 * [ReferenceMassDescendant.lean](../output/BTZEntropy/Comparison/ReferenceMassDescendant.lean) 给出整数自旋参考质量及真实左右分拆求和的上界，保留精确主指数 `exp(4π√(aX))`；后裔能量通过固定正热参数的衰减求和。
 * [SaddleExpansionUniform.lean](../output/BTZEntropy/Analytic/SaddleExpansionUniform.lean) 的 `uniformSaddleCountExpansion_btzCount` 已证明实际收敛逆 Laplace 积分的全阶计数展开，对所有实 `c≥1` 和每个正能量比紧区间一致，系数严格等于指定算法。证明包括实际复振幅、局部 Cauchy–Taylor 积分余项、Gaussian 矩、奇数阶消去及非局部轮廓余项。
 * [SaddleEntropyUniform.lean](../output/BTZEntropy/Analytic/SaddleEntropyUniform.lean) 从真实计数展开推出正计数及精确 `P+1` 阶对数余项；[SaddleRelative.lean](../output/BTZEntropy/Analytic/SaddleRelative.lean) 将以显式鞍点主尺度归一的比较误差转成相对于实际参考计数的误差。两者待实际离散比较接入即可使用。
+* [ReferenceInversion.lean](../output/BTZEntropy/Analytic/ReferenceInversion.lean) 已证明真实连续自旋密度及全部左右后裔的平滑计数严格等于 `btzCount`。连接包含紧支撑光滑核的 Fourier 反演、绝对 Fubini、复参数参考变换和复数分拆生成函数；不再只停留于正实热轴恒等式。
 * [BTZEntropy.lean](../output/BTZEntropy.lean) 与 [EntropyAudit.lean](../output/EntropyAudit.lean) 是新库的入口和类型、公理检查。定义能编译与最终熵定理成立是不同状态。
 
 2026-09-23，本批 `lake build BTZEntropy` 成功（3477 个任务），默认 `lake build` 同时构建两个库成功（5677 个任务），`lake env lean EntropyAudit.lean` 成功。独立审计展开目标的实际类型，并检查九项已完成基础引理；它们均只依赖 `propext`、`Classical.choice`、`Quot.sound`。新代码没有 `sorry` 或新增公理。检查确认 `ConjectureD` 没有反向 import `BTZEntropy`；本批相关文档的本地链接均可定位，`output/` 文档链接保持目录内自足。
@@ -34,12 +35,14 @@
 
 实际鞍点展开及对数转移批次全部模块已直接编译，公开入口与更新后的独立审计通过；闭合定理 `uniformSaddleCountExpansion_btzCount` 及两个一致转移接口均仅含三个标准公理。尚未以这一参考展开替代最终离散谱定理。
 
+连续参考反演批次各模块、公开入口及独立审计直接编译通过；`physicalSmoothCount_eq_btzCount`、显式后裔版本和复 BTZ 变换接口均仅含三个标准公理。
+
 | 连接 | 当前缺口 |
 | --- | --- |
 | 完整态与 character | 已闭合真实分拆热和及其与 eta character 配分函数的解析等价 |
 | 固定 cutoff 实际谱族 | 已闭合固定 `B` 初始化、无增长射线条件的尾部启动、共同界和非空允许 selector 类 |
 | 光滑比较 | 单元全阶替换、支撑筛选、真实永久谱前缀、初始包和参考质量已闭合；正在组装实际总误差及整数自旋到连续自旋的比较 |
-| BTZ 参考 | 精确热变换与有限 shift 消去已闭合；仍需接入真实平滑计数的反演及整数自旋比较 |
+| BTZ 参考 | 精确热变换、有限 shift 消去及真实连续自旋平滑计数反演均已闭合；剩余整数自旋比较 |
 | 全阶展开 | 实际 BTZ 逆 Laplace 全阶一致展开、指定系数对应、轮廓余项及对数转移均已闭合 |
 | 最终声明 | 实际非空构造类满足 `SmoothBTZFamily`，并把固定原文的允许 selector 与此类对应 |
 

@@ -13,6 +13,7 @@ import BTZEntropy.Comparison.ReferenceMassDescendant
 import BTZEntropy.Comparison.InitialPacketFamily
 import BTZEntropy.Analytic.SaddleExpansionUniform
 import BTZEntropy.Analytic.SaddleRelative
+import BTZEntropy.Analytic.ReferenceInversion
 
 /-!
 # Smooth BTZ entropy

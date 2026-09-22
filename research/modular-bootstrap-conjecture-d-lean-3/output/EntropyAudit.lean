@@ -45,3 +45,7 @@ final theorem when its construction and analytic proof have been completed. -/
 #print axioms BTZEntropy.uniformSaddleCountExpansion_btzCount
 #print axioms BTZEntropy.uniformSmoothEntropyExpansion_of_saddleCountExpansion
 #print axioms BTZEntropy.uniformRelativeMatching_of_saddleScale_error
+#check BTZEntropy.physicalSmoothCount_eq_btzCount
+#print axioms BTZEntropy.physicalSmoothCount_eq_btzCount
+#print axioms BTZEntropy.continuousReferenceModules_eq_btzCount
+#print axioms BTZEntropy.physicalComplexLaplace_eq_btz

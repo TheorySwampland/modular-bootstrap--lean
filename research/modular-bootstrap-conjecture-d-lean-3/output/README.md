@@ -6,7 +6,7 @@
 
 上述 gap 证明没有采用 CAS 公理或 `sorry`。实际公理依赖为 Lean 的 `propext`、`Classical.choice`、`Quot.sound`。完整陈述和自定义概念的解释见 [HUMAN-REVIEW.md](HUMAN-REVIEW.md)。
 
-`BTZEntropy` 是同一项目中的独立 Lean 库，按需引用 `ConjectureD`；`ConjectureD` 不反向依赖它。新库已建立全态平滑观测量、指定 BTZ 系数算法及一致渐近展开的目标类型。Proposition 2.3 的固定 cutoff 构造、统一比较和分析展开尚未闭合，入口文件的可编译性不表示该命题已经证明。
+`BTZEntropy` 是同一项目中的独立 Lean 库，按需引用 `ConjectureD`；`ConjectureD` 不反向依赖它。新库已证明真实固定 cutoff 谱族、完整态 character 等价、连续参考平滑计数的精确 BTZ 反演，以及实际轮廓积分的全阶一致展开。单元替换和质量控制已有可编译结果，完整离散计数与整数自旋参考的比较正在组装；Proposition 2.3 尚未闭合。
 
 ## 源码
 

@@ -13,7 +13,7 @@
 
 `gap-paper/` 从上述提交的 `paper/` 保存主文件、preamble、全部 section、Appendix D、bibliography 和第 3–5 节 proof map；不包含可再生成的编译产物或修订备份。`gap-repair/` 保存同一提交的 `research/conjecture-d/kappa-zero-2026-09-16/`。所有归档原文保持源文件内容，原文历史链接仅用于追溯，不保证本地镜像包含整个仓库。
 
-2026-09-23 初始化时，本地 reference repo 的 HEAD 与 upstream/main 均为 `c4e141e`，origin/main 仍为 `7676377`。Theorem 2.2 的陈述相对旧论文未变，新版补入 §5.1–5.3 和 Appendix D 草稿，并扩展了熵章节。A–C、F 附录尚未收入，完整组装论证仍需审查。Proposition 2.3 和熵章节随完整论文保存，但不属于形式化目标。
+2026-09-23 初始化时，本地 reference repo 的 HEAD 与 upstream/main 均为 `c4e141e`，origin/main 仍为 `7676377`。Theorem 2.2 的陈述相对旧论文未变，新版补入 §5.1–5.3 和 Appendix D 草稿，并扩展了熵章节。A–C、F 附录尚未收入，完整组装论证仍需审查。Proposition 2.3 和熵章节随完整论文保存。
 
 ## 继承材料
 
@@ -43,12 +43,12 @@ D 是 [issue #9 的评论 5668048729](https://github.com/ACACIA0047/ai-forum/iss
 
 上表记录 lean-2 当时采用的版本，完整保留用于追溯已有证明。新单元的目标和最新原文以本文件“当前目标”及 [theorem.md](theorem.md) 为准。
 
-## 使用边界
+## 构造差异
 
 * Theorem 2.2 和 `def:class` 控制新公开结论；继承的 Conjecture D 题面控制原有结论。复用定义时核对二者对应，不能按构造需要缩窄谱类。
 * D 在 `b` 放一个 marker，处理开低带 `0<E<b`，阈值修正为 `7−a(μ_b)`，包括 marker seed 的 `−1`。
 * 英文展开从 `F_MWK+6Θ` 出发，删除闭低带 `0<E≤b`，用残存 lattice atom 控制 gap。其端点、调度和归一化不能直接代入 D。
 * C 的 censored 原子 `E=a/100, J=±31a/100` 违反 `E≥|J|`。C 的反例和正 continuum 估计不能直接充当 D 见证；这里只复用适用条件吻合的数学论证。
-* 论文用 anchor 处理标量阈值，并采用半开单元匹配全单元矩；固定 cutoff 与增长 cutoff 的估计需要分别使用。`δ = 0` 的初始化保留单位阈值原子，不沿用正 gap 的零阈值系数。熵与选择自由度扩展不属于本任务。
+* 论文用 anchor 处理标量阈值，并采用半开单元匹配全单元矩；固定 cutoff 与增长 cutoff 有各自适用的估计。`δ = 0` 的初始化保留单位阈值原子，与正 gap 的零阈值系数不同。
 
 原文中保留的历史链接仅用于来源追溯；本地归档不是整个参考仓库的镜像。TeX 所需的本地宏、子文件与文献已保全，常规 TeX 包属于外部工具依赖。

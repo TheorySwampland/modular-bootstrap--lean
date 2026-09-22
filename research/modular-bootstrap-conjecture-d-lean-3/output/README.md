@@ -41,7 +41,7 @@ lake build ConjectureD
 lake env lean Audit.lean
 ```
 
-`Audit.lean` 目前打印继承的三个公开结论的实际公理依赖；各结论应仅列出 `propext`、`Classical.choice`、`Quot.sound`，没有额外数学公理或 `sorryAx`。这项检查尚不覆盖 Theorem 2.2；实现新公开定理后应扩充检查入口。
+`Audit.lean` 目前打印继承的三个公开结论的实际公理依赖。[继承验证记录](../work/baseline.md) 中，这三个结论均只列出 `propext`、`Classical.choice`、`Quot.sound`，没有额外数学公理或 `sorryAx`。这是旧结果的验证记录；本任务的 CAS 使用与交付约定见 [ENTRY.md](../ENTRY.md)。
 
 `lake env lean GapAudit.lean` 打印新目标的实际类型，并核验已完成的极限归约、首态纤维和谱计数接口的公理依赖；当前六项检查也只依赖上述标准公理。它检查的是明确带谱存在性前提的归约，不能代替最终两族存在性证明。
 

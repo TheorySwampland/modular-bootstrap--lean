@@ -1,12 +1,6 @@
 # Conjecture D Lean 项目
 
-本目录是独立的 Lake 项目，以 `ConjectureD.lean` 为总入口。[Counterexample.lean](ConjectureD/Counterexample.lean) 已证明实际反例族存在及 `¬ UniformConjectureD`。完整数学陈述、自定义概念及公理依赖见 [THEOREM.md](THEOREM.md)，公开谱定义见 [Contract.lean](ConjectureD/Contract.lean)。
-
-结论给出固定整数 `M > 100` 和 `n₀`：每个 `n ≥ n₀` 都存在中心荷 `c = 12Mn + 1`、精确 gap 为 `(M + 1)n` 的可容许 pure 谱。实际单位节点、永久谱、正整数重数、热收敛和模不变性均已构造并证明。
-
-## 公理依赖
-
-最终定理的公理依赖仅包含 `propext`、`Classical.choice` 和 `Quot.sound`，可用下面的 `Audit.lean` 命令核验。
+本目录是可独立分发的 Lake 项目。本文件说明源码入口、依赖恢复、构建和公理核验；原题与形式化命题的人工核验指引见 [HUMAN-REVIEW.md](HUMAN-REVIEW.md)。
 
 ## 源码
 
@@ -20,6 +14,17 @@
 | `vendor/` | 已适配的第三方源码、许可证和兼容补丁 |
 | `config/package-overrides.json` | 可选的共享库位置模板 |
 
+公开入口是 [Counterexample.lean](ConjectureD/Counterexample.lean)，导出 `ConjectureD.markerFamilyExists`、`ConjectureD.counterexample_above_every_charge` 和 `ConjectureD.not_uniformConjectureD`。主要源码入口如下：
+
+| 入口 | 内容 |
+|---|---|
+| [Contract.lean](ConjectureD/Contract.lean) | 公开谱定义、可容许条件、间隙与猜想 |
+| [Reduction.lean](ConjectureD/Reduction.lean)、[Arithmetic.lean](ConjectureD/Arithmetic.lean) | 反例族陈述、固定裕量算术与猜想否定的归约 |
+| [CanonicalCounterexample.lean](ConjectureD/Construction/CanonicalCounterexample.lean) | 参数、递归构造及永久谱的最终连接 |
+| [CanonicalTailParameterChoice.lean](ConjectureD/Construction/CanonicalTailParameterChoice.lean) | 同一整数参数族和共同阈值的存在性 |
+| [CanonicalPermanentSpectrumState.lean](ConjectureD/Construction/CanonicalPermanentSpectrumState.lean) | 永久谱、重数与精确间隙 |
+| [PermanentSpectrumRemainderStateEndpoint.lean](ConjectureD/Construction/PermanentSpectrumRemainderStateEndpoint.lean) | 热余项极限与完整可容许性 |
+
 目录组织不改变声明的 namespace，import 使用实际文件路径对应的模块名。分发时排除 `.lake/` 缓存；本目录的 `.gitignore` 已包含该规则。
 
 ## 使用
@@ -32,9 +37,9 @@ lake build ConjectureD
 lake env lean Audit.lean
 ```
 
-`Audit.lean` 打印三个公开结论的实际公理依赖。日常开发可使用 `lake build +<module>` 只构建指定模块及其必要依赖，例如 `lake build +ConjectureD.Counterexample`。Lake 自动复用仍有效的编译结果；需要构建整个项目时，`lake build ConjectureD` 也采用增量方式。保留 `.lake/` 中的构建缓存即可，无需在每次改动后清理重建。
+`Audit.lean` 打印三个公开结论的实际公理依赖；各结论应仅列出 `propext`、`Classical.choice`、`Quot.sound`，没有额外数学公理或 `sorryAx`。
 
-2026-09-22，项目、vendor、mathlib 及实际使用的传递依赖从源码全量构建通过（5611 jobs，退出码 0）。三个公开定理的类型与公理依赖均已使用新产物核验。
+日常开发可使用 `lake build +<module>` 只构建指定模块及其必要依赖，例如 `lake build +ConjectureD.Counterexample`。Lake 自动复用仍有效的编译结果；需要构建整个项目时，`lake build ConjectureD` 也采用增量方式。保留 `.lake/` 中的构建缓存即可，无需在每次改动后清理重建。
 
 mathlib 固定为 `5ed2965256430c3649e86755f9576b54eca72435`，其余依赖版本见 `lake-manifest.json`。标准 Lake 命令按锁定配置取得依赖；本项目不依赖所在研究单元的其他目录。vendor 中的补丁已经应用，无需再次执行。
 

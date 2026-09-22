@@ -2,7 +2,7 @@ import ConjectureD.Construction.CanonicalCounterexample
 
 /-! Public conclusion: the actual discrete integer marker family exists and
 violates the original uniform Conjecture D at arbitrarily large charges.
-The complete proof uses only Lean's standard axioms; see `THEOREM.md`. -/
+The complete proof uses only Lean's standard axioms; see `README.md`. -/
 
 namespace ConjectureD
 

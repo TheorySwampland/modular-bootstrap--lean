@@ -55,6 +55,8 @@
 | C5/C7 实际 canonical reference 密度的 exterior 误差、低自旋最终正性、ordinary 负质量及紧带质量界 | [MarkerReferenceDensityMass](../output/ConjectureD/Construction/MarkerReferenceDensityMass.lean)、[MarkerReferenceDensityOutput](../output/ConjectureD/Construction/MarkerReferenceDensityOutput.lean)；实际 thermal 输出恰为 marker 加该普通密度，并有 combined negative-mass 对数界 |
 | C7 实际 canonical reference 所有初始自旋行的整数端点及恰好指定数量的单位节点 | [InitialReferenceCell](../output/ConjectureD/Construction/InitialReferenceCell.lean)；已实例化实际密度、负质量、reserve；残差保留真实 TV 界及全部 sqrt 矩，单一阈值覆盖所有初始行 |
 | C7 signed initial cell 的 `6^k` 外推、负质量损失、variation reserve、整数端点及真实物理单位节点 | [InitialCellPhysical](../output/ConjectureD/Construction/InitialCellPhysical.lean)；实际 reference 的密度界和数值 reserve 仍须验证 |
+| C9 具体 finite repair history/state 的实际 modular seed、普通 thermal 输出、初始节点状态及真实单 cell 更新 | [InitialRepairStateSeed](../output/ConjectureD/Construction/InitialRepairStateSeed.lean)、[TailCellStateOutput](../output/ConjectureD/Construction/TailCellStateOutput.lean)；普通测度不变量与 cleared/可积性在真实更新下保持，完整修复只加入一次 |
+| C6/C7/C8 实际 tail 矩次数与共同参数阈值、实际所有初始修复的总预算 `H/8` | [CanonicalTailParameter](../output/ConjectureD/Construction/CanonicalTailParameter.lean)、[InitialReferenceRepairBudget](../output/ConjectureD/Construction/InitialReferenceRepairBudget.lean)；参数选择及节点存在性已证明，覆盖所有无界 tail 槽与有限 initial 行 |
 | C9 字面整数自旋顺序、每行两槽、实际 guarded fold、前沿归纳和只在未处理区域的 `161/256` envelope | [LayerScheduleEnvelope](../output/ConjectureD/Construction/LayerScheduleEnvelope.lean)、[ScheduledPermanentSpectrum](../output/ConjectureD/Construction/ScheduledPermanentSpectrum.lean)；节点从同一实际 scheduled state 导出；具体 reference/repair 状态与 one-cell 合同仍待实例化 |
 | C10 永久单位节点谱的具体 list 接口、重合节点的正整数重数、局部有限性及 exact marker gap | [PermanentSpectrum](../output/ConjectureD/Construction/PermanentSpectrum.lean)；已证明该谱的实际 reduced numerator 等于节点变换，并在给定实际层热可和性与完整 modular 余项收敛时推出 `PureAdmissible`；这些递归输入尚待实例化 |
 | C10 实际全自旋热包络的普通热权可积性及短 cell 节点/残差热质量界 | [ThermalEnvelopeCell](../output/ConjectureD/Construction/ThermalEnvelopeCell.lean)；节点界因子 `exp(t)`，signed residual 界因子 `1+exp(t)`，可积性适用于每个 `t>0` |
@@ -84,4 +86,4 @@
 
 ## 构建状态
 
-正式项目位于 `output/`。2026-09-22 最近一次 `LEAN_NUM_THREADS=6 lake build ConjectureD` 已通过，5426 jobs，退出码 0；包含实际空间—能量正性及 inverse、完整 C1 canonical local repair、C2 输入条带和 Ψ 界、C10 普通热包络。其后新增模块按叶节点增量编译。此前并行 Lake 曾发生共享 olean 写入冲突，已由单一构建进程修复；共用依赖的 Lake 构建应串行，独立叶模块可直接检查。继续开发中的未验证源码不能视为已完成结论。
+正式项目位于 `output/`。2026-09-22 最近一次 `LEAN_NUM_THREADS=6 lake build ConjectureD` 已通过，5519 jobs，退出码 0；包含实际空间—能量正性及 inverse、C1 canonical local repair、C2 完整外区重构和两种矩估计、实际 reference 密度和初始单位节点，以及实际 initial/tail 单 cell 误差预算。其后新增模块按叶节点增量编译。此前并行 Lake 曾发生共享 olean 写入冲突，已由单一构建进程修复；共用依赖的 Lake 构建应串行，独立叶模块可直接检查。继续开发中的未验证源码不能视为已完成结论。

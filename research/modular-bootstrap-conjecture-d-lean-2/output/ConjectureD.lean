@@ -183,3 +183,7 @@ import ConjectureD.Analytic.Poincare.Repair.PoincareAnchorExteriorBound
 import ConjectureD.Construction.MarkerReferenceThermalSummability
 import ConjectureD.Construction.LayerScheduleEnvelope
 import ConjectureD.Construction.ScheduledPermanentSpectrum
+import ConjectureD.Analytic.Poincare.Repair.PoincareExteriorMeasureOutput
+import ConjectureD.Analytic.Poincare.Repair.PoincareInitialExteriorEstimate
+import ConjectureD.Analytic.Poincare.Repair.PoincareTailExteriorEstimate
+import ConjectureD.Analytic.Poincare.Repair.PoincareSingleSpinRepair

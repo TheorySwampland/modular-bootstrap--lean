@@ -18,6 +18,8 @@ import BTZEntropy.Comparison.ReferenceTestActivePrefix
 import BTZEntropy.Comparison.CellMassTotal
 import BTZEntropy.Comparison.DensityErrorUniform
 import BTZEntropy.Comparison.DensityErrorCell
+import BTZEntropy.Comparison.DiscreteReference
+import BTZEntropy.Comparison.ReferenceLowBandActual
 
 /-!
 # Smooth BTZ entropy

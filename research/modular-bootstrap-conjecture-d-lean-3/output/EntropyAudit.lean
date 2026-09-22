@@ -52,3 +52,7 @@ final theorem when its construction and analytic proof have been completed. -/
 #print axioms BTZEntropy.Comparison.fixedFamily_smoothCount_sub_integerLeading_activePrefix
 #print axioms BTZEntropy.Comparison.exists_uniform_relevantPacket_exp_error_le
 #print axioms BTZEntropy.Comparison.densityErrorFullPacket_eventually_sqrt_scale
+#check BTZEntropy.Comparison.fixedFamily_discreteReference_uniformRemainder
+#print axioms BTZEntropy.Comparison.fixedFamily_discreteReference_uniformRemainder
+#print axioms BTZEntropy.Comparison.integerLeadingSmoothCount_cutoff_uniformRemainder
+#print axioms BTZEntropy.Comparison.fixedFamily_fullIntegerReference_uniformRemainder

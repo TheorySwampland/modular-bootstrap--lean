@@ -23,6 +23,8 @@
 * [ReferenceInversion.lean](../output/BTZEntropy/Analytic/ReferenceInversion.lean) 已证明真实连续自旋密度及全部左右后裔的平滑计数严格等于 `btzCount`。连接包含紧支撑光滑核的 Fourier 反演、绝对 Fubini、复参数参考变换和复数分拆生成函数；不再只停留于正实热轴恒等式。
 * [ReferenceTestActivePrefix.lean](../output/BTZEntropy/Comparison/ReferenceTestActivePrefix.lean) 给出同一实际谱相对于整数自旋参考的精确差分解。真实尾单元从 `initial.front` 连续铺到最终 front；初始 front 与固定起点之间的边界带被显式保留并估计。
 * [CellMassTotal.lean](../output/BTZEntropy/Comparison/CellMassTotal.lean) 已将实际相关单元的有符号绝对密度质量和控制为 `C(1+X)² exp(4π√(aX))`，接合任意阶单元替换误差。[DensityErrorUniform.lean](../output/BTZEntropy/Comparison/DensityErrorUniform.lean) 将真实递归密度误差及全部后裔的卷积控制为 BTZ 主尺度的任意逆幂；单元拼接不产生单元数量损失。
+* [DiscreteReference.lean](../output/BTZEntropy/Comparison/DiscreteReference.lean) 已闭合 `fixedFamily_discreteReference_uniformRemainder`：同一实际固定 cutoff 谱的完整平滑计数与整数自旋固定起点参考之差，除以显式鞍点主尺度后满足每阶 `UniformRemainder`，常数对允许 selector、`δ` 和正能量紧区间一致，无待补的单元或质量前提。
+* [ReferenceLowBandActual.lean](../output/BTZEntropy/Comparison/ReferenceLowBandActual.lean) 已将固定起点参考接到完整整数自旋锥域。低能带连同全部后裔一致为 `O(exp(D√c))`；标量原点使用真实真空密度的抵消因子处理。闭合接口 `fixedFamily_fullIntegerReference_uniformRemainder` 直接比较实际谱与零 cutoff 的完整整数参考。
 * [BTZEntropy.lean](../output/BTZEntropy.lean) 与 [EntropyAudit.lean](../output/EntropyAudit.lean) 是新库的入口和类型、公理检查。定义能编译与最终熵定理成立是不同状态。
 
 2026-09-23，本批 `lake build BTZEntropy` 成功（3477 个任务），默认 `lake build` 同时构建两个库成功（5677 个任务），`lake env lean EntropyAudit.lean` 成功。独立审计展开目标的实际类型，并检查九项已完成基础引理；它们均只依赖 `propext`、`Classical.choice`、`Quot.sound`。新代码没有 `sorry` 或新增公理。检查确认 `ConjectureD` 没有反向 import `BTZEntropy`；本批相关文档的本地链接均可定位，`output/` 文档链接保持目录内自足。
@@ -41,11 +43,13 @@
 
 精确参考差分解、实际绝对质量汇总和递归密度误差批次各模块、公开入口与更新后的独立审计直接编译通过，三项主要接口仅含标准公理。
 
+离散谱到完整整数参考的组装批次已直接编译，公开入口和独立审计通过。固定起点比较、包含标量原点的低能带比较，以及最终零 cutoff 比较均仅含标准公理。
+
 | 连接 | 当前缺口 |
 | --- | --- |
 | 完整态与 character | 已闭合真实分拆热和及其与 eta character 配分函数的解析等价 |
 | 固定 cutoff 实际谱族 | 已闭合固定 `B` 初始化、无增长射线条件的尾部启动、共同界和非空允许 selector 类 |
-| 光滑比较 | 单元全阶替换、支撑筛选、真实永久谱前缀、初始包和参考质量已闭合；正在组装实际总误差及整数自旋到连续自旋的比较 |
+| 光滑比较 | 实际离散谱到完整整数自旋参考的全阶一致比较已闭合，低能 cutoff 带已计入；剩余整数自旋到连续参考的轮廓误差 |
 | BTZ 参考 | 精确热变换、有限 shift 消去及真实连续自旋平滑计数反演均已闭合；剩余整数自旋比较 |
 | 全阶展开 | 实际 BTZ 逆 Laplace 全阶一致展开、指定系数对应、轮廓余项及对数转移均已闭合 |
 | 最终声明 | 实际非空构造类满足 `SmoothBTZFamily`，并把固定原文的允许 selector 与此类对应 |

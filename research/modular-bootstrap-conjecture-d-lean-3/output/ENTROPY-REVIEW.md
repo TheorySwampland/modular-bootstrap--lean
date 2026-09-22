@@ -86,6 +86,10 @@ $$
 
 [ReferenceTestActivePrefix.lean](BTZEntropy/Comparison/ReferenceTestActivePrefix.lean) 给出同一实际谱的精确参考差分解，保留初始 front 的低能边界带。[CellMassTotal.lean](BTZEntropy/Comparison/CellMassTotal.lean) 闭合真实有符号单元及后裔的绝对质量汇总；[DensityErrorUniform.lean](BTZEntropy/Comparison/DensityErrorUniform.lean) 将递归密度误差统一控制为 BTZ 主尺度的任意逆幂。最终组装继续使用这些精确对象与同一谱的数据。
 
+[DiscreteReference.lean](BTZEntropy/Comparison/DiscreteReference.lean) 已将上述部件组装成实际闭合比较：`fixedFamily_discreteReference_uniformRemainder` 证明全部允许 selector 的完整谱计数，与固定起点的整数自旋参考之差除以 `saddleCountScale` 后为每阶一致余项。没有要求调用者补充单元误差或质量上界。
+
+[ReferenceLowBandActual.lean](BTZEntropy/Comparison/ReferenceLowBandActual.lean) 进一步闭合固定起点与完整锥域的低能差。标量原点处使用真实真空密度的抵消，避免粗界造成伪发散；包含全部后裔的低能带一致为 `O(exp(D√c))`。`fixedFamily_fullIntegerReference_uniformRemainder` 因而直接给出同一实际谱相对于零 cutoff 完整整数参考的每阶一致误差。
+
 ## 验证
 
 构建与类型、公理审计命令为：
@@ -110,3 +114,5 @@ lake env lean EntropyAudit.lean
 连续参考反演批次各模块、公开入口及独立审计直接编译通过。真实平滑计数与 `btzCount` 的等式、显式后裔积分版本及复参数变换三项审计均仅含标准公理。
 
 精确参考差分解、实际绝对质量汇总和递归密度误差批次各模块及公开入口直接编译通过，更新后的独立审计检查三项主要接口，公理均仅标准三项。
+
+离散谱到完整整数参考的最终组装批次各模块、公开入口及独立审计直接编译通过。固定起点比较、真实低能带界及零 cutoff 完整比较的公理均仅标准三项。

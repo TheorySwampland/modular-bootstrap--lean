@@ -169,3 +169,4 @@ import ConjectureD.Analytic.Kernel.LowBandSpinSet
 import ConjectureD.Construction.InitialCellPhysical
 import ConjectureD.Construction.TailCellExistence
 import ConjectureD.Analytic.Poincare.Repair.PoincareCanonicalLocalRepair
+import ConjectureD.Construction.ThermalEnvelopeCell

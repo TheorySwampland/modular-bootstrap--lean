@@ -44,6 +44,7 @@
 | C1 实际 canonical local repair：阈值为零、全部低能输出严格等于输入、原子及真空保持、完整 modular/Fourier 输出 | [PoincareCanonicalLocalRepair](../output/ConjectureD/Analytic/Poincare/Repair/PoincareCanonicalLocalRepair.lean)；采用实际物理 spin set、已证明的 inverse 和普通 Fubini 归一化的 anchor，无外部可逆性或 anchor 阈值假设 |
 | 恰好指定数量的单位权节点 | [UnitNodes](../output/ConjectureD/Quadrature/UnitNodes.lean) 的 `exists_unit_nodes_of_variation_reserve` |
 | C7 signed initial cell 的 `6^k` 外推、负质量损失、variation reserve、整数端点及真实物理单位节点 | [InitialCellPhysical](../output/ConjectureD/Construction/InitialCellPhysical.lean)；实际 reference 的密度界和数值 reserve 仍须验证 |
+| C10 实际全自旋热包络的普通热权可积性及短 cell 节点/残差热质量界 | [ThermalEnvelopeCell](../output/ConjectureD/Construction/ThermalEnvelopeCell.lean)；节点界因子 `exp(t)`，signed residual 界因子 `1+exp(t)`，可积性适用于每个 `t>0` |
 | C8 统一所有 tail layer 的整数端点、矩匹配单位节点与普通 signed residual TV/节点数指数界 | [TailCellExistence](../output/ConjectureD/Construction/TailCellExistence.lean)；采用已证明的 eventual 参数阈值，要求当前未处理 density 的实际 envelope 界 |
 
 单位节点定理已接入 initial/tail cell 的普通物理矩接口。Tail cell 已有统一 eventual 参数选择及残差 TV 界；initial cell 仍需将实际 reference 的密度、负质量界与 reserve 条件连接。其余部件的数学接口按 [解析基础](../input/foundation.md) 和 [构造](../input/construction.md) 定位。

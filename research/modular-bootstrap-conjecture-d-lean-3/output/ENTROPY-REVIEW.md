@@ -66,11 +66,13 @@ $$
 
 这里的系数就是前述指定算法，依赖参数只有核和能量比。常数和门槛先于具体 selector、`K`、`δ`、`λ` 量化，因此在这些参数上一致；它们可以依赖固定 selector 类及其共同构造界。`P=0` 已包含在定义中。正计数和余项的门槛可以取较大值合并。
 
-`SmoothBTZFamily` 将非空固定 cutoff 谱族条件与对每个 `SmoothKernel` 的展开性质结合。它目前是一个待证性质，没有实际构造见证或闭合证明。允许的 selector 集合与真实构造选择之间的对应也尚未建立，不能把任意给定集合或单元素集合自动视为原文的完整 selector 结论。
+`SmoothBTZFamily` 将非空固定 cutoff 谱族条件与对每个 `SmoothKernel` 的展开性质结合。实际非空谱族条件现已证明，熵展开部分仍待闭合。
 
 ## 构造衔接
 
-现有 [FixedGapSpectrum.lean](ConjectureD/Construction/FixedGapSpectrum.lean) 通过增长 cutoff `κa_K` 得到任意固定 gap，完成 Theorem 2.2(ii)。新目标还需要固定 `B`、统一门槛、实际单元矩、允许的 selector 类及统一估计。尾部数据的现有条件 `t*a≤T` 也需要新的固定 cutoff 启动或过渡层证明。
+现有 [FixedGapSpectrum.lean](ConjectureD/Construction/FixedGapSpectrum.lean) 通过增长 cutoff `κa_K` 得到任意固定 gap，完成 Theorem 2.2(ii)。新库的 [FixedFamilyActual.lean](BTZEntropy/Construction/FixedFamilyActual.lean) 已独立构造固定 `B` 的实际谱族：清空区间、处理端点和起始尾层均保持固定，新的尾部启动不要求 `t*a≤T`。
+
+`actual_uniformFixedCutoffFamily B hB` 无额外构造存在性前提。`fixedFamilySelectors B` 包含所有满足共同参考及定量界的实际单元选择，已证明非空；同一门槛覆盖全部选择、充分大指标和 `δ∈[0,B)`。每个数据保留参考密度、初始单元、尾部矩、递归历史及产生的永久谱，后续计数比较直接使用这些数据。
 
 下一步在独立 `Construction/`、`Comparison/` 和 `Analytic/` 模块中分别补齐实际谱族、光滑比较和参考鞍点展开；待实际连接全部闭合后建立 `SmoothEntropy.lean` 的最终定理。必要的旧基础仍通过 import 复用。
 
@@ -88,3 +90,5 @@ lake env lean EntropyAudit.lean
 `EntropyAudit.lean` 当前检查基础引理并展开目标，不会以 `#print` 或 `#check` 一个命题定义冒充该命题的证明。这些验证证明本批基础代码可用，尚不是 Proposition 2.3 的最终公理审计。
 
 2026-09-23，加入完整态 character 等价、连续参考变换及振幅分析后，`lake build +BTZEntropy` 成功（3984 个任务），更新后的 `EntropyAudit.lean` 成功。新增六项真实接口的公理审计仅含三个标准公理；该批没有 `sorry` 或新增公理。
+
+固定 cutoff 实际构造的定向构建成功（5530 个任务），加入公开入口后的构建成功（5551 个任务）。`EntropyAudit.lean` 已检查实际闭合谱族定理、selector 非空性及初始质量界，均仅含三个标准公理。

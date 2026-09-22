@@ -32,3 +32,7 @@ final theorem when its construction and analytic proof have been completed. -/
 #print axioms BTZEntropy.amplitude_pos
 #print axioms BTZEntropy.entropyCoefficient_one_smoothKernel
 #print axioms BTZEntropy.analyticAt_complexKernelTransform
+#print BTZEntropy.Construction.actual_uniformFixedCutoffFamily
+#print axioms BTZEntropy.Construction.actual_uniformFixedCutoffFamily
+#print axioms BTZEntropy.Construction.fixedFamilySelectors_nonempty
+#print axioms BTZEntropy.Construction.fixedFamily_selected_initial_count_le

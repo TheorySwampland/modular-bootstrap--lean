@@ -23,15 +23,15 @@
 
 现有 `Spectrum` 记录不同非真空 primary 权重对及其重数。新观测量还需要左右后裔层数、各层的分拆重数以及独立真空模。非真空后裔的 cylinder energy 为 `dimension p + nL + nR - c/12`；真空模取 `nL + nR - c/12`，其分拆不含部件 1。
 
-先定义这份完整计数和光滑核，再证明它与已有 character 展开的生成函数相符。紧支撑核应给出有限有效求和；非负性不等于最终严格正性，取对数所需的大中心荷正性在渐近接口中显式保留。
+完整计数、真实光滑核、有限有效求和及其与 character 展开的精确热生成函数等价已经证明。取对数所需的大中心荷严格正性仍在渐近接口中显式保留。
 
 ## 构造连接
 
 当前 [FixedGapSpectrum.lean](../output/ConjectureD/Construction/FixedGapSpectrum.lean) 选取随中心荷增长的清空 cutoff `b_K = κa_K`，足以证明 Theorem 2.2(ii)。Proposition 2.3 则使用固定 `B>0`，需要对 `δ ∈ [0,B)` 及具有共同构造界的一类节点选择给出一致估计。仅引用 `fixedGapFamilyExists` 会丢掉所需单元、矩和误差信息。
 
-可复用的具体入口包括 `RealTailLocalData`、`TailCell.moment`、实际递归和永久谱。新增适配要保留同一个谱的单元历史、有限稳定化及实际节点选择，随后证明新的固定 cutoff 估计。
+具体实现复用 `RealTailLocalData`、`TailCell.moment`、实际递归和永久谱。`Construction/FixedFamilyActual.lean` 已建立固定 cutoff 谱族，保留同一个谱的单元历史、有限稳定化及实际节点选择；非空允许类要求同一参考和已证明共同界。
 
-现有 `realTailLocalData` 使用固定 `t>0` 与条件 `t*a ≤ T`。固定起始层 `T` 无法沿 `a → ∞` 满足这个条件；令 `t` 随 `a` 改变也不能直接应用现有依赖 `t` 的大参数门槛。后续需要固定 cutoff 的尾部启动证明，或新的过渡层及其计数贡献估计。当前的增长 cutoff 初始包也没有给出原文需要的 `exp(O_B(sqrt c))` 统一界。
+原有 `realTailLocalData` 的 `t*a ≤ T` 条件无法用于固定起始层。新增 `FixedBandTailData.lean` 已证明固定 cutoff 的尾部启动，`FixedBandInitialMass.lean` 和 `FixedFamilyBound.lean` 给出固定端点的初始质量界，规模为关于 `a` 的固定多项式乘 `exp(O_B(sqrt a))`。这些结论使用真实初始单元和修补预算。
 
 ## 证明连接
 

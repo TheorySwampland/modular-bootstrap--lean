@@ -10,7 +10,8 @@
 
 * [Observable.lean](../output/BTZEntropy/Observable.lean) 定义非负、归一化、紧支撑的光滑核，以及含全部左右后裔和真空模的 cylinder energy 计数。非真空重数用整数分拆数，真空排除含部件 1 的分拆；已经证明真空分拆差分恒等式、有限有效求和、可和性、非负性、正项给出正计数以及能量和自旋约定。[Kernel.lean](../output/BTZEntropy/Kernel.lean) 构造支撑在半径二内的真实归一化光滑核，并给出 `Nonempty SmoothKernel`。
 * [Coefficient.lean](../output/BTZEntropy/Coefficient.lean) 从指定 BTZ 振幅定义独立于谱的有限 Taylor–Gaussian 和形式对数算法，给出每一阶系数。已经证明 `C₀` 等于原文明式、`C₁=u₁`、`C₂=u₂-u₁²/2`，以及正能量比、非零振幅时算法的 `C₁` 等于原文明示导数公式。它不是从未知谱熵反向选择的系数序列；算法与实际逆 Laplace 渐近的对应仍需分析证明。
-* [Contract.lean](../output/BTZEntropy/Contract.lean) 定义固定 cutoff 谱条件、非空 selector 类、对正能量比紧区间和 `δ ∈ [0,B)` 一致的正计数及余项，覆盖 `P=0` 和 `c^(-P-1)` 精度。`SmoothBTZFamily` 是待证性质，尚未给出实际构造见证或闭合定理。
+* [Contract.lean](../output/BTZEntropy/Contract.lean) 定义固定 cutoff 谱条件、非空 selector 类、对正能量比紧区间和 `δ ∈ [0,B)` 一致的正计数及余项，覆盖 `P=0` 和 `c^(-P-1)` 精度。`SmoothBTZFamily` 的熵展开部分仍待闭合。
+* [FixedFamilyActual.lean](../output/BTZEntropy/Construction/FixedFamilyActual.lean) 的 `actual_uniformFixedCutoffFamily B hB` 已给出真实非空固定 cutoff 谱族，门槛对全部允许 selector 和 `δ ∈ [0,B)` 一致。数据保留实际初始单元、tail selector、参考密度、矩阶数、修补历史及同一永久谱；允许类固定真实参考和共同构造界，没有用单元素类替代全部符合这些条件的选择。
 * [Descendant.lean](../output/BTZEntropy/Descendant.lean) 从真实整数分拆生成函数证明全部态的热和精确等于 `ConjectureD.partitionFunction`，包括真空一级 null state 的扣除、Euler 乘积的收敛和 eta 因子。
 * [ReferenceAssembly.lean](../output/BTZEntropy/Analytic/ReferenceAssembly.lean) 从实际连续自旋锥域积分得到 primary 参考变换，并通过 eta 反演得到完整 BTZ 变换 `exp(π²c/(3β)) V(4π²/β)`；两处有限 shift 显式保留后精确消去。
 * [Amplitude.lean](../output/BTZEntropy/Analytic/Amplitude.lean) 证明真实核变换与 BTZ 振幅为正，在正实轴为 `C∞`；[ComplexKernel.lean](../output/BTZEntropy/Analytic/ComplexKernel.lean) 证明核变换的整函数延拓和各阶实际导数积分。`entropyCoefficient_one_smoothKernel` 因而只需正能量比，不再要求调用者提供振幅非零。
@@ -22,10 +23,12 @@
 
 2026-09-23，完整态、参考变换及振幅批次的公开入口 `lake build +BTZEntropy` 成功（3984 个任务），`lake env lean EntropyAudit.lean` 成功。新增六项接口审计均仅含三个标准公理；本批未使用 CAS 公理或 `sorry`。
 
+固定 cutoff 构造的定向构建成功（5530 个任务）；加入公开入口后的构建成功（5551 个任务）。独立审计已展开 `actual_uniformFixedCutoffFamily` 的实际类型并核验该定理、selector 非空性和实际初始质量界，均仅含三个标准公理。
+
 | 连接 | 当前缺口 |
 | --- | --- |
 | 完整态与 character | 已闭合真实分拆热和及其与 eta character 配分函数的解析等价 |
-| 固定 cutoff 实际谱族 | 固定 `B` 的初始化、尾部启动、统一构造界及允许的节点选择类；现有增长 cutoff 族不能直接代入 |
+| 固定 cutoff 实际谱族 | 已闭合固定 `B` 初始化、无增长射线条件的尾部启动、共同界和非空允许 selector 类 |
 | 光滑比较 | 单元矩匹配、多项式逼近、自旋边缘、后裔和初始包求和；每个指定逆幂阶的一致误差 |
 | BTZ 参考 | 精确热变换与有限 shift 消去已闭合；仍需接入真实平滑计数的反演及整数自旋比较 |
 | 全阶展开 | 正实轴振幅分析性质已闭合；实际逆 Laplace 鞍点、轮廓余项、系数对应及一致取对数正在整合 |

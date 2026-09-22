@@ -28,6 +28,9 @@
 | 实际等距带宽扩张、外侧普通 L2 观测、完整 response 的解析传播及指数 coercivity/inverse 估计 | [FullKernelCoercivityBound](../output/ConjectureD/Analytic/Kernel/FullKernelCoercivityBound.lean)；仅能量侧 `P_(4b).IsPositive` 尚为显式前提，其余全部由实际核证明 |
 | 实际复共轭兼容性、真实输入及真实逆的 AE 实性、完整 response 和标量可去商的 Schwarz 对称性 | [FullKernelResponseConjugation](../output/ConjectureD/Analytic/Kernel/FullKernelResponseConjugation.lean)；逆实性要求实际 `P_B` 可逆 |
 | 实际 inverse 对普通 L1 输入的 L1 保持和 signed seed 普通质量界 | [FullKernelInverseSmoothing](../output/ConjectureD/Analytic/Kernel/FullKernelInverseSmoothing.lean)；从 `u = f - R_B u` 推出，保留 `IsUnit P_B` 前提 |
+| 实际 inverse signed 测度的支撑、普通 TV、无原子性及低能带精确测度消去 | [FullKernelInverseCancellation](../output/ConjectureD/Analytic/Kernel/FullKernelInverseCancellation.lean)；证明 `μ[u] + μ[R_B u] = μ[r_ν]` |
+| 普通 L1 阈值质量的有界泛函及实际 inverse 质量的解析表达式 | [FullKernelInverseThreshold](../output/ConjectureD/Analytic/Kernel/FullKernelInverseThreshold.lean)、[LowBandThresholdFunctional](../output/ConjectureD/Analytic/Kernel/LowBandThresholdFunctional.lean)；不把质量泛函作用于任意 scalar Hilbert 向量 |
+| 高能带 `Ψ = μ[1_[2B,3B] ζ/I]` 的真实 signed 测度、精确 `∫ζ dΨ = 1`、TV 与半能量界 | [ThresholdAnchorBandBound](../output/ConjectureD/Analytic/Foundation/ThresholdAnchorBandBound.lean)；仍须为实际 inverse response 证明 `I > 0` |
 | 实际紧支撑 signed seed（输入能量至 `3B`）的 `B^(5/2)` Hilbert 界、`B^3` 普通 TV 界及无原子的 signed 输出测度 | [FullKernelSmoothingSignedMeasure](../output/ConjectureD/Analytic/Kernel/FullKernelSmoothingSignedMeasure.lean)、[FullKernelSmoothingSeed](../output/ConjectureD/Analytic/Kernel/FullKernelSmoothingSeed.lean) |
 | `Re s > 1` 的空间 orbit sum 收敛及质量公式 | [SpatialOrbitSummable](../output/ConjectureD/Analytic/Spatial/SpatialOrbitSummable.lean)、[SpatialOrbitReal](../output/ConjectureD/Analytic/Spatial/SpatialOrbitReal.lean) |
 | 实际 mean-zero 空间 continuation 在所有实数 `s > 1/2` 的正性、与实际 Schur resolvent 的一致性 | [SpatialOrbitMeanZeroSchur](../output/ConjectureD/Analytic/Spatial/SpatialOrbitMeanZeroSchur.lean)、[SpatialOrbitMeanZeroContinuation](../output/ConjectureD/Analytic/Spatial/SpatialOrbitMeanZeroContinuation.lean) |
@@ -57,4 +60,4 @@
 
 ## 构建状态
 
-正式项目位于 `output/`。2026-09-22 已运行 `LEAN_NUM_THREADS=6 lake build ConjectureD`，5263 jobs，退出码 0；包含本批完整 kernel、Fourier 重构、vacuum 和空间阈值 continuation 的入口。此前并行 Lake 曾发生共享 olean 写入冲突，已由单一构建进程修复；共用依赖的 Lake 构建应串行，独立叶模块可直接检查。继续开发中的未验证源码不能视为已完成结论。
+正式项目位于 `output/`。2026-09-22 最近一次 `LEAN_NUM_THREADS=6 lake build ConjectureD` 已通过，5319 jobs，退出码 0；包含完整 signed Fourier 重构、vacuum、空间阈值有限点正性及带显式能量正性前提的 F6 coercivity/inverse。其后新增的 inverse 测度、阈值质量泛函和高能带归一化模块已分别直接编译。此前并行 Lake 曾发生共享 olean 写入冲突，已由单一构建进程修复；共用依赖的 Lake 构建应串行，独立叶模块可直接检查。继续开发中的未验证源码不能视为已完成结论。

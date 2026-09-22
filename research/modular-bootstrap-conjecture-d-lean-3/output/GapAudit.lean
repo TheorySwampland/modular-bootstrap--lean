@@ -1,14 +1,17 @@
-import ConjectureD.GapFamilyLimit
-import ConjectureD.NodeFirstPrimary
-import ConjectureD.GapSpectrumConvention
-import ConjectureD.SpectralClass
+import ConjectureD.GapFamily
 
-/-! Preparatory theorem audit. The two family propositions below are targets;
-the reduction lemmas do not yet discharge their spectrum-existence premises. -/
+/-! Readable statement and axiom audit for the complete two-family theorem.
+The definitions display the full quantifiers; the checks identify the closed
+proofs, and the axiom audit includes the actual construction. -/
 
 #print ConjectureD.ProportionalGapFamilyExists
 #print ConjectureD.FixedGapFamilyExists
 #print ConjectureD.HasUnitScalarGap
+#print ConjectureD.RealizesGap
+#print ConjectureD.firstShiftedEnergy
+#check ConjectureD.proportionalGapFamilyExists
+#check ConjectureD.fixedGapFamilyExists
+#print axioms ConjectureD.gap_families
 #print axioms ConjectureD.nodeSpectrum_hasUnitScalarGap
 #print axioms ConjectureD.proportionalGapFamilyExists_of_eventually_realizesGap
 #print axioms ConjectureD.fixedGapFamilyExists_of_eventually_realizesGap

@@ -2,36 +2,42 @@
 
 本目录是可独立分发的 Lake 项目。本文件说明源码入口、依赖恢复、构建和公理核验；原题与形式化命题的人工核验指引见 [HUMAN-REVIEW.md](HUMAN-REVIEW.md)。
 
-当前已闭合的谱族存在性仍是继承的旧反例族与 Conjecture D 否定。[Theorem 2.2 的两类 gap 谱族](../input/theorem.md) 已有精确的公开目标定义、极限归约和单位首能级的有限纤维证明；新的谱族存在性仍待闭合，不能把归约定理当作最终存在性定理。进展见 [STATE.md](../work/STATE.md)。项目沿用 `ConjectureD` 模块名、Lake 配置和锁定依赖。
+项目实现 [Theorem 2.2](https://github.com/chimingchang/modular-bootstrap/blob/c4e141e2159d44db5008f6993bbd9e0cd71212c9/paper/sections/02-setup.tex) 的两类精确 gap 谱族。公开入口 [GapFamily.lean](ConjectureD/GapFamily.lean) 导出 `ConjectureD.gap_families`；两部分分别为 `ConjectureD.proportionalGapFamilyExists` 和 `ConjectureD.fixedGapFamilyExists`。它们没有额外解析前提，采用精确序列 `a_K = 100K/31`，包括全部充分大的整数 `K`、唯一重数为一的标量首态、完整 character 可容许性及所述极限；固定 gap 包含 `δ = 0`。
+
+证明没有采用 CAS 公理或 `sorry`。实际公理依赖为 Lean 的 `propext`、`Classical.choice`、`Quot.sound`。完整陈述和自定义概念的解释见 [HUMAN-REVIEW.md](HUMAN-REVIEW.md)。
 
 ## 源码
 
 | 位置 | 内容 |
 |---|---|
 | `ConjectureD.lean` | 正式项目总入口 |
-| `ConjectureD/` | 公共定义、character、重数整理、实际反例和最终否定 |
+| `ConjectureD/` | 公共定义、character、重数整理、两类 gap 谱族及继承结果 |
 | `ConjectureD/Analytic/` | 按 Cusp、Poincare、Modular、Bessel、Spatial 等主题分组的解析证明 |
 | `ConjectureD/Quadrature/` | 有限矩与指定数量单位节点 |
 | `ConjectureD/Construction/` | 局部修补、整数层和谱构造部件 |
 | `vendor/` | 已适配的第三方源码、许可证和兼容补丁 |
 | `config/package-overrides.json` | 可选的共享库位置模板 |
 
-继承结果的公开入口是 [Counterexample.lean](ConjectureD/Counterexample.lean)，导出 `ConjectureD.markerFamilyExists`、`ConjectureD.counterexample_above_every_charge` 和 `ConjectureD.not_uniformConjectureD`。主要源码入口如下：
+主要源码入口如下：
 
 | 入口 | 内容 |
 |---|---|
 | [Contract.lean](ConjectureD/Contract.lean) | 公开谱定义、可容许条件、间隙与猜想 |
-| [Reduction.lean](ConjectureD/Reduction.lean)、[Arithmetic.lean](ConjectureD/Arithmetic.lean) | 反例族陈述、固定裕量算术与猜想否定的归约 |
-| [CanonicalCounterexample.lean](ConjectureD/Construction/CanonicalCounterexample.lean) | 参数、递归构造及永久谱的最终连接 |
-| [CanonicalTailParameterChoice.lean](ConjectureD/Construction/CanonicalTailParameterChoice.lean) | 同一整数参数族和共同阈值的存在性 |
-| [CanonicalPermanentSpectrumState.lean](ConjectureD/Construction/CanonicalPermanentSpectrumState.lean) | 永久谱、重数与精确间隙 |
-| [PermanentSpectrumRemainderStateEndpoint.lean](ConjectureD/Construction/PermanentSpectrumRemainderStateEndpoint.lean) | 热余项极限与完整可容许性 |
+| [GapFamilyContract.lean](ConjectureD/GapFamilyContract.lean)、[GapFamilyLimit.lean](ConjectureD/GapFamilyLimit.lean) | 两族完整量词、精确序列和极限 |
+| [ProportionalSpectrum.lean](ConjectureD/Construction/ProportionalSpectrum.lean) | 固定辅助常数后的任意小实数比例族 |
+| [FixedGapSpectrum.lean](ConjectureD/Construction/FixedGapSpectrum.lean) | 任意固定非负 shifted gap，含零端点 |
+| [ProportionalInitialData.lean](ConjectureD/Construction/ProportionalInitialData.lean)、[FixedCutoffInitialData.lean](ConjectureD/Construction/FixedCutoffInitialData.lean) | 有序参数选择、实际初始单位节点及外部修补预算 |
+| [FixedCutoffReference.lean](ConjectureD/Construction/FixedCutoffReference.lean) | marker 与清除 cutoff 分离的实际模参考 seed |
+| [RealTailData.lean](ConjectureD/Construction/RealTailData.lean)、[RealTailRecurrence.lean](ConjectureD/Construction/RealTailRecurrence.lean) | 实参数的实际 tail cell 和有限状态递归 |
+| [RealConstructionEndpoint.lean](ConjectureD/Construction/RealConstructionEndpoint.lean) | 同一递归的永久谱、热极限和完整可容许性 |
+| [NodeFirstPrimary.lean](ConjectureD/NodeFirstPrimary.lean) | 真正有限纤维计数给出的唯一单位首态 |
+| [SpectralClass.lean](ConjectureD/SpectralClass.lean)、[GapSpectrumConvention.lean](ConjectureD/GapSpectrumConvention.lean) | 按重数计数的局部有限性和热和约定 |
+
+继承结果仍由 [Counterexample.lean](ConjectureD/Counterexample.lean) 导出：`markerFamilyExists`、`counterexample_above_every_charge` 和 `not_uniformConjectureD`。
 
 目录组织不改变声明的 namespace，import 使用实际文件路径对应的模块名。分发时排除 `.lake/` 缓存；本目录的 `.gitignore` 已包含该规则。
 
 ## 使用
-
-新目标的可阅读入口是 [GapFamilyContract.lean](ConjectureD/GapFamilyContract.lean)：`ProportionalGapFamilyExists` 和 `FixedGapFamilyExists` 保留精确中心荷序列和完整量词，`HasUnitScalarGap` 同时要求达到的最小值、标量支撑、重数为一以及首能级唯一性。[GapFamilyLimit.lean](ConjectureD/GapFamilyLimit.lean) 从每个充分大整数处的实际谱见证推出所需极限；其谱存在性前提还不是已证明结论。[NodeFirstPrimary.lean](ConjectureD/NodeFirstPrimary.lean) 从唯一最低节点证明真实有限纤维的重数为一。
 
 使用 elan 管理工具链。从本目录运行：
 
@@ -39,13 +45,14 @@
 elan toolchain install leanprover/lean4:v4.34.0
 lake build ConjectureD
 lake env lean Audit.lean
+lake env lean GapAudit.lean
 ```
 
-`Audit.lean` 目前打印继承的三个公开结论的实际公理依赖。[继承验证记录](../work/baseline.md) 中，这三个结论均只列出 `propext`、`Classical.choice`、`Quot.sound`，没有额外数学公理或 `sorryAx`。这是旧结果的验证记录；本任务的 CAS 使用与交付约定见 [ENTRY.md](../ENTRY.md)。
+`Audit.lean` 打印两族最终定理、合并定理和继承结果的实际公理依赖。`GapAudit.lean` 展开两族命题的完整类型以及 `RealizesGap`、`HasUnitScalarGap` 等定义，并核验完整构造和关键接口的公理依赖。
 
-`lake env lean GapAudit.lean` 打印新目标的实际类型，并核验已完成的极限归约、首态纤维和谱计数接口的公理依赖；当前六项检查也只依赖上述标准公理。它检查的是明确带谱存在性前提的归约，不能代替最终两族存在性证明。
+2026-09-23，以上三个构建与审计命令均成功执行；整库构建完成 5672 个任务。两个最终定理、合并定理和三个继承定理的实际公理依赖均为 `propext`、`Classical.choice`、`Quot.sound`。
 
-日常开发可使用 `lake build +<module>` 只构建指定模块及其必要依赖，例如 `lake build +ConjectureD.Counterexample`。Lake 自动复用仍有效的编译结果；需要构建整个项目时，`lake build ConjectureD` 也采用增量方式。保留 `.lake/` 中的构建缓存即可，无需在每次改动后清理重建。
+日常开发可使用 `lake build +<module>` 只构建指定模块及其必要依赖，例如 `lake build +ConjectureD.GapFamily`。Lake 自动复用仍有效的编译结果；保留 `.lake/` 中的构建缓存即可。
 
 mathlib 固定为 `5ed2965256430c3649e86755f9576b54eca72435`，其余依赖版本见 `lake-manifest.json`。标准 Lake 命令按锁定配置取得依赖；本项目不依赖所在研究单元的其他目录。vendor 中的补丁已经应用，无需再次执行。
 

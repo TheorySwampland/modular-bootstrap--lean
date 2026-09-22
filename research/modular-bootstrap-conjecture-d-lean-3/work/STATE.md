@@ -1,43 +1,44 @@
 # 当前状态
 
-## 任务阶段
+## 交付
 
-2026-09-23，已从继承工程进入实际证明阶段。Theorem 2.2 两族完整存在性尚未闭合。具体目标见 [theorem.md](../input/theorem.md)，继承来源和旧验证记录见 [baseline.md](baseline.md)。
+2026-09-23，Theorem 2.2 两部分的 Lean 形式化已完成。独立项目位于 [output/](../output/README.md)，合并入口为 [GapFamily.lean](../output/ConjectureD/GapFamily.lean) 的 `ConjectureD.gap_families`。两个组成定理均无待调用者提供的构造或解析前提：
 
-`output/` 的三个旧闭合公开定理继续保留：`markerFamilyExists`、`counterexample_above_every_charge`、`not_uniformConjectureD`。它们证明旧固定整数比例反例族及 Conjecture D 的否定，不是完整 Theorem 2.2。
+* `ConjectureD.proportionalGapFamilyExists : ProportionalGapFamilyExists`
+* `ConjectureD.fixedGapFamilyExists : FixedGapFamilyExists`
 
-## 已验证推进
+实际完整陈述、自定义概念及原题对应见 [HUMAN-REVIEW.md](../output/HUMAN-REVIEW.md)，供 Owner 核对。两个定理使用精确的 `a_K = 100K/31`、`c_K = 12a_K+1`，覆盖每个充分大的正整数 `K`。每个谱均具有完整 character 可容许性及唯一、重数为一的标量首态。
 
-* [GapFamilyContract.lean](../output/ConjectureD/GapFamilyContract.lean) 定义精确的 `a_K = 100K/31`、`c_K = 12a_K+1`、两族完整谱性质及极限量词。`HasUnitScalarGap` 显式包含达到的 gap、标量首态、重数一及首态唯一性。这里的两族命题仍是目标定义。
-* [GapFamilyLimit.lean](../output/ConjectureD/GapFamilyLimit.lean) 证明精确序列上的全部所需极限，并由每个充分大整数处的实际谱见证选取完整谱族。归约保留未消去的谱存在性前提，不能据此宣告目标完成。
-* `Quantile`、`MomentMatching`、`UnitNodes` 已证明严格内部单位节点；`InitialCellMoment`、`InitialCellEndpoint`、`InitialCellPhysical`、`CellCoordinateNodes` 将严格性传到实际能量节点，`InitialReferenceCell` 新增 `node_strict` 字段并保留闭区间接口。
-* [NodeFirstPrimary.lean](../output/ConjectureD/NodeFirstPrimary.lean) 从严格最低的标量 marker 推出 `HasUnitScalarGap`。重数一来自真实节点纤维的 `Nat.card = 1`，没有另选重数。
-* [SpectralClass.lean](../output/ConjectureD/SpectralClass.lean) 和 [GapSpectrumConvention.lean](../output/ConjectureD/GapSpectrumConvention.lean) 核对按重数计数的有限性、正热参数的两种约定以及重复 primary 与加权支撑热和的等价性。
+正比例族先固定辅助常数，再覆盖固定正区间内的每个实数 `κ`，精确 shifted gap 为 `κa_K`，首维数与单侧中心荷之比趋于 `(1+κ)/12 > 1/12`。固定族覆盖每个 `δ ≥ 0`，包括零端点，精确 shifted gap 为 `δ`，并具有所述两个极限。
 
-上述模块已通过定向构建。`lake env lean GapAudit.lean` 已通过，六项公理检查均只列出 `propext`、`Classical.choice`、`Quot.sound`。初次接手时本单元没有 `.lake/`，已按模板恢复本机共享依赖覆盖；继承主证明的首次缓存构建正在进行。构建命令及新增公理检查见 [output/README.md](../output/README.md) 与 [GapAudit.lean](../output/GapAudit.lean)。本批新增证明未引入 CAS 公理或 `sorry`。
+## 证明
 
-## 待完成
+[GapFamilyContract.lean](../output/ConjectureD/GapFamilyContract.lean) 给出完整量词和谱条件。[GapFamilyLimit.lean](../output/ConjectureD/GapFamilyLimit.lean) 将每个充分大指标处的实际谱选成完整族，并证明精确序列上的极限。
 
-| 目标 | 当前差距 |
-|---|---|
-| Theorem 2.2(i) | 实参数初始 cell、精确中心荷和取整 degree 已有新模块；仍需闭合有序辅助参数、初始预算及实际递归的连接 |
-| Theorem 2.2(ii) | 正在实现 marker 转移：在 cutoff `2B` 修补 `marker δ − marker B`；零端点省去直接原点输入，通过阈值系数保留单位原子。仍需完整参考密度估计、初始化和递归 |
-| 首能级 | 通用真实有限纤维证明已完成；正在把实际构造的严格节点界传到最终永久谱 |
-| 递归与极限谱 | 实参数 tail cell、预算、通用有限状态调度、永久节点及参考 seed 的 Fourier 接口正在推广，最终全部前提尚未消去 |
-| 公开结论 | 极限算术归约已完成；仍须给出两族实际谱存在性、完整可容许性和最终公理审计 |
+构造沿用 lean-2 的 D-marker 路线，推广到实参数初始单元、取整矩阶数及整数层递归。单位求积节点严格位于单元内部；[NodeFirstPrimary.lean](../output/ConjectureD/NodeFirstPrimary.lean) 由实际节点纤维的计数得到首态重数一及唯一性。[RealConstructionEndpoint.lean](../output/ConjectureD/Construction/RealConstructionEndpoint.lean) 将同一递归的永久谱、实际参考模输出和热极限接成完整可容许谱。
 
-实参数推广采用固定辅助比例、实数能量和自然数取整 moment degree；不能把 `κ` 限制为整数倒数。固定 gap 可以先使用随中心荷增长的清除 cutoff 再转移 marker，只要对每个固定 `δ` 覆盖所有充分大 `K`；原文较强的固定 cutoff 统一门槛接口不等同于 Theorem 2.2(ii)，尚未完成。
+[ProportionalSpectrum.lean](../output/ConjectureD/Construction/ProportionalSpectrum.lean) 闭合正比例族。[FixedGapSpectrum.lean](../output/ConjectureD/Construction/FixedGapSpectrum.lean) 选取一个固定正比例的清空 cutoff `b_K = κa_K`，对每个固定 `δ` 在充分大指标处转移单位 marker 到 `δ`。零端点由实际修补的阈值系数给出单位原子。这个实现完成 Theorem 2.2(ii)，未声称原文较强的固定 `B` 后对全部 `δ ∈ [0,B)` 使用同一门槛的统一接口。
+
+[SpectralClass.lean](../output/ConjectureD/SpectralClass.lean) 和 [GapSpectrumConvention.lean](../output/ConjectureD/GapSpectrumConvention.lean) 证明按重数计数的局部有限性、两种正热参数约定，以及重复 primary 与加权支撑热和的等价性。
+
+继承的 `markerFamilyExists`、`counterexample_above_every_charge`、`not_uniformConjectureD` 仍然保留。它们与两个新公开定理分别承担各自的结论。
+
+## 验证
+
+下列命令于 2026-09-23 在最终 `output/` 源码上成功执行：
+
+```sh
+lake build ConjectureD
+lake env lean Audit.lean
+lake env lean GapAudit.lean
+```
+
+整库构建成功，共 5672 个任务。`Audit.lean` 检查两个新公开定理、合并定理及三个继承定理，全部只依赖 `propext`、`Classical.choice`、`Quot.sound`。`GapAudit.lean` 展开两族的完整类型、`RealizesGap`、`HasUnitScalarGap` 和 shifted energy 定义，并核验关键接口的公理依赖。正式证明没有采用 CAS 公理或 `sorry`；原有 CAS 许可仍按 [ENTRY.md](../ENTRY.md) 保留。
+
+工具链固定为 `leanprover/lean4:v4.34.0`，mathlib 固定为 `5ed2965256430c3649e86755f9576b54eca72435`。构建使用的共享 mathlib 已核对该提交且工作树干净。锁文件、必要第三方源码、许可证、兼容补丁和依赖恢复说明均随 `output/` 保留；分发不依赖研究单元的其他目录。机器上的 `.lake/` 缓存和日志可再生成，无需分发。
 
 ## 来源
 
-Theorem 2.2 以 upstream `c4e141e2159d44db5008f6993bbd9e0cd71212c9` 为准，新原文位于 `input/source/gap-paper/`，辅助说明位于 `input/source/gap-repair/`。从 `lean-2` 继承的旧论文和材料仍保留原路径，其旧“默认 marker 构造”说明是复用背景，不限定本任务目标。
+目标以 upstream `c4e141e2159d44db5008f6993bbd9e0cd71212c9` 的 Theorem 2.2 为准，本地固定版本见 `input/source/gap-paper/`，辅助材料见 `input/source/gap-repair/`。原题见 [theorem.md](../input/theorem.md)，构造差异见 [source-map.md](../input/source-map.md)。原文论证不替代 Lean 证明。
 
-新版本已经给出 §5.1–5.3 的全局控制、收敛及 gap 证明正文和 Appendix D 草稿；作者仍注明 A–C、F 附录未收入、组装后的独立证明仍待审查。参考原文是待形式化的数学论证，不能替代 Lean 证明。
-
-## 初始化验证
-
-复制后先逐文件比较完整副本，再仅适配控制文档并补充固定版本输入。`output/` 和 `draft/` 的 Lean 源码、第三方源码、工具链与锁文件保留继承版本。此次初始化不重跑 Lean 全量构建；旧构建和公理检查只作为 [继承记录](baseline.md) 保存，不冒充新目标验证。
-
-初始化检查确认 1601 个原跟踪文件全部保留，仅适配其中 10 份 Markdown 控制文档；12 份适配或新增控制文档中的 103 个本地链接可定位，25 份新增参考文件逐字节吻合固定 upstream 提交，论文的本地 TeX 输入依赖齐全。原 `lean-2` 的跟踪文件保持不变。
-
-`Audit.lean` 继续覆盖旧三个公开定理。`GapAudit.lean` 打印新目标实际类型并检查已经完成的通用归约和重数证明；它尚不证明两族存在性。
+初始化与 lean-2 继承记录见 [baseline.md](baseline.md)。[control-update.md](control-update.md) 记录本轮撤回额外初始化限制的控制文档更新；本任务按更新后的 ENTRY 执行。`draft/` 保留继承的研究草稿，正式闭合结果以 `output/` 为准。

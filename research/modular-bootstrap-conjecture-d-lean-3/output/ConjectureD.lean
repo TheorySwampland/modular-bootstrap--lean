@@ -46,3 +46,4 @@ import ConjectureD.GapFamilyLimit
 import ConjectureD.NodeFirstPrimary
 import ConjectureD.SpectralClass
 import ConjectureD.GapSpectrumConvention
+import ConjectureD.GapFamily

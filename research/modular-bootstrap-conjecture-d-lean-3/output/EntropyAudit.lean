@@ -36,3 +36,7 @@ final theorem when its construction and analytic proof have been completed. -/
 #print axioms BTZEntropy.Construction.actual_uniformFixedCutoffFamily
 #print axioms BTZEntropy.Construction.fixedFamilySelectors_nonempty
 #print axioms BTZEntropy.Construction.fixedFamily_selected_initial_count_le
+#print axioms BTZEntropy.Comparison.exists_uniform_relevantPacket_absMass_error_le
+#print axioms BTZEntropy.Comparison.smoothCount_uniform_initial_add_cell
+#print axioms BTZEntropy.Comparison.fixedFamily_initial_vacuum_uniform_sqrt_bound
+#print axioms BTZEntropy.Comparison.leadingMass_descendant_le_exp

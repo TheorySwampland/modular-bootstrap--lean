@@ -15,6 +15,9 @@
 * [Descendant.lean](../output/BTZEntropy/Descendant.lean) 从真实整数分拆生成函数证明全部态的热和精确等于 `ConjectureD.partitionFunction`，包括真空一级 null state 的扣除、Euler 乘积的收敛和 eta 因子。
 * [ReferenceAssembly.lean](../output/BTZEntropy/Analytic/ReferenceAssembly.lean) 从实际连续自旋锥域积分得到 primary 参考变换，并通过 eta 反演得到完整 BTZ 变换 `exp(π²c/(3β)) V(4π²/β)`；两处有限 shift 显式保留后精确消去。
 * [Amplitude.lean](../output/BTZEntropy/Analytic/Amplitude.lean) 证明真实核变换与 BTZ 振幅为正，在正实轴为 `C∞`；[ComplexKernel.lean](../output/BTZEntropy/Analytic/ComplexKernel.lean) 证明核变换的整函数延拓和各阶实际导数积分。`entropyCoefficient_one_smoothKernel` 因而只需正能量比，不再要求调用者提供振幅非零。
+* [CellMomentSupport.lean](../output/BTZEntropy/Comparison/CellMomentSupport.lean) 将真实单元节点包与真实密度积分的误差控制到每个指定逆幂阶。光滑多项式逼近已经证明；不接触平移核支撑的单元与后裔 pair 严格删除，余项仅涉及相关 pair 的 `∫|ρ|`，不要求密度在自旋开口处为正。
+* [SpectrumTestSmooth.lean](../output/BTZEntropy/Comparison/SpectrumTestSmooth.lean) 将真实永久谱的完整平滑计数精确拆成有限前缀、初始包和同一递归的实际单元。[InitialPacketFamily.lean](../output/BTZEntropy/Comparison/InitialPacketFamily.lean) 已对全部允许 selector 证明初始包、marker、全部后裔和真空贡献一致为 `O(exp(D√c))`。
+* [ReferenceMassDescendant.lean](../output/BTZEntropy/Comparison/ReferenceMassDescendant.lean) 给出整数自旋参考质量及真实左右分拆求和的上界，保留精确主指数 `exp(4π√(aX))`；后裔能量通过固定正热参数的衰减求和。
 * [BTZEntropy.lean](../output/BTZEntropy.lean) 与 [EntropyAudit.lean](../output/EntropyAudit.lean) 是新库的入口和类型、公理检查。定义能编译与最终熵定理成立是不同状态。
 
 2026-09-23，本批 `lake build BTZEntropy` 成功（3477 个任务），默认 `lake build` 同时构建两个库成功（5677 个任务），`lake env lean EntropyAudit.lean` 成功。独立审计展开目标的实际类型，并检查九项已完成基础引理；它们均只依赖 `propext`、`Classical.choice`、`Quot.sound`。新代码没有 `sorry` 或新增公理。检查确认 `ConjectureD` 没有反向 import `BTZEntropy`；本批相关文档的本地链接均可定位，`output/` 文档链接保持目录内自足。
@@ -25,11 +28,13 @@
 
 固定 cutoff 构造的定向构建成功（5530 个任务）；加入公开入口后的构建成功（5551 个任务）。独立审计已展开 `actual_uniformFixedCutoffFamily` 的实际类型并核验该定理、selector 非空性和实际初始质量界，均仅含三个标准公理。
 
+单元替换、永久谱前缀、初始包与参考质量批次的四个入口定向构建成功（5568 个任务）；公开入口和更新后的 `EntropyAudit.lean` 直接编译成功，新增四项接口均仅含三个标准公理。
+
 | 连接 | 当前缺口 |
 | --- | --- |
 | 完整态与 character | 已闭合真实分拆热和及其与 eta character 配分函数的解析等价 |
 | 固定 cutoff 实际谱族 | 已闭合固定 `B` 初始化、无增长射线条件的尾部启动、共同界和非空允许 selector 类 |
-| 光滑比较 | 单元矩匹配、多项式逼近、自旋边缘、后裔和初始包求和；每个指定逆幂阶的一致误差 |
+| 光滑比较 | 单元全阶替换、支撑筛选、真实永久谱前缀、初始包和参考质量已闭合；正在组装实际总误差及整数自旋到连续自旋的比较 |
 | BTZ 参考 | 精确热变换与有限 shift 消去已闭合；仍需接入真实平滑计数的反演及整数自旋比较 |
 | 全阶展开 | 正实轴振幅分析性质已闭合；实际逆 Laplace 鞍点、轮廓余项、系数对应及一致取对数正在整合 |
 | 最终声明 | 实际非空构造类满足 `SmoothBTZFamily`，并把固定原文的允许 selector 与此类对应 |

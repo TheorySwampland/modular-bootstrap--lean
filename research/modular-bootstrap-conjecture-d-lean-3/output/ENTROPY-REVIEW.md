@@ -74,7 +74,9 @@ $$
 
 `actual_uniformFixedCutoffFamily B hB` 无额外构造存在性前提。`fixedFamilySelectors B` 包含所有满足共同参考及定量界的实际单元选择，已证明非空；同一门槛覆盖全部选择、充分大指标和 `δ∈[0,B)`。每个数据保留参考密度、初始单元、尾部矩、递归历史及产生的永久谱，后续计数比较直接使用这些数据。
 
-下一步在独立 `Construction/`、`Comparison/` 和 `Analytic/` 模块中分别补齐实际谱族、光滑比较和参考鞍点展开；待实际连接全部闭合后建立 `SmoothEntropy.lean` 的最终定理。必要的旧基础仍通过 import 复用。
+`Comparison/` 已证明真实永久谱的有限前缀拆分、光滑多项式逼近和单元矩替换。[CellMomentSupport.lean](BTZEntropy/Comparison/CellMomentSupport.lean) 将误差控制为相关单元及后裔 pair 的绝对密度质量乘任意指定逆幂；支撑窗外 pair 的误差严格为零，未假设自旋开口处的密度为正。
+
+[InitialPacketFamily.lean](BTZEntropy/Comparison/InitialPacketFamily.lean) 已将真实初始节点、marker、真空及全部后裔统一控制为 `A exp(D√c)`。[ReferenceMassDescendant.lean](BTZEntropy/Comparison/ReferenceMassDescendant.lean) 已控制整数自旋参考及双后裔的质量和，保留精确主指数。总误差、整数自旋比较和实际逆 Laplace 渐近仍在组装；连接全部闭合后建立 `SmoothEntropy.lean` 的最终定理。
 
 ## 验证
 
@@ -92,3 +94,5 @@ lake env lean EntropyAudit.lean
 2026-09-23，加入完整态 character 等价、连续参考变换及振幅分析后，`lake build +BTZEntropy` 成功（3984 个任务），更新后的 `EntropyAudit.lean` 成功。新增六项真实接口的公理审计仅含三个标准公理；该批没有 `sorry` 或新增公理。
 
 固定 cutoff 实际构造的定向构建成功（5530 个任务），加入公开入口后的构建成功（5551 个任务）。`EntropyAudit.lean` 已检查实际闭合谱族定理、selector 非空性及初始质量界，均仅含三个标准公理。
+
+比较基础批次的四个入口定向构建成功（5568 个任务），公开入口与更新后的独立审计直接编译成功。实际单元误差、永久谱拆分、初始包界和双后裔参考质量四项接口的公理审计均仅含三个标准公理。

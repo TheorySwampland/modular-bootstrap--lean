@@ -7,6 +7,10 @@ import BTZEntropy.Analytic.ReferenceAssembly
 import BTZEntropy.Analytic.Amplitude
 import BTZEntropy.Analytic.ComplexKernel
 import BTZEntropy.Construction.FixedFamilyActual
+import BTZEntropy.Comparison.CellMomentSupport
+import BTZEntropy.Comparison.SpectrumTestSmooth
+import BTZEntropy.Comparison.ReferenceMassDescendant
+import BTZEntropy.Comparison.InitialPacketFamily
 
 /-!
 # Smooth BTZ entropy

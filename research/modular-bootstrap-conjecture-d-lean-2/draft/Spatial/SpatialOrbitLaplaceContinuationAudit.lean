@@ -1,0 +1,5 @@
+import ConjectureD.Analytic.Spatial.SpatialOrbitLaplaceContinuation
+
+#print axioms ConjectureD.Analytic.SpatialPoint.spatialOrbitPhysicalOperator_sourceHeight
+#print axioms ConjectureD.Analytic.SpatialPoint.weightedThresholdValue_sourceHeight_eq_laplaceSeedOn
+#print axioms ConjectureD.Analytic.SpatialPoint.weightedThresholdValue_sourceHeight_eq_reference_point

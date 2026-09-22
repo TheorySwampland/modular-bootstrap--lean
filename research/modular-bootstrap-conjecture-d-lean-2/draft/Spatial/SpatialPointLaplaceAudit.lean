@@ -1,0 +1,4 @@
+import ConjectureD.Analytic.Spatial.SpatialPointLaplace
+#print axioms ConjectureD.Analytic.SpatialPoint.pointKernel_one_half_eq_quadrant_laplace
+#print axioms ConjectureD.Analytic.SpatialPoint.integrableOn_pointThresholdLaplaceProduct
+#print axioms ConjectureD.Analytic.SpatialPoint.spatialLaplaceConstant_one_half

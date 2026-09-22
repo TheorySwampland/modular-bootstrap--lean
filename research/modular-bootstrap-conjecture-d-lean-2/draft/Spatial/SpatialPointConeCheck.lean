@@ -1,0 +1,15 @@
+import ConjectureD.Analytic.Spatial.SpatialPointLaplace
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.LinearAlgebra.Basis.Fin
+#check LinearMap.toContinuousLinearMap
+#check ContinuousLinearMap.hasFDerivAt
+#check MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul
+#check MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul
+#check MeasureTheory.Integrable.congr
+#check ContinuousLinearMap.det
+#check MeasureTheory.integral_prod
+#check MeasureTheory.Integrable.integral_prod_right
+#check MeasureTheory.setIntegral_congr_fun
+#check MeasureTheory.integrable_indicator_iff
+#check MeasureTheory.integral_indicator
+#check MeasureTheory.integral_indicator_const

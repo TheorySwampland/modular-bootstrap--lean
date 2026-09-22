@@ -2,6 +2,8 @@
 
 这里按 Poincare、Spatial、Modular、Transform 等主题保存 Lean 草稿及其本地 import 依赖，每个模块仅保留一份。它们不在默认构建中；完成情况见 [STATE.md](../work/STATE.md)。
 
+最终反例证明已在 `output/` 完成。这里继续保留实际探索源码，包括 `Construction/` 中的递归接口试验、`Spatial/` 中的平均与延拓试验、`Foundation/` 中的算子辅助证明，以及 `SpatialPointFourierLaplace/` 中的计算材料。正式版本与这些草稿可能并存；最终定理和独立构建不依赖草稿。
+
 | 工作 | 源码入口 |
 |---|---|
 | 一般能量 Fourier unfolding | [PoincareGeneralFourierScratch](Poincare/Fourier/PoincareGeneralFourierScratch.lean) |

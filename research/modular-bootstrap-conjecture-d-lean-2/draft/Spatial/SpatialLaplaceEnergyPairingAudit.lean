@@ -1,0 +1,3 @@
+import ConjectureD.Analytic.Spatial.SpatialLaplaceEnergyPairing
+#print axioms ConjectureD.Analytic.SpatialPoint.spatialLaplacePairing_eq_laplaceEnergyPairing
+#print axioms ConjectureD.Analytic.PoincareEnergyFourier.laplaceTest_fourier_height_integral_comm

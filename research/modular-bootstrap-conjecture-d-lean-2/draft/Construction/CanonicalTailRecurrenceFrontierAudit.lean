@@ -1,0 +1,4 @@
+import ConjectureD.Construction.CanonicalTailRecurrenceFrontier
+#print axioms ConjectureD.Construction.canonicalTailPartialState_valid_of_uncleared
+#print axioms ConjectureD.Construction.canonicalTailState_frontInvariant
+#check ConjectureD.Construction.canonicalTailState_frontInvariant

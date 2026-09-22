@@ -211,3 +211,8 @@ import ConjectureD.Construction.CanonicalScheduledRepairState
 import ConjectureD.Construction.CanonicalPermanentSpectrumState
 import ConjectureD.Construction.CanonicalTailResidualThermal
 import ConjectureD.Counterexample
+import ConjectureD.Analytic.Foundation.SignedDensityNegativeMass
+import ConjectureD.Analytic.Spatial.SpatialOrbitPhysicalEvaluation
+import ConjectureD.Analytic.Spatial.SpatialPointLaplaceCone
+import ConjectureD.Construction.FiniteRepairStateAtomicFourier
+import ConjectureD.Construction.FiniteRepairStateFourier

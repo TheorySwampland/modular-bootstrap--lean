@@ -1,9 +1,12 @@
 name = "conjecture_d"
 version = "0.1.0"
-defaultTargets = ["ConjectureD"]
+defaultTargets = ["ConjectureD", "BTZEntropy"]
 
 [[lean_lib]]
 name = "ConjectureD"
+
+[[lean_lib]]
+name = "BTZEntropy"
 
 [[lean_lib]]
 name = "FixedPointTheorems"

@@ -1,0 +1,25 @@
+import BTZEntropy
+
+/-! The observable and target audit for the developing entropy library.
+Printing the target does not prove it. This file will also audit the actual
+final theorem when its construction and analytic proof have been completed. -/
+
+#print BTZEntropy.SmoothKernel
+#print BTZEntropy.RealizesFixedCutoff
+#print BTZEntropy.UniformFixedCutoffFamily
+#print BTZEntropy.UniformRemainder
+#print BTZEntropy.UniformCountPositive
+#print BTZEntropy.entropyTruncation
+#print BTZEntropy.UniformSmoothEntropyExpansion
+#print BTZEntropy.SmoothBTZFamily
+#check BTZEntropy.entropyCoefficient_one
+#check BTZEntropy.entropyCoefficient_two_eq_count
+#print axioms BTZEntropy.vacuumPartitionCount_eq_sub
+#print axioms BTZEntropy.stateEnergy_primary
+#print axioms BTZEntropy.stateSpin_integral
+#print axioms BTZEntropy.smoothCount_nonneg
+#print axioms BTZEntropy.smoothTerm_hasFiniteSupport
+#print axioms BTZEntropy.smoothTerm_summable
+#print axioms BTZEntropy.smoothCount_eq_finite_sum
+#print axioms BTZEntropy.entropyCoefficient_one
+#print axioms BTZEntropy.entropyCoefficient_two_eq_count

@@ -1,0 +1,84 @@
+# 平滑 BTZ 熵核验说明
+
+`BTZEntropy` 是 Proposition 2.3 的独立证明库，单向引用同项目的 `ConjectureD`。当前已实现全态观测量、指定 BTZ 系数算法及一致展开目标；Proposition 2.3 尚未闭合。Theorem 2.2 的完成记录仍见 [HUMAN-REVIEW.md](HUMAN-REVIEW.md)。
+
+原题采用 upstream `c4e141e2159d44db5008f6993bbd9e0cd71212c9` 的 [Proposition 2.3](https://github.com/chimingchang/modular-bootstrap/blob/c4e141e2159d44db5008f6993bbd9e0cd71212c9/paper/sections/02-setup.tex)，标签 `prop:btz-entropy`；观测量及证明路线位于 [§6.1–6.2](https://github.com/chimingchang/modular-bootstrap/blob/c4e141e2159d44db5008f6993bbd9e0cd71212c9/paper/sections/06-entropy.tex)。固定原文尚未提供它引用的 Appendix F。
+
+## 观测量
+
+[Observable.lean](BTZEntropy/Observable.lean) 复用 `ConjectureD.Spectrum` 的 primary 权重对及自然数重数。
+
+| 定义 | 含义 |
+| --- | --- |
+| `SmoothKernel` | 非负、光滑、紧支撑且积分为一的实函数；一个核固定用于整个谱族 |
+| `partitionCount n` | 整数 `n` 的分拆数，即非真空单侧 level `n` 的重数 |
+| `vacuumPartitionCount n` | 不含部件 1 的分拆数，排除真空 level-one null state |
+| `StateLevel s` | 真空的左右层数，或一个 primary 与其左右层数；保留全部自旋 |
+| `stateMultiplicity` | 相应左右分拆数之积，非真空时再乘同一谱的 primary 重数 |
+| `stateEnergy c s` | 非真空为 `dimension p + nL + nR - c/12`，真空为 `nL + nR - c/12` |
+| `smoothCount φ c s E` | 全部标签上的 `multiplicity * φ(stateEnergy - E)` 之和 |
+| `smoothEntropy φ c s E` | 上述计数的自然对数 |
+
+不同标签可能产生相同能量和自旋，它们的重数均计入总和。已经证明真空正层分拆数为 `partitionCount n - partitionCount (n-1)`，真空基态重数为一且一级重数为零；primary 基态保留原有重数。
+
+`stateEnergy_primary` 精确保留 shifted primary energy 与 cylinder energy 的 `1/12` 差。`stateSpin_integral` 把 primary 的整数自旋传到全部后裔。
+
+在 `TorusAdmissible c s` 下，`smoothTerm_hasFiniteSupport` 证明任意固定 `E` 只有有限多个标签能贡献非零值；`smoothTerm_summable` 和 `smoothCount_eq_finite_sum` 因而使计数确为有限和。`smoothCount_nonneg` 给出非负性，`smoothCount_pos_of_term_pos` 可由一个正贡献得到正性。最终大中心荷区域的一致严格正性尚未证明，它在目标类型中显式列出。
+
+这些定义采用原题所指定的 Virasoro 模分拆重数。其热生成函数与 `ConjectureD.partitionFunction` 的 eta character 展开的解析等价仍是后续证明事项。
+
+## 系数
+
+[Coefficient.lean](BTZEntropy/Coefficient.lean) 独立于所选谱定义
+
+$$
+K_\phi(\beta)=\int\phi(u)e^{\beta u}\,du,\qquad
+V(u)=\prod_{m=2}^\infty(1-e^{-mu})^{-2},\qquad
+A_\phi(\beta)=K_\phi(\beta)V(4\pi^2/\beta).
+$$
+
+`saddleRadius λ = sqrt(12λ)`，`saddleBeta λ = 2π/saddleRadius λ`。相位为 `λβ + (π²/3)/β`，`leadingAction λ c = π*c*sqrt(12λ)/3`。
+
+`saddleCountCoefficient` 使用有限的振幅 Taylor 多项式、相位指数多项式及虚轴方向 Gaussian 矩定义每一阶计数系数。`entropyCoefficient` 的零阶为原文明确给出的常数项，其余阶为同一计数算法的有限形式对数系数；不存在可任意选择的系数参数。
+
+已证明 `C₀` 等于原文明式，非零振幅时 `u₀=1`，以及 `C₁=u₁`、`C₂=u₂-u₁²/2`。`entropyCoefficient_one` 在 `λ>0` 且鞍点振幅非零时，将算法的一阶系数化为原文给出的导数公式。
+
+这份有限算法直接来自原文 §6.2 指定的相位和振幅。无穷乘积收敛、振幅的分析性质、逆 Laplace 积分的鞍点渐近与轮廓余项尚未证明，因而目前不能将算法定义视为实际 BTZ 观测量或离散谱熵已经具有该渐近展开。
+
+## 目标类型
+
+[Contract.lean](BTZEntropy/Contract.lean) 使用 Theorem 2.2 的精确 `a_K=100K/31`、`c_K=12a_K+1`。`family σ K δ` 表示一个给定节点选择 `σ`、指标 `K` 和 shifted gap `δ` 的谱。
+
+`UniformFixedCutoffFamily` 要求 `B>0`、允许的 selector 集合非空，并存在一个正整数门槛，对全部允许的 selector、每个其后整数 `K` 和每个 `δ∈[0,B)` 同时成立：谱满足 `RealizesGap`，并且除唯一单位标量首态外的 primary 严格高于固定 cutoff `B`。
+
+`UniformSmoothEntropyExpansion` 要求正计数，并对每个 `P : ℕ` 以及 `0<L≤U` 给出同一组常数与门槛，使全部允许的 selector、`δ∈[0,B)`、`λ∈[L,U]` 同时满足
+
+$$
+\left|S_{\phi,K,\delta}(\lambda c_K)-\left[
+\frac{\pi c_K\sqrt{12\lambda}}3-\frac12\log c_K+
+\sum_{m=0}^{P}\frac{C_{m,\phi}(\lambda)}{c_K^m}
+\right]\right|\le\frac{C}{c_K^{P+1}}.
+$$
+
+这里的系数就是前述指定算法，依赖参数只有核和能量比。常数和门槛先于具体 selector、`K`、`δ`、`λ` 量化，因此在这些参数上一致；它们可以依赖固定 selector 类及其共同构造界。`P=0` 已包含在定义中。正计数和余项的门槛可以取较大值合并。
+
+`SmoothBTZFamily` 将非空固定 cutoff 谱族条件与对每个 `SmoothKernel` 的展开性质结合。它目前是一个待证性质，没有实际构造见证或闭合证明。允许的 selector 集合与真实构造选择之间的对应也尚未建立，不能把任意给定集合或单元素集合自动视为原文的完整 selector 结论。
+
+## 构造衔接
+
+现有 [FixedGapSpectrum.lean](ConjectureD/Construction/FixedGapSpectrum.lean) 通过增长 cutoff `κa_K` 得到任意固定 gap，完成 Theorem 2.2(ii)。新目标还需要固定 `B`、统一门槛、实际单元矩、允许的 selector 类及统一估计。尾部数据的现有条件 `t*a≤T` 也需要新的固定 cutoff 启动或过渡层证明。
+
+下一步在独立 `Construction/`、`Comparison/` 和 `Analytic/` 模块中分别补齐实际谱族、光滑比较和参考鞍点展开；待实际连接全部闭合后建立 `SmoothEntropy.lean` 的最终定理。必要的旧基础仍通过 import 复用。
+
+## 验证
+
+构建与类型、公理审计命令为：
+
+```sh
+lake build BTZEntropy
+lake env lean EntropyAudit.lean
+```
+
+2026-09-23，上述两条命令执行成功；独立库构建完成 3477 个任务。默认 `lake build` 同时构建两个库也成功，完成 5677 个任务。`EntropyAudit.lean` 检查的九项基础引理均只依赖 `propext`、`Classical.choice`、`Quot.sound`，新增源码没有 `sorry` 或新增计算公理。
+
+`EntropyAudit.lean` 当前检查基础引理并展开目标，不会以 `#print` 或 `#check` 一个命题定义冒充该命题的证明。这些验证证明本批基础代码可用，尚不是 Proposition 2.3 的最终公理审计。

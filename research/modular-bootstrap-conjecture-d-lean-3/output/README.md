@@ -1,16 +1,19 @@
-# Theorem 2.2 Lean 项目
+# Gap 与 BTZ 熵 Lean 项目
 
-本目录是可独立分发的 Lake 项目。本文件说明源码入口、依赖恢复、构建和公理核验；原题与形式化命题的人工核验指引见 [HUMAN-REVIEW.md](HUMAN-REVIEW.md)。
+本目录是可独立分发的 Lake 项目。本文件说明源码入口、依赖恢复、构建和公理核验。Theorem 2.2 的人工核验指引见 [HUMAN-REVIEW.md](HUMAN-REVIEW.md)，新增 Proposition 2.3 目标的定义与实现状态见 [ENTROPY-REVIEW.md](ENTROPY-REVIEW.md)。
 
 项目实现 [Theorem 2.2](https://github.com/chimingchang/modular-bootstrap/blob/c4e141e2159d44db5008f6993bbd9e0cd71212c9/paper/sections/02-setup.tex) 的两类精确 gap 谱族。公开入口 [GapFamily.lean](ConjectureD/GapFamily.lean) 导出 `ConjectureD.gap_families`；两部分分别为 `ConjectureD.proportionalGapFamilyExists` 和 `ConjectureD.fixedGapFamilyExists`。它们没有额外解析前提，采用精确序列 `a_K = 100K/31`，包括全部充分大的整数 `K`、唯一重数为一的标量首态、完整 character 可容许性及所述极限；固定 gap 包含 `δ = 0`。
 
-证明没有采用 CAS 公理或 `sorry`。实际公理依赖为 Lean 的 `propext`、`Classical.choice`、`Quot.sound`。完整陈述和自定义概念的解释见 [HUMAN-REVIEW.md](HUMAN-REVIEW.md)。
+上述 gap 证明没有采用 CAS 公理或 `sorry`。实际公理依赖为 Lean 的 `propext`、`Classical.choice`、`Quot.sound`。完整陈述和自定义概念的解释见 [HUMAN-REVIEW.md](HUMAN-REVIEW.md)。
+
+`BTZEntropy` 是同一项目中的独立 Lean 库，按需引用 `ConjectureD`；`ConjectureD` 不反向依赖它。新库已建立全态平滑观测量、指定 BTZ 系数算法及一致渐近展开的目标类型。Proposition 2.3 的固定 cutoff 构造、统一比较和分析展开尚未闭合，入口文件的可编译性不表示该命题已经证明。
 
 ## 源码
 
 | 位置 | 内容 |
 |---|---|
-| `ConjectureD.lean` | 正式项目总入口 |
+| `ConjectureD.lean` | 已完成的 gap 库入口 |
+| `BTZEntropy.lean`、`BTZEntropy/` | 独立熵库的入口、观测量、系数和渐近目标；证明开发中 |
 | `ConjectureD/` | 公共定义、character、重数整理、两类 gap 谱族及继承结果 |
 | `ConjectureD/Analytic/` | 按 Cusp、Poincare、Modular、Bessel、Spatial 等主题分组的解析证明 |
 | `ConjectureD/Quadrature/` | 有限矩与指定数量单位节点 |
@@ -46,11 +49,15 @@ elan toolchain install leanprover/lean4:v4.34.0
 lake build ConjectureD
 lake env lean Audit.lean
 lake env lean GapAudit.lean
+lake build BTZEntropy
+lake env lean EntropyAudit.lean
 ```
 
 `Audit.lean` 打印两族最终定理、合并定理和继承结果的实际公理依赖。`GapAudit.lean` 展开两族命题的完整类型以及 `RealizesGap`、`HasUnitScalarGap` 等定义，并核验完整构造和关键接口的公理依赖。
 
-2026-09-23，以上三个构建与审计命令均成功执行；整库构建完成 5672 个任务。两个最终定理、合并定理和三个继承定理的实际公理依赖均为 `propext`、`Classical.choice`、`Quot.sound`。
+2026-09-23，gap 库的 `lake build ConjectureD`、`Audit.lean` 与 `GapAudit.lean` 均成功执行；当时整库构建完成 5672 个任务。两个最终定理、合并定理和三个继承定理的实际公理依赖均为 `propext`、`Classical.choice`、`Quot.sound`。
+
+默认 `lake build` 构建两个库；也可按上方命令分别构建。`EntropyAudit.lean` 当前打印熵目标的实际定义并检查已完成基础引理的公理，不包含尚未完成的 Proposition 2.3 证明。新库的实际验证与剩余工作见 [ENTROPY-REVIEW.md](ENTROPY-REVIEW.md)。
 
 日常开发可使用 `lake build +<module>` 只构建指定模块及其必要依赖，例如 `lake build +ConjectureD.GapFamily`。Lake 自动复用仍有效的编译结果；保留 `.lake/` 中的构建缓存即可。
 

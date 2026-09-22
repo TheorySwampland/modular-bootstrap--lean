@@ -2,6 +2,8 @@
 
 本文展开两个新公开定理的实际类型，供 Owner 核对形式化陈述是否符合原题。Lean 负责检查形式化定义到结论的证明；原文含义、约定和量词与这些定义的对应仍需人工判断。两个新声明已分别通过 Lean 检查和标准公理审计；全项目构建与分发验收记录见 [README.md](README.md)。
 
+本文继续记录已完成的 Theorem 2.2。当前新增 Proposition 2.3 的独立 `BTZEntropy` 库见 [ENTROPY-REVIEW.md](ENTROPY-REVIEW.md)；其定义和待证目标不属于本文的完成记录。
+
 目标是 upstream `c4e141e2159d44db5008f6993bbd9e0cd71212c9` 的 [Definition 2.1 与 Theorem 2.2](https://github.com/chimingchang/modular-bootstrap/blob/c4e141e2159d44db5008f6993bbd9e0cd71212c9/paper/sections/02-setup.tex)，标签分别为 `def:class`、`thm:analytic`。依赖版本、构造来源和恢复方式见本项目 README。
 
 ## 公开入口

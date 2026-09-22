@@ -2,6 +2,8 @@
 
 目标原文是 `chimingchang/modular-bootstrap` 在提交 `c4e141e2159d44db5008f6993bbd9e0cd71212c9` 的 [paper/sections/02-setup.tex](source/gap-paper/sections/02-setup.tex)，标签 `thm:analytic`，标题 *Gap families from the recursive construction*。该定义与定理系统共用编号，`def:class` 是 Definition 2.1，`thm:analytic` 是 Theorem 2.2。来源与辅助材料见 [source-map.md](source-map.md)。本文件展开目标含义，数学陈述以原文为准。
 
+这两个公开定理已经完成形式化，验证记录见 [STATE.md](../work/STATE.md)。当前新增的 Proposition 2.3 熵目标独立记录在 [entropy.md](entropy.md)，不由本文件的谱族存在性陈述直接推出。
+
 ## 约定
 
 单侧中心荷为 \(c_L=c_R=c>1\)，总中心荷为 \(2c\)。令

@@ -1,6 +1,6 @@
 # 探索留存
 
-本目录完整继承 `lean-2` 的备选证明、通用辅助接口与独立计算记录，也用于保存 Theorem 2.2 的后续草稿。继承材料的验证记录见 [baseline.md](../work/baseline.md)，新目标进展见 [STATE.md](../work/STATE.md)。下文介绍当前继承材料的用途与复用方式。
+本目录完整继承 `lean-2` 的备选证明、通用辅助接口与独立计算记录，也用于保存 gap 构造和 Proposition 2.3 熵证明的后续草稿。继承材料的验证记录见 [baseline.md](../work/baseline.md)，当前进展见 [STATE.md](../work/STATE.md)。下文介绍当前继承材料的用途与复用方式。
 
 ## 备选证明
 

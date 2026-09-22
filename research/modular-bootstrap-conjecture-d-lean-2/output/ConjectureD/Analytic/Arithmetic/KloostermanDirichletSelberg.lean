@@ -95,14 +95,6 @@ theorem kloostermanDirichlet_selberg (m n : ℤ) (hne : m ≠ 0 ∨ n ≠ 0)
     exact_mod_cast (common_frequency_divisor_pos hd).ne'
   rw [sub_eq_add_neg, Complex.cpow_add _ _ hd0, Complex.cpow_one]
 
-/-- Frequency symmetry follows from the actual finite unit-inversion identity. -/
-theorem kloostermanDirichlet_symm (m n : ℤ) (s : ℂ) :
-    kloostermanDirichlet m n s = kloostermanDirichlet n m s := by
-  have hcoeff : kloostermanCoefficient m n = kloostermanCoefficient n m := by
-    funext c
-    simp only [kloostermanCoefficient, kloostermanSum_symm m n]
-  simp only [kloostermanDirichlet, hcoeff]
-
 /-- The source's normalized-first-frequency form of the same convergent identity. -/
 theorem kloostermanDirichlet_selberg_one_left (m n : ℤ) (hne : m ≠ 0 ∨ n ≠ 0)
     {s : ℂ} (hs : 1 < s.re) :

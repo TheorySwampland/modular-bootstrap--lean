@@ -3,9 +3,9 @@ import ConjectureD.Analytic.Spatial.SpatialPoincareLaplace
 import ConjectureD.Analytic.Poincare.Fourier.PoincareLaplaceDifference
 
 /-! The actual spatial orbit kernel and actual Poincaré series have the same
-Fourier–Laplace parameter. The only calculation assumption is the disclosed
-scalar point Fourier transform; orbit regrouping and all ordinary interchanges
-are proved. The source height difference exposes the endpoint regularizer.
+Fourier–Laplace parameter. The scalar point Fourier transform, orbit regrouping,
+and all ordinary interchanges are proved. The source height difference exposes
+the endpoint regularizer.
 -/
 
 noncomputable section

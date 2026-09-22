@@ -65,10 +65,3 @@ theorem pointParameter_fderiv_norm_le {z w : ℂ} (hz : 0 < z.im) (hw : 0 < w.im
   exact (pointParameter_fderiv_norm_le_self hz hw).trans (by nlinarith [pointParameter_pos hz hw])
 
 end ConjectureD.Analytic.SpatialPoint
-
-#check @ConjectureD.Analytic.SpatialPoint.pointParameter_fderiv_one
-#check @ConjectureD.Analytic.SpatialPoint.pointParameter_fderiv_I
-#check @ConjectureD.Analytic.SpatialPoint.pointParameter_fderiv_norm_le_self
-#check @ConjectureD.Analytic.SpatialPoint.pointParameter_fderiv_norm_le
-#print axioms ConjectureD.Analytic.SpatialPoint.pointParameter_fderiv_norm_le_self
-#print axioms ConjectureD.Analytic.SpatialPoint.pointParameter_fderiv_norm_le

@@ -75,8 +75,3 @@ theorem integrable_spatialOrbitKernel_mul (s : ℝ) (hs : 1 < s)
     (spatialOrbitIntegralOperator_integrable_ae s hs F) z
 
 end ConjectureD.Analytic.SpatialPoint
-
-#check @ConjectureD.Analytic.SpatialPoint.spatialOrbitKernel_norm_local_comparison
-#check @ConjectureD.Analytic.SpatialPoint.integrable_spatialOrbitKernel_mul_iff_of_near
-#check @ConjectureD.Analytic.SpatialPoint.integrable_spatialOrbitKernel_mul
-#print axioms ConjectureD.Analytic.SpatialPoint.integrable_spatialOrbitKernel_mul

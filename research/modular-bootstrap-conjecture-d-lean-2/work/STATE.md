@@ -1,5 +1,11 @@
 # 当前状态
 
+## 复核进度
+
+Owner 要求必要的 Lean 复核、包含外部依赖的全量编译，以及最后清理 `output/`。源码复核已检查公开量词、隐藏前提、普通收敛、定义一致性、全部 import 闭包和证明逃逸；已修复一个项目定理及四个 vendor 定理的重复声明，移除库内调试命令，并将总入口的 218 个直接 import 精简为闭包完全相同的 44 个。完整正式源码与 vendor 源码均保留。
+
+mathlib 和八个传递依赖的实际 Git 版本与锁文件一致，工作树均干净。正在临时隔离副本中执行 `LEAN_NUM_THREADS=6 lake --no-cache --rehash build ConjectureD`：项目和依赖均从没有 Lean 编译产物的源码副本重编，Lean 工具链本身保持锁定版本。隔离位置暂记于 `work/BuildLocation.txt`，完成后清理；共享依赖缓存未改动。完成后还需在新产物上运行 `Audit.lean`，再清除 `output/` 的缓存、历史 CAS 重复副本及系统杂项，并更新最终验证记录。
+
 ## 完成情况
 
 实际反例族及原猜想的否定已经建立，唯一的 CAS 积分公理也已消去。[Counterexample.lean](../output/ConjectureD/Counterexample.lean) 给出三个只依赖标准公理、没有剩余构造前提的公开定理：

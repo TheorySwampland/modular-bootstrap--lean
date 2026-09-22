@@ -1,4 +1,5 @@
 import ConjectureD.Analytic.Arithmetic.Kloosterman
+import ConjectureD.Analytic.Arithmetic.SelbergUnit
 import Mathlib.NumberTheory.LSeries.Deriv
 
 /-!
@@ -36,6 +37,14 @@ theorem norm_kloostermanCoefficient_le (m n : ℤ) (c : ℕ) :
 /-- The actual Dirichlet series with the source exponent `2*s`. -/
 def kloostermanDirichlet (m n : ℤ) (s : ℂ) : ℂ :=
   LSeries (kloostermanCoefficient m n) (2 * s)
+
+/-- Frequency symmetry follows from the actual finite unit-inversion identity. -/
+theorem kloostermanDirichlet_symm (m n : ℤ) (s : ℂ) :
+    kloostermanDirichlet m n s = kloostermanDirichlet n m s := by
+  have hcoeff : kloostermanCoefficient m n = kloostermanCoefficient n m := by
+    funext c
+    simp only [kloostermanCoefficient, kloostermanSum_symm m n]
+  simp only [kloostermanDirichlet, hcoeff]
 
 /-- A linear coefficient majorant gives genuine absolute convergence. -/
 theorem kloostermanCoefficient_LSeriesSummable (m n : ℤ) {z : ℂ}

@@ -8,17 +8,6 @@ namespace ConjectureD.Analytic
 open Complex
 open scoped ComplexConjugate
 
-/-- Exchange of the two frequencies preserves the literal Dirichlet series. -/
-theorem kloostermanDirichlet_symm (m n : ℤ) (s : ℂ) :
-    kloostermanDirichlet m n s = kloostermanDirichlet n m s := by
-  unfold kloostermanDirichlet
-  congr 1
-  funext k
-  unfold kloostermanCoefficient
-  split_ifs
-  · rfl
-  · exact kloostermanSum_symm m n (k - 1)
-
 private theorem conj_nat_cpow (n : ℕ) (s : ℂ) :
     conj ((n : ℂ) ^ conj s) = (n : ℂ) ^ s := by
   symm

@@ -140,3 +140,5 @@ import ConjectureD.Quadrature.MomentMatching
 import ConjectureD.Quadrature.Quantile
 import ConjectureD.Quadrature.UnitNodes
 import ConjectureD.Quadrature.PolynomialBound
+import ConjectureD.Analytic.Spatial.SpatialOrbitMeanZeroSchur
+import ConjectureD.Analytic.Spatial.SpatialOrbitThresholdContinuity

@@ -210,3 +210,4 @@ import ConjectureD.Construction.CanonicalTailStepOutput
 import ConjectureD.Construction.CanonicalScheduledRepairState
 import ConjectureD.Construction.CanonicalPermanentSpectrumState
 import ConjectureD.Construction.CanonicalTailResidualThermal
+import ConjectureD.Counterexample

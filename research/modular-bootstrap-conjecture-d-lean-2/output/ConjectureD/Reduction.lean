@@ -4,9 +4,9 @@ import ConjectureD.Arithmetic
 /-!
 # Reduction of Conjecture D to the admissible marker family
 
-The existence proposition below is the remaining construction target, not an
-axiom or an established result. The reduction theorem explicitly takes its
-proof as an argument.
+The reduction theorem explicitly takes the marker-family existence proof as
+an argument. Its actual construction and the resulting unconditional public
+conclusion are supplied by `ConjectureD.Counterexample`.
 -/
 
 namespace ConjectureD

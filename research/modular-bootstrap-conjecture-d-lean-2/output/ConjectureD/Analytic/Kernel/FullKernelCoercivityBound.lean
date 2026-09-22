@@ -5,8 +5,8 @@ import ConjectureD.Analytic.Kernel.FullKernelPropagationLossBound
 
 The explicit coefficient obtained by propagation is bounded below by one
 global exponential rate. The actual inverse has the reciprocal exponential
-bound. Enlarged-band positivity remains the only unproved analytic premise
-in these operator conclusions.
+bound. Enlarged-band positivity is kept explicit in these operator conclusions
+and is discharged in `FullKernelInverse`.
 -/
 
 noncomputable section

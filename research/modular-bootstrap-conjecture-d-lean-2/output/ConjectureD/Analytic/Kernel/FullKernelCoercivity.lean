@@ -4,8 +4,8 @@ import ConjectureD.Analytic.Foundation.PositiveOperatorEnergy
 import ConjectureD.Analytic.Foundation.CoercivityEstimate
 
 /-! F6 assembly for the actual kernel. Positivity of the enlarged physical
-compression remains an explicit premise until the spatial-energy bridge is
-connected; all observation and propagation estimates below are proved. -/
+compression is an explicit premise at this layer. `FullKernelInverse`
+discharges it using the proved spatial-energy bridge and kernel positivity. -/
 
 noncomputable section
 

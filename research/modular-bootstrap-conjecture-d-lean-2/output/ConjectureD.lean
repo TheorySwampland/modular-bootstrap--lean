@@ -6,6 +6,8 @@ import ConjectureD.Regrouping
 import ConjectureD.Analytic.Foundation.Eta
 import ConjectureD.Analytic.Transform.CosRoot
 import ConjectureD.Analytic.Transform.CosRootReferenceLaplace
+import ConjectureD.Analytic.Poincare.Fourier.PoincareFullFourierLaplace
+import ConjectureD.Analytic.Kernel.HigherKernelThermalSpin
 import ConjectureD.Analytic.Foundation.ScalarNormalization
 import ConjectureD.Analytic.Arithmetic.Kloosterman
 import ConjectureD.Analytic.Kernel.KernelAnalytic

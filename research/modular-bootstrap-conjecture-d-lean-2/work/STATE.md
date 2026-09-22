@@ -13,6 +13,10 @@
 | 零能量 Fourier unfolding 与阈值延拓 | [PoincareFourierContinuation](../output/ConjectureD/Analytic/Poincare/Fourier/PoincareFourierContinuation.lean) |
 | 非零整数自旋对的统一 central-zeta 界 `C |j J|` | [PoincareCentralJointBound](../output/ConjectureD/Analytic/Poincare/Arithmetic/PoincareCentralJointBound.lean) |
 | 任意实输入能量（含负能量）的固定分母 Fourier–Laplace 恒等式，使用实际 `referenceMeasure` 并证明普通可积性 | [CosRootReferenceLaplace](../output/ConjectureD/Analytic/Transform/CosRootReferenceLaplace.lean)；其 12 个 cosRoot 变换模块已从草稿接入正式工程 |
+| 实际阈值 seed 的完整逐频 Fourier–Laplace 公式（任意实输入能量、整数输入与输出自旋） | [PoincareFullFourierLaplace](../output/ConjectureD/Analytic/Poincare/Fourier/PoincareFullFourierLaplace.lean) 的 `generalThresholdFourierCoefficient_eq_full_laplace` |
+| 精确 scalar 阈值系数、任意复能量的归一化 cusp 误差界、实际四 seed vacuum 的 `−6` | [PoincareScalarThresholdNormalization](../output/ConjectureD/Analytic/Poincare/Fourier/PoincareScalarThresholdNormalization.lean) |
+| higher kernel 的普通热权 L1 可积性、分母积分交换及全自旋绝对可和性 | [HigherKernelThermal](../output/ConjectureD/Analytic/Kernel/HigherKernelThermal.lean)、[HigherKernelThermalSpin](../output/ConjectureD/Analytic/Kernel/HigherKernelThermalSpin.lean) |
+| 实际 central-plus-higher-plus-rank-one kernel 的统一物理界与 scalar vanishing | [FullKernel](../output/ConjectureD/Analytic/Kernel/FullKernel.lean) |
 | `Re s > 1` 的空间 orbit sum 收敛及质量公式 | [SpatialOrbitSummable](../output/ConjectureD/Analytic/Spatial/SpatialOrbitSummable.lean)、[SpatialOrbitReal](../output/ConjectureD/Analytic/Spatial/SpatialOrbitReal.lean) |
 | 恰好指定数量的单位权节点 | [UnitNodes](../output/ConjectureD/Quadrature/UnitNodes.lean) 的 `exists_unit_nodes_of_variation_reserve` |
 
@@ -20,7 +24,7 @@
 
 ## 缺口
 
-1. 组装完整 Fourier–Laplace 输出，识别 `Q_hol` / `Q_phys`、阈值原子和物理 support，将算术界接入同一输出。
+1. 逐频 Fourier–Laplace 输出现已接入实际 `Q_hol`、阈值原子与物理参考测度；还需完整全自旋热权收敛、Fourier 重构及普通有限 seed 叠加的输出识别。实核识别与算子接口正在整合。
 2. 建立阈值修正空间核的正定性及能量侧配对。实数 `s > 1` 的正性不能代替阈值 `s = 1/2` 的结论。
 3. 将实际 central-plus-rank-one response 接入 propagation、低能带 inverse、普通 L1 smoothing 和 signed anchor。
 4. 构造实际 local repair，证明 vacuum/reference/initial-cell/tail density bounds，并选择满足条件的参数。
@@ -28,10 +32,10 @@
 
 ## 续作
 
-完整 Fourier–Laplace 输出已有几组可以衔接的材料：正式代码中的零能量 Fourier 延拓和固定分母 cosRoot 积分变换，以及 [草稿](../draft/README.md) 中的 general-energy Fourier 与 scalar normalization。固定分母恒等式的准确归一化为 `2 * sqrt y / c`；接入全部分母仍需证明 Laplace 侧 L1 范数的可和性及积分交换。它们还未组成 [解析基础 F1–F5](../input/foundation.md) 所需的完整输出。
+`generalThresholdFourierCoefficient_eq_full_laplace` 已证明每个普通水平 Fourier 系数等于直接 seed、scalar 阈值和 `sqrt y * ∫ exp(-2πye) Q_hol dω_j` 的和。分母积分交换使用已证明的 L1 范数可和性；没有以总化积分默认值代替收敛。其公理检查仅含 `propext`、`Classical.choice`、`Quot.sound`，没有 CAS 公理。这个逐频等式尚不等同于全自旋重构或完整谱构造。
 
 空间核的 operator、domain 和实数 `s > 1` 正性也有未整合源码。加权解析性、点源恒等式和 mean-zero 分支的核对尚未完成，阈值修正核的正性仍是缺口。
 
 ## 构建状态
 
-正式项目位于 `output/`。已通过增量构建：`CosRootReferenceLaplace`（含 12 个新接入的变换模块）、`HigherKernelResponseBound`、`LowBandOperator`。整个项目在目录重组后的总构建仍待确认。续作正在整合 general-energy Fourier、scalar normalization、完整 kernel 和空间 mean-zero continuation；尚未通过的源码不能视为已完成结论。
+正式项目位于 `output/`。已通过增量构建：`CosRootReferenceLaplace`、`PoincareEnergyFourierTailSum`、`FullKernel`、`HigherKernelResponseBound`、`LowBandOperator`。新增 scalar、thermal、`PoincareFullFourierLaplace` 模块已逐模块通过 Lean 并生成 olean。整个项目在目录重组后的总构建仍待确认。并行 Lake 曾发生共享 olean 写入冲突，相关依赖已由单一构建进程修复；后续共用依赖的 Lake 构建须串行，独立叶模块可直接检查。完整 kernel 算子及空间 continuation 正在整合，尚未通过的源码不能视为已完成结论。

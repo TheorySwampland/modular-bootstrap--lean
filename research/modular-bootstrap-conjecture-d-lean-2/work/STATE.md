@@ -30,7 +30,9 @@
 | 实际 inverse 对普通 L1 输入的 L1 保持和 signed seed 普通质量界 | [FullKernelInverseSmoothing](../output/ConjectureD/Analytic/Kernel/FullKernelInverseSmoothing.lean)；从 `u = f - R_B u` 推出，保留 `IsUnit P_B` 前提 |
 | 实际 inverse signed 测度的支撑、普通 TV、无原子性及低能带精确测度消去 | [FullKernelInverseCancellation](../output/ConjectureD/Analytic/Kernel/FullKernelInverseCancellation.lean)；证明 `μ[u] + μ[R_B u] = μ[r_ν]` |
 | 普通 L1 阈值质量的有界泛函及实际 inverse 质量的解析表达式 | [FullKernelInverseThreshold](../output/ConjectureD/Analytic/Kernel/FullKernelInverseThreshold.lean)、[LowBandThresholdFunctional](../output/ConjectureD/Analytic/Kernel/LowBandThresholdFunctional.lean)；不把质量泛函作用于任意 scalar Hilbert 向量 |
-| 高能带 `Ψ = μ[1_[2B,3B] ζ/I]` 的真实 signed 测度、精确 `∫ζ dΨ = 1`、TV 与半能量界 | [ThresholdAnchorBandBound](../output/ConjectureD/Analytic/Foundation/ThresholdAnchorBandBound.lean)；仍须为实际 inverse response 证明 `I > 0` |
+| 高能带 `Ψ = μ[1_[2B,3B] ζ/I]` 的真实 signed 测度、精确 `∫ζ dΨ = 1`、TV 与半能量界 | [ThresholdAnchorBandBound](../output/ConjectureD/Analytic/Foundation/ThresholdAnchorBandBound.lean) |
+| 实际 scalar 输入列在 Hilbert 与普通 L1 中整性、实际逆的阈值响应 `ζ` 及物理一致性 | [FullKernelScalarAnchorResponse](../output/ConjectureD/Analytic/Kernel/FullKernelScalarAnchorResponse.lean)；`ζ(0) = −1`，真实 inverse 质量通过普通 L1/smoothing 泛函计算 |
+| 实际锚点归一化 `I > 0`、固定圆盘 `ζ` 指数界与 `I⁻¹` 指数界 | [FullKernelScalarAnchorNonvanishing](../output/ConjectureD/Analytic/Kernel/FullKernelScalarAnchorNonvanishing.lean)、[FullKernelScalarAnchorBound](../output/ConjectureD/Analytic/Kernel/FullKernelScalarAnchorBound.lean)；非零性仅需实际 `IsUnit P_B`，统一指数界使用 `P_(4B).IsPositive` |
 | 实际紧支撑 signed seed（输入能量至 `3B`）的 `B^(5/2)` Hilbert 界、`B^3` 普通 TV 界及无原子的 signed 输出测度 | [FullKernelSmoothingSignedMeasure](../output/ConjectureD/Analytic/Kernel/FullKernelSmoothingSignedMeasure.lean)、[FullKernelSmoothingSeed](../output/ConjectureD/Analytic/Kernel/FullKernelSmoothingSeed.lean) |
 | `Re s > 1` 的空间 orbit sum 收敛及质量公式 | [SpatialOrbitSummable](../output/ConjectureD/Analytic/Spatial/SpatialOrbitSummable.lean)、[SpatialOrbitReal](../output/ConjectureD/Analytic/Spatial/SpatialOrbitReal.lean) |
 | 实际 mean-zero 空间 continuation 在所有实数 `s > 1/2` 的正性、与实际 Schur resolvent 的一致性 | [SpatialOrbitMeanZeroSchur](../output/ConjectureD/Analytic/Spatial/SpatialOrbitMeanZeroSchur.lean)、[SpatialOrbitMeanZeroContinuation](../output/ConjectureD/Analytic/Spatial/SpatialOrbitMeanZeroContinuation.lean) |
@@ -46,7 +48,7 @@
 
 1. F3 的单 seed 与普通有限 signed seed 输出识别已完成：固定频率、全自旋重构、热权 TV 绝对收敛以及实际修正输出测度相互一致。递归中无限多个完整修正的极限仍属于第 5 项。
 2. 阈值修正空间核的有限点正定性已证明；仍需同参数 orbit Fourier–Laplace 配对及其阈值延拓，将空间正性传到实际能量算子。未假设全 modular L2 上的阈值有界算子极限。
-3. F6 的实际观测、propagation、指数 coercivity 和 inverse 已建立到显式前提 `P_(4b).IsPositive`；第 2 项能量桥完成后即可消去。F7 已证明实际 inverse 的普通 L1 保持；仍需实际 scalar anchor response、归一化非零性及完整 signed anchor。任意 Hilbert 向量没有被当作普通 L1 密度。
+3. F6 的实际观测、propagation、指数 coercivity 和 inverse 已建立到显式前提 `P_(4b).IsPositive`；第 2 项能量桥完成后即可消去。F7 已证明实际 inverse 的普通 L1 保持；F8 的实际 scalar response 和归一化非零性、指数界已证明，仍需普通 Fubini 将 `∫ζ dΨ = 1` 识别为完整 signed anchor 的阈值。任意 Hilbert 向量没有被当作普通 L1 密度。
 4. vacuum 的实际输出与 remainder 已证明；仍需构造实际 local repair、reference、initial-cell/tail density bounds，并选择满足条件的参数。
 5. 实例化有限槽递归，建立永久原子谱、节点计数和完整模输出到同一谱变换的收敛，得到 `MarkerFamilyExists`。
 

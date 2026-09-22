@@ -162,3 +162,6 @@ import ConjectureD.Quadrature.MomentMatching
 import ConjectureD.Quadrature.Quantile
 import ConjectureD.Quadrature.UnitNodes
 import ConjectureD.Quadrature.PolynomialBound
+import ConjectureD.Analytic.Kernel.FullKernelScalarAnchorBound
+import ConjectureD.Analytic.Kernel.FullKernelScalarAnchorNonvanishing
+import ConjectureD.Analytic.Kernel.LowBandSpinSet

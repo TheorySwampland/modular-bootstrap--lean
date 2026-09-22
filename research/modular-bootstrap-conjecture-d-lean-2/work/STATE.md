@@ -47,6 +47,7 @@
 | C1 实际 canonical local repair：阈值为零、全部低能输出严格等于输入、原子及真空保持、完整 modular/Fourier 输出 | [PoincareCanonicalLocalRepair](../output/ConjectureD/Analytic/Poincare/Repair/PoincareCanonicalLocalRepair.lean)；采用实际物理 spin set、已证明的 inverse 和普通 Fubini 归一化的 anchor，无外部可逆性或 anchor 阈值假设 |
 | 恰好指定数量的单位权节点 | [UnitNodes](../output/ConjectureD/Quadrature/UnitNodes.lean) 的 `exists_unit_nodes_of_variation_reserve` |
 | C7 signed initial cell 的 `6^k` 外推、负质量损失、variation reserve、整数端点及真实物理单位节点 | [InitialCellPhysical](../output/ConjectureD/Construction/InitialCellPhysical.lean)；实际 reference 的密度界和数值 reserve 仍须验证 |
+| C10 永久单位节点谱的具体 list 接口、重合节点的正整数重数、局部有限性及 exact marker gap | [PermanentSpectrum](../output/ConjectureD/Construction/PermanentSpectrum.lean)；已证明该谱的实际 reduced numerator 等于节点变换，并在给定实际层热可和性与完整 modular 余项收敛时推出 `PureAdmissible`；这些递归输入尚待实例化 |
 | C10 实际全自旋热包络的普通热权可积性及短 cell 节点/残差热质量界 | [ThermalEnvelopeCell](../output/ConjectureD/Construction/ThermalEnvelopeCell.lean)；节点界因子 `exp(t)`，signed residual 界因子 `1+exp(t)`，可积性适用于每个 `t>0` |
 | C8 统一所有 tail layer 的整数端点、矩匹配单位节点与普通 signed residual TV/节点数指数界 | [TailCellExistence](../output/ConjectureD/Construction/TailCellExistence.lean)；采用已证明的 eventual 参数阈值，要求当前未处理 density 的实际 envelope 界 |
 
@@ -74,4 +75,4 @@
 
 ## 构建状态
 
-正式项目位于 `output/`。2026-09-22 最近一次 `LEAN_NUM_THREADS=6 lake build ConjectureD` 已通过，5319 jobs，退出码 0；包含完整 signed Fourier 重构、vacuum、空间阈值有限点正性及带显式能量正性前提的 F6 coercivity/inverse。其后新增的 inverse 测度、阈值质量泛函和高能带归一化模块已分别直接编译。此前并行 Lake 曾发生共享 olean 写入冲突，已由单一构建进程修复；共用依赖的 Lake 构建应串行，独立叶模块可直接检查。继续开发中的未验证源码不能视为已完成结论。
+正式项目位于 `output/`。2026-09-22 最近一次 `LEAN_NUM_THREADS=6 lake build ConjectureD` 已通过，5426 jobs，退出码 0；包含实际空间—能量正性及 inverse、完整 C1 canonical local repair、C2 输入条带和 Ψ 界、C10 普通热包络。其后新增模块按叶节点增量编译。此前并行 Lake 曾发生共享 olean 写入冲突，已由单一构建进程修复；共用依赖的 Lake 构建应串行，独立叶模块可直接检查。继续开发中的未验证源码不能视为已完成结论。

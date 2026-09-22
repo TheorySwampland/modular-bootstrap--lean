@@ -149,3 +149,7 @@ import ConjectureD.Analytic.Poincare.Fourier.PoincareFullFourierOutput
 import ConjectureD.Analytic.Foundation.FullVacuumOutput
 import ConjectureD.Analytic.Foundation.FullVacuumRemainder
 import ConjectureD.Analytic.Foundation.FullVacuumIntegrability
+import ConjectureD.Analytic.Poincare.Fourier.PoincareLaplaceDifference
+import ConjectureD.Analytic.Transform.LaplaceKernelPairing
+import ConjectureD.Analytic.Transform.LaplaceRankReference
+import ConjectureD.Analytic.Spatial.SpatialPointLaplace

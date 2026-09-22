@@ -28,6 +28,8 @@
 | `Re s > 1` 的空间 orbit sum 收敛及质量公式 | [SpatialOrbitSummable](../output/ConjectureD/Analytic/Spatial/SpatialOrbitSummable.lean)、[SpatialOrbitReal](../output/ConjectureD/Analytic/Spatial/SpatialOrbitReal.lean) |
 | 实际 mean-zero 空间 continuation 在所有实数 `s > 1/2` 的正性、与实际 Schur resolvent 的一致性 | [SpatialOrbitMeanZeroSchur](../output/ConjectureD/Analytic/Spatial/SpatialOrbitMeanZeroSchur.lean)、[SpatialOrbitMeanZeroContinuation](../output/ConjectureD/Analytic/Spatial/SpatialOrbitMeanZeroContinuation.lean) |
 | 实际阈值修正核 `spatialThresholdKernel`、紧观察集上的参数解析性及阈值核的联合连续性 | [SpatialOrbitThresholdEvaluation](../output/ConjectureD/Analytic/Spatial/SpatialOrbitThresholdEvaluation.lean)、[SpatialOrbitThresholdContinuity](../output/ConjectureD/Analytic/Spatial/SpatialOrbitThresholdContinuity.lean)；尚未断言阈值正定性 |
+| 实际 Fourier/height-difference 的原子消去、能量配对普通绝对可积性及空间常数 `+6` 与能量 rank `+12` 的精确匹配 | [PoincareLaplaceDifference](../output/ConjectureD/Analytic/Poincare/Fourier/PoincareLaplaceDifference.lean)、[LaplaceKernelPairing](../output/ConjectureD/Analytic/Transform/LaplaceKernelPairing.lean)、[LaplaceRankReference](../output/ConjectureD/Analytic/Transform/LaplaceRankReference.lean) |
+| 实际单点空间核在 `s = 1/2` 的普通双重 Laplace 积分与精确常数 | [SpatialPointLaplace](../output/ConjectureD/Analytic/Spatial/SpatialPointLaplace.lean)；完整 orbit 配对尚待接入 |
 | 恰好指定数量的单位权节点 | [UnitNodes](../output/ConjectureD/Quadrature/UnitNodes.lean) 的 `exists_unit_nodes_of_variation_reserve` |
 
 单位节点定理已经具备；实际 reference/tail cell 的整数质量和 variation reserve 仍需建立后接入递归。其余部件的数学接口按 [解析基础](../input/foundation.md) 和 [构造](../input/construction.md) 定位。
@@ -45,6 +47,8 @@
 `generalThresholdSeed_eq_full_fourier_laplace` 已把逐频公式提升到实际 seed 的全自旋重构。分母积分、spin 求和与 Fourier 重构均使用已证明的普通绝对收敛。`vacuumReducedSeed_eq_character_fourier_laplace` 进一步识别四个负能量 seed 的实际真空输出。公理检查仅含 `propext`、`Classical.choice`、`Quot.sound`，没有 CAS 公理；普通 signed seed 叠加及完整谱构造仍需接续。
 
 空间 mean-zero resolvent 与实际 orbit operator 的交换、正性延拓和 Schur 一致性已接入正式工程。`s = 1/2` 的 multiplier 在谱原点奇异，不应要求全 modular L2 上的有界算子收敛；当前路线采用已有 weighted threshold evaluator，在紧观察集上构造实际核。下一步是用紧支撑归一化平均把正 Hilbert Gram 矩阵传到点值核，随后接入 Fourier/height difference 的能量恒等式。
+
+空间—能量变换已证明单点的普通象限 Laplace 公式、实际能量配对的绝对可积性和 rank 常数匹配。仍需 cone 坐标替换、整数频率 periodization、同参数 orbit 恒等式及阈值延拓；不能把这些局部公式视为已证明的完整能量正性。
 
 ## 构建状态
 

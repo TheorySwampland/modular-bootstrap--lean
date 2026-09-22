@@ -175,3 +175,5 @@ import ConjectureD.Analytic.Kernel.FullKernelResponseFunctional
 import ConjectureD.Analytic.Kernel.FullKernelScalarAnchorMeasureBound
 import ConjectureD.Construction.ReferenceErrorAbsorption
 import ConjectureD.Construction.PermanentSpectrum
+import ConjectureD.Construction.MarkerReferenceOutputSupport
+import ConjectureD.Construction.MarkerReferenceInverseBound

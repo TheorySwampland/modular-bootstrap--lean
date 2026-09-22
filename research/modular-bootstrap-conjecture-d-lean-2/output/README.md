@@ -2,7 +2,7 @@
 
 本目录是独立的 Lake 项目，以 `ConjectureD.lean` 为总入口。公开谱接口位于 [Contract.lean](ConjectureD/Contract.lean)；[Reduction.lean](ConjectureD/Reduction.lean) 提供 `MarkerFamilyExists → ¬ UniformConjectureD` 的归约。
 
-实际反例族 `MarkerFamilyExists` 尚未建立。当前已证明完整有限 seed 输出、空间与能量正性、实际低能带强制性及有界逆；局部修复与无限谱构造仍在接续。
+实际反例族 `MarkerFamilyExists` 尚未建立。当前已证明完整有限 seed 输出、空间与能量正性、实际低能带强制性及有界逆、实际 canonical 局部修复及 marker reference。无限谱构造所需的外区误差、初始 cell 估计和实际递推衔接仍在推进。
 
 ## 计算假设
 

@@ -43,6 +43,7 @@
 | 实际同参数空间 orbit Fourier–Laplace 恒等式、阈值解析延拓及完整空间—能量配对 | [SpatialLaplaceEnergyPairing](../output/ConjectureD/Analytic/Spatial/SpatialLaplaceEnergyPairing.lean) 的 `spatialLaplacePairing_eq_laplaceEnergyPairing`；普通 Fubini、全核及 rank 常数均已连接 |
 | C2 任意输入 spin 的实际 holomorphic H/L1 列、逆列和阈值质量；保留锐利 `exp(4πr√e)` 的水平条带界 | [FullKernelInputColumnStripBound](../output/ConjectureD/Analytic/Kernel/FullKernelInputColumnStripBound.lean)、[FullKernelResponseFunctional](../output/ConjectureD/Analytic/Kernel/FullKernelResponseFunctional.lean)；条带实中心只产生多项式损失 |
 | 实际高能带 `Ψ` 的普通 TV、半能量矩及直接 numerator 的统一指数界 | [FullKernelScalarAnchorMeasureBound](../output/ConjectureD/Analytic/Kernel/FullKernelScalarAnchorMeasureBound.lean)；已消去外部正性前提 |
+| C5 实际 canonical marker reference：literal vacuum+修正 seed、阈值消去、低能带全部消去及唯一 marker 原子 | [MarkerReferenceOutputSupport](../output/ConjectureD/Construction/MarkerReferenceOutputSupport.lean)；普通输出 variation 支撑于 `E≥max(b,abs j)`，完整 Fourier 输出等于该测度变换；实际 inverse 普通 TV 有统一指数界 |
 | C5 reference 误差的统一指数吸收及先选整数 `R₀>3` | [ReferenceErrorAbsorption](../output/ConjectureD/Construction/ReferenceErrorAbsorption.lean)；半径只依赖指数常数，界统一于 `b≤a, R₀b≤e` |
 | C1 实际 canonical local repair：阈值为零、全部低能输出严格等于输入、原子及真空保持、完整 modular/Fourier 输出 | [PoincareCanonicalLocalRepair](../output/ConjectureD/Analytic/Poincare/Repair/PoincareCanonicalLocalRepair.lean)；采用实际物理 spin set、已证明的 inverse 和普通 Fubini 归一化的 anchor，无外部可逆性或 anchor 阈值假设 |
 | 恰好指定数量的单位权节点 | [UnitNodes](../output/ConjectureD/Quadrature/UnitNodes.lean) 的 `exists_unit_nodes_of_variation_reserve` |
@@ -58,7 +59,7 @@
 1. F3 的单 seed 与普通有限 signed seed 输出识别已完成：固定频率、全自旋重构、热权 TV 绝对收敛以及实际修正输出测度相互一致。递归中无限多个完整修正的极限仍属于第 5 项。
 2. F4–F5 的实际空间正性与完整空间—能量配对已完成，已推出实际 corrected low-band 算子正性。单点 Fourier 积分采用下述一个明确的 CAS 计算公理。
 3. F6–F7 的实际指数 coercivity、有界逆、普通 L1 保持已完成。F8 已用普通 Hilbert/L1 Bochner 叠加与 Fubini 将 `∫ζ dΨ = 1` 识别为完整 signed anchor 的阈值；canonical anchor 和 C1 local repair 均已完成。任意 Hilbert 向量没有被当作普通 L1 密度。
-4. vacuum 的实际输出与 remainder 已证明；C1 实际 local repair 已完成；仍需 C2 外区误差估计、实际 reference、initial-cell/tail density bounds，并选择满足条件的参数。
+4. vacuum 的实际输出与 remainder 已证明；C1 实际 local repair 已完成；实际 canonical reference 的构造、modularity、全部低能消去和唯一 marker 原子也已完成；仍需 C2 外区误差估计、reference/initial-cell/tail density bounds，并选择满足条件的参数。
 5. 实例化有限槽递归，建立永久原子谱、节点计数和完整模输出到同一谱变换的收敛，得到 `MarkerFamilyExists`。
 
 ## 续作

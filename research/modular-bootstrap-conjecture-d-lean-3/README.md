@@ -15,5 +15,5 @@
 | [work/entropy-architecture.md](work/entropy-architecture.md) | 独立熵库的文件职责及依赖 |
 | [output/HUMAN-REVIEW.md](output/HUMAN-REVIEW.md) | Theorem 2.2 的陈述核验 |
 | [output/ENTROPY-REVIEW.md](output/ENTROPY-REVIEW.md) | Proposition 2.3 的陈述核验 |
-| [draft/](draft/README.md) | 当前未完成的证明材料 |
+| [draft/](draft/README.md) | 可复用的补充证明、备选路线与未完成材料 |
 | [work/control-update.md](work/control-update.md) | 执行与交付约定 |

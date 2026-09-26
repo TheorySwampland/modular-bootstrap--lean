@@ -1,0 +1,10 @@
+name = "spectral_supplement"
+version = "0.1.0"
+defaultTargets = ["Supplement"]
+
+[[lean_lib]]
+name = "Supplement"
+
+[[require]]
+name = "conjecture_d"
+path = "../../output"

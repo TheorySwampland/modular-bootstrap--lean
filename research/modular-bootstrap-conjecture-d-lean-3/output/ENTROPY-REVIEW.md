@@ -6,7 +6,7 @@
 
 公开入口为 [BTZEntropy.lean](BTZEntropy.lean) 和 [SmoothEntropy.lean](BTZEntropy/SmoothEntropy.lean)。`smoothBTZFamily_fixedCutoff` 给出固定 \(B>0\) 的实际构造族；`smoothBTZFamily_exists` 给出非空节点选择类的存在性表述；`smoothBTZEntropy_fixedGap` 对应主命题的固定 gap 谱族，目标谓词为 `FixedGapSmoothEntropyFamilyExists`。
 
-对每个 \(\delta\ge0\)，存在族 \(a\mapsto Z_{a,\delta}\)，在所有充分大的实数 \(a\) 上属于 \(\mathcal U_{12a+1}\) 并具有精确 shifted gap \(\delta\)。同一族对每个固定非负归一化紧支撑光滑核 \(\phi\) 都满足以下结论。对于每个 \(P\in\mathbb N\) 及 \(0<L\le U\)，存在 \(C>0\) 和实数 \(A\ge1\)，对所有实数 \(a\ge A\)、\(\lambda\in[L,U]\)，平滑计数严格为正且
+对每个 \(\delta\ge0\)，存在族 \(a\mapsto Z_{a,\delta}\)，在所有充分大的实数 \(a\) 上属于 \(\mathcal U_{12a+1}\) 并具有精确 shifted gap \(\delta\)。公开谓词还对这个同一谱族明确包含 Theorem 2.2(ii) 的两条极限：\(\widehat E_1\to\delta\) 和 \(\widehat E_1/a\to0\)。同一族对每个固定非负归一化紧支撑光滑核 \(\phi\) 都满足以下结论。对于每个 \(P\in\mathbb N\) 及 \(0<L\le U\)，存在 \(C>0\) 和实数 \(A\ge1\)，对所有实数 \(a\ge A\)、\(\lambda\in[L,U]\)，平滑计数严格为正且
 
 \[
 \left|S_\phi(\lambda c)-2\pi c\sqrt{\lambda/3}+\frac12\log c
@@ -29,6 +29,8 @@
 `Coefficient.lean` 以同一核的 \(K_\phi\)、边界引力子因子 \(V\)、振幅 \(A_\phi\) 和相位 \(\lambda\beta+\pi^2/(3\beta)\) 定义有限 Taylor–Gaussian 鞍点算法，再取有限形式对数。系数完全独立于离散谱、gap 和节点选择。
 
 `constantCoefficient` 与 `firstEntropyCoefficient` 给出原文的显式 \(C_0,C_1\)，`entropyCoefficient_one` 连接算法与首阶公式。`SaddleExpansionUniform.lean` 将一般系数接到实际 BTZ 逆 Laplace 积分及一致余项。这一积分使用精确物理中心荷 \(c\)，能量中心严格为 \(E=\lambda c\)。完整系数定义见 [Coefficient.lean](BTZEntropy/Coefficient.lean)，其实际鞍点识别见 [SaddleExpansionUniform.lean](BTZEntropy/Analytic/SaddleExpansionUniform.lean)。
+
+此处形式化的是主命题指定的实际 BTZ 鞍点展开。Appendix F 的闭式微分算子及其通用系数递推没有另行给出 Lean 等式；全阶系数的识别依据是上述实际积分的全阶一致展开。
 
 ## 证明连接
 

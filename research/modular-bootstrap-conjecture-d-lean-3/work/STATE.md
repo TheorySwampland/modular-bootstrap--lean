@@ -9,7 +9,7 @@
 | Theorem 2.2(i) | `ConjectureD.proportionalGapFamilyExists` | 每个充分小固定 \(\kappa>0\) 的实参数族，精确 shifted gap \(\kappa a\)，维数比趋于 \((1+\kappa)/12>1/12\) |
 | Theorem 2.2(ii) | `ConjectureD.fixedGapFamilyExists` | 每个固定 \(\delta\ge0\) 的实参数族，精确 shifted gap \(\delta\)，含零端点及两个实变量极限 |
 | Theorem 2.2 | `ConjectureD.gap_families` | 两部分合并结论 |
-| Proposition 2.3 | `BTZEntropy.smoothBTZEntropy_fixedGap` | 每个固定 \(\delta\ge0\) 的同一谱族对所有平滑核均有完整态计数正性、指定 BTZ 系数及每个有限阶的一致余项 |
+| Proposition 2.3 | `BTZEntropy.smoothBTZEntropy_fixedGap` | 每个固定 \(\delta\ge0\) 的同一谱族满足两条 gap 极限，且对所有平滑核均有完整态计数正性、指定 BTZ 系数及每个有限阶的一致余项 |
 | 固定 cutoff 强结论 | `BTZEntropy.smoothBTZFamily_fixedCutoff`、`smoothBTZFamily_exists` | 对整个 gap 带 \([0,B)\) 及实际非空可容许节点选择类一致 |
 
 目标量词及原文分别见 [theorem.md](../input/theorem.md)、[entropy.md](../input/entropy.md) 和 [source-map.md](../input/source-map.md)。实现以唯一重数为一的标量首能级作为存在性见证。完整公开定义及其数学含义见 [Gap 核验说明](../output/HUMAN-REVIEW.md) 和 [熵核验说明](../output/ENTROPY-REVIEW.md)。

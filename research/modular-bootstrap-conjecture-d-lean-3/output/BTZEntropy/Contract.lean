@@ -88,12 +88,19 @@ def SmoothBTZFamily {ι : Type u} (B : ℝ) (selectors : Set ι)
     ∀ φ : SmoothKernel, UniformSmoothEntropyExpansion B selectors family φ
 
 /-- Proposition 2.3 for each fixed nonnegative gap. A single spectral family
-works for every compact smooth kernel and every expansion order. The error
+has both limits from Theorem 2.2(ii) and works for every compact smooth kernel
+and every expansion order. The error
 bound is uniform over each compact positive energy-ratio interval, at every
 sufficiently large real `a`; the energy is exactly `x * (12*a + 1)`. -/
 def FixedGapSmoothEntropyFamilyExists : Prop :=
   ∀ δ : ℝ, 0 ≤ δ → ∃ a₀ : ℝ, 1 ≤ a₀ ∧ ∃ family : ℝ → ConjectureD.Spectrum,
     (∀ a : ℝ, a₀ ≤ a → ConjectureD.RealizesGap a δ (family a)) ∧
+    Filter.Tendsto
+      (fun a => ConjectureD.firstShiftedEnergy (ConjectureD.gapFamilyCharge a) (family a))
+      Filter.atTop (nhds δ) ∧
+    Filter.Tendsto
+      (fun a => ConjectureD.firstShiftedEnergy (ConjectureD.gapFamilyCharge a) (family a) / a)
+      Filter.atTop (nhds 0) ∧
     ∀ (φ : SmoothKernel) (P : ℕ) (L U : ℝ), 0 < L → L ≤ U →
       ∃ C : ℝ, 0 < C ∧ ∃ A : ℝ, a₀ ≤ A ∧
         ∀ a : ℝ, A ≤ a → ∀ x ∈ Icc L U,

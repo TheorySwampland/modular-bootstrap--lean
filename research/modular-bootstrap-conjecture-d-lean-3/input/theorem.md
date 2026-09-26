@@ -1,6 +1,6 @@
 # Theorem 2.2：两类精确 gap 谱族
 
-原文为 [paper/sections/02-setup.tex](source/paper/sections/02-setup.tex) 的 `thm:analytic`，标题 *Gap families from the recursive construction*，采用版本见 [source-map.md](source-map.md)。本文件展开主定理的量词和能量约定，数学陈述以原文为准。
+原文为 [paper/sections/02-setup.tex](source/paper/sections/02-setup.tex) 的 `thm:analytic`，标题 *Gap families*，采用版本见 [source-map.md](source-map.md)。本文件展开主定理的量词和能量约定，数学陈述以原文为准。
 
 ## 参数
 

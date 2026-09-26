@@ -2,6 +2,7 @@ import BTZEntropy.Comparison.ReferenceLowBandActual
 import BTZEntropy.Comparison.SpinComparison
 import BTZEntropy.Analytic.SaddleExpansionUniform
 import BTZEntropy.Analytic.SaddleRelative
+import ConjectureD.GapFamilyLimit
 
 /-!
 # Proposition 2.3: smooth BTZ entropy
@@ -71,7 +72,8 @@ theorem smoothBTZFamily_exists (B : ℝ) (hB : 0 < B) :
     smoothBTZFamily_fixedCutoff B hB⟩
 
 /-- Proposition 2.3: every fixed nonnegative gap has a real-charge spectral
-family with the complete smooth BTZ entropy expansion. -/
+family with both limits of Theorem 2.2(ii) and the complete smooth BTZ entropy
+expansion, all for the same family. -/
 theorem smoothBTZEntropy_fixedGap : FixedGapSmoothEntropyFamilyExists := by
   intro δ hδ
   have hB : 0 < δ + 1 := by linarith
@@ -79,9 +81,15 @@ theorem smoothBTZEntropy_fixedGap : FixedGapSmoothEntropyFamilyExists := by
   obtain ⟨hfamily, hentropy⟩ := smoothBTZFamily_fixedCutoff (δ + 1) hB
   obtain ⟨σ, hσ⟩ := hfamily.2.1
   obtain ⟨a₀, ha₀, hgap⟩ := hfamily.2.2
-  refine ⟨a₀, ha₀, fun a => fixedFamilySpectrum (δ + 1) σ a δ, ?_, ?_⟩
+  refine ⟨a₀, ha₀, fun a => fixedFamilySpectrum (δ + 1) σ a δ, ?_, ?_, ?_, ?_⟩
   · intro a ha
     exact (hgap σ hσ a ha δ hδB).1
+  · apply tendsto_const_nhds.congr'
+    filter_upwards [eventually_ge_atTop a₀] with a ha
+    exact (hgap σ hσ a ha δ hδB).1.firstShiftedEnergy_eq.symm
+  · apply (tendsto_fixedGap_ratio_zero δ).congr'
+    filter_upwards [eventually_ge_atTop a₀] with a ha
+    rw [(hgap σ hσ a ha δ hδB).1.firstShiftedEnergy_eq]
   · intro φ P L U hL hLU
     obtain ⟨Ap, hAp, hpos⟩ := (hentropy φ).1 L U hL hLU
     obtain ⟨C, hC, Ae, hAe, herr⟩ := (hentropy φ).2 P L U hL hLU

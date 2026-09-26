@@ -157,25 +157,25 @@ theorem densityError_eventually_inverse_pow {L R C D : ℝ} (hL : 0 < L)
     _ ≤ _ := one_div_le_one_div_of_le (pow_pos (by linarith : 0 < c) n)
       (pow_le_pow_left₀ hc0 (by linarith) n)
 
-/-- The same bound holds on the entire exact charge sequence, uniformly in
-the energy ratio. The shift in the square root is exactly `100 K / 31`. -/
+/-- The same bound holds for every sufficiently large real charge, uniformly
+in the energy ratio. The shift in the square root is exactly `a`. -/
 theorem densityError_eventually_gapFamilyCharge_le {L R C D : ℝ} (hL : 0 < L)
     (hR : 0 ≤ R) (hC : 0 ≤ C) (p n : ℕ) :
-    ∀ᶠ K : ℕ in atTop, ∀ x : ℝ, L ≤ x →
-      C * (1 + ConjectureD.gapFamilyCharge K) ^ p *
-        exp (7 * sqrt (ConjectureD.gapFamilyShift K *
-          (x * ConjectureD.gapFamilyCharge K + R)) +
-            D * sqrt (ConjectureD.gapFamilyCharge K)) ≤
-        exp (2 * π * ConjectureD.gapFamilyCharge K * sqrt (x / 3) -
-          (sqrt L / 3) * ConjectureD.gapFamilyCharge K) /
-            (1 + ConjectureD.gapFamilyCharge K) ^ n := by
+    ∀ᶠ a : ℝ in atTop, ∀ x : ℝ, L ≤ x →
+      C * (1 + ConjectureD.gapFamilyCharge a) ^ p *
+        exp (7 * sqrt (a *
+          (x * ConjectureD.gapFamilyCharge a + R)) +
+            D * sqrt (ConjectureD.gapFamilyCharge a)) ≤
+        exp (2 * π * ConjectureD.gapFamilyCharge a * sqrt (x / 3) -
+          (sqrt L / 3) * ConjectureD.gapFamilyCharge a) /
+            (1 + ConjectureD.gapFamilyCharge a) ^ n := by
   have h := ConjectureD.tendsto_gapFamilyCharge_atTop.eventually
     (densityError_eventually_le (D := D) hL hR hC p n)
-  filter_upwards [h] with K hK x hx
-  have hs : (ConjectureD.gapFamilyCharge K - 1) / 12 =
-      ConjectureD.gapFamilyShift K := by
+  filter_upwards [h] with a ha x hx
+  have hs : (ConjectureD.gapFamilyCharge a - 1) / 12 =
+      a := by
     unfold ConjectureD.gapFamilyCharge
     ring
-  simpa only [hs] using hK x hx
+  simpa only [hs] using ha x hx
 
 end BTZEntropy.Comparison

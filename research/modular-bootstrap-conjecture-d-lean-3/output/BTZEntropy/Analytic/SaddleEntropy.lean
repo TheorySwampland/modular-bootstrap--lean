@@ -1,8 +1,8 @@
 import BTZEntropy.Analytic.LogExpansion
 import BTZEntropy.Analytic.Prefactor
 
-/-! Uniform transfer of actual normalized count expansions along the exact
-central-charge sequence. The input is a count estimate, not an entropy claim. -/
+/-! Uniform transfer from normalized count expansions to entropy bounds
+at every sufficiently large real central charge. -/
 
 noncomputable section
 

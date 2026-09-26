@@ -70,17 +70,17 @@ theorem exists_lowLeadingSmoothCount_sqrt_bound (φ : SmoothKernel) (T U : ℝ)
 inverse charge order, retaining the Gaussian square-root normalization. -/
 theorem lowLeadingSmoothCount_eventually_saddle_scale (φ : SmoothKernel)
     (T : ℝ) (hT : 0 ≤ T) {L U : ℝ} (hL : 0 < L) (P : ℕ) :
-    ∀ᶠ K : ℕ in atTop, ∀ x ∈ Icc L U,
-      lowLeadingSmoothCount φ (shift (gapFamilyCharge K)) T (x * gapFamilyCharge K) ≤
-        exp (leadingAction x (gapFamilyCharge K)) /
-          (sqrt (gapFamilyCharge K) * gapFamilyCharge K ^ P) := by
+    ∀ᶠ a : ℝ in atTop, ∀ x ∈ Icc L U,
+      lowLeadingSmoothCount φ (shift (gapFamilyCharge a)) T (x * gapFamilyCharge a) ≤
+        exp (leadingAction x (gapFamilyCharge a)) /
+          (sqrt (gapFamilyCharge a) * gapFamilyCharge a ^ P) := by
   obtain ⟨A, D, hA, _, hbound⟩ := exists_lowLeadingSmoothCount_sqrt_bound φ T U hT
   filter_upwards [subexponential_eventually_gapFamily_le (D := D) hL hA P,
-    eventually_gapFamilyShift_ge 2, eventually_ge_atTop (1 : ℕ)] with K hscale ha hK
+    eventually_ge_atTop (2 : ℝ)] with a hscale ha
   intro x hx
-  have ha' : 2 ≤ shift (gapFamilyCharge K) := by simpa using ha
-  have hc : 1 ≤ gapFamilyCharge K := (gapFamilyCharge_gt_one hK).le
-  have hac : shift (gapFamilyCharge K) ≤ gapFamilyCharge K := by
+  have ha' : 2 ≤ shift (gapFamilyCharge a) := by simpa using ha
+  have hc : 1 ≤ gapFamilyCharge a := (gapFamilyCharge_gt_one (by linarith)).le
+  have hac : shift (gapFamilyCharge a) ≤ gapFamilyCharge a := by
     unfold shift
     linarith
   have h := (hbound _ _ ha' hc hac x hx.2).trans (hscale x hx.1)
@@ -90,15 +90,15 @@ theorem lowLeadingSmoothCount_eventually_saddle_scale (φ : SmoothKernel)
 not a proxy based on their thermal transforms. -/
 theorem integerLeadingSmoothCount_cutoff_eventually_saddle_scale (φ : SmoothKernel)
     (T : ℝ) (hT : 0 ≤ T) {L U : ℝ} (hL : 0 < L) (P : ℕ) :
-    ∀ᶠ K : ℕ in atTop, ∀ x ∈ Icc L U,
-      |integerLeadingSmoothCount φ (shift (gapFamilyCharge K)) 0 (x * gapFamilyCharge K) -
-        integerLeadingSmoothCount φ (shift (gapFamilyCharge K)) T (x * gapFamilyCharge K)| ≤
-        exp (leadingAction x (gapFamilyCharge K)) /
-          (sqrt (gapFamilyCharge K) * gapFamilyCharge K ^ P) := by
+    ∀ᶠ a : ℝ in atTop, ∀ x ∈ Icc L U,
+      |integerLeadingSmoothCount φ (shift (gapFamilyCharge a)) 0 (x * gapFamilyCharge a) -
+        integerLeadingSmoothCount φ (shift (gapFamilyCharge a)) T (x * gapFamilyCharge a)| ≤
+        exp (leadingAction x (gapFamilyCharge a)) /
+          (sqrt (gapFamilyCharge a) * gapFamilyCharge a ^ P) := by
   filter_upwards [lowLeadingSmoothCount_eventually_saddle_scale φ T hT (U := U) hL P,
-    eventually_gapFamilyShift_ge 2] with K hcount ha
+    eventually_ge_atTop (2 : ℝ)] with a hcount ha
   intro x hx
-  have ha' : 2 ≤ shift (gapFamilyCharge K) := by simpa using ha
+  have ha' : 2 ≤ shift (gapFamilyCharge a) := by simpa using ha
   rw [integerLeadingSmoothCount_sub_cutoff φ ha' hT,
     abs_of_nonneg (lowLeadingSmoothCount_nonneg φ ha' T _)]
   exact hcount x hx
@@ -109,15 +109,15 @@ selector and marker, so the same bound holds for any specified class. -/
 theorem integerLeadingSmoothCount_cutoff_uniformRemainder {ι : Type u}
     (B : ℝ) (selectors : Set ι) (φ : SmoothKernel) (T : ℝ) (hT : 0 ≤ T) (P : ℕ) :
     UniformRemainder B selectors P
-      (fun _ K _ x =>
-        (integerLeadingSmoothCount φ (shift (gapFamilyCharge K)) 0 (x * gapFamilyCharge K) -
-          integerLeadingSmoothCount φ (shift (gapFamilyCharge K)) T (x * gapFamilyCharge K)) /
-          saddleCountScale φ x (gapFamilyCharge K)) := by
+      (fun _ a _ x =>
+        (integerLeadingSmoothCount φ (shift (gapFamilyCharge a)) 0 (x * gapFamilyCharge a) -
+          integerLeadingSmoothCount φ (shift (gapFamilyCharge a)) T (x * gapFamilyCharge a)) /
+          saddleCountScale φ x (gapFamilyCharge a)) := by
   apply uniformRemainder_div_saddleCountScale_of_raw_bound
   intro L U hL _
   refine ⟨1, zero_le_one, ?_⟩
   filter_upwards [integerLeadingSmoothCount_cutoff_eventually_saddle_scale φ T hT (U := U) hL P]
-    with K hbound
+    with a hbound
   intro _ _ _ _ x hx
   simpa only [one_mul] using hbound x hx
 

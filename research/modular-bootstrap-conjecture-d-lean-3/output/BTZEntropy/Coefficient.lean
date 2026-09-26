@@ -14,12 +14,10 @@ by finite Taylor expansion of that phase and amplitude, Gaussian moments along
 the imaginary saddle direction, and the formal logarithm. This specifies a
 coefficient at every order without any free coefficient sequence.
 
-These definitions do not assert convergence of the determinant, smoothness of
-the amplitude, or a saddle asymptotic theorem. In particular, identifying the
-finite algorithm with an asymptotic expansion of the inverse Laplace integral
-remains a separate analytic task. Appendix F mentioned by the paper is absent
-from the supplied source snapshot; the finite algorithm below is derived from
-the phase and amplitude displayed in Section 6.2, rather than imported from it.
+The analytic modules prove convergence and smoothness of the determinant and
+amplitude, then identify this finite algorithm with the all-order asymptotic
+expansion of the BTZ inverse Laplace integral. The phase and amplitude are
+those in Section 6 and Appendix F of the paper.
 -/
 
 noncomputable section

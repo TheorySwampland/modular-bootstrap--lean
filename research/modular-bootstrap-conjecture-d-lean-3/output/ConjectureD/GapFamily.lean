@@ -13,7 +13,7 @@ discharged by the imported proofs; this theorem has no analytic premises.
 
 namespace ConjectureD
 
-/-- The two parts of Theorem 2.2, for the exact sequence `a_K = 100K/31`.
+/-- The two parts of Theorem 2.2, for every sufficiently large real shift `a`.
 Both conclusions include the unique scalar first primary with multiplicity
 one, full admissibility of its character expansion, and the stated limits. -/
 theorem gap_families : ProportionalGapFamilyExists ∧ FixedGapFamilyExists :=

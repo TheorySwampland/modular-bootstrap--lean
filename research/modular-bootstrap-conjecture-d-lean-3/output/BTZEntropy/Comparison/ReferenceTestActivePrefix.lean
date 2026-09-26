@@ -123,19 +123,19 @@ theorem sum_scheduledQuadratureDifference_eq_packet (f : ℝ → ℝ) (k : ℕ) 
 /-- The exact smooth-count difference is a sum over the finite set of
 actual active cells to which the uniform local estimates apply. -/
 theorem fixedFamily_smoothCount_sub_integerLeading_activePrefix
-    {B : ℝ} {g : FixedFamilyGeometry B} {K : ℕ} {δ : ℝ}
-    (D : FixedFamilyDatum g K δ) (φ : SmoothKernel) (E R : ℝ) (N k : ℕ)
+    {B : ℝ} {g : FixedFamilyGeometry B} {a : ℝ} {δ : ℝ}
+    (D : FixedFamilyDatum g a δ) (φ : SmoothKernel) (E R : ℝ) (N k : ℕ)
     (hR : ∀ u, φ u ≠ 0 → u ≤ R)
-    (hNv : E + R + gapFamilyCharge K / 12 < (N : ℝ))
+    (hNv : E + R + gapFamilyCharge a / 12 < (N : ℝ))
     (hNp : E + R + 1 / 12 < (N : ℝ))
     (hk : E + R + 1 / 12 < ((g.start + k : ℕ) : ℝ)) :
-    smoothCount φ (gapFamilyCharge K) D.spectrum E -
-      integerLeadingSmoothCount φ (shift (gapFamilyCharge K)) g.start E =
-      vacuumFiniteLevelCount φ (gapFamilyCharge K) E (descendantLevelCutoff N) +
+    smoothCount φ (gapFamilyCharge a) D.spectrum E -
+      integerLeadingSmoothCount φ (shift (gapFamilyCharge a)) g.start E =
+      vacuumFiniteLevelCount φ (gapFamilyCharge a) E (descendantLevelCutoff N) +
       primaryDescendantTest φ E (descendantLevelCutoff N) δ +
       (D.initialState.nodes.map
         (fun p => primaryDescendantTest φ E (descendantLevelCutoff N) p.1)).sum -
-      frontBoundaryTest (shift (gapFamilyCharge K)) g.start D.initialState.front
+      frontBoundaryTest (shift (gapFamilyCharge a)) g.start D.initialState.front
         (primaryDescendantTest φ E (descendantLevelCutoff N)) +
       ∑ p ∈ actualActivePrefix D.tail D.initialState k,
         (scheduledQuadratureDifference D.tail D.initialState

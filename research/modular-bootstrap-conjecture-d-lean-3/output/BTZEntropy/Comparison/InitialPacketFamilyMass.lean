@@ -33,37 +33,35 @@ theorem fixedFamilyPacketMassExponent_nonneg {B : ℝ} (g : FixedFamilyGeometry 
 
 /-- Convert the exact shifted-charge mass budget into a bound using the charge. -/
 theorem fixedFamilyInitialMassBound_le_charge {B : ℝ} (g : FixedFamilyGeometry B)
-    (K : ℕ) :
-    fixedFamilyInitialMassBound g K ≤
+    (a : ℝ) (ha : 0 ≤ a) :
+    fixedFamilyInitialMassBound g a ≤
       |fixedCutoffReferenceCompactMassCoefficient (g.upper / g.clearing + 1)| *
-        (1 + gapFamilyCharge K) ^ 9 *
-        exp (fixedFamilyPacketMassExponent g * sqrt (gapFamilyCharge K)) := by
-  have ha : 0 ≤ shift (gapFamilyCharge K) := by
-    rw [shift_gapFamilyCharge]
-    unfold gapFamilyShift
+        (1 + gapFamilyCharge a) ^ 9 *
+        exp (fixedFamilyPacketMassExponent g * sqrt (gapFamilyCharge a)) := by
+  have ha' : 0 ≤ shift (gapFamilyCharge a) := by
+    simpa using ha
+  have hc : 0 ≤ gapFamilyCharge a := by
+    unfold gapFamilyCharge
     positivity
-  have hc : 0 ≤ gapFamilyCharge K := by
-    unfold gapFamilyCharge gapFamilyShift
-    positivity
-  have hac : shift (gapFamilyCharge K) ≤ gapFamilyCharge K := by
+  have hac : shift (gapFamilyCharge a) ≤ gapFamilyCharge a := by
     unfold shift at *
     linarith
-  have hp : (1 + shift (gapFamilyCharge K)) ^ 9 ≤ (1 + gapFamilyCharge K) ^ 9 := by
+  have hp : (1 + shift (gapFamilyCharge a)) ^ 9 ≤ (1 + gapFamilyCharge a) ^ 9 := by
     gcongr
-  have hsqrt : sqrt (shift (gapFamilyCharge K) * g.upper) ≤
-      sqrt g.upper * sqrt (gapFamilyCharge K) := by
+  have hsqrt : sqrt (shift (gapFamilyCharge a) * g.upper) ≤
+      sqrt g.upper * sqrt (gapFamilyCharge a) := by
     calc
-      _ ≤ sqrt (gapFamilyCharge K * g.upper) :=
+      _ ≤ sqrt (gapFamilyCharge a * g.upper) :=
         sqrt_le_sqrt (mul_le_mul_of_nonneg_right hac g.upper_nonneg)
       _ = _ := by rw [sqrt_mul hc]; ring
   have hE := (fixedCutoffReferenceCompactMassExponent_pos 2).le
   have hexp : exp (fixedCutoffReferenceCompactMassExponent 2 *
-      sqrt (shift (gapFamilyCharge K) * g.upper)) ≤
-      exp (fixedFamilyPacketMassExponent g * sqrt (gapFamilyCharge K)) := by
+      sqrt (shift (gapFamilyCharge a) * g.upper)) ≤
+      exp (fixedFamilyPacketMassExponent g * sqrt (gapFamilyCharge a)) := by
     apply exp_le_exp.mpr
     calc
       _ ≤ fixedCutoffReferenceCompactMassExponent 2 *
-          (sqrt g.upper * sqrt (gapFamilyCharge K)) :=
+          (sqrt g.upper * sqrt (gapFamilyCharge a)) :=
         mul_le_mul_of_nonneg_left hsqrt hE
       _ = _ := by unfold fixedFamilyPacketMassExponent; ring
   unfold fixedFamilyInitialMassBound
@@ -73,24 +71,28 @@ theorem fixedFamilyInitialMassBound_le_charge {B : ℝ} (g : FixedFamilyGeometry
 
 namespace FixedFamilyDatum
 
-variable {B : ℝ} {g : FixedFamilyGeometry B} {K : ℕ} {δ : ℝ}
+variable {B : ℝ} {g : FixedFamilyGeometry B} {a : ℝ} {δ : ℝ}
 
 /-- The actual initial list obeys the common square-root charge mass bound. -/
-theorem initial_nodes_length_le_charge (d : FixedFamilyDatum g K δ)
+theorem initial_nodes_length_le_charge (d : FixedFamilyDatum g a δ)
     (hbound : d.HasBounds (fixedFamilyBounds g)) :
     (d.initialState.nodes.length : ℝ) ≤
-      fixedFamilyPacketMassCoefficient g * (1 + gapFamilyCharge K) ^ 9 *
-        exp (fixedFamilyPacketMassExponent g * sqrt (gapFamilyCharge K)) := by
+      fixedFamilyPacketMassCoefficient g * (1 + gapFamilyCharge a) ^ 9 *
+        exp (fixedFamilyPacketMassExponent g * sqrt (gapFamilyCharge a)) := by
   have hcount : (d.initialState.nodes.length : ℝ) ≤
-      ((realInitialRows g.radius).card : ℝ) * fixedFamilyInitialMassBound g K := by
+      ((realInitialRows g.radius).card : ℝ) * fixedFamilyInitialMassBound g a := by
     simpa [fixedFamilyBounds] using hbound.initial_nodes_length_le
   calc
-    _ ≤ ((realInitialRows g.radius).card : ℝ) * fixedFamilyInitialMassBound g K := hcount
+    _ ≤ ((realInitialRows g.radius).card : ℝ) * fixedFamilyInitialMassBound g a := hcount
     _ ≤ ((realInitialRows g.radius).card : ℝ) *
         (|fixedCutoffReferenceCompactMassCoefficient (g.upper / g.clearing + 1)| *
-          (1 + gapFamilyCharge K) ^ 9 *
-          exp (fixedFamilyPacketMassExponent g * sqrt (gapFamilyCharge K))) :=
-      mul_le_mul_of_nonneg_left (fixedFamilyInitialMassBound_le_charge g K) (by positivity)
+          (1 + gapFamilyCharge a) ^ 9 *
+          exp (fixedFamilyPacketMassExponent g * sqrt (gapFamilyCharge a))) :=
+      mul_le_mul_of_nonneg_left
+        (fixedFamilyInitialMassBound_le_charge g a (by
+          have ha := d.charge_large
+          rw [shift_gapFamilyCharge] at ha
+          linarith)) (by positivity)
     _ = _ := by unfold fixedFamilyPacketMassCoefficient; ring
 
 end FixedFamilyDatum

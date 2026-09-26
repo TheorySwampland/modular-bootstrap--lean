@@ -16,12 +16,12 @@ namespace BTZEntropy.Comparison
 namespace FixedFamilyDatum
 
 variable {B : ℝ} {g : BTZEntropy.Construction.FixedFamilyGeometry B}
-  {K : ℕ} {δ : ℝ} (d : BTZEntropy.Construction.FixedFamilyDatum g K δ)
+  {a : ℝ} {δ : ℝ} (d : BTZEntropy.Construction.FixedFamilyDatum g a δ)
 
 /-- The literal signed density difference at the state immediately before
 an active cell is constructed. -/
 def activeCellDensityError (p : d.tail.ActiveSlot d.initialState) (e : ℝ) : ℝ :=
-  finiteStateDensityError (shift (gapFamilyCharge K))
+  finiteStateDensityError (shift (gapFamilyCharge a))
     (d.tail.slotPreState d.initialState p.val) p.val.row e
 
 /-- The finite sum of density errors uses the same descendant packet in
@@ -47,7 +47,7 @@ theorem activeCell_densityError_bound (p : d.tail.ActiveSlot d.initialState)
       ((d.tail.slotPreState d.initialState p.val).front p.val.row)
       (d.tail.activeCell d.initialState p).right) :
     |FixedFamilyDatum.activeCellDensityError d p e| ≤
-      exp (7 * sqrt (shift (gapFamilyCharge K) * e)) :=
+      exp (7 * sqrt (shift (gapFamilyCharge a) * e)) :=
   p.property.envelope e ⟨he.1,
     he.2.trans (d.tail.activeCell d.initialState p).right_mem.2⟩
 
@@ -64,9 +64,9 @@ theorem activeCell_densityError_integrable (φ : SmoothKernel)
       H * exp ((E + R + 1 / 12 + 4) * sqrt 1) := by
     simpa only [mul_one] using primaryDescendantTest_le_sqrt φ F he
       (show (1 : ℝ) ≤ 1 by rfl) (le_refl E) hR0 hH hR hφ
-  apply densityErrorRow_integrable φ E R (shift (gapFamilyCharge K))
+  apply densityErrorRow_integrable φ E R (shift (gapFamilyCharge a))
     (H * exp ((E + R + 1 / 12 + 4) * sqrt 1)) F
-    (finiteStateDensityError (shift (gapFamilyCharge K))
+    (finiteStateDensityError (shift (gapFamilyCharge a))
       (d.tail.slotPreState d.initialState p.val))
     (d.tail.slotPreState d.initialState p.val).front
     (d.tail.activeCell d.initialState p).right p.val.row
@@ -91,7 +91,7 @@ theorem activeCell_densityError_integral_eq (φ : SmoothKernel) (E : ℝ)
           primaryDescendantTest φ E F e ∂referenceMeasure p.val.row) -
       (∫ e in Ioo ((d.tail.slotPreState d.initialState p.val).front p.val.row)
           (d.tail.activeCell d.initialState p).right,
-        vacuumLeading (shift (gapFamilyCharge K)) e p.val.row *
+        vacuumLeading (shift (gapFamilyCharge a)) e p.val.row *
           primaryDescendantTest φ E F e ∂referenceMeasure p.val.row) := by
   have hn := (cellResidualMeasure_integral_continuous p.val.row
     ((d.tail.slotPreState d.initialState p.val).front p.val.row)
@@ -103,7 +103,7 @@ theorem activeCell_densityError_integral_eq (φ : SmoothKernel) (E : ℝ)
     show (d.tail.slotPreState d.initialState p.val).numerator p.val.row e *
         primaryDescendantTest φ E F e -
         activeCellDensityError d p e * primaryDescendantTest φ E F e =
-      vacuumLeading (shift (gapFamilyCharge K)) e p.val.row *
+      vacuumLeading (shift (gapFamilyCharge a)) e p.val.row *
         primaryDescendantTest φ E F e by
       simp only [activeCellDensityError, finiteStateDensityError]
       ring))
@@ -123,7 +123,7 @@ theorem activeCell_densityErrorPacket_eq_sub (φ : SmoothKernel) (E : ℝ)
       (∑ p ∈ I, ∫ e in
         Ioo ((d.tail.slotPreState d.initialState p.val).front p.val.row)
           (d.tail.activeCell d.initialState p).right,
-        vacuumLeading (shift (gapFamilyCharge K)) e p.val.row *
+        vacuumLeading (shift (gapFamilyCharge a)) e p.val.row *
           primaryDescendantTest φ E F e ∂referenceMeasure p.val.row) := by
   simp only [activeCellDensityErrorPacket, activeCell_densityError_integral_eq,
     Finset.sum_sub_distrib]
@@ -140,7 +140,7 @@ cells in the patched density envelope. -/
 theorem activeCell_densityErrorPatch_bound
     (I : Finset (d.tail.ActiveSlot d.initialState)) (j : ℤ) (e : ℝ) :
     |FixedFamilyDatum.activeCellDensityErrorPatch d I j e| ≤
-      exp (7 * sqrt (shift (gapFamilyCharge K) * e)) := by
+      exp (7 * sqrt (shift (gapFamilyCharge a) * e)) := by
   apply patchedDensityError_abs_le_exp I _ _ _ _ _
   · intro p hp q hq hpq hrow
     exact d.tail.activeCell_pairwise_disjoint d.initialState hpq hrow
@@ -165,23 +165,23 @@ end FixedFamilyDatum
 
 /-- All literal preceding-state density errors, over an arbitrary finite
 family of active cells and descendant levels, have a common inverse-power
-threshold on the exact charge sequence. -/
+threshold at every sufficiently large real charge. -/
 theorem activeCell_densityError_eventually_inverse_pow (φ : SmoothKernel)
     {L U R H : ℝ} (hL : 0 < L) (hLU : L ≤ U) (hR0 : 0 ≤ R) (hH : 0 ≤ H)
     (hR : ∀ u, φ u ≠ 0 → u ≤ R) (hφ : ∀ u, φ u ≤ H) (P : ℕ) :
-    ∀ᶠ K : ℕ in atTop, ∀ {B : ℝ} {g : BTZEntropy.Construction.FixedFamilyGeometry B}
-      {δ : ℝ} (d : BTZEntropy.Construction.FixedFamilyDatum g K δ)
+    ∀ᶠ a : ℝ in atTop, ∀ {B : ℝ} {g : BTZEntropy.Construction.FixedFamilyGeometry B}
+      {δ : ℝ} (d : BTZEntropy.Construction.FixedFamilyDatum g a δ)
       (F : Finset (ℕ × ℕ)) (I : Finset (d.tail.ActiveSlot d.initialState))
       (x : ℝ), x ∈ Icc L U →
-      |FixedFamilyDatum.activeCellDensityErrorPacket d φ (x * gapFamilyCharge K) F I| /
-        exp (2 * π * gapFamilyCharge K * sqrt (x / 3)) ≤
-          1 / gapFamilyCharge K ^ P := by
+      |FixedFamilyDatum.activeCellDensityErrorPacket d φ (x * gapFamilyCharge a) F I| /
+        exp (2 * π * gapFamilyCharge a * sqrt (x / 3)) ≤
+          1 / gapFamilyCharge a ^ P := by
   have hr := tendsto_gapFamilyCharge_atTop.eventually
     (densityErrorFullPacket_eventually_inverse_pow φ hL hLU hR0 hH hR hφ P)
-  filter_upwards [hr] with K hK
+  filter_upwards [hr] with a ha
   intro B g δ d F I x hx
   rw [FixedFamilyDatum.activeCell_densityErrorPacket_eq d]
-  exact hK x hx F _ _ (fun j => le_max_left _ _) (fun j => le_max_right _ _)
+  exact ha x hx F _ _ (fun j => le_max_left _ _) (fun j => le_max_right _ _)
     (fun j => Filter.Eventually.of_forall (fun e he =>
       FixedFamilyDatum.activeCell_densityErrorPatch_bound d I j e))
 
@@ -207,29 +207,29 @@ than every inverse power of the true BTZ counting scale. The common
 threshold depends only on the prescribed kernel, ratio interval and order. -/
 theorem activeCell_densityError_eventually_btzScale (φ : SmoothKernel)
     {L U : ℝ} (hL : 0 < L) (hLU : L ≤ U) (P : ℕ) :
-    ∀ᶠ K : ℕ in atTop, ∀ {B : ℝ} {g : BTZEntropy.Construction.FixedFamilyGeometry B}
-      {δ : ℝ} (d : BTZEntropy.Construction.FixedFamilyDatum g K δ)
+    ∀ᶠ a : ℝ in atTop, ∀ {B : ℝ} {g : BTZEntropy.Construction.FixedFamilyGeometry B}
+      {δ : ℝ} (d : BTZEntropy.Construction.FixedFamilyDatum g a δ)
       (F : Finset (ℕ × ℕ)) (I : Finset (d.tail.ActiveSlot d.initialState))
       (x : ℝ), x ∈ Icc L U →
-      |FixedFamilyDatum.activeCellDensityErrorPacket d φ (x * gapFamilyCharge K) F I| ≤
-        exp (leadingAction x (gapFamilyCharge K)) /
-          (sqrt (gapFamilyCharge K) * gapFamilyCharge K ^ P) := by
+      |FixedFamilyDatum.activeCellDensityErrorPacket d φ (x * gapFamilyCharge a) F I| ≤
+        exp (leadingAction x (gapFamilyCharge a)) /
+          (sqrt (gapFamilyCharge a) * gapFamilyCharge a ^ P) := by
   obtain ⟨R, H, hR0, hH, hR, hφ⟩ := exists_kernel_upper_bound φ
   filter_upwards [activeCell_densityError_eventually_inverse_pow φ hL hLU
-    hR0 hH hR hφ (P + 1)] with K hK
+    hR0 hH hR hφ (P + 1)] with a ha
   intro B g δ d F I x hx
-  have hc : 1 ≤ gapFamilyCharge K := by
+  have hc : 1 ≤ gapFamilyCharge a := by
     have h := d.charge_large
     unfold shift at h
     linarith
-  have hn := densityError_normalize_exp_bound P hc (hK d F I x hx)
+  have hn := densityError_normalize_exp_bound P hc (ha d F I x hx)
   rw [← leadingAction_eq_btz] at hn
-  have hp : 0 < exp (leadingAction x (gapFamilyCharge K)) /
-      sqrt (gapFamilyCharge K) := div_pos (exp_pos _) (sqrt_pos.mpr (by linarith))
+  have hp : 0 < exp (leadingAction x (gapFamilyCharge a)) /
+      sqrt (gapFamilyCharge a) := div_pos (exp_pos _) (sqrt_pos.mpr (by linarith))
   have hb := (div_le_iff₀ hp).mp hn
   calc
-    _ ≤ 1 / gapFamilyCharge K ^ P *
-        (exp (leadingAction x (gapFamilyCharge K)) / sqrt (gapFamilyCharge K)) := hb
+    _ ≤ 1 / gapFamilyCharge a ^ P *
+        (exp (leadingAction x (gapFamilyCharge a)) / sqrt (gapFamilyCharge a)) := hb
     _ = _ := by ring
 
 end BTZEntropy.Comparison

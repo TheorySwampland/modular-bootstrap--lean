@@ -19,72 +19,72 @@ open ConjectureD
 
 /-- One simultaneous choice of actual construction data. The charge
 threshold precedes every marker and every individual node selector. -/
-abbrev FixedFamilySelector {B : ℝ} (g : FixedFamilyGeometry B) (K₀ : ℕ) :=
-  ∀ (K : ℕ), K₀ ≤ K → ∀ (δ : ℝ), δ ∈ Ico (0 : ℝ) B → FixedFamilyDatum g K δ
+abbrev FixedFamilySelector {B : ℝ} (g : FixedFamilyGeometry B) (a₀ : ℝ) :=
+  ∀ (a : ℝ), a₀ ≤ a → ∀ (δ : ℝ), δ ∈ Ico (0 : ℝ) B → FixedFamilyDatum g a δ
 
 namespace FixedFamilySelector
 
-variable {B : ℝ} {g : FixedFamilyGeometry B} {K₀ : ℕ}
+variable {B : ℝ} {g : FixedFamilyGeometry B} {a₀ : ℝ}
 
-/-- The irrelevant finite prefix and excluded marker parameters are filled
+/-- Parameters below the threshold and excluded marker parameters are filled
 with the empty spectrum. All admitted entries keep their actual data. -/
-def spectrum (σ : FixedFamilySelector g K₀) (K : ℕ) (δ : ℝ) : Spectrum :=
-  if h : K₀ ≤ K ∧ δ ∈ Ico (0 : ℝ) B then
-    (σ K h.1 δ h.2).spectrum
+def spectrum (σ : FixedFamilySelector g a₀) (a : ℝ) (δ : ℝ) : Spectrum :=
+  if h : a₀ ≤ a ∧ δ ∈ Ico (0 : ℝ) B then
+    (σ a h.1 δ h.2).spectrum
   else ⟨∅, fun _ => 0⟩
 
-theorem spectrum_eq (σ : FixedFamilySelector g K₀) {K : ℕ} (hK : K₀ ≤ K)
+theorem spectrum_eq (σ : FixedFamilySelector g a₀) {a : ℝ} (ha : a₀ ≤ a)
     {δ : ℝ} (hδ : δ ∈ Ico (0 : ℝ) B) :
-    σ.spectrum K δ = (σ K hK δ hδ).spectrum := by
-  simp [spectrum, hK, hδ]
+    σ.spectrum a δ = (σ a ha δ hδ).spectrum := by
+  simp [spectrum, ha, hδ]
 
 /-- Admission can express common degree, mass, variation, and reference
 constraints on actual data, without choosing spectra independently. -/
-def admitted (accept : ∀ (K : ℕ) (δ : ℝ), FixedFamilyDatum g K δ → Prop) :
-    Set (FixedFamilySelector g K₀) :=
-  {σ | ∀ (K : ℕ) (hK : K₀ ≤ K) (δ : ℝ) (hδ : δ ∈ Ico (0 : ℝ) B),
-    accept K δ (σ K hK δ hδ)}
+def admitted (accept : ∀ (a : ℝ) (δ : ℝ), FixedFamilyDatum g a δ → Prop) :
+    Set (FixedFamilySelector g a₀) :=
+  {σ | ∀ (a : ℝ) (ha : a₀ ≤ a) (δ : ℝ) (hδ : δ ∈ Ico (0 : ℝ) B),
+    accept a δ (σ a ha δ hδ)}
 
 /-- Pointwise actual data suffice to inhabit the entire selector class.
 The premise concerns finite cells and local repair choices, not spectra. -/
 theorem admitted_nonempty
-    (accept : ∀ (K : ℕ) (δ : ℝ), FixedFamilyDatum g K δ → Prop)
-    (hdata : ∀ (K : ℕ), K₀ ≤ K → ∀ (δ : ℝ), δ ∈ Ico (0 : ℝ) B →
-      ∃ d : FixedFamilyDatum g K δ, accept K δ d) :
-    (admitted (K₀ := K₀) accept).Nonempty := by
+    (accept : ∀ (a : ℝ) (δ : ℝ), FixedFamilyDatum g a δ → Prop)
+    (hdata : ∀ (a : ℝ), a₀ ≤ a → ∀ (δ : ℝ), δ ∈ Ico (0 : ℝ) B →
+      ∃ d : FixedFamilyDatum g a δ, accept a δ d) :
+    (admitted (a₀ := a₀) accept).Nonempty := by
   classical
-  let σ : FixedFamilySelector g K₀ :=
-    fun K hK δ hδ => Classical.choose (hdata K hK δ hδ)
+  let σ : FixedFamilySelector g a₀ :=
+    fun a ha δ hδ => Classical.choose (hdata a ha δ hδ)
   refine ⟨σ, ?_⟩
-  intro K hK δ hδ
-  exact Classical.choose_spec (hdata K hK δ hδ)
+  intro a ha δ hδ
+  exact Classical.choose_spec (hdata a ha δ hδ)
 
 /-- Every retained datum realizes the fixed cutoff in its own literal
 permanent spectrum, uniformly in every selector of any nonempty subclass. -/
-theorem uniformFixedCutoffFamily (hB : 0 < B) (hK₀ : 1 ≤ K₀)
-    (selectors : Set (FixedFamilySelector g K₀)) (hselectors : selectors.Nonempty) :
+theorem uniformFixedCutoffFamily (hB : 0 < B) (ha₀ : 1 ≤ a₀)
+    (selectors : Set (FixedFamilySelector g a₀)) (hselectors : selectors.Nonempty) :
     UniformFixedCutoffFamily B selectors spectrum := by
-  refine ⟨hB, hselectors, K₀, hK₀, ?_⟩
-  intro σ _ K hK δ hδ
-  rw [σ.spectrum_eq hK hδ]
-  exact (σ K hK δ hδ).realizesFixedCutoff
+  refine ⟨hB, hselectors, a₀, ha₀, ?_⟩
+  intro σ _ a ha δ hδ
+  rw [σ.spectrum_eq ha hδ]
+  exact (σ a ha δ hδ).realizesFixedCutoff
 
 /-- Uniform construction from a specified common admission condition.
 The nonempty class retains all admitted node choices and their histories. -/
-theorem uniformFixedCutoffFamily_of_data (hB : 0 < B) (hK₀ : 1 ≤ K₀)
-    (accept : ∀ (K : ℕ) (δ : ℝ), FixedFamilyDatum g K δ → Prop)
-    (hdata : ∀ (K : ℕ), K₀ ≤ K → ∀ (δ : ℝ), δ ∈ Ico (0 : ℝ) B →
-      ∃ d : FixedFamilyDatum g K δ, accept K δ d) :
-    UniformFixedCutoffFamily B (admitted (K₀ := K₀) accept) spectrum :=
-  uniformFixedCutoffFamily hB hK₀ _ (admitted_nonempty accept hdata)
+theorem uniformFixedCutoffFamily_of_data (hB : 0 < B) (ha₀ : 1 ≤ a₀)
+    (accept : ∀ (a : ℝ) (δ : ℝ), FixedFamilyDatum g a δ → Prop)
+    (hdata : ∀ (a : ℝ), a₀ ≤ a → ∀ (δ : ℝ), δ ∈ Ico (0 : ℝ) B →
+      ∃ d : FixedFamilyDatum g a δ, accept a δ d) :
+    UniformFixedCutoffFamily B (admitted (a₀ := a₀) accept) spectrum :=
+  uniformFixedCutoffFamily hB ha₀ _ (admitted_nonempty accept hdata)
 
 /-- The selected spectrum and finite state prefix refer to the same datum.
 This exposes the exact node list needed by compact-support observables. -/
-theorem permanentAtomList_eq (σ : FixedFamilySelector g K₀) {K : ℕ} (hK : K₀ ≤ K)
+theorem permanentAtomList_eq (σ : FixedFamilySelector g a₀) {a : ℝ} (ha : a₀ ≤ a)
     {δ : ℝ} (hδ : δ ∈ Ico (0 : ℝ) B) (n : ℕ) :
-    (σ K hK δ hδ).permanentData.permanentAtomList (g.start + n) =
-      (δ, 0) :: ((σ K hK δ hδ).state n).nodes :=
-  (σ K hK δ hδ).permanentAtomList_eq n
+    (σ a ha δ hδ).permanentData.permanentAtomList (g.start + n) =
+      (δ, 0) :: ((σ a ha δ hδ).state n).nodes :=
+  (σ a ha δ hδ).permanentAtomList_eq n
 
 end FixedFamilySelector
 

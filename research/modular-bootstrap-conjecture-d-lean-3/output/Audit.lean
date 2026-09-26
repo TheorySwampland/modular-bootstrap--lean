@@ -1,10 +1,10 @@
-import ConjectureD.Counterexample
-import ConjectureD.GapFamily
+import ConjectureD
+import BTZEntropy
 
--- Run with `lake env lean Audit.lean` from the project root.
-#print axioms ConjectureD.markerFamilyExists
-#print axioms ConjectureD.counterexample_above_every_charge
-#print axioms ConjectureD.not_uniformConjectureD
+/-! Axiom audit of Theorem 2.2 and Proposition 2.3. -/
 #print axioms ConjectureD.proportionalGapFamilyExists
 #print axioms ConjectureD.fixedGapFamilyExists
 #print axioms ConjectureD.gap_families
+#print axioms BTZEntropy.smoothBTZFamily_fixedCutoff
+#print axioms BTZEntropy.smoothBTZFamily_exists
+#print axioms BTZEntropy.smoothBTZEntropy_fixedGap

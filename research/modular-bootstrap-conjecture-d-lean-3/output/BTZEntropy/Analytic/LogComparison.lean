@@ -6,8 +6,8 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 This module proves the logarithmic step of Proposition 2.3. Its inputs are
 explicit relative count estimates and a positive reference; it does not
-assume the desired entropy comparison. The construction and reference saddle
-estimates that will supply these inputs are separate analytic results.
+assume the desired entropy comparison. Separate construction and reference
+saddle estimates supply these inputs.
 -/
 
 noncomputable section
@@ -41,22 +41,22 @@ theorem count_pos_and_log_error {N R : ℝ} (hR : 0 < R)
 
 /-- Positivity of a reference count uniformly on each compact positive
 energy-ratio interval. It is independent of the gap and node selector. -/
-def UniformReferencePositive (reference : ℕ → ℝ → ℝ) : Prop :=
+def UniformReferencePositive (reference : ℝ → ℝ → ℝ) : Prop :=
   ∀ L U : ℝ, 0 < L → L ≤ U →
-    ∃ K₀ : ℕ, 1 ≤ K₀ ∧ ∀ K, K₀ ≤ K → ∀ x ∈ Icc L U, 0 < reference K x
+    ∃ a₀ : ℝ, 1 ≤ a₀ ∧ ∀ a, a₀ ≤ a → ∀ x ∈ Icc L U, 0 < reference a x
 
 /-- Uniform relative matching through each positive inverse-power order. -/
 def UniformRelativeMatching {ι : Type u} (B : ℝ) (selectors : Set ι)
-    (family : ι → ℕ → ℝ → ConjectureD.Spectrum) (φ : SmoothKernel)
-    (reference : ℕ → ℝ → ℝ) : Prop :=
+    (family : ι → ℝ → ℝ → ConjectureD.Spectrum) (φ : SmoothKernel)
+    (reference : ℝ → ℝ → ℝ) : Prop :=
   UniformReferencePositive reference ∧
     ∀ q : ℕ, 1 ≤ q → UniformRemainder B selectors q
-      (fun σ K δ x => smoothCount φ (ConjectureD.gapFamilyCharge K) (family σ K δ)
-        (x * ConjectureD.gapFamilyCharge K) / reference K x - 1)
+      (fun σ a δ x => smoothCount φ (ConjectureD.gapFamilyCharge a) (family σ a δ)
+        (x * ConjectureD.gapFamilyCharge a) / reference a x - 1)
 
 theorem uniformCountPositive_of_relative_matching {ι : Type u} {B : ℝ}
-    {selectors : Set ι} {family : ι → ℕ → ℝ → ConjectureD.Spectrum}
-    {φ : SmoothKernel} {reference : ℕ → ℝ → ℝ}
+    {selectors : Set ι} {family : ι → ℝ → ℝ → ConjectureD.Spectrum}
+    {φ : SmoothKernel} {reference : ℝ → ℝ → ℝ}
     (hmatch : UniformRelativeMatching B selectors family φ reference) :
     UniformCountPositive B selectors family φ := by
   intro L U hL hLU
@@ -65,50 +65,50 @@ theorem uniformCountPositive_of_relative_matching {ι : Type u} {B : ℝ}
   obtain ⟨Ns, hs⟩ := eventually_atTop.1 (eventually_const_div_charge_pow_le_half C
     (q := 1) (by omega))
   refine ⟨max Nr (max Ne Ns), hNr.trans (le_max_left _ _), ?_⟩
-  intro σ hσ K hK δ hδ x hx
-  have hKr : Nr ≤ K := (le_max_left _ _).trans hK
-  have hKe : Ne ≤ K := (le_max_left Ne Ns).trans ((le_max_right _ _).trans hK)
-  have hKs : Ns ≤ K := (le_max_right Ne Ns).trans ((le_max_right _ _).trans hK)
-  exact (count_pos_and_log_error (hr K hKr x hx)
-    ((he σ hσ K hKe δ hδ x hx).trans (hs K hKs))).1
+  intro σ hσ a ha δ hδ x hx
+  have har : Nr ≤ a := (le_max_left _ _).trans ha
+  have hae : Ne ≤ a := (le_max_left Ne Ns).trans ((le_max_right _ _).trans ha)
+  have has : Ns ≤ a := (le_max_right Ne Ns).trans ((le_max_right _ _).trans ha)
+  exact (count_pos_and_log_error (hr a har x hx)
+    ((he σ hσ a hae δ hδ x hx).trans (hs a has))).1
 
 theorem uniform_log_error_of_relative_matching {ι : Type u} {B : ℝ}
-    {selectors : Set ι} {family : ι → ℕ → ℝ → ConjectureD.Spectrum}
-    {φ : SmoothKernel} {reference : ℕ → ℝ → ℝ}
+    {selectors : Set ι} {family : ι → ℝ → ℝ → ConjectureD.Spectrum}
+    {φ : SmoothKernel} {reference : ℝ → ℝ → ℝ}
     (hmatch : UniformRelativeMatching B selectors family φ reference)
     (q : ℕ) (hq : 1 ≤ q) :
-    UniformRemainder B selectors q (fun σ K δ x =>
-      smoothEntropy φ (ConjectureD.gapFamilyCharge K) (family σ K δ)
-        (x * ConjectureD.gapFamilyCharge K) - Real.log (reference K x)) := by
+    UniformRemainder B selectors q (fun σ a δ x =>
+      smoothEntropy φ (ConjectureD.gapFamilyCharge a) (family σ a δ)
+        (x * ConjectureD.gapFamilyCharge a) - Real.log (reference a x)) := by
   intro L U hL hLU
   obtain ⟨Nr, hNr, hr⟩ := hmatch.1 L U hL hLU
   obtain ⟨C, hC, Ne, hNe, he⟩ := hmatch.2 q hq L U hL hLU
   obtain ⟨Ns, hs⟩ := eventually_atTop.1 (eventually_const_div_charge_pow_le_half C hq)
   refine ⟨2 * C, mul_pos (by norm_num) hC, max Nr (max Ne Ns),
     hNr.trans (le_max_left _ _), ?_⟩
-  intro σ hσ K hK δ hδ x hx
-  have hKr : Nr ≤ K := (le_max_left _ _).trans hK
-  have hKe : Ne ≤ K := (le_max_left Ne Ns).trans ((le_max_right _ _).trans hK)
-  have hKs : Ns ≤ K := (le_max_right Ne Ns).trans ((le_max_right _ _).trans hK)
-  have heb := he σ hσ K hKe δ hδ x hx
-  have hlog := (count_pos_and_log_error (hr K hKr x hx) (heb.trans (hs K hKs))).2
+  intro σ hσ a ha δ hδ x hx
+  have har : Nr ≤ a := (le_max_left _ _).trans ha
+  have hae : Ne ≤ a := (le_max_left Ne Ns).trans ((le_max_right _ _).trans ha)
+  have has : Ns ≤ a := (le_max_right Ne Ns).trans ((le_max_right _ _).trans ha)
+  have heb := he σ hσ a hae δ hδ x hx
+  have hlog := (count_pos_and_log_error (hr a har x hx) (heb.trans (hs a has))).2
   dsimp [smoothEntropy]
   calc
-    _ ≤ 2 * |smoothCount φ (ConjectureD.gapFamilyCharge K) (family σ K δ)
-        (x * ConjectureD.gapFamilyCharge K) / reference K x - 1| := hlog
-    _ ≤ 2 * (C / ConjectureD.gapFamilyCharge K ^ q) :=
+    _ ≤ 2 * |smoothCount φ (ConjectureD.gapFamilyCharge a) (family σ a δ)
+        (x * ConjectureD.gapFamilyCharge a) / reference a x - 1| := hlog
+    _ ≤ 2 * (C / ConjectureD.gapFamilyCharge a ^ q) :=
       mul_le_mul_of_nonneg_left heb (by norm_num)
-    _ = (2 * C) / ConjectureD.gapFamilyCharge K ^ q := by ring
+    _ = (2 * C) / ConjectureD.gapFamilyCharge a ^ q := by ring
 
 /-- The relative count comparison and the reference log expansion give the
 full entropy target with exactly the required `P+1` remainder order. -/
 theorem uniformSmoothEntropyExpansion_of_relative_matching {ι : Type u} {B : ℝ}
-    {selectors : Set ι} {family : ι → ℕ → ℝ → ConjectureD.Spectrum}
-    {φ : SmoothKernel} {reference : ℕ → ℝ → ℝ}
+    {selectors : Set ι} {family : ι → ℝ → ℝ → ConjectureD.Spectrum}
+    {φ : SmoothKernel} {reference : ℝ → ℝ → ℝ}
     (hmatch : UniformRelativeMatching B selectors family φ reference)
     (href : ∀ P : ℕ, UniformRemainder B selectors (P + 1)
-      (fun _ K _ x => Real.log (reference K x) -
-        entropyTruncation φ x (ConjectureD.gapFamilyCharge K) P)) :
+      (fun _ a _ x => Real.log (reference a x) -
+        entropyTruncation φ x (ConjectureD.gapFamilyCharge a) P)) :
     UniformSmoothEntropyExpansion B selectors family φ := by
   refine ⟨uniformCountPositive_of_relative_matching hmatch, ?_⟩
   intro P

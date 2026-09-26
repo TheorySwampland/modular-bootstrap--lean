@@ -27,8 +27,8 @@ open ConjectureD ConjectureD.Construction ConjectureD.Analytic
 /-- The common local admission condition for the explicit fixed geometry.
 It fixes the actual reference and degrees, and retains the quantitative
 bounds of the same selected initial and tail cells. -/
-def fixedFamilyAdmission (B : ℝ) (K : ℕ) (δ : ℝ)
-    (d : FixedFamilyDatum (fixedFamilyGeometry B) K δ) : Prop :=
+def fixedFamilyAdmission (B : ℝ) (a : ℝ) (δ : ℝ)
+    (d : FixedFamilyDatum (fixedFamilyGeometry B) a δ) : Prop :=
   d.UsesFixedReference (fixedFamilyGeometry_clearing_one B) ∧
     d.HasBounds (fixedFamilyBounds (fixedFamilyGeometry B))
 
@@ -36,8 +36,8 @@ def fixedFamilyAdmission (B : ℝ) (K : ℕ) (δ : ℝ)
 actual initial cells and a local tail selector obeying the common bounds.
 This constructs data; no existence of a spectrum is assumed. -/
 theorem eventually_actualFixedFamilyDatum (B : ℝ) :
-    ∀ᶠ K : ℕ in atTop, ∀ δ ∈ Ico (0 : ℝ) B,
-      ∃ d : FixedFamilyDatum (fixedFamilyGeometry B) K δ, fixedFamilyAdmission B K δ d := by
+    ∀ᶠ a : ℝ in atTop, ∀ δ ∈ Ico (0 : ℝ) B,
+      ∃ d : FixedFamilyDatum (fixedFamilyGeometry B) a δ, fixedFamilyAdmission B a δ d := by
   let g := fixedFamilyGeometry B
   have hb : 1 ≤ g.clearing := fixedFamilyGeometry_clearing_one B
   have hU : 1 ≤ g.upper := by have := fixedFamilyGeometry_upper_sixteen B; linarith
@@ -50,41 +50,41 @@ theorem eventually_actualFixedFamilyDatum (B : ℝ) :
   obtain ⟨A, _, _, hbudget⟩ := exists_fixedBand_initialRepair_bound
     (realInitialRows g.radius) hb (fixedFamilyGeometry_ratio_one B) hU
     (fixedFamilyGeometry_upper_eq_ratio B) (by norm_num : (0 : ℝ) < 1 / 8)
-  filter_upwards [eventually_on_gapFamilyShift hc, eventually_on_gapFamilyShift ht,
-    eventually_gapFamilyShift_ge A, eventually_gapFamilyShift_ge 100] with K hc ht hA ha100
-  rw [← shift_gapFamilyCharge K] at hc ht hA ha100
+  filter_upwards [hc, ht, eventually_ge_atTop A, eventually_ge_atTop (100 : ℝ)]
+    with a hc ht hA ha100
+  rw [← shift_gapFamilyCharge a] at hc ht hA ha100
   obtain ⟨ha, hba, hcells⟩ := hc
   intro δ hδ
   have hδb : δ ≤ g.clearing := hδ.2.le.trans g.cutoff_le
   let cells : ∀ J : realInitialRows g.radius,
       InitialReferenceCell J (max g.clearing |(J : ℝ)|) g.upper
-        (fixedBandDegree (shift (gapFamilyCharge K)) g.upper)
-        (fixedCutoffReferenceDensity (shift (gapFamilyCharge K)) g.clearing δ ha hb J) :=
+        (fixedBandDegree (shift (gapFamilyCharge a)) g.upper)
+        (fixedCutoffReferenceDensity (shift (gapFamilyCharge a)) g.clearing δ ha hb J) :=
     fun J => Classical.choice (hcells δ hδ.1 hδb J (by
       rw [← fixedFamilyGeometry_radius_eq B]
       exact (mem_realInitialRows g.radius_nonneg J).mp J.property))
   let tail := Classical.choice ht
-  let d : FixedFamilyDatum g K δ := {
+  let d : FixedFamilyDatum g a δ := {
     marker_nonneg := hδ.1
     marker_lt := hδ.2
     charge_large := ha100
-    initialDegree := fixedBandDegree (shift (gapFamilyCharge K)) g.upper
-    tailDegree := realTailMomentDegree canonicalTailMomentMultiplier (shift (gapFamilyCharge K))
-    density := fixedCutoffReferenceDensity (shift (gapFamilyCharge K)) g.clearing δ ha hb
-    reference := ReferenceOutput.fixedCutoff (shift (gapFamilyCharge K)) g.clearing δ ha hb hδ.1 hδb
+    initialDegree := fixedBandDegree (shift (gapFamilyCharge a)) g.upper
+    tailDegree := realTailMomentDegree canonicalTailMomentMultiplier (shift (gapFamilyCharge a))
+    density := fixedCutoffReferenceDensity (shift (gapFamilyCharge a)) g.clearing δ ha hb
+    reference := ReferenceOutput.fixedCutoff (shift (gapFamilyCharge a)) g.clearing δ ha hb hδ.1 hδb
     initialCell := cells
     tail := tail
     density_thermal := fun j _ hpos =>
-      fixedCutoffReferenceDensity_thermal_integrable (shift (gapFamilyCharge K))
+      fixedCutoffReferenceDensity_thermal_integrable (shift (gapFamilyCharge a))
         g.clearing δ ha hb hδ.1 hδb j hpos
     density_zero := fixedCutoffReferenceDensity_ae_eq_zero_below_cutoff
-      (shift (gapFamilyCharge K)) g.clearing δ ha hb
+      (shift (gapFamilyCharge a)) g.clearing δ ha hb
     reference_output := fun j _ hpos =>
       fixedCutoffReferenceThermalMeasure_eq_marker_add_density
-        (shift (gapFamilyCharge K)) g.clearing δ ha hb hδ.1 hδb j hpos
+        (shift (gapFamilyCharge a)) g.clearing δ ha hb hδ.1 hδb j hpos
     reference_error := by
       intro j E hE
-      apply fixedCutoffReferenceDensity_uniform_error (shift (gapFamilyCharge K))
+      apply fixedCutoffReferenceDensity_uniform_error (shift (gapFamilyCharge a))
         g.clearing δ ha hb hδ.1 hδb E j
         (fixedFamilyGeometry_clearing_threshold B) hba
       · rw [← fixedFamilyGeometry_radius_eq B]
@@ -92,28 +92,28 @@ theorem eventually_actualFixedFamilyDatum (B : ℝ) :
       · exact (le_max_right _ _).trans hE
     initial_error := by
       intro j E hE
-      have h := hbudget (shift (gapFamilyCharge K)) hA ha δ hδ.1 hδb cells j E hE
+      have h := hbudget (shift (gapFamilyCharge a)) hA ha δ hδ.1 hδb cells j E hE
       exact h.trans_eq (by ring) }
   have hmodel : d.UsesFixedReference hb := ⟨rfl, rfl, rfl, rfl⟩
   exact ⟨d, hmodel, d.hasBounds_of_usesFixedReference hb hmodel
     (fixedFamilyGeometry_ratio_one B) hba⟩
 
-/-- A single natural charge threshold for all admitted markers and cells. -/
+/-- A single real charge threshold for all admitted markers and cells. -/
 theorem exists_actualFixedFamilyThreshold (B : ℝ) :
-    ∃ K₀ : ℕ, 1 ≤ K₀ ∧ ∀ K : ℕ, K₀ ≤ K → ∀ δ ∈ Ico (0 : ℝ) B,
-      ∃ d : FixedFamilyDatum (fixedFamilyGeometry B) K δ, fixedFamilyAdmission B K δ d := by
+    ∃ a₀ : ℝ, 1 ≤ a₀ ∧ ∀ a : ℝ, a₀ ≤ a → ∀ δ ∈ Ico (0 : ℝ) B,
+      ∃ d : FixedFamilyDatum (fixedFamilyGeometry B) a δ, fixedFamilyAdmission B a δ d := by
   obtain ⟨N, hN⟩ := eventually_atTop.mp (eventually_actualFixedFamilyDatum B)
-  exact ⟨max N 1, le_max_right _ _, fun K hK => hN K ((le_max_left _ _).trans hK)⟩
+  exact ⟨max N 1, le_max_right _ _, fun a ha => hN a ((le_max_left _ _).trans ha)⟩
 
-def fixedFamilyThreshold (B : ℝ) : ℕ := Classical.choose (exists_actualFixedFamilyThreshold B)
+def fixedFamilyThreshold (B : ℝ) : ℝ := Classical.choose (exists_actualFixedFamilyThreshold B)
 
 theorem fixedFamilyThreshold_pos (B : ℝ) : 1 ≤ fixedFamilyThreshold B :=
   (Classical.choose_spec (exists_actualFixedFamilyThreshold B)).1
 
-theorem fixedFamilyThreshold_spec (B : ℝ) (K : ℕ) (hK : fixedFamilyThreshold B ≤ K)
+theorem fixedFamilyThreshold_spec (B : ℝ) (a : ℝ) (ha : fixedFamilyThreshold B ≤ a)
     (δ : ℝ) (hδ : δ ∈ Ico (0 : ℝ) B) :
-    ∃ d : FixedFamilyDatum (fixedFamilyGeometry B) K δ, fixedFamilyAdmission B K δ d :=
-  (Classical.choose_spec (exists_actualFixedFamilyThreshold B)).2 K hK δ hδ
+    ∃ d : FixedFamilyDatum (fixedFamilyGeometry B) a δ, fixedFamilyAdmission B a δ d :=
+  (Classical.choose_spec (exists_actualFixedFamilyThreshold B)).2 a ha δ hδ
 
 /-- Selectors are simultaneous choices of the actual cell data, retaining
 the state history and the permanent spectrum of each admitted entry. -/
@@ -123,7 +123,7 @@ abbrev ActualFixedFamilySelector (B : ℝ) :=
 def fixedFamilySelectors (B : ℝ) : Set (ActualFixedFamilySelector B) :=
   FixedFamilySelector.admitted (fixedFamilyAdmission B)
 
-def fixedFamilySpectrum (B : ℝ) : ActualFixedFamilySelector B → ℕ → ℝ → Spectrum :=
+def fixedFamilySpectrum (B : ℝ) : ActualFixedFamilySelector B → ℝ → ℝ → Spectrum :=
   FixedFamilySelector.spectrum
 
 theorem fixedFamilySelectors_nonempty (B : ℝ) : (fixedFamilySelectors B).Nonempty :=
@@ -132,26 +132,26 @@ theorem fixedFamilySelectors_nonempty (B : ℝ) : (fixedFamilySelectors B).Nonem
 /-- Membership exposes the quantitative and exact-reference conditions of
 the same datum used by the spectrum and its state history. -/
 theorem fixedFamily_selected_admission {B : ℝ} {σ : ActualFixedFamilySelector B}
-    (hσ : σ ∈ fixedFamilySelectors B) {K : ℕ} (hK : fixedFamilyThreshold B ≤ K)
+    (hσ : σ ∈ fixedFamilySelectors B) {a : ℝ} (ha : fixedFamilyThreshold B ≤ a)
     {δ : ℝ} (hδ : δ ∈ Ico (0 : ℝ) B) :
-    fixedFamilyAdmission B K δ (σ K hK δ hδ) := hσ K hK δ hδ
+    fixedFamilyAdmission B a δ (σ a ha δ hδ) := hσ a ha δ hδ
 
 theorem fixedFamily_selected_hasBounds {B : ℝ} {σ : ActualFixedFamilySelector B}
-    (hσ : σ ∈ fixedFamilySelectors B) {K : ℕ} (hK : fixedFamilyThreshold B ≤ K)
+    (hσ : σ ∈ fixedFamilySelectors B) {a : ℝ} (ha : fixedFamilyThreshold B ≤ a)
     {δ : ℝ} (hδ : δ ∈ Ico (0 : ℝ) B) :
-    (σ K hK δ hδ).HasBounds (fixedFamilyBounds (fixedFamilyGeometry B)) :=
-  (fixedFamily_selected_admission hσ hK hδ).2
+    (σ a ha δ hδ).HasBounds (fixedFamilyBounds (fixedFamilyGeometry B)) :=
+  (fixedFamily_selected_admission hσ ha hδ).2
 
 /-- The literal finite initial packet has the common square-root charge
 mass scale, including its actual repeated-node multiplicities. -/
 theorem fixedFamily_selected_initial_count_le {B : ℝ} {σ : ActualFixedFamilySelector B}
-    (hσ : σ ∈ fixedFamilySelectors B) {K : ℕ} (hK : fixedFamilyThreshold B ≤ K)
+    (hσ : σ ∈ fixedFamilySelectors B) {a : ℝ} (ha : fixedFamilyThreshold B ≤ a)
     {δ : ℝ} (hδ : δ ∈ Ico (0 : ℝ) B) :
-    ((σ K hK δ hδ).initialState.nodes.length : ℝ) ≤
+    ((σ a ha δ hδ).initialState.nodes.length : ℝ) ≤
       ((realInitialRows (fixedFamilyGeometry B).radius).card : ℝ) *
-        fixedFamilyInitialMassBound (fixedFamilyGeometry B) K := by
+        fixedFamilyInitialMassBound (fixedFamilyGeometry B) a := by
   simpa [fixedFamilyBounds] using
-    (fixedFamily_selected_hasBounds hσ hK hδ).initial_nodes_length_le
+    (fixedFamily_selected_hasBounds hσ ha hδ).initial_nodes_length_le
 
 /-- A genuine fixed-cutoff family, uniform in every marker and every
 admitted selector, with the complete data and bounds retained. -/

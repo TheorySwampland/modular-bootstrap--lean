@@ -2,7 +2,7 @@ import ConjectureD.Construction.ProportionalParameter
 import ConjectureD.Construction.InitialRepairBudget
 
 /-!
-# Initial repair budget on the complete charge sequence
+# Initial repair budget for every sufficiently large real charge
 
 The rounded degree changes the endpoint and repair-band constants by a
 factor of two. A single auxiliary ratio absorbs these fixed losses before
@@ -57,32 +57,35 @@ theorem proportionalRepair_exponent_le {a Ck CU CB ρ : ℝ} {s : ℕ}
         _ = _ := by ring
     _ ≤ _ := by simpa only [mul_comm (log ρ)] using hgain'
 
-/-- Every polynomial prefactor has a threshold on all integer charges,
+/-- Every polynomial prefactor has a threshold on all real charges,
 once the fixed logarithmic gain is available. -/
 theorem exists_proportionalRepair_budget {A Ck CU CB ρ : ℝ} {s : ℕ} (p : ℕ)
     (hA : 0 ≤ A) (hCU : 0 ≤ CU) (hCB : 0 ≤ CB) (hρ : 0 < ρ) (hs : 1 ≤ s)
     (hgain : Ck + 2 * CU / (s : ℝ) + 12 * CB / (s : ℝ) + 1 ≤ log ρ) :
-    ∃ K₀ : ℕ, 1 ≤ K₀ ∧ ∀ K : ℕ, K₀ ≤ K →
-      A * (1 + 100 * (K : ℝ) / 31 +
-          (2 * proportionalCutoff (100 * (K : ℝ) / 31) s + 4)) ^ p *
-        exp (Ck * (proportionalDegree (100 * (K : ℝ) / 31) s : ℝ) +
-          CU * proportionalCutoff (100 * (K : ℝ) / 31) s +
-          CB * (2 * proportionalCutoff (100 * (K : ℝ) / 31) s + 4)) /
-          ρ ^ proportionalDegree (100 * (K : ℝ) / 31) s ≤ 1 / 8 := by
+    ∃ a₀ : ℝ, 1 ≤ a₀ ∧ ∀ a : ℝ, a₀ ≤ a →
+      A * (1 + a +
+          (2 * proportionalCutoff a s + 4)) ^ p *
+        exp (Ck * (proportionalDegree a s : ℝ) +
+          CU * proportionalCutoff a s +
+          CB * (2 * proportionalCutoff a s + 4)) /
+          ρ ^ proportionalDegree a s ≤ 1 / 8 := by
   obtain ⟨n, hn⟩ := exists_nat_ge
     (8 * (A * (2 * (s : ℝ) + 14) ^ p) * ((p + 1).factorial : ℝ))
-  obtain ⟨K₁, hK₁pos, hK₁⟩ := exists_proportionalParameter_degree_threshold hs n
-  obtain ⟨K₂, _, hK₂⟩ := exists_proportionalParameter_charge_threshold ((s : ℝ) ^ 2)
-  refine ⟨max K₁ K₂, hK₁pos.trans (le_max_left _ _), ?_⟩
-  intro K hK
-  obtain ⟨hk, hlarge⟩ := hK₁ K ((le_max_left _ _).trans hK)
-  have hcharge := hK₂ K ((le_max_right _ _).trans hK)
+  obtain ⟨a₁, ha₁pos, ha₁⟩ := exists_proportionalParameter_degree_threshold hs n
+  obtain ⟨a₂, _, ha₂⟩ := exists_proportionalParameter_charge_threshold ((s : ℝ) ^ 2)
+  refine ⟨max a₁ a₂, ha₁pos.trans (le_max_left _ _), ?_⟩
+  intro a ha
+  obtain ⟨hk, hlarge⟩ := ha₁ a ((le_max_left _ _).trans ha)
+  have hcharge := ha₂ a ((le_max_right _ _).trans ha)
   have hspos : (0 : ℝ) < s := by exact_mod_cast (show 0 < s by omega)
-  have hU : 1 ≤ proportionalCutoff (100 * (K : ℝ) / 31) s := by
+  have hU : 1 ≤ proportionalCutoff a s := by
     unfold proportionalCutoff
     exact (le_div_iff₀ (by positivity)).mpr (by simpa using hcharge)
-  apply initialRepair_budget_of_degree p (proportionalDegree (100 * (K : ℝ) / 31) s)
-    hA (by unfold proportionalCutoff; positivity) hρ
+  apply initialRepair_budget_of_degree p (proportionalDegree a s)
+    hA (by
+      have ha0 : 0 ≤ a := (sq_nonneg (s : ℝ)).trans hcharge
+      unfold proportionalCutoff
+      positivity) hρ
     (proportionalRepair_polynomial_base_le hs hlarge hU)
   · exact hn.trans (by exact_mod_cast hk)
   · exact proportionalRepair_exponent_le hCU hCB hs hlarge hU hgain
@@ -96,13 +99,13 @@ theorem exists_proportionalRepair_budget_ratio {Ck CU CB : ℝ}
         Ck + 2 * CU / (s : ℝ) + 12 * CB / (s : ℝ) + 1 ≤
           log (initialRepairRatio s) ∧
         ∀ A : ℝ, 0 ≤ A → ∀ p : ℕ,
-          ∃ K₀ : ℕ, 1 ≤ K₀ ∧ ∀ K : ℕ, K₀ ≤ K →
-            A * (1 + 100 * (K : ℝ) / 31 +
-                (2 * proportionalCutoff (100 * (K : ℝ) / 31) s + 4)) ^ p *
-              exp (Ck * (proportionalDegree (100 * (K : ℝ) / 31) s : ℝ) +
-                CU * proportionalCutoff (100 * (K : ℝ) / 31) s +
-                CB * (2 * proportionalCutoff (100 * (K : ℝ) / 31) s + 4)) /
-                (initialRepairRatio s) ^ proportionalDegree (100 * (K : ℝ) / 31) s ≤
+          ∃ a₀ : ℝ, 1 ≤ a₀ ∧ ∀ a : ℝ, a₀ ≤ a →
+            A * (1 + a +
+                (2 * proportionalCutoff a s + 4)) ^ p *
+              exp (Ck * (proportionalDegree a s : ℝ) +
+                CU * proportionalCutoff a s +
+                CB * (2 * proportionalCutoff a s + 4)) /
+                (initialRepairRatio s) ^ proportionalDegree a s ≤
                   1 / 8 := by
   obtain ⟨s₀, hs₀, hgain⟩ := exists_initialRepair_log_gain
     (CU := 2 * CU) (CB := 2 * CB) (H := 1) hCk (by positivity) (by positivity)

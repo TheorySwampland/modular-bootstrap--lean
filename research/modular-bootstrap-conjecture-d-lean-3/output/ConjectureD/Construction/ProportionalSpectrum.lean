@@ -70,27 +70,26 @@ namespace ConjectureD
 open Construction
 
 /-- Theorem 2.2(i), including the complete real interval of ratios, the
-prescribed charge sequence, full character admissibility, unit scalar first
+all sufficiently large real charges, full character admissibility, unit scalar first
 primary, and the strict normalized-dimension limit. -/
 theorem proportionalGapFamilyExists : ProportionalGapFamilyExists := by
   apply proportionalGapFamilyExists_of_eventually_realizesGap
   obtain ⟨R, s, _, _, _, κ₀, hκ₀, hdata⟩ := exists_proportional_initial_data
   refine ⟨κ₀, hκ₀, ?_⟩
   intro κ hκ hκlt
-  obtain ⟨K₀, _, hK₀⟩ := hdata κ hκ hκlt
+  obtain ⟨a₀, _, ha₀⟩ := hdata κ hκ hκlt
   let t : ℝ := (markerReferenceRadius : ℝ) * κ / 2
   have hR : (3 : ℝ) < markerReferenceRadius := by
     exact_mod_cast markerReferenceRadius_gt_three
   have hRpos : (0 : ℝ) < markerReferenceRadius := by linarith
   have ht : 0 < t := by dsimp [t]; positivity
-  filter_upwards [eventually_ge_atTop K₀,
-    eventually_gapFamilyShift_ge (realCanonicalTailThreshold ht : ℝ)] with K hK htail
-  obtain ⟨ha, hb, hU, hnb, hba, hTU, hUa, cells, hrepair⟩ := hK₀ K hK
-  have hradius : 2 ≤ (markerReferenceRadius : ℝ) * (κ * gapFamilyShift K) := by
+  filter_upwards [eventually_ge_atTop a₀,
+    eventually_ge_atTop (realCanonicalTailThreshold ht : ℝ)] with a haThreshold htail
+  obtain ⟨ha, hb, hU, hnb, hba, hTU, hUa, cells, hrepair⟩ := ha₀ a haThreshold
+  have hradius : 2 ≤ (markerReferenceRadius : ℝ) * (κ * a) := by
     have h := mul_le_mul_of_nonneg_left hb (by linarith : (0 : ℝ) ≤ markerReferenceRadius)
-    change 2 ≤ (markerReferenceRadius : ℝ) * (κ * (100 * (K : ℝ) / 31))
     linarith
-  exact exists_spectrum_of_marker_initial_cells ht (shift_gapFamilyCharge K) ha hb hU hUa
+  exact exists_spectrum_of_marker_initial_cells ht (shift_gapFamilyCharge a) ha hb hU hUa
     hnb hba hTU htail (ray_le_floor_layerStart hradius) cells hrepair
 
 end ConjectureD

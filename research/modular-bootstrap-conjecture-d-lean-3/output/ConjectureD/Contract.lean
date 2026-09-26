@@ -4,10 +4,8 @@ import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Mathlib.Tactic.Linarith
 
 /-!
-# Public formulation of the original Conjecture D
+# Spectral class and character expansion
 
-The source is `def:torus`, `def:pure`, and `conj:D` of the conjectures
-manuscript at commit `755460af76c93d9468280a52d8010ad09aa78dc6`.
 The support is a set of distinct weight pairs; multiplicities are natural
 numbers required to be positive on that support. The vacuum is the separate
 single character product in `partitionFunction`.
@@ -82,12 +80,6 @@ def HasGap (s : Spectrum) (g : ℝ) : Prop :=
 /-- The source's least dimension whenever an attained minimum exists. -/
 def firstDimension (s : Spectrum) : ℝ := sInf (dimension '' s.support)
 
-/-- The original uniform formulation of Conjecture D. -/
-def UniformConjectureD : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 1 < C ∧
-    ∀ c : ℝ, C ≤ c → ∀ s : Spectrum, PureAdmissible c s →
-      firstDimension s ≤ (1 / 12 + ε) * c
-
 theorem eta_ne_zero (τ : ℍ) : ModularForm.eta τ ≠ 0 :=
   ModularForm.eta_ne_zero τ.2
 
@@ -142,15 +134,5 @@ theorem TorusAdmissible.hasGap_firstDimension {c : ℝ} {s : Spectrum}
     HasGap s (firstDimension s) := by
   obtain ⟨g, hg⟩ := exists_hasGap_of_locally_finite h.locally_finite hne
   simpa only [hg.firstDimension_eq] using hg
-
-/-- Every gap witnessed by the relation obeys the source's conjectured bound. -/
-theorem UniformConjectureD.gap_bound (h : UniformConjectureD)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∃ C : ℝ, 1 < C ∧ ∀ c : ℝ, C ≤ c → ∀ s : Spectrum,
-      PureAdmissible c s → ∀ g : ℝ, HasGap s g → g ≤ (1 / 12 + ε) * c := by
-  obtain ⟨C, hC, hbound⟩ := h ε hε
-  refine ⟨C, hC, ?_⟩
-  intro c hc s hs g hg
-  simpa only [hg.firstDimension_eq] using hbound c hc s hs
 
 end ConjectureD

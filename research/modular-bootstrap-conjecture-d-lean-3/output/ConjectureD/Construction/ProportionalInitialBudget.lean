@@ -6,7 +6,7 @@ import ConjectureD.Construction.ProportionalRepairBudget
 
 The auxiliary ratio is fixed before the cutoff-to-marker ratio. Its
 uniform logarithmic gain absorbs the actual finite initial repair sum on
-every sufficiently large charge in the prescribed sequence.
+every sufficiently large real charge.
 -/
 
 noncomputable section
@@ -52,14 +52,14 @@ theorem sum_abs_proportionalInitialRepairExterior_indicator_le_budget
       (by linarith) hρ) (exp_nonneg _)
 
 /-- One fixed auxiliary ratio absorbs the actual initial repair budget for
-every later fixed real band ratio. The integer charge threshold can depend
+every later fixed real band ratio. The real charge threshold can depend
 on that band ratio. -/
 theorem exists_proportionalInitialRepair_budget_ratio :
     ∃ s₀ : ℕ, 1 ≤ s₀ ∧ ∀ s : ℕ, s₀ ≤ s →
       2 ≤ initialRepairRatio s ∧ ∀ Q : ℝ, 1 ≤ Q →
-      ∃ K₀ : ℕ, 1 ≤ K₀ ∧ ∀ K : ℕ, K₀ ≤ K →
-        proportionalInitialRepairBudget Q (100 * (K : ℝ) / 31) s
-          (2 * proportionalCutoff (100 * (K : ℝ) / 31) s + 4) ≤ 1 / 8 := by
+      ∃ a₀ : ℝ, 1 ≤ a₀ ∧ ∀ a : ℝ, a₀ ≤ a →
+        proportionalInitialRepairBudget Q a s
+          (2 * proportionalCutoff a s + 4) ≤ 1 / 8 := by
   obtain ⟨s₀, hs₀, hs⟩ := exists_proportionalRepair_budget_ratio
     (Ck := 2 * markerReferenceCompactMassExponent 2) (CU := 0)
     (CB := canonicalRepairKernelExponent)
@@ -75,9 +75,9 @@ theorem exists_proportionalInitialRepair_budget_ratio :
     have := canonicalRepairCellCoefficient_pos
     have := markerReferenceCompactMassCoefficient_pos (Q + 1) (by linarith)
     positivity
-  obtain ⟨K₀, hK₀, hK⟩ := hbudget _ hcoeff 11
-  refine ⟨K₀, hK₀, ?_⟩
-  intro K hKK
-  simpa only [proportionalInitialRepairBudget, zero_mul, add_zero] using hK K hKK
+  obtain ⟨a₀, ha₀, ha⟩ := hbudget _ hcoeff 11
+  refine ⟨a₀, ha₀, ?_⟩
+  intro a haa
+  simpa only [proportionalInitialRepairBudget, zero_mul, add_zero] using ha a haa
 
 end ConjectureD.Construction

@@ -12,7 +12,7 @@ open scoped BigOperators
 
 namespace BTZEntropy.Comparison
 
-variable {B : ℝ} {g : FixedFamilyGeometry B} {K : ℕ} {δ : ℝ}
+variable {B : ℝ} {g : FixedFamilyGeometry B} {a : ℝ} {δ : ℝ}
 
 /-- Null-subtracted vacuum multiplicities remain nonnegative. -/
 theorem vacuumFiniteLevelCount_nonneg (φ : SmoothKernel) (c E : ℝ)
@@ -45,15 +45,15 @@ theorem vacuumFiniteLevelCount_le (φ : SmoothKernel) (c E : ℝ)
 
 /-- The finite packet appearing in the actual active-prefix decomposition.
 The original initial list retains all repeated node occurrences. -/
-def fixedFamilyFinitePacket (φ : SmoothKernel) (d : FixedFamilyDatum g K δ)
+def fixedFamilyFinitePacket (φ : SmoothKernel) (d : FixedFamilyDatum g a δ)
     (E : ℝ) (F : Finset (ℕ × ℕ)) : ℝ :=
-  vacuumFiniteLevelCount φ (gapFamilyCharge K) E F + primaryDescendantTest φ E F δ +
+  vacuumFiniteLevelCount φ (gapFamilyCharge a) E F + primaryDescendantTest φ E F δ +
     (d.initialState.nodes.map (fun p => primaryDescendantTest φ E F p.1)).sum
 
 /-- The full initial module count is exactly the sum over occurrences in
 the selected datum's initial node list. -/
 theorem fixedFamilyInitialSmoothCount_eq_list (φ : SmoothKernel)
-    (d : FixedFamilyDatum g K δ) (E : ℝ) :
+    (d : FixedFamilyDatum g a δ) (E : ℝ) :
     fixedFamilyInitialSmoothCount φ d E =
       (d.initialState.nodes.map (fun p =>
         moduleSmoothCount φ (fun n => (partitionCount n : ℝ)) (p.1 - 1 / 12) E)).sum := by
@@ -65,7 +65,7 @@ theorem fixedFamilyInitialSmoothCount_eq_list (φ : SmoothKernel)
 /-- Arbitrary finite descendant packets are bounded by the complete
 modules on precisely the same original initial-node occurrences. -/
 theorem fixedFamily_initialFiniteLevelCount_le (φ : SmoothKernel)
-    (d : FixedFamilyDatum g K δ) (E : ℝ) (F : Finset (ℕ × ℕ)) :
+    (d : FixedFamilyDatum g a δ) (E : ℝ) (F : Finset (ℕ × ℕ)) :
     (d.initialState.nodes.map (fun p => primaryDescendantTest φ E F p.1)).sum ≤
       fixedFamilyInitialSmoothCount φ d E := by
   rw [fixedFamilyInitialSmoothCount_eq_list]
@@ -78,7 +78,7 @@ theorem fixedFamily_initialFiniteLevelCount_le (φ : SmoothKernel)
 
 /-- Each initial-node occurrence contributes a nonnegative finite packet. -/
 theorem fixedFamily_initialFiniteLevelCount_nonneg (φ : SmoothKernel)
-    (d : FixedFamilyDatum g K δ) (E : ℝ) (F : Finset (ℕ × ℕ)) :
+    (d : FixedFamilyDatum g a δ) (E : ℝ) (F : Finset (ℕ × ℕ)) :
     0 ≤ (d.initialState.nodes.map (fun p => primaryDescendantTest φ E F p.1)).sum := by
   apply List.sum_nonneg
   intro t ht
@@ -88,7 +88,7 @@ theorem fixedFamily_initialFiniteLevelCount_nonneg (φ : SmoothKernel)
 /-- The exact finite initial packet in the reference decomposition is
 nonnegative for every descendant selection. -/
 theorem fixedFamilyFinitePacket_nonneg (φ : SmoothKernel)
-    (d : FixedFamilyDatum g K δ) (E : ℝ) (F : Finset (ℕ × ℕ)) :
+    (d : FixedFamilyDatum g a δ) (E : ℝ) (F : Finset (ℕ × ℕ)) :
     0 ≤ fixedFamilyFinitePacket φ d E F :=
   add_nonneg (add_nonneg (vacuumFiniteLevelCount_nonneg φ _ E F)
     (primaryDescendantTest_nonneg φ E F δ))
@@ -97,11 +97,11 @@ theorem fixedFamilyFinitePacket_nonneg (φ : SmoothKernel)
 /-- The finite vacuum, marker and actual initial-node terms are bounded
 by the corresponding complete packet. No cutoff or support bound is needed. -/
 theorem fixedFamilyFinitePacket_le_complete (φ : SmoothKernel)
-    (d : FixedFamilyDatum g K δ) (E : ℝ) (F : Finset (ℕ × ℕ)) :
+    (d : FixedFamilyDatum g a δ) (E : ℝ) (F : Finset (ℕ × ℕ)) :
     fixedFamilyFinitePacket φ d E F ≤
       fixedFamilyMarkedInitialSmoothCount φ d E +
-        vacuumSmoothCount φ (gapFamilyCharge K) E := by
-  have hv := vacuumFiniteLevelCount_le φ (gapFamilyCharge K) E F
+        vacuumSmoothCount φ (gapFamilyCharge a) E := by
+  have hv := vacuumFiniteLevelCount_le φ (gapFamilyCharge a) E F
   have hm := primaryDescendantTest_le_module φ δ E F
   have hi := fixedFamily_initialFiniteLevelCount_le φ d E F
   rw [fixedFamilyMarkedInitialSmoothCount_eq]
@@ -111,10 +111,10 @@ theorem fixedFamilyFinitePacket_le_complete (φ : SmoothKernel)
 /-- Absolute-value form for the exact finite packet in the smooth-count
 comparison, ready for the uniform subexponential estimate. -/
 theorem fixedFamilyFinitePacket_abs_le_complete (φ : SmoothKernel)
-    (d : FixedFamilyDatum g K δ) (E : ℝ) (F : Finset (ℕ × ℕ)) :
+    (d : FixedFamilyDatum g a δ) (E : ℝ) (F : Finset (ℕ × ℕ)) :
     |fixedFamilyFinitePacket φ d E F| ≤
       fixedFamilyMarkedInitialSmoothCount φ d E +
-        vacuumSmoothCount φ (gapFamilyCharge K) E := by
+        vacuumSmoothCount φ (gapFamilyCharge a) E := by
   rw [abs_of_nonneg (fixedFamilyFinitePacket_nonneg φ d E F)]
   exact fixedFamilyFinitePacket_le_complete φ d E F
 

@@ -21,35 +21,35 @@ open ConjectureD ConjectureD.Construction ConjectureD.Analytic
 Counts and variations have real upper bounds; degrees have natural lower
 bounds. The tail bounds may depend on the actual cell's left endpoint. -/
 structure FixedFamilyBounds where
-  initialCount : ℕ → ℤ → ℝ
-  initialVariation : ℕ → ℤ → ℝ
-  tailCount : ℕ → ℕ → ℤ → ℝ → ℝ
-  tailVariation : ℕ → ℕ → ℤ → ℝ → ℝ
-  initialDegree : ℕ → ℕ
-  tailDegree : ℕ → ℕ → ℕ
+  initialCount : ℝ → ℤ → ℝ
+  initialVariation : ℝ → ℤ → ℝ
+  tailCount : ℝ → ℕ → ℤ → ℝ → ℝ
+  tailVariation : ℝ → ℕ → ℤ → ℝ → ℝ
+  initialDegree : ℝ → ℕ
+  tailDegree : ℝ → ℕ → ℕ
 
 namespace FixedFamilyDatum
 
-variable {B : ℝ} {g : FixedFamilyGeometry B} {K : ℕ} {δ : ℝ}
-  (d : FixedFamilyDatum g K δ)
+variable {B : ℝ} {g : FixedFamilyGeometry B} {a : ℝ} {δ : ℝ}
+  (d : FixedFamilyDatum g a δ)
 
 /-- A common bound applies to the actual cells, including the tail selector
 at every valid state, layer and spin. No asymptotic entropy property is part
 of this local construction condition. -/
 structure HasBounds (bounds : FixedFamilyBounds) : Prop where
   initial_count : ∀ J : realInitialRows g.radius,
-    ((d.initialCell J).count : ℝ) ≤ bounds.initialCount K J
+    ((d.initialCell J).count : ℝ) ≤ bounds.initialCount a J
   initial_variation : ∀ J : realInitialRows g.radius,
-    (d.initialCell J).residual.variation.real univ ≤ bounds.initialVariation K J
-  initial_degree : bounds.initialDegree K ≤ d.initialDegree
+    (d.initialCell J).residual.variation.real univ ≤ bounds.initialVariation a J
+  initial_degree : bounds.initialDegree a ≤ d.initialDegree
   tail_count : ∀ (state : FiniteRepairState) (m : ℕ) (J : ℤ)
-    (h : RealTailStepValid (shift (gapFamilyCharge K)) g.start state m J),
-    ((d.tail.cell state m J h).count : ℝ) ≤ bounds.tailCount K m J (state.front J)
+    (h : RealTailStepValid (shift (gapFamilyCharge a)) g.start state m J),
+    ((d.tail.cell state m J h).count : ℝ) ≤ bounds.tailCount a m J (state.front J)
   tail_variation : ∀ (state : FiniteRepairState) (m : ℕ) (J : ℤ)
-    (h : RealTailStepValid (shift (gapFamilyCharge K)) g.start state m J),
+    (h : RealTailStepValid (shift (gapFamilyCharge a)) g.start state m J),
     (d.tail.cell state m J h).residual.variation.real univ ≤
-      bounds.tailVariation K m J (state.front J)
-  tail_degree : ∀ m : ℕ, bounds.tailDegree K m ≤ d.tailDegree m
+      bounds.tailVariation a m J (state.front J)
+  tail_degree : ∀ m : ℕ, bounds.tailDegree a m ≤ d.tailDegree m
 
 /-- The initial unit-node count is exactly the signed continuum mass. -/
 theorem initialCell_mass_eq (J : realInitialRows g.radius) :
@@ -92,14 +92,14 @@ theorem initial_nodes_length :
 
 /-- The tail cell's count is the mass of the actual current signed density. -/
 theorem tailCell_mass_eq (state : FiniteRepairState) (m : ℕ) (J : ℤ)
-    (h : RealTailStepValid (shift (gapFamilyCharge K)) g.start state m J) :
+    (h : RealTailStepValid (shift (gapFamilyCharge a)) g.start state m J) :
     (∫ E in Ioo (state.front J) (d.tail.cell state m J h).right,
       state.numerator J E ∂referenceMeasure J) =
         ((d.tail.cell state m J h).count : ℝ) :=
   (d.tail.cell state m J h).mass_eq
 
 theorem tailCell_coordinate_moment (state : FiniteRepairState) (m : ℕ) (J : ℤ)
-    (h : RealTailStepValid (shift (gapFamilyCharge K)) g.start state m J)
+    (h : RealTailStepValid (shift (gapFamilyCharge a)) g.start state m J)
     (p : Polynomial ℝ) (hp : p.natDegree ≤ d.tailDegree m) :
     (∑ i, p.eval (rootCoord |(J : ℝ)| ((d.tail.cell state m J h).node i))) =
       ∫ E in Ioo (state.front J) (d.tail.cell state m J h).right,
@@ -113,35 +113,35 @@ theorem tailCell_coordinate_moment (state : FiniteRepairState) (m : ℕ) (J : �
 /-- Every valid local call automatically has the existing exponential
 unit-node budget, without an additional assumption on node selection. -/
 theorem tailCell_count_le (state : FiniteRepairState) (m : ℕ) (J : ℤ)
-    (h : RealTailStepValid (shift (gapFamilyCharge K)) g.start state m J) :
+    (h : RealTailStepValid (shift (gapFamilyCharge a)) g.start state m J) :
     ((d.tail.cell state m J h).count : ℝ) ≤
-      6 * exp (4 * π * (shift (gapFamilyCharge K) + state.front J)) := by
+      6 * exp (4 * π * (shift (gapFamilyCharge a) + state.front J)) := by
   apply (d.tail.cell state m J h).count_le d.charge_large ?_ h.physical h.envelope
   exact (show (1 : ℝ) ≤ m by exact_mod_cast g.start_pos.trans h.layer).trans h.front_lower
 
 theorem tailCell_variation_le (state : FiniteRepairState) (m : ℕ) (J : ℤ)
-    (h : RealTailStepValid (shift (gapFamilyCharge K)) g.start state m J) :
+    (h : RealTailStepValid (shift (gapFamilyCharge a)) g.start state m J) :
     (d.tail.cell state m J h).residual.variation.real univ ≤
-      12 * exp (4 * π * (shift (gapFamilyCharge K) + state.front J)) := by
+      12 * exp (4 * π * (shift (gapFamilyCharge a) + state.front J)) := by
   apply (d.tail.cell state m J h).variation_le d.charge_large ?_ h.physical h.envelope
   exact (show (1 : ℝ) ≤ m by exact_mod_cast g.start_pos.trans h.layer).trans h.front_lower
 
 /-- The list emitted by a valid step contains precisely these selected
 unit-node occurrences, including repetitions. -/
 theorem tail_nodeList_eq (state : FiniteRepairState) (m : ℕ) (J : ℤ)
-    (h : RealTailStepValid (shift (gapFamilyCharge K)) g.start state m J) :
+    (h : RealTailStepValid (shift (gapFamilyCharge a)) g.start state m J) :
     d.tail.nodeList m J state =
       List.ofFn (fun i => ((d.tail.cell state m J h).node i, J)) := by
   simp only [RealTailLocalData.nodeList, dite_eq_left h]
 
 theorem tail_nodeList_length (state : FiniteRepairState) (m : ℕ) (J : ℤ)
-    (h : RealTailStepValid (shift (gapFamilyCharge K)) g.start state m J) :
+    (h : RealTailStepValid (shift (gapFamilyCharge a)) g.start state m J) :
     (d.tail.nodeList m J state).length = (d.tail.cell state m J h).count := by
   rw [d.tail_nodeList_eq state m J h, List.length_ofFn]
 
 /-- The stored recurrence appends the same list to its previous state. -/
 theorem tail_step_nodes (state : FiniteRepairState) (m : ℕ) (J : ℤ)
-    (h : RealTailStepValid (shift (gapFamilyCharge K)) g.start state m J) :
+    (h : RealTailStepValid (shift (gapFamilyCharge a)) g.start state m J) :
     (d.tail.step m J state).nodes = state.nodes ++
       List.ofFn (fun i => ((d.tail.cell state m J h).node i, J)) := by
   rw [d.tail.step_nodes, d.tail_nodeList_eq state m J h]
@@ -155,30 +155,30 @@ include hbound
 /-- The common initial count budget controls the literal initial list. -/
 theorem initial_nodes_length_le :
     (d.initialState.nodes.length : ℝ) ≤ ∑ J : realInitialRows g.radius,
-      bounds.initialCount K J := by
+      bounds.initialCount a J := by
   rw [d.initial_nodes_length, Nat.cast_sum]
   exact Finset.sum_le_sum (fun J _ => hbound.initial_count J)
 
 /-- Every initial selector in the class supplies the same minimum degree
 of exact coordinate moments. -/
 theorem initialCell_coordinate_moment (J : realInitialRows g.radius)
-    (p : Polynomial ℝ) (hp : p.natDegree ≤ bounds.initialDegree K) :
+    (p : Polynomial ℝ) (hp : p.natDegree ≤ bounds.initialDegree a) :
     (∑ i, p.eval (rootCoord |(J : ℝ)| ((d.initialCell J).node i))) =
       ∫ E in Ioo (max g.clearing |(J : ℝ)|) (d.initialCell J).right,
         d.density J E * p.eval (rootCoord |(J : ℝ)| E) ∂referenceMeasure J :=
   d.initialCell_coordinate_moment J p (hp.trans hbound.initial_degree)
 
 theorem tailCell_coordinate_moment (state : FiniteRepairState) (m : ℕ) (J : ℤ)
-    (h : RealTailStepValid (shift (gapFamilyCharge K)) g.start state m J)
-    (p : Polynomial ℝ) (hp : p.natDegree ≤ bounds.tailDegree K m) :
+    (h : RealTailStepValid (shift (gapFamilyCharge a)) g.start state m J)
+    (p : Polynomial ℝ) (hp : p.natDegree ≤ bounds.tailDegree a m) :
     (∑ i, p.eval (rootCoord |(J : ℝ)| ((d.tail.cell state m J h).node i))) =
       ∫ E in Ioo (state.front J) (d.tail.cell state m J h).right,
         state.numerator J E * p.eval (rootCoord |(J : ℝ)| E) ∂referenceMeasure J :=
   d.tailCell_coordinate_moment state m J h p (hp.trans (hbound.tail_degree m))
 
 theorem tail_nodeList_length_le (state : FiniteRepairState) (m : ℕ) (J : ℤ)
-    (h : RealTailStepValid (shift (gapFamilyCharge K)) g.start state m J) :
-    ((d.tail.nodeList m J state).length : ℝ) ≤ bounds.tailCount K m J (state.front J) := by
+    (h : RealTailStepValid (shift (gapFamilyCharge a)) g.start state m J) :
+    ((d.tail.nodeList m J state).length : ℝ) ≤ bounds.tailCount a m J (state.front J) := by
   rw [d.tail_nodeList_length state m J h]
   exact hbound.tail_count state m J h
 

@@ -52,7 +52,7 @@ theorem finiteStateDensityError_aestronglyMeasurable (a : ℝ) (s : FiniteRepair
 namespace FixedFamilyDatum
 
 variable {B : ℝ} {g : BTZEntropy.Construction.FixedFamilyGeometry B}
-  {K : ℕ} {δ : ℝ} (d : BTZEntropy.Construction.FixedFamilyDatum g K δ)
+  {a : ℝ} {δ : ℝ} (d : BTZEntropy.Construction.FixedFamilyDatum g a δ)
 
 theorem state_front_one (n : ℕ) (j : ℤ) : 1 ≤ (d.state n).front j := by
   have h := (d.state_spec n).2.2.2.1 j
@@ -68,8 +68,8 @@ theorem state_front_spin (n : ℕ) (j : ℤ) : |(j : ℝ)| ≤ (d.state n).front
 the complete modular and permanent-spectrum construction. -/
 theorem state_densityError_bound (n : ℕ) (j : ℤ) :
     ∀ᵐ e ∂referenceMeasure j, (d.state n).front j ≤ e →
-      |finiteStateDensityError (shift (gapFamilyCharge K)) (d.state n) j e| ≤
-        exp (7 * sqrt (shift (gapFamilyCharge K) * e)) :=
+      |finiteStateDensityError (shift (gapFamilyCharge a)) (d.state n) j e| ≤
+        exp (7 * sqrt (shift (gapFamilyCharge a) * e)) :=
   Filter.Eventually.of_forall (fun e he => (d.state_spec n).2.2.2.2 j e he)
 
 /-- Every ordinary finite-state density-error row is integrable when tested
@@ -79,12 +79,12 @@ theorem state_densityErrorRow_integrable (φ : SmoothKernel) (n : ℕ)
     (hc : 1 ≤ c) (hx : x ≤ U) (hR0 : 0 ≤ R) (hH : 0 ≤ H)
     (hR : ∀ u, φ u ≠ 0 → u ≤ R) (hφ : ∀ u, φ u ≤ H) (j : ℤ) :
     IntegrableOn (fun e =>
-      finiteStateDensityError (shift (gapFamilyCharge K)) (d.state n) j e *
+      finiteStateDensityError (shift (gapFamilyCharge a)) (d.state n) j e *
         primaryDescendantTest φ (x * c) F e)
       (Ioo ((d.state n).front j) V) (referenceMeasure j) := by
-  apply densityErrorRow_integrable φ (x * c) R (shift (gapFamilyCharge K))
+  apply densityErrorRow_integrable φ (x * c) R (shift (gapFamilyCharge a))
     (H * exp ((U + R + 1 / 12 + 4) * sqrt c)) F
-    (finiteStateDensityError (shift (gapFamilyCharge K)) (d.state n))
+    (finiteStateDensityError (shift (gapFamilyCharge a)) (d.state n))
     (d.state n).front V j
     (by linarith [d.charge_large]) (by positivity) (state_front_one d n j)
     (state_front_spin d n j) hR
@@ -101,19 +101,19 @@ theorem state_densityErrorFullPacket_abs_le (φ : SmoothKernel) (n : ℕ)
     (F : Finset (ℕ × ℕ)) {x U R H : ℝ}
     (hx0 : 0 ≤ x) (hx : x ≤ U) (hR0 : 0 ≤ R) (hH : 0 ≤ H)
     (hR : ∀ u, φ u ≠ 0 → u ≤ R) (hφ : ∀ u, φ u ≤ H) :
-    |densityErrorFullPacket φ (x * gapFamilyCharge K) F
-      (finiteStateDensityError (shift (gapFamilyCharge K)) (d.state n))
+    |densityErrorFullPacket φ (x * gapFamilyCharge a) F
+      (finiteStateDensityError (shift (gapFamilyCharge a)) (d.state n))
         (d.state n).front| ≤
-      ((2 * (U + R + 3) + 1) * (U + R + 3) * H) * (1 + gapFamilyCharge K) ^ 2 *
-        exp (7 * sqrt (shift (gapFamilyCharge K) *
-          (x * gapFamilyCharge K + R + 1 / 12)) +
-            (U + R + 1 / 12 + 4) * sqrt (gapFamilyCharge K)) := by
-  have hc : 1 ≤ gapFamilyCharge K := by
+      ((2 * (U + R + 3) + 1) * (U + R + 3) * H) * (1 + gapFamilyCharge a) ^ 2 *
+        exp (7 * sqrt (shift (gapFamilyCharge a) *
+          (x * gapFamilyCharge a + R + 1 / 12)) +
+            (U + R + 1 / 12 + 4) * sqrt (gapFamilyCharge a)) := by
+  have hc : 1 ≤ gapFamilyCharge a := by
     have h := d.charge_large
     unfold shift at h
     linarith
   exact densityErrorFullPacket_abs_le_polynomial φ F
-    (finiteStateDensityError (shift (gapFamilyCharge K)) (d.state n))
+    (finiteStateDensityError (shift (gapFamilyCharge a)) (d.state n))
     (d.state n).front (by linarith [d.charge_large]) hc hx0 hx hR0 hH
     (state_front_one d n) (state_front_spin d n) hR hφ (state_densityError_bound d n)
 

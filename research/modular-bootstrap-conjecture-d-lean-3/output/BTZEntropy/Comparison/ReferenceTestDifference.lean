@@ -75,18 +75,18 @@ theorem scheduledDensityDifference_invalid (f : ℝ → ℝ) (p : LayerSlotIndex
 integer-spin leading reference by these exact finite contributions. In
 particular, the initial-front boundary band has not been silently omitted. -/
 theorem fixedFamily_smoothCount_sub_integerLeading
-    {B : ℝ} {g : FixedFamilyGeometry B} {K : ℕ} {δ : ℝ}
-    (D : FixedFamilyDatum g K δ) (φ : SmoothKernel) (E R : ℝ) (N k : ℕ)
+    {B : ℝ} {g : FixedFamilyGeometry B} {a : ℝ} {δ : ℝ}
+    (D : FixedFamilyDatum g a δ) (φ : SmoothKernel) (E R : ℝ) (N k : ℕ)
     (hR : ∀ u, φ u ≠ 0 → u ≤ R)
-    (hNv : E + R + gapFamilyCharge K / 12 < (N : ℝ))
+    (hNv : E + R + gapFamilyCharge a / 12 < (N : ℝ))
     (hNp : E + R + 1 / 12 < (N : ℝ))
     (hk : E + R + 1 / 12 < ((g.start + k : ℕ) : ℝ)) :
-    smoothCount φ (gapFamilyCharge K) D.spectrum E -
-      integerLeadingSmoothCount φ (shift (gapFamilyCharge K)) g.start E =
-      vacuumFiniteLevelCount φ (gapFamilyCharge K) E (descendantLevelCutoff N) +
+    smoothCount φ (gapFamilyCharge a) D.spectrum E -
+      integerLeadingSmoothCount φ (shift (gapFamilyCharge a)) g.start E =
+      vacuumFiniteLevelCount φ (gapFamilyCharge a) E (descendantLevelCutoff N) +
       primaryDescendantTest φ E (descendantLevelCutoff N) δ +
       (D.initialState.nodes.map (fun p => primaryDescendantTest φ E (descendantLevelCutoff N) p.1)).sum -
-      frontBoundaryTest (shift (gapFamilyCharge K)) g.start D.initialState.front
+      frontBoundaryTest (shift (gapFamilyCharge a)) g.start D.initialState.front
         (primaryDescendantTest φ E (descendantLevelCutoff N)) +
       ∑ m ∈ Finset.range k, ∑ q : Fin (layerSlots (g.start + m)).length,
         (scheduledQuadratureDifference D.tail D.initialState
@@ -94,8 +94,8 @@ theorem fixedFamily_smoothCount_sub_integerLeading
           scheduledDensityDifference D.tail D.initialState
             (primaryDescendantTest φ E (descendantLevelCutoff N)) ⟨m, q⟩) := by
   have hs := smoothCount_eq_initial_add_cell D.tail D.initialState δ D.marker_nonneg
-    D.marker_lt_start.le D.initial_nodes_bounds φ (gapFamilyCharge K) E R N k hR hNv hNp hk
-  change smoothCount φ (gapFamilyCharge K) D.spectrum E = _ at hs
+    D.marker_lt_start.le D.initial_nodes_bounds φ (gapFamilyCharge a) E R N k hR hNv hNp hk
+  change smoothCount φ (gapFamilyCharge a) D.spectrum E = _ at hs
   rw [hs, integerLeadingSmoothCount_eq_packet φ _ _ E R N
     (by exact_mod_cast (Nat.zero_le g.start)) hR hNp, integerLeadingPacketCount,
     fixedFamily_integerLeadingTest_eq_boundary_add_cell D

@@ -105,11 +105,11 @@ theorem sum_scheduledLeadingCellTest_eq_tail {X : ℝ}
 /-- Exact low-front boundary and finite actual-cell decomposition of the
 integer-spin leading reference for a fixed-family datum. -/
 theorem fixedFamily_integerLeadingTest_eq_boundary_add_cell
-    {B : ℝ} {g : FixedFamilyGeometry B} {K : ℕ} {δ X : ℝ}
-    (D : FixedFamilyDatum g K δ) (f : ℝ → ℝ) (hf : Continuous f)
+    {B : ℝ} {g : FixedFamilyGeometry B} {a : ℝ} {δ X : ℝ}
+    (D : FixedFamilyDatum g a δ) (f : ℝ → ℝ) (hf : Continuous f)
     (hzero : ∀ u, X ≤ u → f u = 0) (k : ℕ) (hk : X ≤ ((g.start + k : ℕ) : ℝ)) :
-    integerLeadingTest (shift (gapFamilyCharge K)) g.start f =
-      frontBoundaryTest (shift (gapFamilyCharge K)) g.start D.initialState.front f +
+    integerLeadingTest (shift (gapFamilyCharge a)) g.start f =
+      frontBoundaryTest (shift (gapFamilyCharge a)) g.start D.initialState.front f +
       ∑ m ∈ Finset.range k, ∑ q : Fin (layerSlots (g.start + m)).length,
         scheduledLeadingCellTest D.tail D.initialState f ⟨m, q⟩ := by
   rw [fixedFamily_integerLeadingTest_eq_boundary_add_tail D f hf hzero]

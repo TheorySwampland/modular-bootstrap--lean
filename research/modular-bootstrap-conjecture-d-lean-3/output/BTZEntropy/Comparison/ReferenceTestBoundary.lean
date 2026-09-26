@@ -178,7 +178,7 @@ open BTZEntropy.Construction ConjectureD
 /-- The fixed family's actual initial fronts lie in the same fixed energy
 band, uniformly in the charge, marker, and selector. -/
 theorem fixedFamily_initial_front_le {B : ℝ} {g : FixedFamilyGeometry B}
-    {K : ℕ} {δ : ℝ} (d : FixedFamilyDatum g K δ) (j : ℤ) :
+    {a : ℝ} {δ : ℝ} (d : FixedFamilyDatum g a δ) (j : ℤ) :
     d.initialState.front j ≤ max (g.upper + 1) |(j : ℝ)| := by
   have hstart : (g.start : ℝ) + 1 ≤ g.upper + 1 := by
     linarith [g.start_le_radius, g.radius_le_upper]
@@ -187,34 +187,34 @@ theorem fixedFamily_initial_front_le {B : ℝ} {g : FixedFamilyGeometry B}
     (max_le (hstart.trans (le_max_left _ _)) (le_max_right _ _))
 
 theorem fixedFamily_integerLeadingTest_eq_boundary_add_tail
-    {B : ℝ} {g : FixedFamilyGeometry B} {K : ℕ} {δ X : ℝ}
-    (d : FixedFamilyDatum g K δ) (f : ℝ → ℝ) (hf : Continuous f)
+    {B : ℝ} {g : FixedFamilyGeometry B} {a : ℝ} {δ X : ℝ}
+    (d : FixedFamilyDatum g a δ) (f : ℝ → ℝ) (hf : Continuous f)
     (hzero : ∀ u, X ≤ u → f u = 0) :
-    integerLeadingTest (shift (gapFamilyCharge K)) g.start f =
-      frontBoundaryTest (shift (gapFamilyCharge K)) g.start d.initialState.front f +
-      ∑' j : ℤ, frontTailRowTest (shift (gapFamilyCharge K)) d.initialState.front f j :=
+    integerLeadingTest (shift (gapFamilyCharge a)) g.start f =
+      frontBoundaryTest (shift (gapFamilyCharge a)) g.start d.initialState.front f +
+      ∑' j : ℤ, frontTailRowTest (shift (gapFamilyCharge a)) d.initialState.front f j :=
   integerLeadingTest_eq_boundary_add_tail (by linarith [d.charge_large])
     (by exact_mod_cast g.start_pos) d.initialState.front d.initial_front f hf hzero
 
 /-- The same boundary estimate applies to every actual fixed-family datum;
 the cutoff is determined by its common geometry alone. -/
 theorem fixedFamily_frontBoundaryTest_le
-    {B : ℝ} {g : FixedFamilyGeometry B} {K : ℕ} {δ H : ℝ}
-    (d : FixedFamilyDatum g K δ) (hH : 0 ≤ H) (f : ℝ → ℝ) (hf : Continuous f)
+    {B : ℝ} {g : FixedFamilyGeometry B} {a : ℝ} {δ H : ℝ}
+    (d : FixedFamilyDatum g a δ) (hH : 0 ≤ H) (f : ℝ → ℝ) (hf : Continuous f)
     (hbound : ∀ u ∈ Ioo (g.start : ℝ) (g.upper + 1), f u ≤ H) :
-    frontBoundaryTest (shift (gapFamilyCharge K)) g.start d.initialState.front f ≤
-      H * leadingMass (shift (gapFamilyCharge K)) g.start (g.upper + 1) :=
+    frontBoundaryTest (shift (gapFamilyCharge a)) g.start d.initialState.front f ≤
+      H * leadingMass (shift (gapFamilyCharge a)) g.start (g.upper + 1) :=
   frontBoundaryTest_le (by linarith [d.charge_large]) (by exact_mod_cast g.start_pos)
     hH d.initialState.front (fixedFamily_initial_front_le d) f hf hbound
 
 theorem fixedFamily_frontBoundaryTest_le_exp
-    {B : ℝ} {g : FixedFamilyGeometry B} {K : ℕ} {δ H : ℝ}
-    (d : FixedFamilyDatum g K δ) (hH : 0 ≤ H) (f : ℝ → ℝ) (hf : Continuous f)
+    {B : ℝ} {g : FixedFamilyGeometry B} {a : ℝ} {δ H : ℝ}
+    (d : FixedFamilyDatum g a δ) (hH : 0 ≤ H) (f : ℝ → ℝ) (hf : Continuous f)
     (hbound : ∀ u ∈ Ioo (g.start : ℝ) (g.upper + 1), f u ≤ H) :
-    frontBoundaryTest (shift (gapFamilyCharge K)) g.start d.initialState.front f ≤
+    frontBoundaryTest (shift (gapFamilyCharge a)) g.start d.initialState.front f ≤
       6 * H * (g.upper + 2) ^ 2 *
-        exp (4 * π * sqrt (shift (gapFamilyCharge K) * (g.upper + 1))) := by
-  have h := frontBoundaryTest_le_exp (a := shift (gapFamilyCharge K))
+        exp (4 * π * sqrt (shift (gapFamilyCharge a) * (g.upper + 1))) := by
+  have h := frontBoundaryTest_le_exp (a := shift (gapFamilyCharge a))
     (T := g.start) (X := g.upper + 1) (by linarith [d.charge_large])
     (by exact_mod_cast g.start_pos) hH (by linarith [g.upper_nonneg])
     d.initialState.front (fixedFamily_initial_front_le d) f hf hbound

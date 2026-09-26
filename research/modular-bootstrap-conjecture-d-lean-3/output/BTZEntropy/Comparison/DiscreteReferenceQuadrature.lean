@@ -21,8 +21,8 @@ namespace BTZEntropy.Comparison
 
 namespace FixedFamilyDatum
 
-variable {B : ℝ} {g : Construction.FixedFamilyGeometry B} {K : ℕ} {δ : ℝ}
-  (d : Construction.FixedFamilyDatum g K δ)
+variable {B : ℝ} {g : Construction.FixedFamilyGeometry B} {a : ℝ} {δ : ℝ}
+  (d : Construction.FixedFamilyDatum g a δ)
 
 /-- Actual emitted descendant packet minus the continuum packet used to
 choose exactly those cells, with the same complete preceding state. -/
@@ -58,13 +58,13 @@ finite active-cell sets and both descendant cutoffs. -/
 theorem exists_activeCell_quadrature_btzScale (φ : SmoothKernel)
     {L U : ℝ} (hL : 0 < L) (hLU : L ≤ U) (P : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {B : ℝ} {g : Construction.FixedFamilyGeometry B}
-      {K : ℕ} {δ : ℝ} (d : Construction.FixedFamilyDatum g K δ),
-      (∀ m, shift (gapFamilyCharge K) ≤ (d.tailDegree m : ℝ)) →
+      {a : ℝ} {δ : ℝ} (d : Construction.FixedFamilyDatum g a δ),
+      (∀ m, shift (gapFamilyCharge a) ≤ (d.tailDegree m : ℝ)) →
       ∀ (x : ℝ), x ∈ Icc L U → ∀ (F : Finset (ℕ × ℕ))
         (I : Finset (d.tail.ActiveSlot d.initialState)),
-      |FixedFamilyDatum.activeCellQuadraturePacket d φ (x * gapFamilyCharge K) F I| ≤
-        C * exp (leadingAction x (gapFamilyCharge K)) /
-          (sqrt (gapFamilyCharge K) * gapFamilyCharge K ^ P) := by
+      |FixedFamilyDatum.activeCellQuadraturePacket d φ (x * gapFamilyCharge a) F I| ≤
+        C * exp (leadingAction x (gapFamilyCharge a)) /
+          (sqrt (gapFamilyCharge a) * gapFamilyCharge a ^ P) := by
   obtain ⟨R, hR0, hR⟩ := exists_kernel_support_radius φ
   let D : ℝ := R + 13 / 12
   let V : ℝ := 13 * U + D
@@ -74,42 +74,42 @@ theorem exists_activeCell_quadrature_btzScale (φ : SmoothKernel)
   obtain ⟨C₀, hC₀, hpacket⟩ := exists_uniform_relevantPacket_exp_error_le φ (P + 4) V hV
   obtain ⟨C, hC, hscale⟩ := discreteReference_gapFamilyCharge_le hL hLU hR0 hC₀ P
   refine ⟨C, hC.le, ?_⟩
-  intro B g K δ d hdegree x hx F I
-  have ha : 100 ≤ shift (gapFamilyCharge K) := d.charge_large
-  have ha1 : 1 ≤ shift (gapFamilyCharge K) := by linarith
-  have hcdef : gapFamilyCharge K = 12 * shift (gapFamilyCharge K) + 1 := by
+  intro B g a δ d hdegree x hx F I
+  have ha : 100 ≤ shift (gapFamilyCharge a) := d.charge_large
+  have ha1 : 1 ≤ shift (gapFamilyCharge a) := by linarith
+  have hcdef : gapFamilyCharge a = 12 * shift (gapFamilyCharge a) + 1 := by
     rw [shift_gapFamilyCharge]
     rfl
-  have hc0 : 0 ≤ gapFamilyCharge K := by rw [hcdef]; positivity
-  have hc13 : gapFamilyCharge K ≤ 13 * shift (gapFamilyCharge K) := by
+  have hc0 : 0 ≤ gapFamilyCharge a := by rw [hcdef]; positivity
+  have hc13 : gapFamilyCharge a ≤ 13 * shift (gapFamilyCharge a) := by
     linarith only [hcdef, ha1]
   have hx0 : 0 < x := hL.trans_le hx.1
-  have hX : 0 < x * gapFamilyCharge K + R + 13 / 12 := by positivity
-  have hXV : x * gapFamilyCharge K + R + 13 / 12 ≤
-      V * shift (gapFamilyCharge K) := by
+  have hX : 0 < x * gapFamilyCharge a + R + 13 / 12 := by positivity
+  have hXV : x * gapFamilyCharge a + R + 13 / 12 ≤
+      V * shift (gapFamilyCharge a) := by
     calc
-      _ = x * gapFamilyCharge K + D := by dsimp [D]; ring
-      _ ≤ U * (13 * shift (gapFamilyCharge K)) + D * shift (gapFamilyCharge K) :=
+      _ = x * gapFamilyCharge a + D := by dsimp [D]; ring
+      _ ≤ U * (13 * shift (gapFamilyCharge a)) + D * shift (gapFamilyCharge a) :=
         add_le_add (mul_le_mul hx.2 hc13 hc0 hU.le) (le_mul_of_one_le_right hD ha1)
       _ = _ := by dsimp [V]; ring
-  have hp := hpacket (shift (gapFamilyCharge K)) g.upper ha g.start d.tailDegree d.tail
+  have hp := hpacket (shift (gapFamilyCharge a)) g.upper ha g.start d.tailDegree d.tail
     (show (1 : ℝ) ≤ g.start by exact_mod_cast g.start_pos) hdegree d.initialState I
-    (x * gapFamilyCharge K) R F hR hX hXV
-  have hp' : |FixedFamilyDatum.activeCellQuadraturePacket d φ (x * gapFamilyCharge K) F I| ≤
-      C₀ * (1 + (x * gapFamilyCharge K + R + 13 / 12)) ^ 2 *
-        exp (4 * π * sqrt (gapFamilyShift K *
-          (x * gapFamilyCharge K + R + 13 / 12))) / (1 + gapFamilyShift K) ^ (P + 4) := by
+    (x * gapFamilyCharge a) R F hR hX hXV
+  have hp' : |FixedFamilyDatum.activeCellQuadraturePacket d φ (x * gapFamilyCharge a) F I| ≤
+      C₀ * (1 + (x * gapFamilyCharge a + R + 13 / 12)) ^ 2 *
+        exp (4 * π * sqrt (a *
+          (x * gapFamilyCharge a + R + 13 / 12))) / (1 + a) ^ (P + 4) := by
     simpa only [FixedFamilyDatum.activeCellQuadraturePacket, shift_gapFamilyCharge] using hp
-  exact hp'.trans (hscale K x hx)
+  exact hp'.trans (hscale a (by simpa using (show 0 ≤ shift (gapFamilyCharge a) by linarith)) x hx)
 
 /-- Admission itself supplies the degree bound for the literal selected
 datum. No local error or continuum-positivity premise is needed. -/
 theorem fixedFamily_selected_tailDegree_ge_charge
     {B : ℝ} {σ : Construction.ActualFixedFamilySelector B}
-    (hσ : σ ∈ Construction.fixedFamilySelectors B) {K : ℕ}
-    (hK : Construction.fixedFamilyThreshold B ≤ K) {δ : ℝ}
+    (hσ : σ ∈ Construction.fixedFamilySelectors B) {a : ℝ}
+    (hK : Construction.fixedFamilyThreshold B ≤ a) {δ : ℝ}
     (hδ : δ ∈ Ico (0 : ℝ) B) (m : ℕ) :
-    shift (gapFamilyCharge K) ≤ ((σ K hK δ hδ).tailDegree m : ℝ) := by
+    shift (gapFamilyCharge a) ≤ ((σ a hK δ hδ).tailDegree m : ℝ) := by
   have hschedule := (Construction.fixedFamily_selected_admission hσ hK hδ).1.tail_degree
   rw [hschedule]
   exact realTailMomentDegree_ge_charge canonicalTailMomentMultiplier_pos _ _
@@ -119,18 +119,18 @@ marker at every charge where that actual family is defined. -/
 theorem exists_fixedFamily_selected_quadrature_btzScale (B : ℝ) (φ : SmoothKernel)
     {L U : ℝ} (hL : 0 < L) (hLU : L ≤ U) (P : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ σ ∈ Construction.fixedFamilySelectors B,
-      ∀ (K : ℕ) (hK : Construction.fixedFamilyThreshold B ≤ K),
+      ∀ (a : ℝ) (hK : Construction.fixedFamilyThreshold B ≤ a),
       ∀ (δ : ℝ) (hδ : δ ∈ Ico (0 : ℝ) B),
       ∀ (x : ℝ), x ∈ Icc L U → ∀ (F : Finset (ℕ × ℕ))
-        (I : Finset ((σ K hK δ hδ).tail.ActiveSlot (σ K hK δ hδ).initialState)),
-      |FixedFamilyDatum.activeCellQuadraturePacket (σ K hK δ hδ) φ
-          (x * gapFamilyCharge K) F I| ≤
-        C * exp (leadingAction x (gapFamilyCharge K)) /
-          (sqrt (gapFamilyCharge K) * gapFamilyCharge K ^ P) := by
+        (I : Finset ((σ a hK δ hδ).tail.ActiveSlot (σ a hK δ hδ).initialState)),
+      |FixedFamilyDatum.activeCellQuadraturePacket (σ a hK δ hδ) φ
+          (x * gapFamilyCharge a) F I| ≤
+        C * exp (leadingAction x (gapFamilyCharge a)) /
+          (sqrt (gapFamilyCharge a) * gapFamilyCharge a ^ P) := by
   obtain ⟨C, hC, hbound⟩ := exists_activeCell_quadrature_btzScale φ hL hLU P
   refine ⟨C, hC, ?_⟩
-  intro σ hσ K hK δ hδ x hx F I
-  exact hbound (σ K hK δ hδ) (fixedFamily_selected_tailDegree_ge_charge hσ hK hδ)
+  intro σ hσ a hK δ hδ x hx F I
+  exact hbound (σ a hK δ hδ) (fixedFamily_selected_tailDegree_ge_charge hσ hK hδ)
     x hx F I
 
 end BTZEntropy.Comparison

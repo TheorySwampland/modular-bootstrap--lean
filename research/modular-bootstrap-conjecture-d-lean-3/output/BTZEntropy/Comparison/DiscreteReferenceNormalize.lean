@@ -38,33 +38,33 @@ theorem abs_div_saddleCountScale_le {φ : SmoothKernel} {x c z C m : ℝ} {P : �
     _ ≤ _ := div_le_div_of_nonneg_right
       (div_le_div_of_nonneg_left hC hm hmp) (pow_nonneg hc.le P)
 
-/-- A uniform raw comparison at the actual charge sequence yields exactly
+/-- A uniform raw comparison at the real central charge yields exactly
 the normalized remainder contract. The constant and threshold precede all
 selector, gap, and energy-ratio choices. -/
 theorem uniformRemainder_div_saddleCountScale_of_raw_bound
     {ι : Type u} (B : ℝ) (selectors : Set ι) (φ : SmoothKernel) (P : ℕ)
-    (f : ι → ℕ → ℝ → ℝ → ℝ)
+    (f : ι → ℝ → ℝ → ℝ → ℝ)
     (hraw : ∀ L U : ℝ, 0 < L → L ≤ U →
-      ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ K in atTop,
+      ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ a in atTop,
         ∀ σ ∈ selectors, ∀ δ ∈ Ico (0 : ℝ) B, ∀ x ∈ Icc L U,
-          |f σ K δ x| ≤ C * Real.exp (leadingAction x (gapFamilyCharge K)) /
-            (Real.sqrt (gapFamilyCharge K) * (gapFamilyCharge K) ^ P)) :
+          |f σ a δ x| ≤ C * Real.exp (leadingAction x (gapFamilyCharge a)) /
+            (Real.sqrt (gapFamilyCharge a) * (gapFamilyCharge a) ^ P)) :
     UniformRemainder B selectors P
-      (fun σ K δ x => f σ K δ x / saddleCountScale φ x (gapFamilyCharge K)) := by
+      (fun σ a δ x => f σ a δ x / saddleCountScale φ x (gapFamilyCharge a)) := by
   intro L U hL hLU
   obtain ⟨C, hC, hraw⟩ := hraw L U hL hLU
   obtain ⟨m, M, hm, _, hpref⟩ := saddlePrefactor_uniform_bounds φ hL hLU
   obtain ⟨N, hN⟩ := eventually_atTop.1 hraw
   refine ⟨(C + 1) / m, div_pos (by linarith) hm, max N 1,
     le_max_right _ _, ?_⟩
-  intro σ hσ K hK δ hδ x hx
-  have hc : 0 < gapFamilyCharge K :=
+  intro σ hσ a hK δ hδ x hx
+  have hc : 0 < gapFamilyCharge a :=
     lt_trans (by norm_num : (0 : ℝ) < 1)
-      (gapFamilyCharge_gt_one ((le_max_right N 1).trans hK))
+      (gapFamilyCharge_gt_one (by have := (le_max_right N 1).trans hK; linarith))
   calc
-    _ ≤ (C / m) / (gapFamilyCharge K) ^ P :=
+    _ ≤ (C / m) / (gapFamilyCharge a) ^ P :=
       abs_div_saddleCountScale_le (hL.trans_le hx.1) hc hC hm (hpref x hx).1
-        (hN K ((le_max_left N 1).trans hK) σ hσ δ hδ x hx)
+        (hN a ((le_max_left N 1).trans hK) σ hσ δ hδ x hx)
     _ ≤ _ := by
       apply div_le_div_of_nonneg_right _ (pow_nonneg hc.le P)
       exact div_le_div_of_nonneg_right (by linarith) hm.le

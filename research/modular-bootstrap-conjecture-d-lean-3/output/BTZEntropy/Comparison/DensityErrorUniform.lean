@@ -72,23 +72,23 @@ theorem densityErrorFullPacket_eventually_sqrt_scale (φ : SmoothKernel)
     _ = 1 / c ^ P := by rw [pow_succ]; field_simp
 
 /-- Direct application to the actual numerator stored at each finite stage
-of every fixed-cutoff datum on the exact charge sequence. -/
+of every fixed-cutoff datum at every sufficiently large real charge. -/
 theorem state_densityError_eventually_inverse_pow (φ : SmoothKernel)
     {L U R H : ℝ} (hL : 0 < L) (hLU : L ≤ U) (hR0 : 0 ≤ R) (hH : 0 ≤ H)
     (hR : ∀ u, φ u ≠ 0 → u ≤ R) (hφ : ∀ u, φ u ≤ H) (P : ℕ) :
-    ∀ᶠ K : ℕ in atTop, ∀ {B : ℝ} {g : BTZEntropy.Construction.FixedFamilyGeometry B}
-      {δ : ℝ} (d : BTZEntropy.Construction.FixedFamilyDatum g K δ) (n : ℕ)
+    ∀ᶠ a : ℝ in atTop, ∀ {B : ℝ} {g : BTZEntropy.Construction.FixedFamilyGeometry B}
+      {δ : ℝ} (d : BTZEntropy.Construction.FixedFamilyDatum g a δ) (n : ℕ)
       (F : Finset (ℕ × ℕ)) (x : ℝ), x ∈ Icc L U →
-      |densityErrorFullPacket φ (x * ConjectureD.gapFamilyCharge K) F
-        (finiteStateDensityError (ConjectureD.shift (ConjectureD.gapFamilyCharge K))
+      |densityErrorFullPacket φ (x * ConjectureD.gapFamilyCharge a) F
+        (finiteStateDensityError (ConjectureD.shift (ConjectureD.gapFamilyCharge a))
           (d.state n)) (d.state n).front| /
-        exp (2 * π * ConjectureD.gapFamilyCharge K * sqrt (x / 3)) ≤
-          1 / ConjectureD.gapFamilyCharge K ^ P := by
+        exp (2 * π * ConjectureD.gapFamilyCharge a * sqrt (x / 3)) ≤
+          1 / ConjectureD.gapFamilyCharge a ^ P := by
   have hr := ConjectureD.tendsto_gapFamilyCharge_atTop.eventually
     (densityErrorFullPacket_eventually_inverse_pow φ hL hLU hR0 hH hR hφ P)
-  filter_upwards [hr] with K hK
+  filter_upwards [hr] with a ha
   intro B g δ d n F x hx
-  exact hK x hx F _ _ (FixedFamilyDatum.state_front_one d n)
+  exact ha x hx F _ _ (FixedFamilyDatum.state_front_one d n)
     (FixedFamilyDatum.state_front_spin d n) (FixedFamilyDatum.state_densityError_bound d n)
 
 end BTZEntropy.Comparison

@@ -21,22 +21,21 @@ namespace BTZEntropy
 
 universe u
 
-/-- The actual integer-spin comparison along the exact charge sequence. -/
+/-- The actual integer-spin comparison for every sufficiently large real charge. -/
 theorem integerReference_btz_uniformRemainder {ι : Type u}
     (B : ℝ) (selectors : Set ι) (φ : SmoothKernel) (P : ℕ) :
-    UniformRemainder B selectors P (fun _ K _ x =>
-      (integerLeadingSmoothCount φ (shift (gapFamilyCharge K)) 0
-          (x * gapFamilyCharge K) - btzCount φ x (gapFamilyCharge K)) /
-        saddleCountScale φ x (gapFamilyCharge K)) := by
+    UniformRemainder B selectors P (fun _ a _ x =>
+      (integerLeadingSmoothCount φ (shift (gapFamilyCharge a)) 0
+          (x * gapFamilyCharge a) - btzCount φ x (gapFamilyCharge a)) /
+        saddleCountScale φ x (gapFamilyCharge a)) := by
   intro L U hL hLU
   obtain ⟨A, hA, herror⟩ := integerLeadingSmoothCount_sub_btz_saddleScale φ hL hLU P
-  obtain ⟨N, hN⟩ := eventually_atTop.1 (eventually_gapFamilyShift_ge A)
-  refine ⟨1, zero_lt_one, max N 1, le_max_right _ _, ?_⟩
-  intro σ hσ K hK δ hδ x hx
-  have ha : A ≤ shift (gapFamilyCharge K) := by
-    simpa only [shift_gapFamilyCharge] using hN K ((le_max_left _ _).trans hK)
-  have he := herror (shift (gapFamilyCharge K)) ha x hx
-  have hc : 12 * shift (gapFamilyCharge K) + 1 = gapFamilyCharge K := by
+  refine ⟨1, zero_lt_one, A, (by linarith), ?_⟩
+  intro σ hσ a ha δ hδ x hx
+  have has : A ≤ shift (gapFamilyCharge a) := by
+    simpa only [shift_gapFamilyCharge] using ha
+  have he := herror (shift (gapFamilyCharge a)) has x hx
+  have hc : 12 * shift (gapFamilyCharge a) + 1 = gapFamilyCharge a := by
     unfold shift
     ring
   simpa only [hc] using he
@@ -44,14 +43,14 @@ theorem integerReference_btz_uniformRemainder {ι : Type u}
 /-- Full-state count matching for the very same constructed spectra. -/
 theorem fixedFamily_btz_uniformRelativeMatching (B : ℝ) (φ : SmoothKernel) :
     UniformRelativeMatching B (fixedFamilySelectors B) (fixedFamilySpectrum B) φ
-      (fun K x => btzCount φ x (gapFamilyCharge K)) := by
+      (fun a x => btzCount φ x (gapFamilyCharge a)) := by
   apply uniformRelativeMatching_of_saddleScale_error φ (btzCount φ)
     (uniformSaddleCountExpansion_btzCount φ)
   intro P hP
   have h := (fixedFamily_fullIntegerReference_uniformRemainder B φ P).add
     (integerReference_btz_uniformRemainder B (fixedFamilySelectors B) φ P)
   convert h using 1
-  funext σ K δ x
+  funext σ a δ x
   ring
 
 /-- Proposition 2.3 for the explicit, inhabited class of all admitted
@@ -66,9 +65,30 @@ theorem smoothBTZFamily_fixedCutoff (B : ℝ) (hB : 0 < B) :
 
 /-- The existential formulation, with a genuinely nonempty selector class. -/
 theorem smoothBTZFamily_exists (B : ℝ) (hB : 0 < B) :
-    ∃ (ι : Type) (selectors : Set ι) (family : ι → ℕ → ℝ → Spectrum),
+    ∃ (ι : Type) (selectors : Set ι) (family : ι → ℝ → ℝ → Spectrum),
       SmoothBTZFamily B selectors family :=
   ⟨ActualFixedFamilySelector B, fixedFamilySelectors B, fixedFamilySpectrum B,
     smoothBTZFamily_fixedCutoff B hB⟩
+
+/-- Proposition 2.3: every fixed nonnegative gap has a real-charge spectral
+family with the complete smooth BTZ entropy expansion. -/
+theorem smoothBTZEntropy_fixedGap : FixedGapSmoothEntropyFamilyExists := by
+  intro δ hδ
+  have hB : 0 < δ + 1 := by linarith
+  have hδB : δ ∈ Ico (0 : ℝ) (δ + 1) := ⟨hδ, by linarith⟩
+  obtain ⟨hfamily, hentropy⟩ := smoothBTZFamily_fixedCutoff (δ + 1) hB
+  obtain ⟨σ, hσ⟩ := hfamily.2.1
+  obtain ⟨a₀, ha₀, hgap⟩ := hfamily.2.2
+  refine ⟨a₀, ha₀, fun a => fixedFamilySpectrum (δ + 1) σ a δ, ?_, ?_⟩
+  · intro a ha
+    exact (hgap σ hσ a ha δ hδB).1
+  · intro φ P L U hL hLU
+    obtain ⟨Ap, hAp, hpos⟩ := (hentropy φ).1 L U hL hLU
+    obtain ⟨C, hC, Ae, hAe, herr⟩ := (hentropy φ).2 P L U hL hLU
+    refine ⟨C, hC, max a₀ (max Ap Ae), le_max_left _ _, ?_⟩
+    intro a ha x hx
+    have hap : Ap ≤ a := (le_max_left Ap Ae).trans ((le_max_right _ _).trans ha)
+    have hae : Ae ≤ a := (le_max_right Ap Ae).trans ((le_max_right _ _).trans ha)
+    exact ⟨hpos σ hσ a hap δ hδB x hx, herr σ hσ a hae δ hδB x hx⟩
 
 end BTZEntropy

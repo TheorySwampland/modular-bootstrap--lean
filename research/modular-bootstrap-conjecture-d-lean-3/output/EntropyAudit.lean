@@ -6,8 +6,11 @@ axiom dependencies of the completed construction and analytic proof. -/
 
 #print BTZEntropy.smoothBTZFamily_fixedCutoff
 #print BTZEntropy.smoothBTZFamily_exists
+#print BTZEntropy.FixedGapSmoothEntropyFamilyExists
+#check BTZEntropy.smoothBTZEntropy_fixedGap
 #print axioms BTZEntropy.smoothBTZFamily_fixedCutoff
 #print axioms BTZEntropy.smoothBTZFamily_exists
+#print axioms BTZEntropy.smoothBTZEntropy_fixedGap
 
 #print BTZEntropy.SmoothKernel
 #check BTZEntropy.standardKernel

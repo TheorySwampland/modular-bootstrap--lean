@@ -22,35 +22,35 @@ namespace BTZEntropy.Construction
 open ConjectureD ConjectureD.Construction ConjectureD.Analytic
 
 /-- The uniform mass bound for each initial spin row. -/
-def fixedFamilyInitialMassBound {B : ℝ} (g : FixedFamilyGeometry B) (K : ℕ) : ℝ :=
+def fixedFamilyInitialMassBound {B : ℝ} (g : FixedFamilyGeometry B) (a : ℝ) : ℝ :=
   fixedCutoffReferenceCompactMassCoefficient (g.upper / g.clearing + 1) *
-    (1 + shift (gapFamilyCharge K)) ^ 9 *
+    (1 + shift (gapFamilyCharge a)) ^ 9 *
     exp (fixedCutoffReferenceCompactMassExponent 2 *
-      sqrt (shift (gapFamilyCharge K) * g.upper))
+      sqrt (shift (gapFamilyCharge a) * g.upper))
 
 /-- Explicit common count, variation and degree bounds for the fixed model. -/
 def fixedFamilyBounds {B : ℝ} (g : FixedFamilyGeometry B) : FixedFamilyBounds where
-  initialCount K _ := fixedFamilyInitialMassBound g K
-  initialVariation K _ := 2 * fixedFamilyInitialMassBound g K
-  tailCount K _ _ L := 6 * exp (4 * π * (shift (gapFamilyCharge K) + L))
-  tailVariation K _ _ L := 12 * exp (4 * π * (shift (gapFamilyCharge K) + L))
-  initialDegree K := fixedBandDegree (shift (gapFamilyCharge K)) g.upper
-  tailDegree K := realTailMomentDegree canonicalTailMomentMultiplier (shift (gapFamilyCharge K))
+  initialCount a _ := fixedFamilyInitialMassBound g a
+  initialVariation a _ := 2 * fixedFamilyInitialMassBound g a
+  tailCount a _ _ L := 6 * exp (4 * π * (shift (gapFamilyCharge a) + L))
+  tailVariation a _ _ L := 12 * exp (4 * π * (shift (gapFamilyCharge a) + L))
+  initialDegree a := fixedBandDegree (shift (gapFamilyCharge a)) g.upper
+  tailDegree a := realTailMomentDegree canonicalTailMomentMultiplier (shift (gapFamilyCharge a))
 
 namespace FixedFamilyDatum
 
-variable {B : ℝ} {g : FixedFamilyGeometry B} {K : ℕ} {δ : ℝ}
-  (d : FixedFamilyDatum g K δ)
+variable {B : ℝ} {g : FixedFamilyGeometry B} {a : ℝ} {δ : ℝ}
+  (d : FixedFamilyDatum g a δ)
 
 /-- The datum uses the prescribed fixed-cutoff reference and degree
 schedules, while its actual moment-matched nodes remain free to vary. -/
 structure UsesFixedReference (hb : 1 ≤ g.clearing) : Prop where
-  initial_degree : d.initialDegree = fixedBandDegree (shift (gapFamilyCharge K)) g.upper
+  initial_degree : d.initialDegree = fixedBandDegree (shift (gapFamilyCharge a)) g.upper
   tail_degree : d.tailDegree =
-    realTailMomentDegree canonicalTailMomentMultiplier (shift (gapFamilyCharge K))
-  density_eq : d.density = fixedCutoffReferenceDensity (shift (gapFamilyCharge K))
+    realTailMomentDegree canonicalTailMomentMultiplier (shift (gapFamilyCharge a))
+  density_eq : d.density = fixedCutoffReferenceDensity (shift (gapFamilyCharge a))
     g.clearing δ ((by norm_num : (2 : ℝ) ≤ 100).trans d.charge_large) hb
-  reference_eq : d.reference = ReferenceOutput.fixedCutoff (shift (gapFamilyCharge K))
+  reference_eq : d.reference = ReferenceOutput.fixedCutoff (shift (gapFamilyCharge a))
     g.clearing δ ((by norm_num : (2 : ℝ) ≤ 100).trans d.charge_large) hb
     d.marker_nonneg d.marker_le_clearing
 
@@ -77,7 +77,7 @@ of its actual cells. The only charge condition beyond the datum is that
 the fixed clearing cutoff lies below the charge. -/
 theorem hasBounds_of_usesFixedReference (hb : 1 ≤ g.clearing)
     (huses : d.UsesFixedReference hb) (hQ : 1 ≤ g.upper / g.clearing)
-    (hba : g.clearing ≤ shift (gapFamilyCharge K)) :
+    (hba : g.clearing ≤ shift (gapFamilyCharge a)) :
     d.HasBounds (fixedFamilyBounds g) := by
   have hQU : g.upper = g.upper / g.clearing * g.clearing := by
     rw [div_mul_cancel₀ _ (by linarith : g.clearing ≠ 0)]

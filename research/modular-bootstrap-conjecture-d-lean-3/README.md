@@ -6,8 +6,10 @@
 
 | 位置 | 内容 |
 | --- | --- |
-| [input/theorem.md](input/theorem.md) | Theorem 2.2 的实参数谱族与极限 |
-| [input/entropy.md](input/entropy.md) | Proposition 2.3 的观测量、系数和一致余项 |
+| [ENTRY.md](ENTRY.md) | 任务目标与长期工作约定；随目标或工作方式变化作必要适配 |
+| [work/STATE.md](work/STATE.md) | 当前结果、剩余问题和实际验证记录 |
+| [input/theorem-2-2.md](input/theorem-2-2.md) | Theorem 2.2 的实参数谱族与极限 |
+| [input/proposition-2-3.md](input/proposition-2-3.md) | Proposition 2.3 的观测量、系数和一致余项 |
 | [input/source-map.md](input/source-map.md) | 当前论文版本和源码定位 |
 | [input/statement.md](input/statement.md) | 谱类、character 与能量约定 |
 | [input/foundation.md](input/foundation.md) | 解析基础 |
@@ -16,4 +18,3 @@
 | [output/HUMAN-REVIEW.md](output/HUMAN-REVIEW.md) | Theorem 2.2 的陈述核验 |
 | [output/ENTROPY-REVIEW.md](output/ENTROPY-REVIEW.md) | Proposition 2.3 的陈述核验 |
 | [draft/](draft/README.md) | 可复用的补充证明、备选路线与未完成材料 |
-| [work/control-update.md](work/control-update.md) | 执行与交付约定 |

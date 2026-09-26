@@ -12,7 +12,7 @@
 | Proposition 2.3 | `BTZEntropy.smoothBTZEntropy_fixedGap` | 每个固定 \(\delta\ge0\) 的同一谱族满足两条 gap 极限，且对所有平滑核均有完整态计数正性、指定 BTZ 系数及每个有限阶的一致余项 |
 | 固定 cutoff 强结论 | `BTZEntropy.smoothBTZFamily_fixedCutoff`、`smoothBTZFamily_exists` | 对整个 gap 带 \([0,B)\) 及实际非空可容许节点选择类一致 |
 
-目标量词及原文分别见 [theorem.md](../input/theorem.md)、[entropy.md](../input/entropy.md) 和 [source-map.md](../input/source-map.md)。实现以唯一重数为一的标量首能级作为存在性见证。完整公开定义及其数学含义见 [Gap 核验说明](../output/HUMAN-REVIEW.md) 和 [熵核验说明](../output/ENTROPY-REVIEW.md)。
+目标量词及原文分别见 [Theorem 2.2](../input/theorem-2-2.md)、[Proposition 2.3](../input/proposition-2-3.md) 和 [source-map.md](../input/source-map.md)。实现以唯一重数为一的标量首能级作为存在性见证。完整公开定义及其数学含义见 [Gap 核验说明](../output/HUMAN-REVIEW.md) 和 [熵核验说明](../output/ENTROPY-REVIEW.md)。
 
 ## 结构
 
@@ -33,7 +33,7 @@
 
 ## 交付
 
-当前目标没有未闭合的证明义务。`input/source/paper/` 保存一份完整当前论文源码，`output/` 保存独立构建所需源码和依赖配置。按自然批次提交，并仅暂存本任务文件及共享状态中的本单元条目。
+当前目标没有未闭合的证明义务。`input/source/paper/` 保存一份完整当前论文源码，`output/` 保存独立构建所需源码和依赖配置。
 
 ## 补充证明
 

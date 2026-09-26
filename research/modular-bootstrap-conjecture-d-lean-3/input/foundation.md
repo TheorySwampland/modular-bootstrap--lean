@@ -24,4 +24,4 @@ Lean 的 `ConjectureD/Analytic/` 按 Bessel、Poincare、Cusp、Modular、Spatia
 
 每步修补均为完整模函数。单元保护保证有界能量区间在有限步后稳定；正整数重数、局部有限性与绝对热收敛则把永久原子谱的 character 展开与模函数极限相认。完整可容许性属于该同一个谱。
 
-Theorem 2.2 的最后一步只使用精确 gap 和 \(c=12a+1\) 的实变量极限。Proposition 2.3 另用精确参考变换、eta 模变换和逆 Laplace 鞍点展开，见 [entropy.md](entropy.md)。原文的全局证明位于 [§5](source/paper/sections/05-global-consistency.tex) 与 [Appendix D](source/paper/appendices/D-global-estimates.tex)。
+[Theorem 2.2](theorem-2-2.md) 的最后一步只使用精确 gap 和 \(c=12a+1\) 的实变量极限。[Proposition 2.3](proposition-2-3.md) 另用精确参考变换、eta 模变换和逆 Laplace 鞍点展开。原文的全局证明位于 [§5](source/paper/sections/05-global-consistency.tex) 与 [Appendix D](source/paper/appendices/D-global-estimates.tex)。

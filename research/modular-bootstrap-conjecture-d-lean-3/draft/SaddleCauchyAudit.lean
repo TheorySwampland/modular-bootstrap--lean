@@ -1,4 +1,0 @@
-import BTZEntropy.Analytic.SaddleCauchy
-#print axioms BTZEntropy.norm_iteratedDeriv_rescaledSaddleIntegrand_real_le_uniform
-#print axioms BTZEntropy.contDiffAt_rescaledSaddleIntegrand_real
-#print axioms BTZEntropy.iteratedDeriv_comp_ofReal_of_analyticAt

@@ -8,9 +8,11 @@ has three parts. We first control the evolving continuum so that every
 cell admits the required integer replacement. We then prove convergence
 of the complete modular functions and identify their limiting spectrum.
 Finally, we read off the two gaps in Theorem~\ref{thm:analytic}.
-Throughout the recursion, $a=a_K$ and the initial cutoff $B$ are fixed;
-the large-$K$ conditions ensure that the estimates hold at every step.
-The polynomial inputs are reserved for Appendix~C;
+Throughout the recursion, the real parameter $a$ and the initial cutoff
+$B$ are fixed; the large-$a$ conditions ensure that the estimates hold
+at every step.
+Appendix~\ref{app:integer-moments} proves the polynomial and
+integer-matching inputs;
 Appendix~\ref{app:global-estimates} supplies the global estimates.
 
 \subsection{Uniform control of the recursion}
@@ -80,9 +82,13 @@ Fix the analytic estimate constants, and then choose
 $R_0$, $R_{\mathrm{init}}$ and $A_{\mathrm{tail}}$ sufficiently large,
 independently of $a$ and $\kappa$. There is a constant $\kappa_0>0$
 with the following properties. For fixed $B>0$, the conclusions below
-hold for all sufficiently large $K$, with one threshold uniform in
-$\delta\in[0,B)$. For $B=b=\kappa a$, they hold for each fixed
-$0<\kappa<\kappa_0$ and all sufficiently large $K$.
+hold for every sufficiently large real $a$, with one threshold uniform in
+$\delta\in[0,B)$ and all admissible first-level data of total multiplicity
+at most a fixed $M_*$. For $B=b=\kappa a$, they hold for each fixed
+$0<\kappa<\kappa_0$ and fixed finite set of first-level spins, for every
+sufficiently large real $a$. The bound on $a$ may depend on $M_*$ and
+the spin set, but $R_0$, $R_{\mathrm{init}}$, $A_{\mathrm{tail}}$
+and the sufficient $\kappa_0$ can be kept independent of them.
 \begin{enumerate}[label=(\roman*),leftmargin=*]
   \item \textbf{Initial stage.}
   The initialized density satisfies
@@ -118,7 +124,7 @@ $0<\kappa<\kappa_0$ and all sufficiently large $K$.
     \label{eq:global-tail-error}
   \end{equation}
   These conclusions hold uniformly over all $L_n\ge T$ after the
-  single lower bound on $K$ specified above.
+  single lower bound on $a$ specified above.
 \end{enumerate}
 \end{lemma}
 
@@ -129,7 +135,7 @@ therefore supplies precisely the hypotheses of
 Proposition~\ref{prop:construction-integer-matching}. In the initial
 stage, the large positive contribution at the upper end of each cell
 overcomes any negative contribution at lower energies. In the tail,
-the inductive bound supplies this moment reserve, while moment
+the inductive bound supplies this variation inequality, while moment
 cancellation controls the effect of the repair on later cells.
 
 \paragraph{Starting the induction.}
@@ -382,28 +388,31 @@ It remains to identify the first primary in the limit.
 Every $Q_n$ is supported at $\Ehat>L_n\ge B$, so
 \eqref{eq:global-atomic-limit} gives
 \begin{equation}
-  \mu_\infty\big|_{[0,B]}=\mu_0^{\mathrm{at}}.
+  \mu_\infty\big|_{[0,B]}=\mu_0^{\mathrm{at}}
+      =\nu_{\mathrm{first}}.
   \label{eq:global-prescribed-band}
 \end{equation}
-By Section~\ref{sec:construction-initial},
-$\mu_0^{\mathrm{at}}$ consists of one scalar primary of multiplicity one.
+Thus the first energy has exactly the prescribed spin-$J$ multiplicity
+$d_J$ for $J\in S$, with no other primary at that energy. Its total
+multiplicity is $d_{\mathrm{first}}$.
 
 For part~\ref{item:positive-fraction}, fix $0<\kappa<\kappa_0$
 as in Lemma~\ref{lem:global-step-estimates} and take
-$B=b_K=\kappa a_K$. For all sufficiently large $K$, the
-prescribed scalar at $b_K$ is the unique first primary, giving
-$\Ehat_1(Z_{K,\kappa})=b_K$. The dimension gap
+$B=b=\kappa a$. For every sufficiently large real $a$, the
+prescribed first level remains at $b$, giving
+$\Ehat_1(Z_{a,\kappa})=b$. The dimension gap
 \eqref{eq:gap-bounds} and its limit \eqref{eq:asymptotic-gap}
 follow immediately.
 
 For part~\ref{item:finite-gap}, fix $\delta\ge0$ and choose a
 fixed $B>\delta$. Lemma~\ref{lem:global-step-estimates} supplies
-one threshold $K_0(B)$ valid for all $\delta\in[0,B)$, including
-zero. Taking $K_\delta=K_0(B)$,
+one threshold $a_0(B,M_*)$ valid for all $\delta\in[0,B)$ and all
+admissible first-level data of total multiplicity at most $M_*$, including
+the scalar threshold case. Taking $a_\delta=a_0(B,M_*)$,
 \eqref{eq:global-prescribed-band} gives
-$\Ehat_1(\widetilde Z_{K,\delta})=\delta$, with every other
-nonvacuum primary strictly above $B$. The limits
+$\Ehat_1(\widetilde Z_{a,\delta})=\delta$, with every other nonvacuum
+primary strictly above $B$. The limits
 \eqref{eq:finite-shifted-gap} follow from fixed $\delta$ and
-$a_K\to\infty$. Together with genus-one consistency from
+$a\to\infty$. Together with genus-one consistency from
 Section~\ref{sec:global-limit}, this completes the proof of
 Theorem~\ref{thm:analytic}.

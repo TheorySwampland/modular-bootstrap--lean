@@ -6,8 +6,8 @@ We now use the local repair to replace the MWK continuum by discrete
 primary levels. We first specify the initial spectral data, then solve
 the moment problem for one cell and insert the resulting atoms by a
 modular update. The final subsection fixes the order of cells and the
-parameters of each step. Throughout, $a=a_K$ and $c=12a+1$ are fixed
-during the recursion. The estimates that keep the recursion solvable
+parameters of each step. Throughout, the real parameter $a$ and
+$c=12a+1$ are fixed during the recursion. The estimates that keep the recursion solvable
 and establish its limit are assigned to Section~5 and Appendix~D.
 
 \subsection{Initial spectra}
@@ -16,7 +16,7 @@ and establish its limit are assigned to Section~5 and Appendix~D.
 We use $B>0$ for the energy through which the initial continuum is
 cleared. In part~\ref{item:positive-fraction} of
 Theorem~\ref{thm:analytic}, this cutoff is $B=b=\kappa a$;
-in part~\ref{item:finite-gap}, $B$ is fixed independently of $K$.
+in part~\ref{item:finite-gap}, $B$ is fixed independently of $a$.
 The later repair cutoffs are denoted by $B_n$.
 All initializations use $F_B^{\mathrm{clear}}$ from
 \eqref{eq:band-clearing}.
@@ -29,27 +29,31 @@ initialized function $F_0$. We write
 \end{equation}
 where $\mu_0^{\mathrm{at}}$ is the sum of its Dirac contributions
 and $\rho_0\dd\omega$ is its continuous part, using the reference
-measures \eqref{eq:repair-reference-measure}. In each initialization
-below, the atomic part consists of one scalar primary of multiplicity one.
+measures \eqref{eq:repair-reference-measure}. In each initialization,
+$\mu_0^{\mathrm{at}}=\nu_{\mathrm{first}}$ is the prescribed first-level
+measure of \eqref{eq:first-level-measure}. Its total multiplicity is
+at most the fixed bound $M_*$.
 
 \paragraph{A gap proportional to the central charge.}
 For fixed $0<\kappa<\kappa_0$, take $B=b=\kappa a$ and use
 \eqref{eq:positive-fraction-initialization}. Here
-$\mu_0^{\mathrm{at}}=\delta_{(b,0)}$.
+$\mu_0^{\mathrm{at}}=\sum_{J\in S}d_J\delta_{(b,J)}$, with
+$b\ge\max_{J\in S}|J|$.
 The remaining nonvacuum measure has energy densities above $b$,
-and the scalar threshold coefficient is zero. The prescribed atom
-lies at the closed upper boundary of the initial cleared band.
+and the scalar threshold coefficient is zero. The prescribed atoms
+lie at the closed upper boundary of the initial cleared band.
 
 \paragraph{A fixed positive shifted gap.}
-For $\delta>0$, choose $B>\delta$ independently of $K$ and use
+For $\delta>0$, choose $B>\delta$ independently of $a$ and use
 \eqref{eq:positive-gap-initialization}. Here
-$\mu_0^{\mathrm{at}}=\delta_{(\delta,0)}$, the scalar threshold
+$\mu_0^{\mathrm{at}}=\sum_{J\in S}d_J\delta_{(\delta,J)}$, with
+$|J|\le\delta$; the scalar threshold
 coefficient is zero, and the remaining continuum lies above $B$.
 
-\paragraph{A primary at the scalar threshold.}
+\paragraph{A first level at the scalar threshold.}
 For $\delta=0$, choose any fixed $B>0$ and use
 \eqref{eq:threshold-initialization}. The anchor supplies
-$\mu_0^{\mathrm{at}}=\delta_{(0,0)}$, while the positive-energy
+$\mu_0^{\mathrm{at}}=d_0\delta_{(0,0)}$, while the positive-energy
 band through $B$ is empty. This origin atom belongs to the prescribed
 spectrum; it is never an input to the measure inverse.
 
@@ -70,7 +74,7 @@ energy range already processed in that row before step $n$. Set
   \label{eq:construction-initial-fronts}
 \end{equation}
 The continuum vanishes between the spin threshold and this endpoint.
-The prescribed scalar has energy at most $B$.
+Every prescribed first-level atom has energy at most $B$.
 
 \subsection{Integer moment matching on a cell}
 \label{sec:construction-moments}
@@ -127,7 +131,7 @@ replacement. We seek $M$ atoms of unit weight whose moments agree
 with $\Lambda$ through degree $k$, with every energy strictly
 above $L$. The following proposition gives a sufficient lower
 bound on $\Lambda(p)$ in terms of the polynomial variation.
-This bound provides the reserve needed both to obtain unit weights
+This lower bound is strong enough both to obtain unit weights
 and to restrict the allowed positions to a closed interval
 separated from the left endpoint.
 
@@ -151,7 +155,7 @@ $s_1,\ldots,s_M\in[h,1]$, with repetitions allowed, such that
 \end{proposition}
 
 We outline the proof of Proposition~\ref{prop:construction-integer-matching},
-leaving the quantitative details to Appendix~C. First, consider the
+leaving the quantitative details to Appendix~\ref{app:moment-designs}. First, consider the
 normalized moment vector $(\Lambda(s),\ldots,\Lambda(s^k))/M$.
 If it lay outside the convex hull of the curve $(s,\ldots,s^k)$,
 $0\le s\le1$, a separating hyperplane would give a polynomial
@@ -220,7 +224,7 @@ Any vector in $\mathcal X$ yields an atomic measure with the
 required support, positive integer multiplicities and moments.
 The value of $h$ in Proposition~\ref{prop:construction-integer-matching}
 is one sufficient choice for ensuring that this set is nonempty;
-Appendix~C gives the conditions under which $h$ can be varied.
+Appendix~\ref{app:moment-selector} gives the conditions under which $h$ can be varied.
 We fix this $h$ and the lexicographic rule to specify one atomic
 measure. Other admissible choices may change the individual
 energies and multiplicities.
@@ -261,8 +265,8 @@ Section~\ref{sec:construction-moments} with the prescribed
 endpoint interval and degree gives $V_n$, the cell
 $I_n=(L_n,V_n]$, and its replacement $Q_n$. The cell contains
 no earlier atom: all atoms previously inserted in this row have
-energy at most $L_n$, while the prescribed scalar has energy at
-most $B\le L_n$. Define the residual by
+energy at most $L_n$, while every prescribed first-level atom has
+energy at most $B\le L_n$. Define the residual by
 \begin{equation}
   \mu_n^{\mathrm{cell}}
       =\bigl[\rho_{n,j_n}\dd\omega_{j_n}\bigr]_{I_n},
@@ -360,7 +364,7 @@ rules; $[V_n^-,V_n^+]$ is the interval in which
 \end{table}
 
 \paragraph{Initial scales.}
-We choose $T$ and $U$ by
+We set
 \begin{equation}
   (T,U)=
   \begin{cases}
@@ -370,64 +374,75 @@ We choose $T$ and $U$ by
   \qquad B^\sharp=\max\{2,B\}.
   \label{eq:construction-initial-scales}
 \end{equation}
-In the growing-cutoff case, $R_0>5$ and
-$R_{\mathrm{init}}\ge16R_0$ are fixed sufficiently large constants
-whose admissibility conditions are given in Section~5 and
-Appendix~D. The use of $B^\sharp$ in the fixed-cutoff case sets
-only these auxiliary scales: the band, inverse, anchor and initial
-row endpoints still use the actual $B$.
+In the growing-cutoff case, we choose fixed constants $R_0>5$
+and $R_{\mathrm{init}}\ge16R_0$ sufficiently large to satisfy the
+admissibility conditions in Section~5 and Appendix~D. In both
+regimes, the positive contribution from the high-energy part of each
+initial cell ensures the variation inequality in
+\eqref{eq:construction-moment-reserve}, even if the density is negative
+at lower energies.
 
-The high-energy part of each initial cell supplies the moment
-reserve despite possible negative density at lower energies.
-Once these finitely many cells have been processed, bounded cell
-widths give uniform control of the polynomial approximation and
-the thermal cost of each subsequent replacement.
+After initialization, the cell widths lie between $1/2$ and $1$.
+Keeping them bounded helps control the polynomial approximation
+errors in the repair estimates. We choose the moment degrees $k_n$
+and repair cutoffs $B_n$ together with these widths to control the
+complete exterior corrections. Section~5 and Appendix~D establish
+these estimates and show that the absolute spectral contributions
+of successive updates are summable with the Boltzmann weight
+$e^{-\beta\Ehat}$ for every fixed $\beta>0$.
 
 \paragraph{Processing order and protection.}
-The initial rows $|J|\le T$ are processed in the order
-$0,-1,+1,-2,+2,\ldots$, once each. The other rows retain their
-initial endpoints $f_{0,J}=|J|$. Thereafter choose a row with the
-smallest $f_{n,J}$, breaking ties by increasing $|J|$ and then
-increasing $J$. This minimum exists because $f_{n,J}\ge|J|$,
-so only finitely many rows have an endpoint below any given
-energy. Each selected row is updated by
+We process the initial rows $|J|\le T$ once each, in the order
+$0,-1,+1,-2,+2,\ldots$. The remaining rows retain their initial
+endpoints $f_{0,J}=|J|$.
+
+Thereafter choose a row with the smallest processed endpoint
+$f_{n,J}$. If several rows share this minimum, choose the first
+among them in the order $0,-1,+1,-2,+2,\ldots$.
+Since $f_{n,J}\ge|J|$, only finitely many rows have a processed
+endpoint below any fixed energy. The minimum is therefore attained.
+After processing the selected cell, we advance its row endpoint
+according to
 \eqref{eq:construction-front-update}.
 
-For a tail cell, the endpoint interval gives
-$\tfrac12\le V_n-L_n\le1$. The lower bound prevents infinitely
-many such steps in one bounded energy interval. Together with
-the least-endpoint rule, it ensures that every bounded band is
-eventually processed. The upper bound controls the cell sizes
-used in the exterior and thermal estimates.
+For a tail cell, the endpoint window gives
+$\tfrac12\le V_n-L_n\le1$, so each step advances its selected
+endpoint by at least $1/2$. Only finitely many rows have endpoints
+in a bounded energy band, and each can be selected only finitely
+many times before its endpoint leaves that band. The
+smallest-endpoint rule therefore ensures that every bounded band
+is eventually processed.
 
-Every initial endpoint is at most $U+1$. In the tail, selected
-left endpoints are nondecreasing; an earlier tail endpoint is
-therefore at most $L_n+1$. The cutoffs in
-Table~\ref{tab:construction-cell-parameters} consequently satisfy
-\eqref{eq:construction-protecting-cutoff}. They protect the
-processed intervals. The cutoffs themselves need not increase
-across the transition from the initial stage to the tail.
+The repair cutoffs in Table~\ref{tab:construction-cell-parameters}
+satisfy the protection condition
+\eqref{eq:construction-protecting-cutoff}.
 
 \paragraph{Admissible choices.}
 The conditions needed at each step are the endpoint positivity
 and weight increment used in
-\eqref{eq:construction-integer-endpoint}, and the reserve
+\eqref{eq:construction-integer-endpoint}, and the moment conditions in
 \eqref{eq:construction-moment-reserve}. Section~5 and Appendix~D
 establish these conditions for the current densities throughout
 the recursion, together with summability of the complete exterior
 corrections. In the growing-cutoff case, the auxiliary constants
-are fixed first, then $0<\kappa<\kappa_0$, and finally a sufficiently
-large $K$ is chosen. For fixed $B>0$, one sufficiently large lower
-bound on $K$ works for all $\delta\in[0,B)$.
+are fixed first, then $0<\kappa<\kappa_0$, and finally a real $a$
+is chosen sufficiently large for the fixed first-level data, including
+$\kappa a\ge\max_{J\in S}|J|$. For fixed $B>0$ and $M_*$, one
+lower bound on $a$ works for all $\delta\in[0,B)$ and all admissible
+first-level spins and multiplicities with total at most $M_*$.
 The tail constant $A_{\mathrm{tail}}$ can be fixed independently
-of $B$, $\delta$, $\kappa$ and $K$.
+of these data, $B$, $\delta$, $\kappa$ and $a$.
+Integer spins label the rows, while the endpoint rule and moment
+matching produce integer weights. The degree and row cutoffs are
+rounded explicitly. These operations impose no arithmetic restriction
+on the real parameter $a$.
 
 The rules above provide one admissible prescription. For example,
 the ceiling rule can be replaced by another fixed rule selecting
 an endpoint with positive integer total weight within the same
 allowed window. The moment degrees may also vary within the
 ranges justified by the estimates in Section~5 and Appendix~D,
-possibly after increasing the lower bound on $K$.
+possibly after increasing the lower bound on $a$.
 
 Such alternatives must retain the local moment conditions and
 the estimates controlling the complete exterior corrections.

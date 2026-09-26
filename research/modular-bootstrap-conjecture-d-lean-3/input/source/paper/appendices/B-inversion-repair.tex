@@ -1,0 +1,777 @@
+\section{Positivity, inversion and exact repair}
+\label{app:inversion-repair}
+
+This appendix proves Proposition~\ref{prop:controlled-band-inverse},
+the finite-measure inverse \eqref{eq:inverse-measure-bound}, and the
+anchor bound \eqref{eq:anchor-size-bound}. It then completes the proof
+of Proposition~\ref{prop:exact-local-repair} and derives the exterior
+estimates used in the recursion. We use the canonical completion and
+kernel estimates of Appendix~\ref{app:canonical}. Constants denoted by
+$C$ are independent of the cutoff and may increase between estimates;
+$C_B$ is finite for each fixed $B>0$. Whenever an exponential bound
+$C_B\le e^{CB}$ is asserted, its range is $B\ge2$.
+
+\subsection{Positivity of the quadratic form}
+\label{app:band-positivity}
+
+\paragraph{Boundedness on the band.}
+For the reference measures in \eqref{eq:band-Hilbert-operator},
+\begin{equation}
+  \sum_{|J|<B}\int_{|J|}^B\Ehat\dd\omega_J
+    =B+2\sum_{1\le J<B}\sqrt{B^2-J^2}
+    \le CB^2,\qquad B\ge2.
+  \label{eq:inverse-band-integral}
+\end{equation}
+The scalar integral is $B$ and is finite for every positive cutoff.
+The kernel bound \eqref{eq:repair-compact-kernel-bound}, also valid
+for $R$, therefore gives
+\begin{equation}
+  \begin{aligned}
+  \|R_B\|_{\mathrm{HS}}^2
+    &:=\sum_{|J|,|J'|<B}\int_{|J|}^B\int_{|J'|}^B
+       |R_{J,J'}(\Ehat,\Ehat')|^2
+                     \dd\omega_{J'}(\Ehat')\dd\omega_J(\Ehat),\\
+  \|R_B\|_{\mathrm{HS}}&\le CB^2\log(2+B),\qquad
+  \|P_B\|\le CB^3\qquad(B\ge2).
+  \end{aligned}
+  \label{eq:inverse-Hilbert-Schmidt}
+\end{equation}
+For $0<B<2$ the same integrals are finite, without the need for
+these particular powers of $B$. The kernel is real and symmetric,
+so $R_B$ is compact and self-adjoint. In particular, its quadratic
+form is continuous on $\mathcal H_B$.
+
+\paragraph{A positive spatial kernel.}
+Let $\Gamma=\mathrm{PSL}_2(\Z)$, $z=x+iy$ and $w=x'+iy'$.
+Consider the point-pair kernel
+\begin{equation}
+  k_s(u)=\frac14(1+u)^{-s},\qquad
+  u(z,w)=\frac{|z-w|^2}{4yy'},\qquad
+  A_s(z,w)=\sum_{\gamma\in\Gamma}k_s(u(z,\gamma w)),
+  \quad\operatorname{Re}s>1.
+  \label{eq:inverse-spatial-kernel}
+\end{equation}
+We use the spatial pre-trace theorem with hyperbolic measure
+$\dd x\dd y/y^2$, an orthonormal cuspidal basis, and continuous
+spectral measure $\dd r/(4\pi)$; see
+\cite[Section~2.3]{HuangXu2015}. This theorem and its locally uniform
+spectral convergence for rapidly decreasing transforms are the
+external spectral-theory input in this subsection. Our point-pair
+variable includes the factor $4$ in \eqref{eq:inverse-spatial-kernel},
+so we compute the transform in this convention.
+
+Integrating first in $x$ at $z=i$ gives
+\begin{align*}
+  h_s(r)
+  &=4^{s-1}\frac{\sqrt\pi\,\Gamma(s-1/2)}{\Gamma(s)}
+    \int_0^\infty y^{s-3/2+ir}(1+y)^{1-2s}\dd y\\
+  &=\frac{\pi\,\Gamma(s-1/2+ir)\Gamma(s-1/2-ir)}{\Gamma(s)^2}.
+\end{align*}
+The second equality is the beta integral followed by gamma
+duplication. For $\operatorname{Re}s>1$, this transform is even,
+holomorphic in a strip wider than $|\operatorname{Im}r|\le1/2$,
+and rapidly decreasing there, as required by the pre-trace theorem.
+Write $\operatorname{Eis}(z,s)=\mathcal P_{0,0}(z;s)$
+for the Eisenstein series. The pre-trace formula is
+\begin{equation}
+  \begin{aligned}
+  A_s(z,w)={}&\frac{h_s(i/2)}{\operatorname{vol}(\Gamma\backslash\HH)}
+     +\sum_\ell h_s(r_\ell)U_\ell(z)\overline{U_\ell(w)}\\
+   &+\frac1{4\pi}\int_\R h_s(r)
+       \operatorname{Eis}(z,1/2+ir)
+       \overline{\operatorname{Eis}(w,1/2+ir)}\dd r,
+  \end{aligned}
+  \label{eq:inverse-pretrace}
+\end{equation}
+where $U_\ell$ has Laplace eigenvalue $1/4+r_\ell^2$.
+
+For completeness, no cuspidal or residual eigenvalue in the
+complementary range contributes to this formula. To see the
+cuspidal assertion directly, let $\mathcal F$ be the standard
+fundamental domain and put
+$\mathcal S=\{|x|\le1/2,\ y\ge\sqrt3/2\}$.
+Inversion maps $\mathcal S\setminus\mathcal F$ injectively into
+$\mathcal F$. Conformal invariance of the Dirichlet integral
+therefore bounds the energy on $\mathcal S$ by twice that on
+$\mathcal F$. A cusp form $U$ has zero horizontal mean, so the
+periodic Poincare inequality gives
+\[
+  2\lambda\|U\|_{L^2(\mathcal F)}^2
+    \ge\int_{\mathcal S}|\partial_xU|^2\dd x\dd y
+    \ge4\pi^2\int_{\mathcal S}|U|^2\dd x\dd y
+    \ge3\pi^2\|U\|_{L^2(\mathcal F)}^2.
+\]
+Thus $\lambda\ge3\pi^2/2>1/4$. The scattering coefficient
+$\varphi(s)=\zeta^*(2s-1)/\zeta^*(2s)$, with
+$\zeta^*(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)$, has no pole for
+$1/2<s<1$; the only residual term is the constant function.
+
+Continuing \eqref{eq:inverse-pretrace} meromorphically in $s$,
+the transform and the constant contribution at $s=1/2$ are
+\begin{equation}
+  h_{1/2}(r)=\frac{\pi}{r\sinh(\pi r)}>0\quad(r\in\R\setminus\{0\}),
+  \qquad
+  \frac{h_{1/2}(i/2)}{\pi/3}=-6.
+  \label{eq:inverse-positive-transform}
+\end{equation}
+The continuous integral has a finite limit at $r=0$.
+Indeed, $\operatorname{Eis}(z,1/2)=0$ and hence
+$\operatorname{Eis}(z,1/2+ir)=O(r)$ locally uniformly in $z$.
+For $s=1/2+\varepsilon$ the product of its two factors cancels
+the possible bound $C/(\varepsilon^2+r^2)$ from $h_s(r)$.
+At large $|r|$, Stirling's formula gives exponential decay,
+which dominates the local spectral bounds in the pre-trace theorem.
+The continued formula consequently shows that $A_{1/2}(z,w)+6$
+is a positive kernel: testing it against finitely many spatial
+points, or compactly supported spatial functions, gives a sum
+and an integral of absolute squares with nonnegative weights.
+
+\paragraph{Fourier--Laplace testing and the scalar terms.}
+We transfer this spatial positivity to the energy kernel using
+ordinary convergent integrals. Periodization in $x'$ followed by
+Poisson summation gives, initially for $\operatorname{Re}s>1$,
+\begin{equation}
+  \begin{aligned}
+  A_s(z,w)
+    &=C_s(y')^s\sum_{J'\in\Z}e^{-2\pi iJ'x'}
+      \int_{|J'|}^\infty
+        (\Ehat'^2-J'^2)^{s-1}e^{-2\pi y'\Ehat'}
+        \mathcal P_{\Ehat',J'}(z;s)\dd\Ehat',\\
+  C_s&=\frac{2^{2s-1}\pi^{2s}}{\Gamma(s)^2},\qquad C_{1/2}=1.
+  \end{aligned}
+  \label{eq:inverse-pair-Poisson}
+\end{equation}
+The zero horizontal Fourier coefficient before the coset sum is
+$4^{s-1}\sqrt\pi\,\Gamma(s-1/2)(yy')^s
+(y+y')^{1-2s}/\Gamma(s)$; the gamma integral on the right gives
+exactly this coefficient. The nonzero coefficients follow from the
+same Fourier integral using the $K$-Bessel representation.
+
+Fix the input Fourier index before continuing
+\eqref{eq:inverse-pair-Poisson}. When $J'\ne0$, the lower-end
+factor has exponent $s-1$ and remains integrable near $s=1/2$.
+The exponential controls large $\Ehat'$: the seed subtraction
+\eqref{eq:canonical-energy-subtraction} bounds the continued
+Poincare function by $C(1+\Ehat')$ on compact spatial sets.
+When $J'=0$, split off $\operatorname{Eis}(z,s)$ instead.
+The difference is $O(\Ehat')$ at zero, and the part split off
+integrates to
+\[
+  \operatorname{Eis}(z,s)\Gamma(2s-1)(2\pi y')^{1-2s}.
+\]
+Its limit is $\tfrac12\partial_s\operatorname{Eis}(z,1/2)$.
+Thus the scalar input Fourier coefficient of
+$A_{1/2}(z,w)/\sqrt{y'}$ is
+\begin{equation}
+  \frac12\partial_s\operatorname{Eis}(z,1/2)
+    +\int_0^\infty e^{-2\pi y'\Ehat'}
+       \mathcal P_{\Ehat',0}(z)\frac{\dd\Ehat'}{\Ehat'}.
+  \label{eq:inverse-scalar-axis}
+\end{equation}
+The first term must be retained until the input variable is tested.
+
+Choose a finite set of spins and finite exponential sums
+\begin{equation}
+  p_J(\Ehat)=\sum_\ell\alpha_{J\ell}e^{-2\pi y_\ell\Ehat},
+  \qquad y_\ell>0,\qquad
+  p_0(0)=\sum_\ell\alpha_{0\ell}=0.
+  \label{eq:inverse-exponential-tests}
+\end{equation}
+Define the Fourier matrix of the positive spatial kernel by
+\[
+  \mathcal B_{J,J'}(y,y')=\frac1{\sqrt{yy'}}
+    \int_0^1\!\int_0^1 e^{-2\pi iJx}e^{2\pi iJ'x'}
+       [A_{1/2}(x+iy,x'+iy')+6]\dd x\dd x'.
+\]
+Testing \eqref{eq:inverse-pair-Poisson} first in the input variable
+and then using \eqref{eq:canonical-unit-laplace} in the output
+variable gives
+\begin{equation}
+  \begin{aligned}
+  0\le{}&\sum_{J,J',\ell,m}
+     \overline{\alpha_{J\ell}}\alpha_{J'm}
+       \mathcal B_{J,J'}(y_\ell,y_m)\\
+   ={}&\sum_J\int_{|J|}^\infty|p_J(\Ehat)|^2\dd\omega_J(\Ehat)\\
+    &+\sum_{J,J'}\int_{|J|}^\infty\int_{|J'|}^\infty
+       \overline{p_J(\Ehat)}R_{J,J'}(\Ehat,\Ehat')p_{J'}(\Ehat')
+                  \dd\omega_{J'}(\Ehat')\dd\omega_J(\Ehat).
+  \end{aligned}
+  \label{eq:inverse-tested-identity}
+\end{equation}
+Here the input condition $p_0(0)=0$ removes the first term in
+\eqref{eq:inverse-scalar-axis}. The same condition on the output
+test removes the scalar threshold in the unit-seed measure.
+The direct seed gives the single integral in
+\eqref{eq:inverse-tested-identity}, and its induced continuum
+gives the double integral with kernel $Q$.
+Finally, the spatial constant $6$ gives the rank-one term with
+coefficient $12$, since
+\[
+  \int_0^\infty\sqrt{\Ehat}\,e^{-2\pi y\Ehat}\dd\omega_0
+     =\frac1{\sqrt{2y}}.
+\]
+This accounts for all terms in $R=Q+12g\otimes g$.
+
+Every integral in this argument is absolutely convergent.
+For a fixed finite spin set $S$, Appendix~\ref{app:canonical-arithmetic}
+gives $|R_{J,J'}(\Ehat,\Ehat')|\le C_S\sqrt{\Ehat\Ehat'}$
+on the full physical energy ranges. The higher-order estimate is
+global, while the finitely many arithmetic constants are absorbed
+using $\Ehat\Ehat'\ge|JJ'|\ge1$ when they occur.
+The scalar test vanishes linearly at zero, and all tests decay
+exponentially at infinity. Thus the tested identity uses thermal
+integration of the canonical measure, without taking termwise
+inverse transforms of the spatial spectral expansion.
+
+\paragraph{Passage to the band Hilbert space.}
+For fixed $S$, the quadratic form on the right of
+\eqref{eq:inverse-tested-identity} is continuous in the norm
+\begin{equation}
+  \|f\|_{X_S}
+   =\left(\sum_{J\in S}\int_{|J|}^\infty|f_J|^2\dd\omega_J\right)^{1/2}
+      +\sum_{J\in S}\int_{|J|}^\infty\sqrt{\Ehat}|f_J|\dd\omega_J.
+  \label{eq:inverse-test-norm}
+\end{equation}
+Take a smooth function compactly supported in each open band row
+and extend it by zero to the full energy range. In the scalar row,
+divide it by $e^{-\Ehat}(1-e^{-\Ehat})$ and regard the quotient
+as a continuous function of $e^{-\Ehat}\in[0,1]$, extended by
+zero at both ends. Uniform polynomial approximation and
+multiplication by $e^{-\Ehat}(1-e^{-\Ehat})$ give exponential
+sums satisfying $p_0(0)=0$. Their errors are bounded by
+$\epsilon e^{-\Ehat}(1-e^{-\Ehat})$, which tends to zero in
+both terms of \eqref{eq:inverse-test-norm}. For a nonzero-spin
+row, divide by $e^{-\Ehat}$ instead. The resulting error
+$\epsilon e^{-\Ehat}$ is integrable in the same norms, since
+the nonzero-spin edge of $\dd\omega_J$ is integrable.
+
+Consequently \eqref{eq:inverse-tested-identity} implies
+$\langle f,P_Bf\rangle\ge0$ on this smooth dense core.
+The approximating exponential sums need not be supported in the
+band; convergence in $X_S$ is taken before the limiting compact
+test is restricted. Boundedness of $P_B$ then extends the result
+to every $f\in\mathcal H_B$, for every $B>0$.
+The vectors of cuspidal and continuous spectral factors in
+\eqref{eq:inverse-tested-identity} are Cauchy under this approximation:
+their squared distance is the same quadratic form evaluated on
+the difference of the tests. Taking their Hilbert-space limit
+gives the sum-and-integral-of-squares representation of the band
+quadratic form used in Section~\ref{sec:band-inverse}.
+
+\subsection{Strict positivity and the Hilbert-space inverse}
+\label{app:strict-band-inverse}
+
+The preceding nonnegativity also holds on larger bands. We use it
+to control an analytic response on $[2B,3B]$, and then propagate
+that control to the original band. The following elementary
+estimate keeps the dependence on $B$ quantitative.
+
+\begin{lemma}[Propagation from a separated interval]
+\label{lem:inverse-analytic-propagation}
+If $F$ is holomorphic on $|z|<1000$ and $|F(z)|\le M$ there, then
+\begin{equation}
+  \sup_{0\le t\le1}|F(t)|
+    \le14M^{2/3}
+       \left(\int_{\sqrt2}^{\sqrt3}|F(t)|^2\dd t\right)^{1/6}.
+  \label{eq:inverse-analytic-propagation}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $I=[\sqrt2,\sqrt3]$ and $\delta=\|F\|_{L^2(I)}$.
+The affine map from $I$ to $[-1,1]$ sends $[0,1]$ into
+$[-10,10]$. The Legendre recurrence bounds the degree-$n$
+Legendre polynomial there by $21^n$. Expanding a degree-$N$
+polynomial in the orthonormal Legendre basis on $I$ and applying
+Cauchy--Schwarz yields
+\[
+  \|p\|_{L^\infty([0,1])}\le2\cdot42^N\|p\|_{L^2(I)}.
+\]
+The Taylor polynomial $p_N$ of $F$ at zero has error at most
+$2M500^{-(N+1)}$ on $|z|\le2$, by Cauchy's inequality.
+Combining the two bounds gives
+\[
+  \|F\|_{L^\infty([0,1])}
+     \le2\cdot42^N\delta+M(42/500)^N.
+\]
+For $0<\delta<M$, choose
+$N=\lfloor\log(M/\delta)/\log500\rfloor$. With
+$\vartheta=\log(500/42)/\log500>1/3$, the right side is at most
+$(2+500/42)M(\delta/M)^\vartheta
+\le14M^{2/3}\delta^{1/3}$.
+If $\delta=0$, use the identity theorem; if $\delta\ge M$, the
+claimed bound follows immediately.
+\end{proof}
+
+\paragraph{Exponential lower bound.}
+Let $B\ge2$, $\|f\|_{\mathcal H_B}=1$, and
+$\delta_f=\langle f,P_Bf\rangle\ge0$.
+For each $|J|<B$ define the entire function
+\begin{equation}
+  F_J(z)=\sum_{|J'|<B}\int_{|J'|}^B
+     Q_{J,J'}(Bz^2,\Ehat')f_{J'}(\Ehat')\dd\omega_{J'}
+       +12\delta_{J,0}\sqrt B\,z\,\langle g,f\rangle_{\mathcal H_B}.
+  \label{eq:inverse-analytic-response}
+\end{equation}
+The scalar function satisfies $F_0(0)=0$. Set $H_0(z)=F_0(z)/z$
+with its removable value at zero, and $H_J=F_J$ for $J\ne0$.
+On any fixed complex disk, the cosine power series in
+\eqref{eq:repair-Q-kernel} give
+$|Q_{J,J'}(Bz^2,\Ehat')|\le CB\Ehat'e^{CB}$.
+Indeed, each full bracket is bounded by
+$CB\Ehat'm^{-2}e^{CB/m}$; the arithmetic term has the weaker
+but sufficient bound $C|JJ'|\le CB\Ehat'$.
+Cauchy--Schwarz and \eqref{eq:inverse-band-integral} imply
+\[
+  \sum_{|J'|<B}\int_{|J'|}^B\Ehat'|f_{J'}|\dd\omega_{J'}
+     \le CB^{3/2},\qquad
+  |\langle g,f\rangle_{\mathcal H_B}|\le\sqrt B.
+\]
+Cauchy's inequality on a slightly larger disk controls the
+division by $z$ in $H_0$. Absorbing polynomial factors of $B$,
+we obtain $\sup_{|z|<1000}|H_J(z)|\le e^{C_1B}$ uniformly in
+the old spin rows.
+
+Extend $f$ by zero to $\mathcal H_{3B}$. Positivity and
+\eqref{eq:inverse-Hilbert-Schmidt} give
+\begin{equation}
+  \|P_{3B}f\|_{\mathcal H_{3B}}^2
+     \le\|P_{3B}\|\langle f,P_{3B}f\rangle
+     \le CB^3\delta_f.
+  \label{eq:inverse-exterior-L2}
+\end{equation}
+On $2B<\Ehat<3B$ in every old row the direct function vanishes,
+so this is a bound on $F_J(\sqrt{\Ehat/B})$.
+Under $\Ehat=Bt^2$, one has
+$\dd\omega_J\ge2\dd t/\sqrt3$ for $t\in[\sqrt2,\sqrt3]$.
+It follows that
+\[
+  \sum_{|J|<B}\|H_J\|_{L^2([\sqrt2,\sqrt3])}^2
+       \le CB^3\delta_f.
+\]
+Apply Lemma~\ref{lem:inverse-analytic-propagation} to these
+functions. For nonzero spin the reference measure of the low
+row is at most $\log(2B)$. For scalar spin, use instead
+\[
+  \int_0^B|F_0(\sqrt{\Ehat/B})|^2\frac{\dd\Ehat}{\Ehat}
+      =2\int_0^1t|H_0(t)|^2\dd t.
+\]
+There are at most $2B+1$ rows, and hence
+\begin{equation}
+  \|R_Bf\|_{\mathcal H_B}\le e^{C_2B}\delta_f^{1/6},\qquad
+  \|P_Bf\|_{\mathcal H_B}\le CB^{3/2}\delta_f^{1/2}.
+  \label{eq:inverse-propagated-bound}
+\end{equation}
+Since $f=P_Bf-R_Bf$ has unit norm, these inequalities force
+$\delta_f\ge e^{-CB}$ after increasing $C$.
+The spectral theorem for bounded self-adjoint operators now
+proves both assertions of \eqref{eq:band-coercivity} for $B\ge2$.
+
+\paragraph{Small cutoffs and an inverse series.}
+For $0<B<2$, let $E_B:\mathcal H_B\to\mathcal H_2$ be extension
+by zero. The kernels agree on their common band, so
+\[
+  P_B=E_B^*P_2E_B,\qquad
+  \langle f,P_Bf\rangle
+      =\langle E_Bf,P_2E_Bf\rangle
+      \ge\|P_2^{-1}\|^{-1}\|f\|_{\mathcal H_B}^2.
+\]
+This proves invertibility of the actual $P_B$ and completes
+Proposition~\ref{prop:controlled-band-inverse}.
+Only the quadratic form is compressed in this argument.
+
+For every $B>0$ an explicit admissible scale is
+\begin{equation}
+  \lambda_B=2+\|R_B\|_{\mathrm{HS}}>
+            1+\|R_B\|\ge\|P_B\|.
+  \label{eq:inverse-series-scale}
+\end{equation}
+If $c_B>0$ denotes the established lower bound for $P_B$, its
+spectrum lies in $[c_B,\|P_B\|]$, and therefore
+$\|I-P_B/\lambda_B\|\le1-c_B/\lambda_B<1$.
+The geometric series gives \eqref{eq:band-inverse-series} in
+operator norm on $\mathcal H_B$.
+
+\subsection{The inverse on finite measures}
+\label{app:finite-measure-inverse}
+
+We now pass from Hilbert-space functions to finite signed measures,
+including atoms at band and spin edges. This requires an integrability
+argument in addition to the Hilbert inverse. For $B\ge2$, the kernel
+bound gives
+\begin{equation}
+  \begin{aligned}
+  \|(R\nu)_{\le B}\|_{\mathcal H_B}
+    &\le CB^{3/2}\log(2+B)\|\nu\|_{\TV},\\
+  \|\mathscr R_B\nu\|_{\TV}
+    &\le CB^2\log(2+B)\|\nu\|_{\TV},\\
+  \|(R_Bf)\dd\omega\|_{\TV}
+    &\le CB^{5/2}\log(2+B)\|f\|_{\mathcal H_B}.
+  \end{aligned}
+  \label{eq:inverse-measure-mapping}
+\end{equation}
+To verify these estimates, use
+$\sum_{J'}\int\sqrt{\Ehat'}\dd|\nu_{J'}|
+\le\sqrt B\|\nu\|_{\TV}$ and
+\eqref{eq:inverse-band-integral}. The remaining output integral
+satisfies
+\begin{equation}
+  \sum_{|J|<B}\int_{|J|}^B\sqrt{\Ehat}\dd\omega_J
+       \le CB^{3/2}\qquad(B\ge2).
+  \label{eq:inverse-band-L1-integral}
+\end{equation}
+Indeed, its scalar contribution is $2\sqrt B$, and setting
+$\Ehat=|J|+s$ bounds each other row by
+$\int_0^{B-|J|}s^{-1/2}\dd s\le2\sqrt B$.
+There are $O(B)$ rows. For $0<B<2$, extending the input and
+enlarging only these estimating integrals to the band $2$ gives
+finite bounds of the same mapping types.
+
+Given $\nu\in\mathcal M_B$, define
+$u=P_B^{-1}(R\nu)_{\le B}\in\mathcal H_B$.
+Its Hilbert-space equation yields
+\begin{equation}
+  u\dd\omega=\mathscr R_B\nu-(R_Bu)\dd\omega,\qquad
+  \|u\dd\omega\|_{\TV}\le C_B\|\nu\|_{\TV}.
+  \label{eq:inverse-integrable-density}
+\end{equation}
+Both terms on the right have finite total variation by
+\eqref{eq:inverse-measure-mapping}. For $B\ge2$, the exponential
+Hilbert inverse bound absorbs all its polynomial factors, so
+$C_B\le e^{CB}$. This proves integrability of $u\dd\omega$
+even in the scalar row, where square integrability of $u$ alone
+would not suffice.
+
+Set $w=\nu-u\dd\omega$. Substitution gives
+$w+\mathscr R_Bw=\nu$, proving that
+$\mathcal I_B[\nu]=w$ is a right inverse on $\mathcal M_B$
+with the bound \eqref{eq:inverse-measure-bound}.
+If $w+\mathscr R_Bw=0$, the first mapping estimate implies
+$w=f\dd\omega$ for some $f\in\mathcal H_B$. Its equation is
+$P_Bf=0$, so $w=0$. This proves uniqueness and hence the
+two-sided inverse identity on finite measures.
+
+In each row the subtracted measure has an integrable density
+$u_J(\Ehat)/\sqrt{\Ehat^2-J^2}$ with respect to $\dd\Ehat$.
+Thus the inverse preserves the entire part of $\nu$ supported
+on sets of zero Lebesgue measure, including all its atoms.
+This also covers atoms at $\Ehat=B$ and at $\Ehat=|J|>0$.
+If $|J|=B$ is integral, that row has no open Hilbert interval;
+its input atom still contributes to $R\nu$ in the other rows
+and remains in the direct measure $w$.
+The origin atom is excluded from $\mathcal M_B$ and is handled
+by the anchor below.
+
+For later estimates, the threshold functional is bounded on
+$\mathcal M_B$:
+\begin{equation}
+  |t(\nu)|\le\max_{|J|\le B}|c_J|\,\|\nu\|_{\TV},\qquad
+  \max_{|J|\le B}|c_J|\le4\sqrt B\quad(B\ge2).
+  \label{eq:inverse-threshold-functional}
+\end{equation}
+The second bound follows from $d(n)\le2\sqrt n$ and $c_0=-1$.
+Only boundedness on the finite-measure space is used here;
+$t$ need not be a bounded functional on all of $\mathcal H_B$.
+
+\subsection{The threshold anchor}
+\label{app:threshold-anchor}
+
+\paragraph{Analyticity of the residual threshold.}
+For a complex variable $z$, let
+\begin{equation}
+  \eta_B(z)=
+    [R_{\cdot,0}(\cdot,Bz^2)\dd\omega]_{\le B},\qquad
+  G_B(z)=-1-t\bigl(\mathcal I_B[\eta_B(z)]\bigr).
+  \label{eq:inverse-anchor-analytic-function}
+\end{equation}
+In the rank-one term we take $\sqrt{Bz^2}=\sqrt B\,z$.
+The spaces and linear maps are extended to complex measures in
+this formula. For real $z>0$, it agrees with
+$G_B(z)=\zeta_B(Bz^2,0)$ from \eqref{eq:anchor-response}.
+
+The map $\eta_B$ is entire in the total-variation norm.
+The scalar-input arithmetic term is zero. On each fixed complex
+disk the higher-order kernel is bounded by $C_{B}\Ehat$,
+and the rank-one term by $C_B\sqrt{\Ehat}$.
+These bounds are integrable on every output row, including
+$\dd\omega_0=\dd\Ehat/\Ehat$. The cosine series and its
+derivatives converge uniformly on smaller disks under these
+integrable bounds. Hence they define an entire finite-measure
+map. Its value at zero is the zero measure.
+Boundedness of $\mathcal I_B$ and $t$ then proves that $G_B$
+is entire and
+\begin{equation}
+  G_B(0)=-1,\qquad
+  \sup_{|z|<1000}|G_B(z)|\le e^{CB}\quad(B\ge2).
+  \label{eq:inverse-anchor-disk-bound}
+\end{equation}
+For the second estimate, the same cosine bounds used in
+\eqref{eq:inverse-analytic-response} give
+$|Q_{J,0}(\Ehat,Bz^2)|\le CB\Ehat e^{CB}$.
+Its low-band total variation is polynomial in $B$ times $e^{CB}$;
+the rank-one term obeys the same bound. Apply
+\eqref{eq:inverse-measure-bound} and
+\eqref{eq:inverse-threshold-functional} to obtain
+\eqref{eq:inverse-anchor-disk-bound}.
+At $z=0$ the inverse is applied only to the zero measure, not
+to an origin atom.
+
+\paragraph{Normalization on the actual remote interval.}
+Under $\Ehat'=Bt^2$, the normalization in
+\eqref{eq:anchor-normalization-integral} is
+\begin{equation}
+  N_B=2\int_{\sqrt2}^{\sqrt3}G_B(t)^2\frac{\dd t}{t}>0,
+  \qquad N_B\ge e^{-CB}\quad(B\ge2).
+  \label{eq:inverse-anchor-lower-bound}
+\end{equation}
+The strict inequality for every $B>0$ follows from the identity
+theorem and $G_B(0)=-1$, since $G_B$ is real on the positive
+real axis. The quantitative lower bound follows by applying
+Lemma~\ref{lem:inverse-analytic-propagation} to $G_B$ and using
+\eqref{eq:inverse-anchor-disk-bound}. This uses the interval
+$[2B,3B]$ of the actual cutoff, also when $B<2$.
+
+Define $\psi_B$, $v_B$ and $\theta_B$ by
+\eqref{eq:anchor-seed-construction}. The normalized seed satisfies
+\begin{equation}
+  \|\psi_B\|_{\TV}
+       \le\left(\frac{\log(3/2)}{N_B}\right)^{1/2},\qquad
+  \|\rho_B^\psi\|_\infty
+       \le\frac{\sup_{\sqrt2\le t\le\sqrt3}|G_B(t)|}{N_B}.
+  \label{eq:inverse-anchor-seed-bound}
+\end{equation}
+The first inequality is Cauchy--Schwarz. Kernel integration
+against this bounded-support seed gives a finite measure
+$\mathscr R_B\psi_B$. The inverse bound therefore controls
+$v_B=\mathcal I_B[\mathscr R_B\psi_B]$.
+Equations \eqref{eq:inverse-anchor-disk-bound}--\eqref{eq:inverse-anchor-seed-bound}
+bound both measures and $\rho_B^\psi$ by $e^{CB}$ for $B\ge2$.
+They also give finite constants for every fixed $B>0$.
+Since $\theta_B$ has energies at most $3B$,
+\[
+  \sum_{J'}\int\sqrt{\Ehat'}\dd|\theta_{B,J'}|
+       \le\sqrt{3B}\|\theta_B\|_{\TV}.
+\]
+This proves all terms of \eqref{eq:anchor-size-bound}, with
+the stated fixed-$B$ and exponential large-$B$ dependence.
+
+\paragraph{The exact anchor identities.}
+The inverse equation for $v_B$ gives
+$v_B+\mathscr R_Bv_B=\mathscr R_B\psi_B$ and hence
+\eqref{eq:anchor-band-cancellation}.
+To compute the threshold, the integrable kernel bounds allow
+integration of the finite measures in \eqref{eq:anchor-response}
+against $\psi_B$. Applying the bounded maps $\mathcal I_B$ and
+$t$ to this integral proves \eqref{eq:anchor-response-identity}.
+The chosen density of $\psi_B$ then gives
+\[
+  t(\theta_B)=\frac1{N_B}\int_{2B}^{3B}
+       \zeta_B(\Ehat',0)^2\frac{\dd\Ehat'}{\Ehat'}=1.
+\]
+Both $\psi_B$ and $\mathscr R_B\psi_B$ have integrable energy
+densities, and the finite-measure inverse preserves this property.
+Consequently $\theta_B$ has no atoms. Its completion
+$\mathcal A_B=\mathscr C[\theta_B]$ has a unit scalar threshold,
+zero positive-energy measure through $B$, and only energy
+densities above $B$. In particular, the density above $B$
+includes the direct remote seed as well as the induced response.
+
+\subsection{Complete repair and exterior estimates}
+\label{app:complete-repair-estimates}
+
+\paragraph{Exact band data and thermal convergence.}
+For $\nu\in\mathcal M_B$ let $w=\mathcal I_B[\nu]$ and
+$\sigma_B[\nu]=w-t(w)\theta_B$.
+The inverse and anchor identities give
+\[
+  [\sigma_B[\nu]+(R\sigma_B[\nu])\dd\omega]_{\le B}=\nu,
+  \qquad t(\sigma_B[\nu])=0.
+\]
+The finite-seed completion is modular invariant by
+Appendix~\ref{app:canonical-finite-seeds} and has only uncensored
+support. The inverse subtracts an energy density and the anchor
+seed has an energy density, so the entire singular part of the
+complete repair is that of $\nu$. In particular, the repair
+has no atoms above $B$. This proves
+Proposition~\ref{prop:exact-local-repair}.
+
+For the exterior bound, \eqref{eq:inverse-threshold-functional}
+and \eqref{eq:anchor-size-bound} imply
+\begin{equation}
+  \sum_{J'}\int\sqrt{\Ehat'}\dd|\sigma_{B,J'}[\nu]|
+       +|t(w)|\|\rho_B^\psi\|_\infty
+       \le C_B\|\nu\|_{\TV}.
+  \label{eq:inverse-complete-seed-bound}
+\end{equation}
+Apply \eqref{eq:repair-compact-kernel-bound} with input cutoff
+$3B$ to the induced part of
+\eqref{eq:complete-repair-exterior}. The direct term is bounded
+by the second term of \eqref{eq:inverse-complete-seed-bound}.
+Since $1\le B^{-1/2}\sqrt{\Ehat}$ for $\Ehat>B$, both satisfy
+\eqref{eq:general-exterior-bound}, with $C_B\le e^{CB}$ for
+$B\ge2$.
+The all-spin integral from Appendix~\ref{app:canonical-finite-seeds}
+then gives the more explicit thermal estimate
+\begin{equation}
+  \sum_J\int e^{-\beta\Ehat}
+      \dd|\mu_{\Repair_B[\nu],J}|(\Ehat)
+    \le\|\nu\|_{\TV}
+       \left[1+C_B\sqrt{\frac\pi\beta}
+         \left(1+\frac2{e^\beta-1}\right)\right],\qquad\beta>0.
+  \label{eq:inverse-complete-thermal-bound}
+\end{equation}
+This proves \eqref{eq:repair-thermal-convergence} for each repair.
+
+\paragraph{Cancellation in the full correcting measure.}
+Suppose that $\nu$ is supported in one spin row $J'$ on $(L,V]$,
+where $0<L<V<B$ and $|J'|\le L$, and satisfies
+\eqref{eq:repair-zero-moments}. Its zeroth moment gives
+$t(\nu)=0$, and its first moment removes the scalar rank-one
+term in $R\nu$.
+Set $v_\nu=\mathcal I_B[\mathscr R_B\nu]$.
+The inverse equation gives $w=\nu-v_\nu$, and the full
+correcting seed is \eqref{eq:moment-repair-decomposition}.
+Above $B$ the resulting density is therefore
+\begin{equation}
+  \begin{aligned}
+  r_{B,J}[\nu](\Ehat)={}&(R\nu)_J(\Ehat)-(Rv_\nu)_J(\Ehat)\\
+     &+t(v_\nu)(R\theta_B)_J(\Ehat)
+       +t(v_\nu)\delta_{J,0}\rho_B^\psi(\Ehat).
+  \end{aligned}
+  \label{eq:inverse-moment-full-response}
+\end{equation}
+The bounds already proved imply
+\[
+  \|v_\nu\|_{\TV}+|t(v_\nu)|
+       \le C_B\|\mathscr R_B\nu\|_{\TV}.
+\]
+The last three terms in \eqref{eq:inverse-moment-full-response}
+are thus bounded by
+$C_B\sqrt{\Ehat}\|\mathscr R_B\nu\|_{\TV}$, including the
+direct remote density. This proves
+\eqref{eq:moment-exterior-bound} with $C_B\le e^{CB}$ for
+$B\ge2$.
+
+\paragraph{Polynomial approximation.}
+Use the full moment interval
+\[
+  [u_-,u_+]=[\sqrt{L-|J'|},\sqrt{V-|J'|}],\qquad
+  d=u_+-u_->0.
+\]
+For $\varpi\ge2$, its Bernstein ellipse has
+boundary
+\begin{equation}
+  z=\frac{u_-+u_+}{2}+\frac d4(\xi+\xi^{-1}),\qquad
+  |\xi|=\varpi.
+  \label{eq:inverse-Bernstein-ellipse}
+\end{equation}
+Write $H_\varpi=d(\varpi-\varpi^{-1})/4$ for its height and
+$W_\varpi=\max(|z|^2+2|J'|)$ on this ellipse.
+For complex $z$ and real $A\ge0$,
+\begin{equation}
+  |\operatorname{Im}\sqrt{z^2+A}|\le|\operatorname{Im}z|,
+  \qquad |\sqrt{z^2+A}|^2\le|z|^2+A.
+  \label{eq:inverse-square-root-bounds}
+\end{equation}
+The second inequality is the triangle inequality. For the first,
+write $z=p+it$ and use the formula for the squared imaginary
+part of a square root; the required comparison after squaring
+has nonnegative difference $4At^2$.
+The sign of the root is immaterial.
+
+After substituting $\Ehat'=|J'|+z^2$, the two input factors
+$\Ehat'\pm J'$ are $z^2$ and $z^2+2|J'|$.
+For a physical output $\Ehat\ge|J|$, the sum of the imaginary
+parts of the two cosine arguments at denominator $m$ is bounded
+in absolute value by $4\pi H_\varpi\sqrt{\Ehat}/m$; here
+$\sqrt{\Ehat+J}+\sqrt{\Ehat-J}\le2\sqrt{\Ehat}$.
+Their squared moduli sum to at most
+$CW_\varpi\Ehat/m^2$.
+Bounding the intact product-minus-one bracket and using
+$|S(J,J';m)|/m\le1$, its sum is bounded by
+\begin{equation}
+  C\sum_{m\ge1}\min\left(1,\frac{W_\varpi\Ehat}{m^2}\right)
+       e^{4\pi H_\varpi\sqrt{\Ehat}/m}
+    \le C\sqrt{W_\varpi\Ehat}\,
+       e^{4\pi H_\varpi\sqrt{\Ehat}}.
+  \label{eq:inverse-complex-kernel-bound}
+\end{equation}
+The arithmetic constant cancels by the zeroth moment. The
+rank-one term is either zero or linear in $u$, so it is removed
+by the same moment conditions. Only the higher-order kernel
+bounded in \eqref{eq:inverse-complex-kernel-bound} requires
+approximation.
+
+For a function bounded by $M$ on a Bernstein ellipse, Cauchy's
+estimate after the substitution in
+\eqref{eq:inverse-Bernstein-ellipse} bounds its degree-$r$
+Chebyshev coefficient by $2M\varpi^{-r}$. Truncating at degree
+$k$ therefore gives a uniform remainder at most
+$2M\varpi^{-k}/(\varpi-1)$ on $[u_-,u_+]$.
+Subtracting this polynomial inside the integral against $\nu$
+as in \eqref{eq:kernel-moment-approximation} yields
+\begin{equation}
+  |(R\nu)_J(\Ehat)|
+     \le C\|\nu\|_{\TV}\sqrt{W_\varpi}\,\varpi^{-k}
+             \sqrt{\Ehat}\,e^{4\pi H_\varpi\sqrt{\Ehat}}.
+  \label{eq:inverse-raw-moment-bound}
+\end{equation}
+This estimate is uniform in the output spin and applies both
+inside and outside the band. It concerns the entire original
+cell $(L,V]$; its closed hull is used only for polynomial
+approximation. No exclusion of a left portion of the signed
+input measure is made.
+
+Integrate \eqref{eq:inverse-raw-moment-bound} over the low band
+using \eqref{eq:inverse-band-L1-integral}, and then apply
+\eqref{eq:moment-exterior-bound}. Absorbing the finite band
+integral into $C_B$ gives
+\begin{equation}
+  |r_{B,J}[\nu](\Ehat)|
+   \le C_B\|\nu\|_{\TV}\sqrt{W_\varpi}\,\varpi^{-k}
+      e^{4\pi H_\varpi\sqrt B}
+      \sqrt{\Ehat}\,e^{4\pi H_\varpi\sqrt{\Ehat}},
+  \quad\Ehat>B,\quad\Ehat>|J|.
+  \label{eq:inverse-complete-moment-bound}
+\end{equation}
+Here $C_B$ is independent of the cell, $k$, $\varpi$, and the
+output variables, and obeys $C_B\le e^{CB}$ for $B\ge2$.
+Thus the inverse and anchor costs and the ellipse growth are
+kept separate in this bound.
+
+\paragraph{The initial and tail estimates used in Appendix D.}
+For an initial cell with $V\le\tau_0a$, choose
+$\varpi=1+\varepsilon_{\mathrm{ell}}\sqrt a/d$ and
+$\tau_0\le\varepsilon_{\mathrm{ell}}^2$.
+Then $\varpi\ge2$,
+$H_\varpi\le\varepsilon_{\mathrm{ell}}\sqrt a/2$, and
+$W_\varpi\le C_{\varepsilon_{\mathrm{ell}}}a$.
+With $\gamma=2\pi\varepsilon_{\mathrm{ell}}$,
+\eqref{eq:inverse-complete-moment-bound} gives, for $B\ge2$,
+\begin{equation}
+  |r_{B,J}[\nu](\Ehat)|
+    \le C\|\nu\|_{\TV}\sqrt a\,\varpi^{-k}
+       e^{CB+\gamma\sqrt{aB}}
+       \sqrt{\Ehat}\,e^{\gamma\sqrt{a\Ehat}}.
+  \label{eq:inverse-initial-moment-bound}
+\end{equation}
+Here and in this specialization $C$ may depend on the fixed
+$\varepsilon_{\mathrm{ell}}$.
+For a tail cell with $d\le1$, choose $\varpi=2$.
+Then $H_\varpi\le3/8$ and
+$W_\varpi\le C(V+1)\le CB$ for $B\ge2$ and $V<B$.
+Absorbing $e^{C\sqrt B}$ into $e^{CB}$ gives
+\begin{equation}
+  |r_{B,J}[\nu](\Ehat)|
+    \le C\|\nu\|_{\TV}\sqrt B\,2^{-k}e^{CB}
+           \sqrt{\Ehat}\,e^{C_1\sqrt{\Ehat}}.
+  \label{eq:inverse-tail-moment-bound}
+\end{equation}
+These are the local estimates used in
+\eqref{eq:global-long-completion} and
+\eqref{eq:global-short-completion}. They hold for any finite
+signed cell measure with the indicated vanishing moments.
+Appendix~\ref{app:global-initial-errors} selects the initial
+parameters so that \eqref{eq:inverse-initial-moment-bound}
+fits the available error bound; Appendix~\ref{app:global-tail}
+uses \eqref{eq:inverse-tail-moment-bound} for every admissible
+tail step and sums the resulting errors.

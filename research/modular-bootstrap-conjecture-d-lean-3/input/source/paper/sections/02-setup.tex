@@ -6,9 +6,9 @@ We study torus partition functions obtained by modifying the modular
 completion of the Virasoro vacuum. The aim is to replace its signed
 continuous spectrum by positive integer primary multiplicities while
 preserving exact modular invariance and uncensored support. This section
-specifies the spectral problem, states the gap theorem and the leading
-BTZ entropy result, and describes the construction and the spectral data
-to be computed.
+specifies the spectral problem, states the gap theorem and the BTZ
+entropy result for a smoothed density of states, and describes the
+construction and the spectral data to be computed.
 
 \subsection{Characters, energies, and thresholds}
 \label{sec:conventions}
@@ -145,150 +145,171 @@ arbitrarily large dimension if its spin is large.
 \paragraph{Gap families.}
 The construction gives two large-$c$ regimes: a dimension gap exceeding
 $c/12$ by an amount of order $c$, and a shifted gap equal to any
-prescribed finite nonnegative value. Both use the central-charge
-sequence
+fixed nonnegative value. Both regimes are available for
+all sufficiently large real central charges, parametrized by
 \begin{equation}
-  a_K=\frac{100K}{31},\qquad c_K=12a_K+1,
-  \qquad K\in\Z_{>0}.
+  c=12a+1,\qquad a\in\R_{>0}.
   \label{eq:family}
 \end{equation}
 
-\begin{theorem}[Gap families from the recursive construction]
+\begin{theorem}[Gap families]
 \label{thm:analytic}
-The recursive construction gives the following families in
-$\mathcal U_{c_K}$.
+There exist families in $\mathcal U_c$ with the following properties.
 \begin{enumerate}[label=(\roman*),ref=(\roman*)]
   \item \label{item:positive-fraction}
-  There is a fixed admissible choice of auxiliary constants and a
-  constant $\kappa_0>0$ such that, for every fixed
-  $0<\kappa<\kappa_0$ and every sufficiently large integer $K$, the
-  prescription defines $Z_{K,\kappa}\in\mathcal U_{c_K}$ with
-  $b_K=\kappa a_K$ and
+  There is a constant $\kappa_0>0$ such that, for every fixed
+  $0<\kappa<\kappa_0$, a family $Z_{a,\kappa}\in\mathcal U_c$
+  exists for all sufficiently large real $a$, with $b=\kappa a$ and
   \begin{equation}
-    \Ehat_1(Z_{K,\kappa})=b_K,\qquad
-    \Delta_1(Z_{K,\kappa})=a_K+b_K.
+    \Ehat_1(Z_{a,\kappa})=b,\qquad
+    \Delta_1(Z_{a,\kappa})=a+b.
     \label{eq:gap-bounds}
   \end{equation}
-  The first level consists of one scalar primary.
   In particular, for each such fixed $\kappa$,
   \begin{equation}
-    \lim_{K\to\infty}\frac{\Delta_1(Z_{K,\kappa})}{c_K}
+    \lim_{a\to\infty}\frac{\Delta_1(Z_{a,\kappa})}{c}
     =\frac{1+\kappa}{12}>\frac1{12}.
     \label{eq:asymptotic-gap}
   \end{equation}
   \item \label{item:finite-gap}
-  For every fixed real $\delta\ge0$, there are an integer $K_\delta$
-  and a family $\widetilde Z_{K,\delta}\in\mathcal U_{c_K}$ for all
-  integers $K\ge K_\delta$ such that
+  For every fixed real $\delta\ge0$, there are a threshold $a_\delta>0$
+  and a family $\widetilde Z_{a,\delta}\in\mathcal U_c$ for every
+  real $a\ge a_\delta$ such that
   \begin{equation}
-    \Ehat_1(\widetilde Z_{K,\delta})=\delta.
+    \Ehat_1(\widetilde Z_{a,\delta})=\delta.
     \label{eq:prescribed-gap}
   \end{equation}
-  The first level consists of one scalar primary. In particular,
+  In particular,
   \begin{equation}
-    \lim_{K\to\infty}\Ehat_1(\widetilde Z_{K,\delta})=\delta,
+    \lim_{a\to\infty}\Ehat_1(\widetilde Z_{a,\delta})=\delta,
     \qquad
-    \lim_{K\to\infty}
-    \frac{\Ehat_1(\widetilde Z_{K,\delta})}{a_K}=0.
+    \lim_{a\to\infty}
+    \frac{\Ehat_1(\widetilde Z_{a,\delta})}{a}=0.
     \label{eq:finite-shifted-gap}
   \end{equation}
 \end{enumerate}
 \end{theorem}
 
 The constant $\kappa_0$ specifies a sufficient positive range, with no
-optimal value claimed. In both parts, the prescribed scalar is the
-only primary at the first level.
+optimal value claimed. The lower thresholds on $a$ may depend on
+$\kappa$ or $\delta$.
 In part~\ref{item:finite-gap}, the normalized
-limit follows from fixed $\delta$ and $a_K\to\infty$.
-Equivalently, $\Delta_1(\widetilde Z_{K,\delta})=a_K+\delta$,
+limit follows from fixed $\delta$ and $a\to\infty$.
+Equivalently, $\Delta_1(\widetilde Z_{a,\delta})=a+\delta$,
 so its dimension-gap ratio tends to $1/12$. The target $\delta$ is
-fixed before taking $K$ large, and $K_\delta$ may depend on it.
-The two family symbols distinguish construction choices. No identification
-with a fixed-$K$ limit as $\kappa\downarrow0$ is assumed.
-
-The construction in part~\ref{item:finite-gap} also gives a uniform
-statement at each fixed cutoff $B>0$. There is a common $K_0(B)$
-such that, for every integer $K\ge K_0(B)$ and every $\delta\in[0,B)$,
-it realizes one scalar primary at $\Ehat=\delta$ with every other
-nonvacuum primary at $\Ehat>B$. This statement keeps $B$ fixed
-as $K$ grows and does not assert continuity of the selected spectra
-in $\delta$. No numerical value of $K_0(B)$ is supplied here.
+fixed before taking $a$ large. No identification
+with a fixed-$a$ limit as $\kappa\downarrow0$ is assumed.
 
 The cylinder energies retain the finite-$c$ shift:
 \begin{equation}
-  E_1(Z_{K,\kappa})=b_K-\frac1{12},\qquad
-  E_1(\widetilde Z_{K,\delta})=\delta-\frac1{12}.
+  E_1(Z_{a,\kappa})=b-\frac1{12},\qquad
+  E_1(\widetilde Z_{a,\delta})=\delta-\frac1{12}.
   \label{eq:cylinder-gap-bound}
 \end{equation}
-The first family therefore has gap above $c_K/12$ once $b_K>1/12$.
-In the finite-gap family, $\delta=0$ gives one scalar threshold primary with
-$h=\bar h=a_K/2>0$, whereas $\delta=1/12$ places the first scalar
-at the classical massless BTZ dimension $\Delta=c_K/12$.
+The first family therefore has gap above $c/12$ once $b>1/12$.
+In the finite-gap family, $\delta=0$ gives scalar threshold primaries with
+$h=\bar h=a/2>0$, whereas $\delta=1/12$
+places the first scalar level at the classical massless BTZ dimension
+$\Delta=c/12$.
 For positive $\delta$ in this family, the scalar threshold
-coefficient is zero. The chiral support bound remains $(c_K-1)/24$.
+coefficient is zero. The chiral support bound remains $(c-1)/24$.
 
 Local finiteness makes the threshold choice substantive. An exact gap
-$\Delta_1=a_K$ must be attained, and uncensored support then forces
+$\Delta_1=a$ must be attained, and uncensored support then forces
 $\Ehat=J=0$ with positive integer multiplicity. Such a gap cannot coexist
 with zero threshold coefficient. More generally, $\Ehat_1\ge0$ excludes
 a negative asymptotic shifted-gap slope within $\Uc$.
+The construction allows freedom in the spins and multiplicities at the
+first level, as described in Section~\ref{sec:method-overview}.
 
-\paragraph{BTZ entropy.}
-The fixed-cutoff family in part~\ref{item:finite-gap} also realizes the
-leading BTZ entropy at every fixed positive cylinder-energy ratio $E/c_K$.
-Let $N^{J=0}_{w,K}(E)$ and $N^{\mathrm{all}}_{w,K}(E)$ denote the numbers
-of states with cylinder energies in the closed window $[E-w,E+w]$,
-at fixed spin $J=0$ and summed over all spins, respectively.
-Both counts include multiplicities, Virasoro descendants, and the vacuum
-module. The fixed construction parameters $B$ and $\delta$ are suppressed
-in these counting symbols.
+\paragraph{BTZ entropy from a smoothed density of states.}
+The families in part~\ref{item:finite-gap} can also reproduce
+the spectral prediction of a perturbative BTZ saddle.
+Choose a nonnegative kernel $\phi\in C_c^\infty(\R)$, with fixed
+shape and width, normalized by $\int_{\R}\phi(u)\dd u=1$.
+For states of cylinder energy $E_s$ and multiplicity $d_s$, define
+\[
+  N_\phi(E)=\sum_s d_s\,\phi(E_s-E),
+  \qquad
+  S_\phi(E)=\log N_\phi(E).
+\]
+The sum includes every spin, all Virasoro descendants and the vacuum
+module. Thus $N_\phi$ is a smoothed density of states and
+$S_\phi$ its spectral entropy.
 
 \begin{proposition}[BTZ entropy]
 \label{prop:btz-entropy}
-Fix $B>0$ and consider the family in part~\ref{item:finite-gap}
-constructed at this cutoff, with prescribed shifted gap $\delta\in[0,B)$.
-Let the window half-widths satisfy $w_K\ge2$ and $w_K/c_K\to0$.
-For every fixed $\lambda>0$,
+The families in part~\ref{item:finite-gap} of Theorem~\ref{thm:analytic}
+can be chosen so that, for every fixed $\delta\ge0$, the following
+expansion holds at the exact center $E=\lambda c$ for every fixed
+integer $P\ge0$:
 \begin{equation}
   \begin{aligned}
-    \lim_{K\to\infty}
-    \frac{\log N^{J=0}_{w_K,K}(\lambda c_K)}{c_K}
-    &=\lim_{K\to\infty}
-    \frac{\log N^{\mathrm{all}}_{w_K,K}(\lambda c_K)}{c_K}\\
-    &=2\pi\sqrt{\frac{\lambda}{3}}.
+    S_\phi(\lambda c)
+      &=2\pi c\sqrt{\frac{\lambda}{3}}-\frac12\log c
+         +C_{0,\phi}(\lambda)\\
+      &\quad+\sum_{m=1}^{P}\frac{C_{m,\phi}(\lambda)}{c^m}
+         +O_P(c^{-P-1}).
   \end{aligned}
-  \label{eq:btz-entropy-rate}
-\end{equation}
-The convergence is uniform for $\lambda$ in compact subsets of $(0,\infty)$
-and for $\delta\in[0,B)$ at fixed $B$.
-\end{proposition}
-
-The spin-zero count therefore reproduces the leading nonrotating BTZ
-entropy,
-\begin{equation}
-  \log N^{J=0}_{w_K,K}(E)
-  =2\pi\sqrt{\frac{c_KE}{3}}+o(c_K),\qquad E=\lambda c_K,
   \label{eq:btz-entropy-leading}
 \end{equation}
-and summing over all spins gives the same leading rate.
-In particular, the result covers the intermediate range $0<E<c_K/12$
-discussed by Hartman, Keller and Stoica
-(HKS)~\cite{HartmanKellerStoica2014}, equivalently
-$c_K/12<\Delta<c_K/6$.
-Section~6 proves this result for the discrete spectra constructed here.
+The estimate is uniform for $\lambda$ in compact subsets of $(0,\infty)$
+as $a\to\infty$.
+The coefficients are those obtained from the single perturbative
+BTZ saddle by using the same kernel and summing over all spins,
+as defined in Section~\ref{sec:entropy-smooth}.
+They depend only on $\phi$ and $\lambda$.
+\end{proposition}
 
-For fixed $B>0$, $\delta=0$, and window half-width $w>0$, Section~6
-gives more precise asymptotics at fixed $E/c>0$.
-The logarithmic entropy corrections are $-\tfrac12\log c$ for counts
-summed over all spins and $-\log c$ for counts at fixed spin $J$;
-the constant terms are also determined explicitly. We also study the entropy of the
-positive-$\kappa$ families, including its behavior near the prescribed gap.
+In particular,
+\begin{equation}
+  \lim_{a\to\infty}
+    \frac{S_\phi(\lambda c)}{c}
+       =2\pi\sqrt{\frac{\lambda}{3}}.
+  \label{eq:btz-entropy-rate}
+\end{equation}
+The result includes $0<E<c/12$, or $c/12<\Delta<c/6$:
+the intermediate range whose entropy is not fixed by the general
+HKS assumptions~\cite{HartmanKellerStoica2014}.
+The construction supplies the additional spectral information here.
+The comparison concerns the perturbative contribution of one bulk
+saddle at genus one and does not assume its canonical dominance.
+
+Section~\ref{sec:entropy-matching} derives this matching, gives explicit
+coefficients, and specifies the freedom in choosing discrete energy levels
+without changing these coefficients.
+Appendix~\ref{sec:entropy-sharp} treats sharp windows: their leading,
+logarithmic and constant terms are also determined, while sharp-window
+counts can distinguish these choices at order $1/c$.
+Counts at fixed total spin have their own logarithmic prefactor.
+
+For the positive-$\kappa$ family in part~\ref{item:positive-fraction},
+Section~\ref{sec:entropy-positive-kappa} establishes the same all-order
+BTZ expansion at sufficiently high energies. For a fixed Gaussian
+kernel, it also identifies an interval of width proportional to $c$
+above the primary gap in which
+the smoothed density exceeds the BTZ prediction exponentially. Thus
+the agreement at higher energies coexists with a distinct spectral
+regime above the engineered gap.
 
 \begin{draftnote}
-The entropy statement and refinements have research derivations conditional
-on the construction estimates. Verification of those inputs, their
-uniformity, and the asymptotic arguments remains pending. Section~6 and
-Appendix~F, which will contain their proofs, are not yet included.
+Sections~\ref{sec:entropy-smooth}--\ref{sec:entropy-matching} present
+BTZ matching of smoothed densities of states, and
+Appendix~\ref{sec:entropy-sharp} collects the sharp-window comparison,
+using the source arguments checked in the three audit rounds.
+Appendices~\ref{app:entropy-transfer} and
+\ref{app:entropy-reference-expansion} now give the detailed proof of
+the smoothed comparison and its coefficients. Appendices A--D and the
+sharp-window proofs are now drafted. Section~\ref{sec:entropy-positive-kappa}
+presents the separately reviewed positive-$\kappa$ results, with detailed
+capacity, multiplier, uniform-tail and high-energy proofs in
+Appendix~\ref{app:entropy-positive-kappa}. The assembled A--D and F
+argument has now been reviewed for its dependencies, assumptions and
+parameter ranges; the stated conclusions and error orders are unchanged.
+The extension to prescribed finite first levels is included in the
+initialization estimates and in the entropy stability arguments of
+Appendices~\ref{app:global-estimates} and
+\ref{app:entropy-positive-kappa}.
 \end{draftnote}
 
 \subsection{From MWK to a discrete spectrum}
@@ -387,41 +408,59 @@ threshold coefficient, and has no spectral support in $0<\Ehat\le B$.
 Its remaining nonvacuum spectral measure is continuous and lies above $B$.
 The exterior densities of both corrections enter the subsequent estimates.
 
-We choose the initialization according to the desired gap:
+\paragraph{Choosing the first level.}
+At a target shifted energy $\Ehat_*\ge0$, choose a finite nonempty set of integer
+spins $S$ satisfying $|J|\le \Ehat_*$, and positive integer multiplicities
+$d_J$. Fix an integer $M_*\ge1$, independent of $a$, bounding their
+total. Write the prescribed measure as
+\begin{equation}
+  \nu_{\mathrm{first}}=\sum_{J\in S}d_J\delta_{(\Ehat_*,J)},
+  \qquad d_{\mathrm{first}}=\sum_{J\in S}d_J\le M_*.
+  \label{eq:first-level-measure}
+\end{equation}
+The target energy is $\Ehat_*=b$ in part~\ref{item:positive-fraction} and
+$\Ehat_*=\delta$ in part~\ref{item:finite-gap}.
+For $0\le \Ehat_*<1$, integer spin
+and uncensored support force $S=\{0\}$, while its multiplicity may
+be any positive integer. No pairing of $J$ with $-J$ is required.
+The family symbols suppress these construction choices. We initialize
+the spectrum as follows:
 \begin{itemize}[leftmargin=1.5em,itemsep=6pt]
 \item \textbf{Part (i): fixed positive $\kappa$.}
-Set $b=b_K=\kappa a_K$ and prescribe one scalar unit atom at the
-upper endpoint $\Ehat=b$ of the cleared band:
+Keep $S$ and $d_J$ fixed as $a$ grows. Set $b=\kappa a$, with
+$b\ge\max_{J\in S}|J|$, and place the
+prescribed first level at the upper endpoint of the cleared band:
 \begin{equation}
-  F_0=F_b^{\mathrm{clear}}+\Repair_b[\delta_{(b,0)}].
+  F_0=F_b^{\mathrm{clear}}+\Repair_b[\nu_{\mathrm{first}}].
   \label{eq:positive-fraction-initialization}
 \end{equation}
-The measure inverse permits an atom at this closed upper endpoint.
-Here the cleared-band scale grows with $K$ at fixed $\kappa$.
+The measure inverse permits atoms at this closed upper endpoint,
+including nonzero-spin edges $b=|J|$.
+Here the cleared-band scale grows with $a$ at fixed $\kappa$.
 In the recursive discretization described below, all replacement atoms
-have $\Ehat>b$ and uncensored support, so the prescribed scalar remains
-the unique primary at $\Ehat=b$.
+have $\Ehat>b$ and uncensored support, so the first level retains
+exactly its prescribed spins and multiplicities.
 
 \item \textbf{Part (ii): $\delta>0$.}
 Fix $\delta>0$ and choose $B>\delta$, independently
-of $K$. Prescribe one scalar unit atom by setting
+of $a$. For the admissible first-level data at $\Ehat_*=\delta$, set
 \begin{equation}
   F_0=F_B^{\mathrm{clear}}+
-    \Repair_B[\delta_{(\delta,0)}].
+    \Repair_B[\nu_{\mathrm{first}}].
   \label{eq:positive-gap-initialization}
 \end{equation}
 The complete measure of $F_0$ in $0<\Ehat\le B$ is precisely the
-prescribed scalar atom, and its scalar threshold coefficient is zero.
+measure $\nu_{\mathrm{first}}$, and its scalar threshold coefficient is zero.
 The cutoff $B$ and the attained
 gap $\delta$ are separate quantities.
 
 \item \textbf{Part (ii): $\delta=0$.}
-Fix any $B>0$, independently of $K$, and set
+Fix any $B>0$, independently of $a$, and set
 \begin{equation}
-  F_0=F_B^{\mathrm{clear}}+\mathcal A_B.
+  F_0=F_B^{\mathrm{clear}}+d_0\mathcal A_B.
   \label{eq:threshold-initialization}
 \end{equation}
-The anchor supplies one scalar threshold primary, while the
+Here $S=\{0\}$. The anchor supplies scalar threshold multiplicity $d_0$, while the
 positive-energy band through $B$ remains empty. The inverse never
 acts on an origin atom.
 \end{itemize}
@@ -477,12 +516,13 @@ in regions of positive density. Polynomial estimates quantify this
 limitation. Combined with the large-$c$ density estimates and our
 choices of upper cell endpoints and moment degrees, they ensure that the
 positive contribution to the integral dominates the possible negative
-contribution for every such polynomial. The resulting lower bounds
-provide the quantitative reserve needed for the atomic replacement.
+contribution for every such polynomial. The resulting quantitative lower
+bounds on the polynomial moments provide the positivity needed for the
+atomic replacement.
 
 We choose the upper cell endpoint $V_n$ so that the total weight
 $M_n=\mu_n^{\mathrm{cell}}(I_n)$ of the cell measure is a positive integer.
-Together with the quantitative reserve, this allows a quadrature theorem
+Together with these lower bounds, this allows a quadrature theorem
 to produce $Q_n$ as a sum of exactly $M_n$ unit Dirac measures matching all the
 required moments. Their positions may coincide; the weight at each
 distinct node is the number of summands supported there.
@@ -491,7 +531,7 @@ The node selection must also enforce the strict lower bound
 $\Ehat_{n,\ell}>L_n$. Direct minimization over the half-open node
 domain need not attain a minimum. We therefore restrict the allowed
 node positions to a smaller closed interval contained in $I_n$.
-The quantitative reserve guarantees that a sum of $M_n$ unit Dirac
+These lower bounds guarantee that a sum of $M_n$ unit Dirac
 measures supported in this smaller interval can still match all required
 moments of the entire continuous cell, including its leftmost portion.
 The admissible node vectors
@@ -512,7 +552,7 @@ In part~\ref{item:finite-gap}, each initial cell in row $j$ starts at
 $\max(B,|j|)$, and all primary energies introduced by the replacements
 satisfy $\Ehat>B$. Every recursive repair has cutoff $B_n>B$,
 zero measure change in $0<\Ehat\le B$, and zero threshold output.
-It therefore preserves the scalar in
+It therefore preserves the first-level measure in
 \eqref{eq:positive-gap-initialization} or \eqref{eq:threshold-initialization}.
 Thus the spectrum in $0\le\Ehat\le B$ is fixed, and every other
 nonvacuum primary lies strictly above $B$.
@@ -522,40 +562,45 @@ No origin atom enters a cell residual.
 Starting from $F_0$, we use \eqref{eq:recursive-update} at every step.
 We first process one cell in each of finitely many low-spin rows.
 The upper endpoints and moment degrees of these initial cells are chosen
-so that their high-energy portions provide the required moment reserve.
+so that their high-energy portions supply the quantitative positivity
+needed for integer moment matching.
 Thereafter, we repeatedly select a row whose processed range has the
 lowest upper endpoint and use cells whose energy widths are uniformly
 bounded above and bounded away from zero. Since only finitely many spin
 rows meet any bounded energy region, this schedule completes its
 discretization in finitely many steps.
 
-A summable error bound preserves the reserve
-needed for the next cell. Absolute thermal convergence of the complete
+A summable error bound keeps these positivity bounds valid for
+subsequent cells. Absolute thermal convergence of the complete
 corrections then gives a modular limit with a locally finite integer spectrum.
 At a finite stage the remaining continuum is still part of $F_n$;
 the atomic prefix alone need not be modular.
 
 \paragraph{The two gap regimes.}
-For part~\ref{item:positive-fraction}, all replacement atoms have
-$\Ehat>b$, and the prescribed scalar in
-\eqref{eq:positive-fraction-initialization} remains at $b$.
-It is therefore the only primary at the first level. This proves
-the exact gap \eqref{eq:gap-bounds} with multiplicity one; dividing
-by $c_K$ gives \eqref{eq:asymptotic-gap}.
+For part~\ref{item:positive-fraction}, the cutoff $b=\kappa a$ grows
+with $a$, so the construction requires quantitative control of the
+inverse and anchor as the cutoff increases. All replacement atoms have
+$\Ehat>b$, and the first-level measure in
+\eqref{eq:positive-fraction-initialization} remains fixed at $b$.
+This proves the exact gap \eqref{eq:gap-bounds} and all prescribed
+first-level multiplicities; dividing
+by $c$ gives \eqref{eq:asymptotic-gap}.
 
-For part~\ref{item:finite-gap}, the repair estimates and the positive
-upper parts of the initial cells give a moment reserve uniformly for
-$\delta\in[0,B)$ at every fixed $B>0$, once $K$ is sufficiently large.
-Together with the uniform reference and summable tail bounds, this gives
-one common $K_0(B)$. Preservation of the sole scalar below $B$ then gives the
-exact gap \eqref{eq:prescribed-gap}, with multiplicity one. For any
+For part~\ref{item:finite-gap}, keep $B>0$ and $M_*$ fixed as $a$ grows.
+The repair estimates and the positive upper parts of the initial cells
+give quantitative lower bounds on the cell moment functionals, uniformly
+for all admissible first-level data with $\delta\in[0,B)$ and total
+multiplicity at most $M_*$, once $a$ is sufficiently large.
+Together with the uniform reference and summable tail bounds, these
+estimates give a threshold $a_0(B,M_*)$ such that the construction is
+well defined and converges for every real $a\ge a_0(B,M_*)$. The same
+threshold applies to all the first-level data specified above.
+Preservation of $\nu_{\mathrm{first}}$ through
+$B$ then gives the exact gap \eqref{eq:prescribed-gap} and its complete
+spin multiplicities. For any
 fixed $\delta\ge0$, choosing any fixed $B>\delta$ and
-$K_\delta=K_0(B)$ proves part~\ref{item:finite-gap}; its two limits
-follow immediately. This proof keeps $B$ fixed as $K$ grows, while
-part~\ref{item:positive-fraction} uses quantitative inverse and anchor
-estimates at the growing cutoff $b_K=\kappa a_K$. In both regimes, the
-reference estimates include the full exterior densities of the six
-initialization anchors.
+$a_\delta=a_0(B,M_*)$ proves part~\ref{item:finite-gap}; its two limits
+follow immediately.
 
 \subsection{Spectral computation}
 \label{sec:query-interface}

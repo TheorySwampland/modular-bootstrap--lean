@@ -1,0 +1,245 @@
+% !TEX root = ../paper.tex
+\section{Discussion}
+\label{sec:discussion}
+
+The construction turns the modular completion of the Virasoro vacuum
+\cite{MaloneyWitten2007,KellerMaloney2014} into a locally finite spectrum
+with positive integer multiplicities. Exact local repair allows prescribed
+changes in a bounded energy band, while moment matching controls their
+effect at higher energies. Iterating these operations preserves the vacuum,
+modular invariance and uncensored support. The resulting spectra let us
+study both large primary gaps and BTZ entropy within the same genus-one
+framework.
+
+\paragraph{Large gaps and genus-one constraints.}
+Theorem~\ref{thm:analytic} shows that the spectral conditions in
+Definition~\ref{def:class} allow a primary dimension gap with
+$\Delta_1/c\to(1+\kappa)/12$ for a nonempty range of fixed
+$\kappa>0$. They also allow $\Delta_1=a+\delta$ for every fixed
+$\delta\ge0$, where $a=(c-1)/12$. Both constructions apply at every
+sufficiently large real $c$, with a prescribed finite set of spins and
+positive integer multiplicities at the first primary level. The total
+first-level multiplicity is bounded independently of $c$, and the
+positive-$\kappa$ construction allows any fixed finite spin set once
+$\kappa a$ exceeds its largest absolute spin.
+Thus positivity and integer multiplicities are compatible with both an extensive excess above $c/12$ and a finite shifted gap.
+The sufficient range $0<\kappa<\kappa_0$ comes from the estimates used
+in the construction; determining its optimal range remains open.
+Changing the energy region used for local repair, the initial cells
+or the moment degrees offers ways to improve this sufficient range.
+Each modification must preserve the positivity bounds needed for integer
+moment matching and the complete exterior estimates. It can also change
+the near-gap spectrum, so its entropy requires an analysis of the same
+modified prescription.
+
+The primary dimension gap and the chiral support condition play different
+roles. All nonvacuum primaries obey $\Ehat\ge|J|$, irrespective of
+the chosen gap. In the finite-gap family, the first primary has cylinder energy
+$E_1=\delta-1/12$: $\delta=0$ gives the scalar uncensored threshold,
+whereas $\delta=1/12$ gives the classical massless BTZ dimension.
+This finite shift matters when comparing individual levels with the
+bulk threshold, even though both choices have $\Delta_1/c\to1/12$.
+
+\paragraph{Near-extremal negativity and modular ambiguities.}
+The odd-spin negative region of the vacuum completion
+\cite{BenjaminEtAl2019,AldayBae2020} persists at every finite stage
+of our recursion. Fixing $a$ and the number of completed steps,
+then taking odd $J\to\infty$, gives an exponentially large
+negative weight in an exponentially narrow interval above
+$\Ehat=J$. Positivity of the completed spectrum therefore requires
+the remaining steps to contribute at least this weight in those
+intervals. Such a contribution is compatible with convergence in
+every fixed-temperature thermal norm: the Boltzmann factor suppresses
+large $J$, whereas the near-extremal comparison follows a shrinking
+window whose energy tends to infinity.
+
+Appendix~\ref{app:global-near-extremal} proves these statements and
+shows that the natural correcting seeds have total absolute weight
+growing faster than any polynomial. This places their sum outside
+the seed-growth control used in the uncensored-ambiguity argument
+of Alday and Bae~\cite[Secs.~4.1 and 4.3]{AldayBae2020}.
+The finite-seed asymptotics cannot be passed through the recursive
+limit uniformly on the near-extremal windows. The same appendix
+quantifies how the specified lexicographic choice produces primaries
+approaching the chiral threshold at arbitrarily large spin.
+This is compatible with a large primary dimension gap and local
+finiteness, since the accumulating states have divergent total
+dimension; it is also consistent with the twist-accumulation
+theorem of Pal, Qiao and Rychkov~\cite{PalQiaoRychkov2022}.
+
+\paragraph{BTZ entropy and the primary gap.}
+For the fixed-$B$ family, Proposition~\ref{prop:btz-entropy} identifies
+the smoothed density of states with the prediction of a single
+perturbative BTZ saddle through every fixed finite order in $1/c$.
+The comparison uses the same fixed energy kernel on both sides and
+sums over all spins. It reproduces the Bekenstein--Hawking term, the
+logarithmic correction and the subsequent coefficients, including the
+boundary-graviton contribution of
+\eqref{eq:entropy-btz-partition}~\cite{GiombiMaloneyYin2008,CotlerJensen2019}.
+This gives a realization of the BTZ state-growth relation
+\cite{Strominger1998} in positive integer modular spectra with specified
+primary gaps and first-level spin multiplicities.
+
+The result applies at $E=\lambda c$ for every fixed $\lambda>0$,
+uniformly on compact positive ranges. In particular, it includes
+$0<E/c<1/12$, where the general HKS assumptions leave the entropy
+undetermined~\cite{HartmanKellerStoica2014}. In this range, the inverse
+Laplace saddle lies at $\beta_*>2\pi$, where the BTZ contribution is
+subdominant to thermal AdS in the canonical ensemble. Direct spectral
+control supplies information that the dominant canonical free energy
+does not determine. The agreement holds to every finite order in an
+asymptotic expansion; the estimates do not fix an exponentially small
+remainder.
+
+A macroscopic primary gap produces a different pattern in the
+positive-$\kappa$ family of Section~\ref{sec:entropy-positive-kappa}.
+At energies an extensive distance below the primary gap, the count
+smoothed with a fixed compactly supported kernel comes entirely from
+vacuum descendants. Immediately above the prescribed first level,
+the initial discretization produces additional primary levels with
+exponentially large multiplicities. Their entropy rate $H$ depends
+on the construction. Their descendants give an exponential excess over
+the BTZ prediction throughout the interval established in
+Proposition~\ref{prop:entropy-kappa-nonbtz}. At higher energies,
+Proposition~\ref{prop:entropy-kappa-btz} restores the same BTZ expansion
+as in the fixed-$B$ family, provided
+$E/c>\vartheta/12$ by a fixed margin, with
+$\vartheta=R_{\mathrm{init}}\kappa$. The nonmatching interval and this
+sufficient matching range leave an intermediate region unresolved.
+These estimates do not determine the precise energy range over which
+BTZ matching holds.
+
+\paragraph{Bulk interpretation of the spectral completion.}
+The Poincar\'e sum of the Virasoro vacuum combines the perturbative
+contributions of thermal AdS$_3$ and its modular images, which fill
+the boundary torus by hyperbolic solid tori. These exhaust the smooth,
+complete, real Euclidean Einstein metrics whose only end is the
+prescribed torus conformal boundary
+\cite[Sec.~2.1]{MaloneyWitten2007}.
+A bulk origin for our spectral corrections would therefore require
+extending this prescription.
+
+In AdS$_3$, conical-defect orbifolds have been used to address negative
+spectral densities, while introducing primaries below the black-hole
+threshold and retaining a continuum above it
+\cite{BenjaminCollierMaloney2020}.
+Off-shell Seifert topologies provide another route: the near-extremal
+analysis of Maxfield and Turiaci replaces the negative-density
+expansion by a positive spectral edge with a nonperturbative shift
+\cite{MaxfieldTuriaci2020}. These contributions involve metric
+integrals on topologies without the required Einstein saddle.
+Extending that analysis to a global prescription requires control
+of the mapping class group and the off-shell amplitudes, as emphasized
+by subsequent Virasoro-TQFT and surgery studies
+\cite{Yan2025OffShell,DeBoerKamesKingPost2025}.
+Cusp counterterms offer a prescription reproducing the regularized
+vacuum modular sum, while retaining its spectral problems
+\cite{StanfordYan2025Cusps}.
+
+For $1/8$-BPS black holes in four-dimensional $\mathcal N=8$
+supergravity, supersymmetric localization of the gravitational path
+integral, including orbifold saddles and their quantum contributions,
+reproduces the exact integer index and, with additional analysis,
+relates it to an extremal degeneracy~\cite{IliesiuMurthyTuriaci2022}.
+
+These examples motivate asking whether an extended bulk prescription,
+including additional saddles or off-shell contributions, could reproduce some of our
+discrete spectra with positive integer multiplicities. In the
+fixed-$B$ family, such a prescription would have to recover the
+individual levels and multiplicities while retaining the established
+smoothed BTZ entropy expansion. It might also constrain the freedom
+in the spectral construction. Identifying such bulk contributions
+remains open.
+
+\paragraph{Spectral freedom and ensemble interpretations.}
+The fixed-$B$ construction gives distinct genus-one partition functions
+at the same central charge, each with a discrete spectrum and positive
+integer multiplicities. For the same fixed smoothing kernel, their
+entropies share the perturbative BTZ expansion through every fixed
+finite order in $1/c$. Within the admissible class, both the prescribed
+first-level data, with total multiplicity bounded independently of $c$,
+and the subsequent discrete levels can vary without changing the
+perturbative expansion of the smoothed entropy. Thus the perturbative
+entropy expansion does not determine
+the individual levels or their multiplicities.
+
+This freedom in microscopic spectra is relevant to statistical
+descriptions of AdS$_3$ gravity. Torus-wormhole calculations
+\cite{CotlerJensen2020Random,CotlerJensen2020Bootstrap}, ensembles
+of CFT data and the statistical conformal bootstrap
+\cite{ChandraEtAl2022Ensemble,BelinEtAl2023Approximate,JafferisRozenbergWong2024}
+provide complementary approaches. Recent work on sums over
+topologies further explores constraints on their statistical
+completion~\cite{BelinEtAl2026Topologies}.
+The common entropy expansion is compatible with these ensemble
+interpretations, as well as with coarse-grained descriptions of
+individual CFTs
+\cite{DiUbaldoPerlmutter2023RMT}.
+
+An ensemble interpretation would require a probability measure on the
+set of genus-one partition functions produced by the fixed-$B$
+construction at a common central charge.
+The measure is additional physical input: for example, large-gap
+CFTs are atypical in the regulated maximum-ignorance ensemble
+studied in Ref.~\cite{BelinMaloneySeefeld2025}. That conclusion
+depends on the proposed measure and its assumptions and does not
+exclude an ensemble restricted to the spectra considered here.
+Moreover, a positive average of nonnegative spectral measures is
+nonnegative, so the uncorrected signed MWK spectrum cannot be its
+exact average.
+A natural question is whether a suitable
+measure can reproduce the connected spectral correlations associated
+with torus wormholes~\cite{BoruchEtAl2025RMT}.
+
+\paragraph{Towards a full CFT realization.}
+A central question is which of the constructed spectra admit OPE
+coefficients defining a unitary compact CFT. For a member with a scalar
+at its first primary level, the four-point function of a putative
+Hermitian primary $\mathcal O$ offers a concrete first test: can the
+allowed dimensions and even spins support nonnegative sums of squared
+OPE coefficients that satisfy crossing? At each degenerate level,
+this correlator sees the sum over the corresponding primary operators.
+One can begin with necessary conditions using the gap and spectral
+support, then use explicitly computed levels to constrain individual
+members. The external dimension here grows with $c$, so these tests
+must accommodate heavy operators.
+
+A completion would have to use the same OPE coefficients, including
+their multiplicity labels, across mixed four-point functions and
+modular-covariant torus one-point functions
+\cite{BelinEtAl2023Approximate,JafferisRozenbergWong2024}.
+The same data could then be sewn into a genus-two partition function.
+Consistency would require agreement between different pants
+decompositions and factorization onto the prescribed torus spectrum
+and the same lower-genus correlation functions in degeneration limits.
+The genus-two modular bootstrap provides a framework for testing
+constraints on these structure constants
+\cite{ChoCollierYin2017}.
+
+These conditions could select a smaller family of spectra, restrict
+the gap or initial data, and determine how much microscopic freedom
+survives beyond genus one. A longer-term goal is to choose the discrete
+spectrum and compatible OPE data together, using the freedom left by
+the moment constraints. Passing a finite set of crossing or sewing
+tests would be only a first step. Establishing a full CFT realization
+would also require control of the high-energy contributions weighted
+by OPE coefficients; the thermal convergence proved here controls
+spectral multiplicities.
+
+\paragraph{Explicit computations and further questions.}
+
+An explicit spectral computation would make the construction more
+concrete by producing primary energies that are determined by the
+repaired moments. Such a computation must enclose the energies, resolve
+their complete integer multiplicities and establish that later recursive
+steps preserve them. The compact atom selector gives an exact
+mathematical prescription, but a terminating evaluation procedure with
+these guarantees requires additional work. An actual table of
+unprescribed levels remains to be supplied; proving that a reported
+level is the first across all spins is a further, stronger question.
+
+Further analytic questions concern the full intermediate-energy profile
+at positive $\kappa$, the approach to the finite-energy threshold, and
+counts with total spin of order $c$. The fixed-parameter limits proved
+here do not settle simultaneous limits in which $\kappa$ or $E/c$
+tends to zero.

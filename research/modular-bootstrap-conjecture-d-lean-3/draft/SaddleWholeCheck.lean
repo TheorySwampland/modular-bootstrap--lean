@@ -1,8 +1,0 @@
-import BTZEntropy.Analytic.SaddleRescaledTail
-import BTZEntropy.Analytic.IntegralTaylor
-#check MeasureTheory.integral_add_compl
-#check MeasureTheory.setIntegral_mono_set
-#check MeasureTheory.setIntegral_mono_set_of_nonneg
-#check MeasureTheory.setIntegral_mono_on
-#check norm_sub_le
-#check norm_add_le

@@ -1,0 +1,194 @@
+% !TEX root = ../paper.tex
+\section{Introduction}
+\label{sec:introduction}
+
+The relation between BTZ black-hole entropy and the asymptotic growth of
+states in a two-dimensional conformal field theory is a basic test of
+AdS$_3$/CFT$_2$~\cite{Strominger1998}. For pure gravity, a microscopic
+account also requires a spectrum with a unique vacuum, discrete energy levels
+and positive integer degeneracies, compatible with modular invariance
+and the absence of light matter. In this paper we construct genus-one
+partition functions with these spectral properties and large primary
+gaps. For one family, we show that their smoothed densities of states
+reproduce the prediction of a perturbative BTZ saddle through every
+fixed finite order in the inverse central charge, including energies
+where that saddle does not dominate the canonical ensemble.
+
+A natural starting point is the modular completion of the Virasoro
+vacuum. The gravitational sum of Maloney and Witten and the Poincar\'e
+construction of Keller and Maloney combine the vacuum contribution
+with its modular images~\cite{MaloneyWitten2007,KellerMaloney2014}.
+This gives an exactly modular-invariant function, but its nonvacuum
+spectrum is continuous and contains a negative scalar contribution
+at threshold. It also has negative spectral density in exponentially
+narrow near-extremal windows at large odd spin
+\cite{BenjaminEtAl2019,AldayBae2020}. These defects obstruct its
+interpretation as the partition function of a compact unitary CFT.
+Keller and Maloney argued that corrections subleading in the semiclassical
+limit could render the spectrum positive and discrete, and discussed
+their possible gravitational origin
+\cite[Sec.~5]{KellerMaloney2014}. Our purpose is to give a recursive
+construction in which discreteness, integer degeneracies, the gap
+and the convergence of the completed modular function are controlled
+simultaneously.
+
+Several approaches illuminate parts of this problem. Conical-defect
+orbifolds can repair negative densities by introducing primaries below
+the black-hole threshold~\cite{BenjaminCollierMaloney2020}.
+Resumming off-shell Seifert contributions in the near-extremal limit
+yields a positive continuous density with a nonperturbatively shifted
+spectral edge~\cite{MaxfieldTuriaci2020}. A stringy completion gives a
+positive spectrum with primary dimension gap $(c-1)/12$, while retaining
+a continuum and some subthreshold chiral weights
+\cite{DiUbaldoPerlmutter2023Stringy}.
+Discrete integral modular candidates also arise from vector-valued
+modular forms~\cite{BenjaminEtAl2018Irrational}, with different gaps
+and chiral content. The independent role of integer degeneracies has
+been investigated in the modular bootstrap
+\cite{FitzpatrickLi2023,ChiangEtAl2023}.
+The construction below keeps every nonvacuum primary at or above the shifted
+chiral threshold and imposes positive integer multiplicities on the
+entire discrete spectrum.
+
+Our method makes a prescribed spectral change in a bounded energy band
+by an exact modular repair. It then replaces the continuous measure in
+successive spin and energy intervals by finitely many states with
+positive integer multiplicities. The replacement discrete measure is
+chosen to match sufficiently many moments of the removed continuous
+measure. These moment identities control the accompanying modular
+correction at higher energies.
+The order of these operations protects every previously constructed
+level, while the sum of the complete repairs converges at every positive
+temperature. Each bounded energy band eventually stabilizes to a finite
+atomic spectrum. This provides the individual levels as solutions of
+finite moment problems, as well as the estimates needed to pass modular
+invariance to the infinite limit.
+
+We take equal left and right central charges $c_L=c_R=c$, write
+$\Delta=h+\bar h$, and set
+\[
+  a=\frac{c-1}{12},\qquad
+  \Ehat=\Delta-a,\qquad J=h-\bar h.
+\]
+Every constructed nonvacuum primary satisfies $\Ehat\ge|J|$, or
+$h,\bar h\ge(c-1)/24$. Writing $\Delta_1$ for the lowest
+nonvacuum primary dimension, Theorem~\ref{thm:analytic} gives two
+families, each available at every sufficiently large real $c$:
+\begin{equation}
+  \begin{aligned}
+    \Delta_1&=(1+\kappa)a,
+       &&0<\kappa<\kappa_0\ \text{fixed},\\
+    \Delta_1&=a+\delta,
+       &&\delta\ge0\ \text{fixed},
+  \end{aligned}
+  \label{eq:introduction-gap-families}
+\end{equation}
+where $\kappa_0>0$ is a sufficient constant determined by the
+construction estimates. The first family has
+$\Delta_1/c\to(1+\kappa)/12>1/12$; the second realizes any fixed
+nonnegative shifted gap, including zero. These are primary dimension
+gaps. The separate chiral bound allows primaries at large spin to
+approach $\Ehat=|J|$. Throughout, we retain the distinction between
+$\Ehat$ and the cylinder energy $E=\Delta-c/12=\Ehat-1/12$.
+
+The removal of the odd-spin negative density is compatible with the
+modular-ambiguity analysis of Alday and Bae: the correcting seeds
+generated by our recursion do not satisfy its growth assumptions
+\cite[Secs.~4.1 and 4.3]{AldayBae2020}.
+We discuss the role of the infinite recursive limit in
+Section~\ref{sec:discussion} and give quantitative estimates in
+Appendix~\ref{app:global-near-extremal}.
+
+The second main result concerns the entropy of the actual discrete
+spectra. For a fixed nonnegative, compactly supported smooth kernel
+$\phi\in C_c^\infty(\R)$, normalized to have integral one, and
+states with cylinder energies $E_s$ and multiplicities $d_s$, define
+$N_\phi(E)=\sum_s d_s\phi(E_s-E)$ and
+$S_\phi(E)=\log N_\phi(E)$. This count includes all spins,
+Virasoro descendants and the vacuum module. For the finite shifted-gap
+family, Proposition~\ref{prop:btz-entropy} gives
+\begin{equation}
+  \begin{aligned}
+    S_\phi(\lambda c)
+      &=2\pi c\sqrt{\frac{\lambda}{3}}-\frac12\log c
+         +C_{0,\phi}(\lambda)
+         +\sum_{m=1}^{P}\frac{C_{m,\phi}(\lambda)}{c^m}
+         +O_P(c^{-P-1})
+  \end{aligned}
+  \label{eq:introduction-entropy}
+\end{equation}
+for every fixed $P\ge0$, uniformly for $\lambda$ in compact
+subsets of $(0,\infty)$. All coefficients agree with the single
+perturbative BTZ contribution, including its boundary gravitons,
+smoothed with the same kernel
+\cite{GiombiMaloneyYin2008,CotlerJensen2019}.
+The proof uses the matched moments to compare the atomic spectrum with
+the leading vacuum spectral density, then identifies the latter's
+thermal transform with the BTZ contribution.
+
+The energy range is significant. Under the sparseness assumptions
+of Hartman, Keller and Stoica, the leading canonical free energy fixes
+the Cardy entropy above $E=c/12$, while leaving the intermediate
+range $0<E<c/12$ undetermined~\cite{HartmanKellerStoica2014}.
+Our direct spectral estimates apply throughout this intermediate
+range at every fixed positive $E/c$. There the relevant inverse
+Laplace saddle lies at $\beta_*>2\pi$, and thermal AdS dominates
+the canonical partition function. Rigorous averaging and logarithmic
+corrections have been studied using Tauberian methods
+\cite{MukhametzhanovZhiboedov2019}.
+All-order matching after smoothing also has a close precedent in the
+large-spin theorem of Pal, Qiao and van Rees
+\cite{PalQiaoVanRees2025}. Their limit keeps $c$ fixed and studies
+the primary density at an individual large spin; ours takes
+$c\to\infty$, includes descendants and sums over spins at fixed
+positive $E/c$. Equation~\eqref{eq:introduction-entropy} concerns
+the spectra constructed here, with a remainder controlled to every
+fixed inverse power of $c$.
+
+A macroscopic primary gap changes the answer near its lower edge.
+In the positive-$\kappa$ family, at energies an extensive distance
+below the gap, fixed compact smoothing sees only vacuum descendants.
+Just above the gap, the construction
+produces additional levels with large multiplicities, yielding an
+interval of exponential excess over the BTZ prediction. At sufficiently
+high extensive energies, matching to every finite order is restored.
+Section~\ref{sec:entropy-positive-kappa} establishes these regimes.
+Determining how the near-gap excess gives way to BTZ matching at higher
+energies remains an open problem.
+
+The construction also leaves freedom in the microscopic spectra.
+Different finite shifted-gap spectra at the same central charge share
+the expansion \eqref{eq:introduction-entropy}. This is compatible
+with statistical descriptions of AdS$_3$ gravity motivated by torus
+wormholes and ensembles of CFT data
+\cite{CotlerJensen2020Random,ChandraEtAl2022Ensemble}.
+Narain ensembles provide concrete examples in which an average over
+discrete spectra has a bulk description involving Abelian Chern--Simons
+theory
+\cite{AfkhamiJeddiEtAl2020Narain,MaloneyWitten2020Narain}.
+Our family does not itself specify a probability measure or connected
+spectral correlations. It supplies spectral targets for asking whether
+an extended gravitational path integral can reproduce individual
+members, or select an ensemble on them. These bulk questions, including
+the distinction between extra saddles and off-shell contributions,
+are discussed in Section~\ref{sec:discussion}.
+
+A natural next step is to determine which members of this family admit
+OPE coefficients compatible with unitary correlation functions and
+higher-genus sewing. Section~\ref{sec:discussion} outlines a route
+through sphere crossing, torus one-point functions and genus-two
+consistency, and asks how these conditions could constrain the freedom
+in the spectral construction.
+
+The finite moment problems give an exact prescription for the spectrum;
+certified evaluation of unprescribed energies and their full
+multiplicities remains a separate computational task.
+
+Section~\ref{sec:setup} fixes conventions and states the main
+results. Section~\ref{sec:local-repair} develops exact local
+modular repair, and Section~\ref{sec:construction} gives the
+integer discretization and its schedule.
+Section~\ref{sec:global-consistency} proves convergence and the
+gap statements. Section~\ref{sec:entropy} derives the spectral
+entropy results, and Section~\ref{sec:discussion} discusses their
+physical interpretation and remaining questions.

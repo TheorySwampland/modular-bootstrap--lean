@@ -1,0 +1,437 @@
+% !TEX root = ../paper.tex
+\section{Canonical completion and kernel estimates}
+\label{app:canonical}
+
+We derive the spectral measure and kernel estimates used in
+Section~\ref{sec:canonical-completion}. The proof first identifies
+the induced measure at each fixed output spin, then obtains the
+joint arithmetic bound needed to sum over spins. These estimates
+also justify integration against finite signed seed measures,
+including measures whose scalar support approaches zero.
+We use the canonical Poincar\'e continuation, regular at $s=1/2$,
+with the normalization of Ref.~\cite[Secs.~3--4]{KellerMaloney2014}
+as an external analytic input. The measure calculation and the joint
+bound below are derived with this same continuation.
+
+\subsection{Canonical continuation and the unit-seed measure}
+\label{app:canonical-measure}
+
+\paragraph{Dependence on the seed energy.}
+For fixed $J'$, write $\gamma\tau=x_\gamma+iy_\gamma$. Subtracting
+the seed at zero energy in \eqref{eq:poincare-seed} gives
+\begin{align}
+  \mathcal P_{\Ehat',J'}(\tau;s)
+  ={}&\mathcal P_{0,J'}(\tau;s)\nonumber\\
+   &+\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}
+      y_\gamma^s e^{2\pi iJ'x_\gamma}
+      \bigl(e^{-2\pi\Ehat'y_\gamma}-1\bigr).
+  \label{eq:canonical-energy-subtraction}
+\end{align}
+On a compact subset of $\HH$, the heights $y_\gamma$ are bounded.
+For $\Ehat'$ in a compact complex set, the bracket is bounded by
+a constant times $y_\gamma$. The sum therefore converges absolutely
+and uniformly on compact sets with $\operatorname{Re}s>0$, since
+the extra power of $y_\gamma$ puts it in the convergent Eisenstein
+range. It is holomorphic in $\Ehat'$ and $s$ there. Continuing the
+first term with the stated convention proves the local uniform
+bound in Section~\ref{sec:canonical-completion}. The reference
+$\mathcal P_{0,J'}$ in this subtraction is an auxiliary continued
+function; no zero-energy seed at nonzero spin is added to the spectrum.
+
+\paragraph{Fourier coefficients.}
+For $\operatorname{Re}s>1$, separate the identity coset and write
+\begin{equation}
+  \mathcal P_{\Ehat',J'}(x+iy;s)
+   =y^s e^{-2\pi y\Ehat'+2\pi ixJ'}
+      +\sum_{J\in\Z} A_{J;\Ehat',J'}(y;s)e^{2\pi iJx}.
+  \label{eq:canonical-fourier-expansion}
+\end{equation}
+A nonidentity left coset has a primitive lower row $(m,d)$, with
+$m\ge1$ and $d\in\Z$. Write $d=r+m\ell$, where $r$ is a unit
+modulo $m$ and $\ell\in\Z$. If the upper-left entry is $\alpha$,
+then $\alpha r\equiv1\pmod m$. With $t=x+d/m$,
+\[
+  \operatorname{Im}\gamma\tau=\frac{y}{m^2(t^2+y^2)},\qquad
+  \operatorname{Re}\gamma\tau
+     =\frac{\alpha}{m}-\frac{t}{m^2(t^2+y^2)}.
+\]
+The sum over $\ell$ unfolds the Fourier integral to the real line;
+the remaining residue-class phase is
+$\exp[2\pi i(Jr+J'r^{-1})/m]$. Consequently,
+\begin{equation}
+  A_{J;\Ehat',J'}(y;s)
+   =\sum_{m=1}^{\infty}\frac{S(J,J';m)}{m^{2s}}
+      y^s\int_{\R}\frac{e^{-2\pi iJt}}{(t^2+y^2)^s}
+      \exp\!\left[-\frac{2\pi(\Ehat'y+iJ't)}
+                         {m^2(t^2+y^2)}\right]\dd t.
+  \label{eq:canonical-fourier-integral}
+\end{equation}
+The finite sums $S(J,J';m)$ need no regularization. Continuation
+acts on the complete Fourier coefficient in the variable $s$.
+
+Let $A^{[0]}$ denote the contribution obtained by replacing the
+last exponential in \eqref{eq:canonical-fourier-integral} by $1$.
+It is independent of $\Ehat'$. For scalar output,
+\begin{equation}
+  A^{[0]}_{0;\Ehat',J'}(y;s)
+    =y^{1-s}\frac{\sqrt\pi\,\Gamma(s-1/2)}{\Gamma(s)}
+       \mathcal Z_{0,J'}(s).
+  \label{eq:canonical-scalar-zero-order}
+\end{equation}
+For $n\ge1$, define $\sigma_\alpha(n)=\sum_{d\mid n}d^\alpha$,
+so that $\sigma_0(n)=d(n)$. The Ramanujan-sum identities give
+\begin{equation}
+  \mathcal Z_{0,J'}(s)=
+  \begin{cases}
+    \sigma_{1-2s}(|J'|)/\zeta(2s),&J'\ne0,\\
+    \zeta(2s-1)/\zeta(2s),&J'=0.
+  \end{cases}
+  \label{eq:canonical-ramanujan}
+\end{equation}
+Here $\zeta$ is the Riemann zeta function. At $s=1/2$, the zero
+of $1/\zeta(2s)$ cancels the pole of $\Gamma(s-1/2)$.
+The remaining coefficient is $2d(|J'|)$ for $J'\ne0$ and
+$2\zeta(0)=-1$ for $J'=0$. Hence
+\begin{equation}
+  A^{[0]}_{0;\Ehat',J'}(y;1/2)=c_{J'}\sqrt y,
+  \qquad c_0=-1,\qquad c_{J'}=2d(|J'|)\quad(J'\ne0).
+  \label{eq:canonical-threshold-calculation}
+\end{equation}
+After division by $\sqrt y$, this is the Laplace transform of
+the scalar atom $c_{J'}\delta_0$.
+
+\paragraph{The continuous part.}
+Denote the cosine-sum term of \eqref{eq:repair-Q-kernel} by
+$Q^{(\ge1)}$, so that
+\begin{equation}
+  Q_{J,J'}(\Ehat,\Ehat')
+    =2\mathbf1_{JJ'\ne0}\mathcal Z_{J,J'}(1/2)
+       +Q^{(\ge1)}_{J,J'}(\Ehat,\Ehat').
+  \label{eq:canonical-kernel-split}
+\end{equation}
+The bracket in the cosine sum is bounded by
+$C\min\{1,\Ehat\Ehat'/m^2\}$ for physical real energies.
+Since $|S(J,J';m)|\le m$,
+splitting the sum at $m\sim\sqrt{\Ehat\Ehat'}$ proves
+\begin{equation}
+  |Q^{(\ge1)}_{J,J'}(\Ehat,\Ehat')|
+        \le C\sqrt{\Ehat\Ehat'},\qquad
+  |Q_{0,J'}(\Ehat,\Ehat')|\le C\Ehat\Ehat'.
+  \label{eq:canonical-higher-kernel-bounds}
+\end{equation}
+When $\Ehat\Ehat'<1$, the unsplit quadratic bound is
+$O(\Ehat\Ehat')$ and is stronger than the first inequality.
+For scalar output the arithmetic term in
+\eqref{eq:canonical-kernel-split} is absent, and summing the
+quadratic bound gives the second inequality. On compact complex
+energy sets, each full summand is $O(m^{-2})$ uniformly, proving
+the holomorphy stated after \eqref{eq:repair-Q-kernel}.
+
+\begin{proposition}[Induced measure of a unit seed]
+\label{prop:canonical-unit-measure}
+For $\Ehat'\ge|J'|$ and each fixed output spin $J$, the induced
+Fourier coefficient has the unique representation
+\begin{equation}
+  \frac{A_{J;\Ehat',J'}(y;1/2)}{\sqrt y}
+    =\int_{|J|}^{\infty}e^{-2\pi y\Ehat}
+        Q_{J,J'}(\Ehat,\Ehat')\dd\omega_J(\Ehat)
+       +\delta_{J,0}c_{J'}
+  \label{eq:canonical-unit-laplace}
+\end{equation}
+by a signed measure on $[|J|,\infty)$ with finite thermal total
+variation at every $y>0$. The density term is defined on
+$\Ehat>|J|$ and gives zero weight to the endpoint. The only
+induced atom is $c_{J'}\delta_0$ in the scalar row.
+\end{proposition}
+
+\begin{proof}
+The proposed density defines a real measure: the Kloosterman sums
+are real by pairing $r$ with $-r$, and their continued values at a
+regular real parameter are real. At scalar output,
+\eqref{eq:canonical-higher-kernel-bounds} cancels the $1/\Ehat$
+in $\dd\omega_0$. At nonzero spin, the kernel is bounded near
+$\Ehat=|J|$, where $\dd\omega_J$ has an integrable square-root
+singularity. At infinity, the finite arithmetic constant and
+the first bound in \eqref{eq:canonical-higher-kernel-bounds}
+give growth at most $O_{J,J',\Ehat'}(1+\sqrt{\Ehat})$.
+Thus the measure is locally finite and has finite thermal total
+variation at fixed $J$, without using a uniform arithmetic bound.
+
+To identify its Laplace transform, first subtract $A^{[0]}$.
+The product of two Gaussian integrals gives
+\begin{align}
+ &\frac{\sqrt y}{m\sqrt{t^2+y^2}}
+     \exp\!\left[-\frac{2\pi(\Ehat'y+iJ't)}{m^2(t^2+y^2)}\right]
+       \nonumber\\
+ &\qquad=\frac{\sqrt y}{m}\int_{\R^2}
+     e^{-\pi(y-it)u^2-\pi(y+it)v^2}
+     e^{(2\pi i/m)(\sqrt{\Ehat'+J'}\,u+
+                       \sqrt{\Ehat'-J'}\,v)}\dd u\dd v.
+  \label{eq:canonical-gaussian-transform}
+\end{align}
+Let $H_m(t)$ be the difference between the left side and the same
+expression with its final exponential replaced by $1$.
+On the right, make the change of variables
+\[
+  \Ehat=\frac{u^2+v^2}{2},\qquad
+  \ell=\frac{u^2-v^2}{2},\qquad
+  \dd u\dd v=\frac{\dd\Ehat\dd\ell}
+                       {2\sqrt{\Ehat^2-\ell^2}}
+\]
+in each quadrant. Here $\ell$ is a real Fourier variable, and
+$\Ehat>|\ell|$. The four sign choices give four times the cosine
+product minus $1$. Define
+\[
+  \Phi_m(\Ehat,\ell)=
+    \cos\!\left(\frac{2\pi}{m}
+        \sqrt{(\Ehat'+J')(\Ehat+\ell)}\right)
+    \cos\!\left(\frac{2\pi}{m}
+        \sqrt{(\Ehat'-J')(\Ehat-\ell)}\right).
+\]
+The Gaussian factor becomes
+$e^{-2\pi y\Ehat+2\pi it\ell}$. Fourier inversion therefore gives
+\begin{equation}
+  \int_{\R}e^{-2\pi iJt}H_m(t)\dd t
+   =\frac{2\sqrt y}{m}\int_{|J|}^{\infty}e^{-2\pi y\Ehat}
+       [\Phi_m(\Ehat,J)-1]\dd\omega_J(\Ehat).
+  \label{eq:canonical-higher-transform}
+\end{equation}
+To justify inversion, the subtraction makes
+$H_m(t)=O(|t|^{-2})$ at infinity. Its inverse Fourier density is
+continuous and integrable: the bound
+$|\Phi_m-1|\le C\min\{1,\Ehat\Ehat'/m^2\}$ controls the origin,
+the spin edges are integrable, and the exponential controls infinity.
+Summing \eqref{eq:canonical-higher-transform} with the remaining
+factor $S(J,J';m)$ gives the thermal transform of $Q^{(\ge1)}$.
+The same bounds justify the sum--integral interchange. This
+subtracted Fourier expression continues to $\operatorname{Re}s>0$
+by the extra denominator decay, in agreement with
+\eqref{eq:canonical-energy-subtraction}.
+
+For the zeroth-order term at $J\ne0$, the continued Fourier
+integral instead gives
+\begin{equation}
+  \frac{A^{[0]}_{J;\Ehat',J'}(y;1/2)}{\sqrt y}
+     =2\mathcal Z_{J,J'}(1/2)K_0(2\pi|J|y),\qquad
+  K_0(2\pi|J|y)
+     =\int_{|J|}^{\infty}e^{-2\pi y\Ehat}\dd\omega_J(\Ehat).
+  \label{eq:canonical-bessel-transform}
+\end{equation}
+The latter identity follows from
+$K_0(z)=\int_0^\infty e^{-z\cosh u}\dd u$ by setting
+$\Ehat=|J|\cosh u$. When $J'=0$, symmetry and
+\eqref{eq:canonical-ramanujan} give
+$\mathcal Z_{J,0}(1/2)=0$. For $J=0$, the zeroth-order term
+is the separate scalar atom of
+\eqref{eq:canonical-threshold-calculation}, rather than a density.
+These cases give exactly the indicator in
+\eqref{eq:canonical-kernel-split} and prove
+\eqref{eq:canonical-unit-laplace}.
+
+Finally, the difference of two measures in the stated class has a
+Laplace transform holomorphic in the right half-plane. If it
+vanishes on the positive real axis, it vanishes throughout that
+half-plane. For each $\beta_0>0$, the finite signed measure
+obtained by multiplying the difference by $e^{-\beta_0\Ehat}$
+then has zero Fourier transform and is zero. Removing the positive
+weight proves uniqueness, excluding any additional edge atoms.
+\end{proof}
+
+For the auxiliary seed $\Ehat'=J'=0$, the kernel vanishes.
+The induced atom $-\delta_0$ cancels the direct unit atom, giving
+$\mathcal P_{0,0}(\tau;1/2)=0$. Actual seeds in $\mathcal M_B$
+exclude this origin; the separate threshold term remains essential
+when their scalar energies approach zero.
+
+\subsection{The joint arithmetic bound}
+\label{app:canonical-arithmetic}
+
+Proposition~\ref{prop:canonical-unit-measure} is a fixed-spin
+statement. We now control the continued arithmetic term uniformly
+in the output spin, as required by
+\eqref{eq:repair-compact-kernel-bound}.
+
+\begin{lemma}[Joint bound for the continued zeta function]
+\label{lem:canonical-joint-bound}
+There is an absolute constant $C$ such that
+\begin{equation}
+  |\mathcal Z_{J,J'}(1/2)|
+    \le C\sqrt{|JJ'|}\,
+       \sigma_{-1}\bigl(\gcd(|J|,|J'|)\bigr),\qquad JJ'\ne0.
+  \label{eq:canonical-joint-zeta-bound}
+\end{equation}
+Consequently \eqref{eq:repair-compact-kernel-bound} holds for all
+uncensored input and output pairs with $0<\Ehat'\le B$.
+\end{lemma}
+
+\begin{proof}
+Consider the single auxiliary function $\mathcal P_{1,1}$.
+At a fixed height $y_0>0$, subtract its direct term, its scalar
+term $2\sqrt{y_0}$, and its higher-order Fourier series.
+The latter converges absolutely before any arithmetic estimate:
+\eqref{eq:canonical-higher-kernel-bounds} gives
+\[
+  \sum_{J\in\Z}\int_{|J|}^{\infty}
+       e^{-2\pi y_0\Ehat}\sqrt{\Ehat}\dd\omega_J(\Ehat)
+   \le\sum_{J\in\Z}e^{-2\pi y_0|J|}
+          \int_0^\infty e^{-2\pi y_0 s}\frac{\dd s}{\sqrt s}
+   <\infty.
+\]
+The remaining periodic function is bounded. Its nonzero
+Fourier coefficients are
+\[
+  2\mathcal Z_{J,1}(1/2)\sqrt{y_0}K_0(2\pi|J|y_0).
+\]
+The large-argument asymptotic of $K_0$ implies
+\begin{equation}
+  |\mathcal Z_{J,1}(1/2)|
+     \le C_{y_0}\sqrt{|J|}\,e^{2\pi|J|y_0},\qquad J\ne0.
+  \label{eq:canonical-fixed-height-bound}
+\end{equation}
+Given any positive height $y$, first choose $y_0<y$ in this bound.
+It follows that the zeroth-order Fourier series converges
+absolutely at height $y$. In particular, using a fixed $y_0$ for
+large $y$, its nonzero-spin terms decay exponentially in the cusp.
+The scalar refinement in \eqref{eq:canonical-higher-kernel-bounds}
+then gives
+\[
+  \mathcal P_{1,1}(x+iy)=2\sqrt y+O(y^{-1/2}),\qquad y\to\infty,
+\]
+uniformly in $x$.
+
+Introduce the modular comparison function
+\begin{equation}
+  \Theta(x+iy)=\sqrt y\sum_{p,r\in\Z}
+      e^{-\pi y(p^2+r^2)+2\pi iprx}.
+  \label{eq:canonical-theta-comparison}
+\end{equation}
+Translation invariance follows from $pr\in\Z$; inversion follows
+from two-dimensional Gaussian Poisson summation. Its cusp term is
+$\sqrt y+O(\sqrt y\,e^{-\pi y})$. Thus
+$\mathcal P_{1,1}-2\Theta$ is bounded on a fundamental domain
+and, by modularity, on all of $\HH$. This comparison is used only
+to estimate the arithmetic term.
+
+Now set $k=|J|\ge1$ and evaluate the $J$th coefficient at $y=1/k$.
+The zeroth-order contribution is
+$2\mathcal Z_{J,1}(1/2)k^{-1/2}K_0(2\pi)$.
+The higher-order term is bounded independently of $J$ by
+\[
+  C\int_1^\infty
+       \frac{\sqrt v\,e^{-2\pi v}}{\sqrt{v^2-1}}\dd v,
+\]
+after setting $\Ehat=kv$. The direct term is bounded as well.
+There are $2d(k)$ pairs with $pr=J$, and $p^2+r^2\ge2k$.
+Therefore the absolute value of the theta coefficient is at most
+$2d(k)k^{-1/2}e^{-2\pi}\le4e^{-2\pi}$.
+The global bound on $\mathcal P_{1,1}-2\Theta$ and
+$K_0(2\pi)>0$ prove
+\begin{equation}
+  |\mathcal Z_{J,1}(1/2)|\le C\sqrt{|J|}.
+  \label{eq:canonical-single-input-bound}
+\end{equation}
+
+The finite Selberg identity
+\cite[Eq.~(1.1)]{Xi2023Selberg} holds for signed integer indices:
+\[
+  S(J,J';m)=\sum_{\ell\mid\gcd(|J|,|J'|,m)}
+      \ell\,S(JJ'/\ell^2,1;m/\ell).
+\]
+Summing first for $\operatorname{Re}s>1$ and then continuing gives
+\begin{equation}
+  \mathcal Z_{J,J'}(s)
+    =\sum_{\ell\mid\gcd(|J|,|J'|)}
+        \ell^{1-2s}\mathcal Z_{JJ'/\ell^2,1}(s).
+  \label{eq:canonical-selberg-zeta}
+\end{equation}
+Applying \eqref{eq:canonical-single-input-bound} at $s=1/2$
+proves \eqref{eq:canonical-joint-zeta-bound} for either sign of
+$JJ'$. Finally,
+$\sigma_{-1}(n)\le1+\log n$,
+$|J'|\le\Ehat'\le B$, and $|J|\le\Ehat$ give
+\eqref{eq:repair-compact-kernel-bound} after adding
+\eqref{eq:canonical-higher-kernel-bounds}. If either spin is zero,
+the arithmetic term is absent and the higher-order bound suffices.
+\end{proof}
+
+The same bound holds for $R$, since its additional term in
+\eqref{eq:repair-R-kernel} is at most $12\sqrt{\Ehat\Ehat'}$.
+Both kernels are real and symmetric under simultaneous exchange
+of the input and output labels: for the arithmetic factor use
+$r\mapsto r^{-1}$ in the Kloosterman sum, and for the cosine
+terms use their displayed products.
+
+\subsection{Finite signed seeds and thermal convergence}
+\label{app:canonical-finite-seeds}
+
+Let $\sigma\in\mathcal M_B$. There are only finitely many input
+spins, although the output may involve every integer spin. The
+joint bound gives
+\begin{equation}
+  |(Q\sigma)_J(\Ehat)|
+    \le C\log(2+B)\sqrt{\Ehat}
+        \sum_{J'}\int\sqrt{\Ehat'}\dd|\sigma_{J'}|(\Ehat')
+    \le C\log(2+B)\sqrt{B\Ehat}\,\|\sigma\|_{\TV}.
+  \label{eq:canonical-finite-seed-bound}
+\end{equation}
+The first integral is taken against the total-variation measure
+of the input seed. The identical estimate holds with $Q$ replaced
+by $R$.
+
+To integrate over output energies, write $j=|J|$ and
+$\Ehat=j+s$. For every $\beta>0$,
+\begin{align}
+  \int_j^\infty e^{-\beta\Ehat}\sqrt{\Ehat}
+            \dd\omega_J(\Ehat)
+   &=e^{-\beta j}\int_0^\infty
+        e^{-\beta s}\frac{\sqrt{j+s}}{\sqrt{s(2j+s)}}\dd s
+        \nonumber\\
+   &\le e^{-\beta j}\int_0^\infty e^{-\beta s}s^{-1/2}\dd s
+    =e^{-\beta j}\sqrt{\frac\pi\beta}.
+  \label{eq:canonical-spin-thermal-bound}
+\end{align}
+This includes $J=0$ and the nonzero-spin edges. Summing over
+$J\in\Z$ yields
+\begin{equation}
+  \sum_J\int_{|J|}^\infty e^{-\beta\Ehat}
+           |(Q\sigma)_J(\Ehat)|\dd\omega_J(\Ehat)
+   \le C\log(2+B)\sqrt B\,\|\sigma\|_{\TV}
+         \sqrt{\frac\pi\beta}
+          \left(1+\frac{2}{e^\beta-1}\right).
+  \label{eq:canonical-all-spin-thermal-bound}
+\end{equation}
+The same inequality holds for $R$ after increasing $C$.
+
+These absolute bounds justify integrating
+\eqref{eq:canonical-unit-laplace} against $\sigma$ and exchanging
+the seed integrals, the output integrals and the spin sum.
+The direct term integrates to $\sigma$ itself; the induced
+threshold integrates to $t(\sigma)\delta_{(0,0)}$.
+This proves \eqref{eq:canonical-spectral-measure} as an equality
+of ordinary spectral measures and of their thermal transforms.
+The direct measure has finite total variation, while
+$|t(\sigma)|\le\max_{|J'|\le B}|c_{J'}|\|\sigma\|_{\TV}$.
+Together with \eqref{eq:canonical-all-spin-thermal-bound}, this
+gives finite thermal total variation for the complete output.
+
+For scalar input approaching the origin, the estimates remain
+uniform in the input energy. In particular, the factor
+$\sqrt{\Ehat'}$ in \eqref{eq:canonical-finite-seed-bound} is
+bounded on $(0,B]$; no inverse power of the input energy is needed.
+The local uniform bound from
+\eqref{eq:canonical-energy-subtraction} independently justifies
+the integral of the completed modular functions on each compact
+subset of $\HH$. Integration therefore preserves modular
+invariance and gives the same function as the absolutely
+convergent thermal transform above.
+
+Finally, the scalar density added by $R-Q$ is
+$12m_g(\sigma)\Ehat^{-1/2}\dd\Ehat$. Its thermal transform is
+the modular constant $12m_g(\sigma)/\sqrt2$ by
+\eqref{eq:constant-continuum}, and it gives no atom at zero.
+This proves the measure formula
+\eqref{eq:corrected-completion-measure}. The bounds apply to
+every finite correcting seed constructed in Appendix~B.
+The additional estimates needed to sum infinitely many repairs
+are supplied by Appendix~\ref{app:global-estimates} and used in
+Section~\ref{sec:global-limit}.

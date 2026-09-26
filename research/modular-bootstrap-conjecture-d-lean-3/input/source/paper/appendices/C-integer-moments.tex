@@ -1,0 +1,451 @@
+\section{Integer moment matching}
+\label{app:integer-moments}
+
+This appendix proves Proposition~\ref{prop:construction-integer-matching}
+and justifies the compact selector in
+\eqref{eq:construction-node-set}. The polynomial estimates below also
+supply the inputs used in
+Appendices~\ref{app:global-initial-moments} and~\ref{app:global-tail}
+to verify the moment condition for every cell. Throughout, $\Pi_k$
+denotes the real polynomials of degree at most $k$, with $k\ge1$.
+All moments belong to the original signed cell measure. Restricting
+the allowed atomic positions leaves that functional unchanged.
+
+\subsection{Polynomial inequalities}
+\label{app:moment-polynomials}
+
+Let $X=[\alpha,\alpha+d]$ with $d>0$. Write
+$\|p\|_{\infty,X}=\max_X|p|$,
+$\operatorname{osc}_Xp=\max_Xp-\min_Xp$, and
+$\operatorname{Var}_Xp=\int_X|p'(u)|\dd u$.
+Total variation is unchanged by an increasing affine
+reparametrization of the interval. The constants $C$ below are
+absolute, may increase between estimates, and are independent
+of $k$, $d$ and the location of $X$.
+
+\paragraph{Derivative and integral bounds.}
+We will use the explicit derivative estimate
+\begin{equation}
+  \|p'\|_{\infty,X}
+     \le\frac{D_k}{d}\operatorname{osc}_Xp
+     \le\frac{D_k}{d}\operatorname{Var}_Xp,
+  \qquad D_k=4(k+1)^3.
+  \label{eq:moment-derivative-variation}
+\end{equation}
+To prove it, subtract $\min_Xp$ and map $X$ affinely to $[-1,1]$.
+The resulting polynomial takes values between zero and
+$\operatorname{osc}_Xp$. In its Chebyshev expansion every
+nonconstant coefficient has magnitude at most
+$2\operatorname{osc}_Xp$. Since
+$T_r(\cos\theta)=\cos(r\theta)$ gives
+$\|T_r'\|_{\infty,[-1,1]}=r^2$, rescaling the derivative back
+to $X$ yields
+\[
+  \|p'\|_{\infty,X}
+    \le\frac4d\operatorname{osc}_Xp\sum_{r=1}^k r^2
+    \le\frac{4(k+1)^3}{d}\operatorname{osc}_Xp.
+\]
+The second inequality in \eqref{eq:moment-derivative-variation}
+follows by integrating $|p'|$ between a minimum and a maximum.
+Constants have zero derivative and satisfy the same statement.
+
+If $p\ge0$ on $X$ and $S=\max_Xp$, the derivative bound gives
+a one-sided interval of length $d/(2D_k)$ next to a maximum
+on which $p\ge S/2$. Such a direction is always available,
+since at least one endpoint is at distance $d/2$ from that
+maximum. Integrating on this shorter interval gives
+\begin{equation}
+  \|p'\|_{\infty,X}\le\frac{D_k}{d}S,
+  \qquad
+  S\le\frac{4D_k}{d}\int_Xp(u)\dd u.
+  \label{eq:moment-polynomial-integral}
+\end{equation}
+A nonconstant polynomial of degree at most $k$ has at most
+$k$ monotonicity intervals, each contributing at most $S$ to
+its variation. Therefore
+\begin{equation}
+  \operatorname{Var}_Xp
+     \le kS
+     \le\frac{C(k+1)^4}{d}\int_Xp(u)\dd u,
+  \qquad p\ge0\text{ on }X.
+  \label{eq:moment-integral-variation}
+\end{equation}
+For a constant polynomial the left side is zero.
+
+\paragraph{A weighted bound at a spin opening.}
+Suppose $\alpha\ge0$. The estimate needed when the reference
+density vanishes quadratically at $u=0$ is
+\begin{equation}
+  \int_Xu^2p(u)\dd u
+      \ge\frac{d^2}{C(k+1)^6}\int_Xp(u)\dd u,
+  \qquad p\ge0\text{ on }X.
+  \label{eq:moment-weighted-integral}
+\end{equation}
+Indeed, remove the leftmost segment of length
+$\delta=d/(16D_k)$ only for this estimate.
+Its contribution to $\int_Xp$ is at most
+$\delta S\le\tfrac14\int_Xp$ by
+\eqref{eq:moment-polynomial-integral}.
+On the remaining interval $u\ge\alpha+\delta\ge\delta$,
+so the weighted integral is at least
+$\tfrac34\delta^2\int_Xp$.
+This proves \eqref{eq:moment-weighted-integral}, uniformly
+also when $\alpha=0$.
+
+\paragraph{Extrapolation from the upper half.}
+Let $X_+=[\alpha+d/2,\alpha+d]$ and let
+$S_+=\max_{X_+}p$ for $p\ge0$ on $X$. Then
+\begin{equation}
+  \begin{aligned}
+  \max_Xp&\le6^kS_+,\\
+  \operatorname{Var}_Xp&\le(k+1)6^kS_+,\\
+  \int_{X_+}p(u)\dd u&\ge\frac{d}{C(k+1)^3}S_+.
+  \end{aligned}
+  \label{eq:moment-upper-half-bounds}
+\end{equation}
+For the first inequality, map $X_+$ to $[-1,1]$; the full
+interval maps to $[-3,1]$. If $S_+=0$, the polynomial vanishes
+identically; otherwise normalize by $S_+$. If a degree-$k$ polynomial $q$ has
+$|q|\le1$ on $[-1,1]$, then
+$|q(x)|\le|T_k(x)|$ for $|x|>1$.
+One can see this by contradiction: a violation at $x_0>1$
+would make $T_k-\lambda q$, with
+$\lambda=T_k(x_0)/q(x_0)$ and $|\lambda|<1$, alternate in
+sign at the $k+1$ extrema of $T_k$ in $[-1,1]$ and also
+vanish at $x_0$. It would have at least $k+1$ distinct zeros.
+Reflection treats $x_0<-1$.
+Thus the extrapolation factor is bounded by
+$T_k(3)\le(3+\sqrt8)^k<6^k$.
+The variation bound follows by summing over the monotonicity
+intervals, and the last inequality is
+\eqref{eq:moment-polynomial-integral} on the interval of
+length $d/2$.
+These are precisely the estimates used in
+\eqref{eq:global-upper-half-polynomials};
+\eqref{eq:moment-weighted-integral} and
+\eqref{eq:moment-integral-variation} supply the two tail-cell
+inequalities in Appendix~\ref{app:global-tail}.
+
+\subsection{Positive representation and unit-weight designs}
+\label{app:moment-designs}
+
+\paragraph{A positive measure representing signed moments.}
+The first step uses only finitely many moments. In particular,
+it imposes no pointwise positivity condition on the original
+cell density.
+
+\begin{lemma}[Positive representation on an interval]
+\label{lem:moment-positive-representation}
+Let $X$ be a compact interval of positive length and let
+$\Lambda:\Pi_k\to\R$ be linear. If $\Lambda(1)=M>0$ and
+$\Lambda(p)\ge0$ for every $p\in\Pi_k$ nonnegative on $X$,
+then a positive probability measure $\sigma$ on $X$ satisfies
+\begin{equation}
+  \int_Xp\dd\sigma=\frac{\Lambda(p)}M,
+  \qquad p\in\Pi_k.
+  \label{eq:moment-positive-representation}
+\end{equation}
+It can be chosen to have at most $k+1$ atoms.
+\end{lemma}
+\begin{proof}
+Let $\Gamma(s)=(s,s^2,\ldots,s^k)$ and let $\mathcal K$ be its
+convex hull for $s\in X$. A convex combination of more than
+$k+1$ points can be reduced using an affine dependence, varying
+the weights until one becomes zero while keeping all weights
+nonnegative. Repetition leaves at most $k+1$ points. Hence
+$\mathcal K$ is the continuous image of the compact product
+of $X^{k+1}$ and the probability simplex, and is compact.
+
+Put $y=(\Lambda(s),\ldots,\Lambda(s^k))/M$. If $y\notin\mathcal K$,
+choose the closest point $x_*\in\mathcal K$ and set $v=y-x_*$.
+Minimality of the distance gives $v\cdot(x-x_*)\le0$ for all
+$x\in\mathcal K$. Consequently the polynomial
+$p(s)=v\cdot(x_*-\Gamma(s))$ is nonnegative on $X$, whereas
+$\Lambda(p)/M=v\cdot(x_*-y)=-|v|^2<0$.
+This contradiction proves $y\in\mathcal K$.
+Its convex weights define $\sigma$, and matching the constant
+and the $k$ coordinate monomials proves
+\eqref{eq:moment-positive-representation}.
+\end{proof}
+
+\paragraph{Moving the allowed positions away from the left endpoint.}
+We now start with a functional on $[0,1]$ and keep it fixed
+while restricting possible representing points to $[h,1]$.
+The following estimate is the quantitative step needed for that
+restriction.
+
+\begin{lemma}[Positivity on the smaller interval]
+\label{lem:moment-inward-positivity}
+Suppose $\Lambda(1)=M>0$ and
+\begin{equation}
+  \Lambda(p)\ge\beta\operatorname{Var}_{[0,1]}p
+  \quad(p\in\Pi_k,\ p\ge0\text{ on }[0,1]),
+  \qquad \beta>\frac12.
+  \label{eq:moment-full-variation-bound}
+\end{equation}
+For every $0<h<1$ with $\beta_h:=\beta-MD_kh>1/2$,
+\begin{equation}
+  \Lambda(p)\ge\beta_h\operatorname{Var}_{[0,1]}p
+       \ge\beta_h\operatorname{Var}_{[h,1]}p
+  \quad(p\in\Pi_k,\ p\ge0\text{ on }[h,1]).
+  \label{eq:moment-inward-variation-bound}
+\end{equation}
+Moreover, $\Lambda(p)>0$ for every nonzero such polynomial.
+\end{lemma}
+\begin{proof}
+For $p\ge0$ on $[h,1]$, set $m=\min_{[0,1]}p$.
+If $m<0$, a minimum lies in $[0,h)$, and comparison with
+$p(h)\ge0$ gives
+\[
+  m\ge-h\|p'\|_{\infty,[0,1]}
+      \ge-hD_k\operatorname{Var}_{[0,1]}p.
+\]
+This lower bound also holds if $m\ge0$.
+The polynomial $p-m$ is nonnegative on the whole original
+interval, so
+\[
+  \Lambda(p)=\Lambda(p-m)+Mm
+      \ge(\beta-MD_kh)\operatorname{Var}_{[0,1]}p.
+\]
+Restricting the variation integral gives the second inequality
+in \eqref{eq:moment-inward-variation-bound}.
+A nonconstant polynomial has strictly positive variation.
+A nonzero nonnegative constant has value $\Lambda(p)=Mp>0$.
+This also proves the last assertion.
+\end{proof}
+
+Lemma~\ref{lem:moment-positive-representation} now supplies a
+positive representing measure on $[h,1]$ for the unchanged
+functional. In the spectral application, this measure represents
+the moments of all of $(L,V]$, including the portion with
+$0<s<h$.
+
+\paragraph{The prescribed number of unit weights.}
+We use the interval specialization of Kane's design theorem
+\cite[Prop.~20 and the preceding formula for $K_\gamma$]{Kane2012}.
+For a positive probability measure $\sigma$ on a compact
+interval $X$, define
+\begin{equation}
+  K_X=\sup_{\substack{p\in\Pi_k,\ p\ge0\text{ on }X\\p\ne0}}
+       \frac{\operatorname{Var}_Xp}{\int_Xp\dd\sigma}.
+  \label{eq:moment-Kane-ratio}
+\end{equation}
+When the denominators are positive and $K_X$ is finite, the
+theorem gives, for each integer $N>K_X/2$, points
+$s_1,\ldots,s_N\in X$ with
+\begin{equation}
+  \frac1N\sum_{\ell=1}^N p(s_\ell)=\int_Xp\dd\sigma,
+  \qquad p\in\Pi_k.
+  \label{eq:moment-Kane-design}
+\end{equation}
+Repeated points are permitted. This is the external design
+theorem used here. To match its notation, take $W=\Pi_k$ and
+let $\gamma$ traverse $X$ monotonically. The path variation
+is then $\operatorname{Var}_X$, and the mean-zero subspace
+has dimension $k>0$. The measure representing the moments may
+be atomic, as allowed in Kane's definition of a design problem.
+
+\begin{lemma}[Unit weights from a quantitative moment bound]
+\label{lem:moment-unit-design}
+Let $X$ be a compact interval of positive length and let
+$\Lambda:\Pi_k\to\R$ be linear. Suppose
+\begin{equation}
+  \Lambda(1)=M\in\Z_{>0},\qquad
+  \Lambda(p)\ge\beta_X\operatorname{Var}_Xp
+     \quad(p\ge0\text{ on }X),\qquad \beta_X>\frac12.
+  \label{eq:moment-interval-design-condition}
+\end{equation}
+Then exactly $M$ unit-weight points in $X$ represent $\Lambda$
+on $\Pi_k$.
+\end{lemma}
+\begin{proof}
+The variation bound makes $\Lambda$ strictly positive on
+nonconstant nonnegative polynomials; positive constants have
+positive value because $M>0$. Let $\sigma$ be the probability
+measure from Lemma~\ref{lem:moment-positive-representation}.
+Its denominators in \eqref{eq:moment-Kane-ratio} are positive,
+and
+\begin{equation}
+  K_X=\sup_{\substack{p\in\Pi_k,\ p\ge0\text{ on }X\\p\ne0}}
+        \frac{M\operatorname{Var}_Xp}{\Lambda(p)}
+      \le\frac M{\beta_X}<2M.
+  \label{eq:moment-prescribed-count}
+\end{equation}
+Thus $N=M$ is allowed in \eqref{eq:moment-Kane-design}.
+Multiplying that identity by $M$ gives
+$\sum_{\ell=1}^M p(s_\ell)=\Lambda(p)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:construction-integer-matching}]
+Apply Lemma~\ref{lem:moment-inward-positivity} with $\beta=1$
+and the specified $h=[64M(k+1)^3]^{-1}$. Then
+\begin{equation}
+  MD_kh=\frac1{16},\qquad \beta_h=\frac{15}{16}>\frac12.
+  \label{eq:moment-chosen-inward-bound}
+\end{equation}
+Lemma~\ref{lem:moment-unit-design} on $X=[h,1]$ now gives
+the $M$ unit-weight points and every identity in
+\eqref{eq:construction-unit-moments}.
+\end{proof}
+
+\subsection{A definite selector on a half-open cell}
+\label{app:moment-selector}
+
+\paragraph{Compactness and successive minimization.}
+For the original cell functional in
+\eqref{eq:construction-cell-functional}, the preceding proposition
+makes the sorted feasible set $\mathcal X$ of
+\eqref{eq:construction-node-set} nonempty. It is a closed
+subset of $[h,1]^M$: ordering and all its moment equations
+are closed conditions. Thus $\mathcal X$ is compact.
+Minimize its first coordinate and retain the minimizer set;
+then minimize the second coordinate on that set, and continue.
+At each of the finitely many stages the remaining set is
+nonempty and compact. After $M$ stages every coordinate is
+fixed, giving a unique vector. This is the lexicographic
+minimum used in Section~\ref{sec:construction-moments}.
+
+Let $d=u_+-u_->0$. The energy map in
+\eqref{eq:construction-cell-atoms} is increasing on the allowed
+interval, and every selected point satisfies
+\begin{equation}
+  L+d h(2u_-+d h)\le\Ehat_\ell\le V.
+  \label{eq:moment-selected-support}
+\end{equation}
+In particular $L<\Ehat_\ell$, also at a spin opening where
+$u_-=0$. Repeated coordinates give repeated energies, whose
+weights add to positive integer multiplicities in that spin
+row. A point at $V$ is allowed and belongs to the present
+cell $(L,V]$; it is excluded from the next cell in that row.
+
+\paragraph{The full cell moments and their residual.}
+Since $u=u_-+ds$, each $u^r$ with $0\le r\le k$ is a
+polynomial in $s$ of degree at most $k$. The selected atomic
+measure therefore obeys
+\begin{equation}
+  \int u^r\dd Q=\int_{(L,V]}u^r\dd\mu^{\mathrm{cell}},
+  \qquad 0\le r\le k,
+  \qquad u=\sqrt{\Ehat-|j|}.
+  \label{eq:moment-full-cell-identities}
+\end{equation}
+The zeroth identity gives $Q((L,V])=M$.
+For $\nu=Q-\mu^{\mathrm{cell}}$, positivity of $Q$ and
+$M=\mu^{\mathrm{cell}}((L,V])>0$ also give
+\begin{equation}
+  \|\nu\|_{\TV}\le M+\|\mu^{\mathrm{cell}}\|_{\TV}
+                \le2\|\mu^{\mathrm{cell}}\|_{\TV}.
+  \label{eq:moment-cell-total-variation}
+\end{equation}
+These are \eqref{eq:construction-residual-properties}, including
+the cancellations needed in
+Appendix~\ref{app:complete-repair-estimates}.
+The residual still includes the continuous measure on the
+entire original cell, so its polynomial approximation is made
+on the full interval $[u_-,u_+]$. Restricting the new atomic
+positions introduces no inverse power of $h$ into those
+exterior estimates.
+
+\paragraph{Admissible choices.}
+More generally, under \eqref{eq:moment-full-variation-bound},
+any $h$ satisfying
+\begin{equation}
+  0<h<1,\qquad \beta-MD_kh>\frac12
+  \label{eq:moment-admissible-inset}
+\end{equation}
+gives a nonempty compact feasible set with the same mass and
+moments. Every vector in that set has the local properties
+\eqref{eq:moment-selected-support}--\eqref{eq:moment-cell-total-variation}.
+The displayed $h$ and lexicographic rule fix the particular
+member studied in this paper. An alternative admissible
+selection can change individual energies and multiplicities,
+and therefore the later cell functionals through its exterior
+response. The construction estimates apply to those choices
+when the schedule and degree conditions in
+Section~\ref{sec:construction-schedule} are also satisfied.
+
+\paragraph{Endpoint multiplicity for the lexicographic rule.}
+We record the local consequence used in the later endpoint
+counting arguments. For $X=[h,1]$, write
+$\operatorname{ev}_h(p)=p(h)$. The maximal real weight that can
+be assigned to the leftmost allowed position while retaining
+positive finite moments is
+\begin{equation}
+  \lambda=\max\left\{w\in[0,M]:
+       \Lambda(p)-w p(h)\ge0\text{ for every }p\in\Pi_k
+                               \text{ nonnegative on }X\right\}.
+  \label{eq:moment-real-endpoint-weight}
+\end{equation}
+
+\begin{lemma}[Real endpoint weight and integer multiplicity]
+\label{lem:moment-endpoint-multiplicity}
+Suppose \eqref{eq:moment-interval-design-condition} holds on
+$X=[h,1]$ with $\beta_X>1$. Let $m_h$ be the number of copies
+of $h$ in the lexicographically least feasible vector of
+$M$ unit-weight points. Then $\lambda>0$ and
+\begin{equation}
+  \left\lfloor(1-\beta_X^{-1})\lambda\right\rfloor
+       \le m_h\le\lambda,
+  \qquad
+  0\le1-\frac{m_h}{\lambda}
+       \le\beta_X^{-1}+\lambda^{-1}.
+  \label{eq:moment-integer-endpoint-bound}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The admissible weights in \eqref{eq:moment-real-endpoint-weight}
+form a nonempty closed subset of $[0,M]$, so the maximum is
+attained. Testing \eqref{eq:moment-interval-design-condition}
+with $(s-h)/(1-h)$ and its complement gives $M\ge2\beta_X$.
+For a polynomial $p\ge0$ on $X$, put $m=\min_Xp$.
+Then
+\[
+  \Lambda(p)\ge Mm+\beta_X\operatorname{Var}_Xp
+      \ge\beta_X p(h),
+\]
+because $p(h)\le m+\operatorname{Var}_Xp$.
+Thus $\lambda\ge\beta_X>0$.
+
+Let $q=\lfloor(1-\beta_X^{-1})\lambda\rfloor$. The identity
+\begin{equation}
+  \begin{aligned}
+  \Lambda-q\operatorname{ev}_h
+    ={}&\beta_X^{-1}\Lambda
+       +(1-\beta_X^{-1})(\Lambda-\lambda\operatorname{ev}_h)\\
+       &+\bigl[(1-\beta_X^{-1})\lambda-q\bigr]
+                                             \operatorname{ev}_h
+  \end{aligned}
+  \label{eq:moment-endpoint-subtraction}
+\end{equation}
+is a sum of functionals nonnegative on the same polynomial
+cone. Its first term is at least $\operatorname{Var}_Xp$.
+The residual total weight $M-q$ is a positive integer since
+$q<\lambda\le M$. Lemma~\ref{lem:moment-unit-design} therefore
+represents this residual by exactly $M-q$ unit-weight points
+in $X$. Adding $q$ copies of $h$ gives a feasible vector for
+the original functional. The lexicographic minimum must
+contain at least that many copies of $h$.
+Conversely, subtracting its $m_h$ copies leaves a positive
+atomic measure, so $m_h\le\lambda$ by definition.
+The relative estimate in \eqref{eq:moment-integer-endpoint-bound}
+follows from the floor error being less than one.
+\end{proof}
+
+An elementary lower bound follows directly from subtraction:
+for $p\ge0$ on $X$ and $m=\min_Xp$,
+\[
+  (\Lambda-r\operatorname{ev}_h)(p)
+    \ge(M-r)m+(\beta_X-r)\operatorname{Var}_Xp.
+\]
+Thus any integer $r$ with $r<M$ and $\beta_X-r>1/2$ can be
+placed at $h$ before applying Lemma~\ref{lem:moment-unit-design}
+to the remainder. In particular, $r=\lfloor\beta_X/2\rfloor$
+is permitted for $\beta_X>1$.
+These statements concern the fixed lexicographic selector;
+the capacity asymptotics and the exclusion of other nearby
+points are separate estimates in
+Appendix~\ref{app:entropy-positive-kappa}.
+
+The compact minimization above defines an exact mathematical
+selection. Certified numerical evaluation of the endpoint,
+the integer ceiling and the successive coordinate minima
+requires the effective arguments assigned to Appendix E.

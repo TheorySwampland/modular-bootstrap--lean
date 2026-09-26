@@ -1,17 +1,18 @@
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=26mm,headheight=14pt]{geometry}
+% Layout follows arXiv:2412.06902v3: 12pt Computer Modern on letter paper.
+\usepackage[paper=letterpaper,margin=.85in,headheight=14pt]{geometry}
 \usepackage{microtype}
 \usepackage{mathtools,amssymb,amsthm,mathrsfs}
 \usepackage{enumitem,booktabs,tabularx}
 \usepackage{needspace}
-\usepackage[numbers,sort&compress]{natbib}
+% Preserve the chosen citation order while compressing consecutive numbers.
+\usepackage[numbers,compress]{natbib}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{xurl}
-\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,
-  urlcolor=MidnightBlue,pdfencoding=auto,psdextra]{hyperref}
+\usepackage[hidelinks,pdfencoding=auto,psdextra]{hyperref}
 \usepackage{bookmark}
 
+\renewcommand{\baselinestretch}{1}
+\setlength{\parskip}{0.1in}
 \setlength{\emergencystretch}{2em}
 \setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
 \clubpenalty=10000

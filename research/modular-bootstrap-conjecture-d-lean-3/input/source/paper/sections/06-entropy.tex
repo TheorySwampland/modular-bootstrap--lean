@@ -1,0 +1,681 @@
+% !TEX root = ../paper.tex
+\section{Spectral entropy and BTZ state counting}
+\label{sec:entropy}
+
+We now study the smoothed density of states of the discrete partition
+functions constructed above. At fixed cutoff, the resulting spectral
+entropy agrees with the prediction of a single perturbative BTZ saddle
+through every finite order in $1/c$. Exact moment matching makes this
+comparison possible: it controls the smoothed density even before the
+individual atom positions have been evaluated. A gap growing with $c$
+leads to a different energy dependence. Section~\ref{sec:entropy-positive-kappa}
+establishes an interval without BTZ matching above this gap, as well as
+matching to every finite order at sufficiently high energies.
+
+Throughout Sections~\ref{sec:entropy-smooth}--\ref{sec:entropy-matching},
+$B>0$ and the first-level multiplicity bound $M_*$ are fixed as the real
+parameter $a\to\infty$, with $c=12a+1$. Unless a more restricted
+statement is specified, the prescribed shifted gap may be any
+$\delta\in[0,B)$, with any admissible first-level spins and multiplicities
+of total at most $M_*$. We retain
+$a=(c-1)/12$ and $\Ehat=E+1/12$ exactly until taking the large-$c$
+limit. The uniform estimates and coefficient algorithm used below are
+proved in Appendices~\ref{app:entropy-transfer} and
+\ref{app:entropy-reference-expansion}.
+
+\subsection{Smoothed density of states and the BTZ prediction}
+\label{sec:entropy-smooth}
+
+\paragraph{The smoothed density of states.}
+Let $s$ label distinct pairs of cylinder energy $E_s$ and total spin
+$J_s$, with multiplicity $d_s$. Choose a nonnegative smooth kernel
+with compact support, $\phi\in C_c^\infty(\R)$, whose shape and width
+are independent of $c$, and normalize it by
+$\int_{\R}\phi(u)\dd u=1$. Define
+\begin{equation}
+  N_\phi(E)=\sum_s d_s\,\phi(E_s-E),
+  \qquad
+  S_\phi(E)=\log N_\phi(E).
+  \label{eq:entropy-smooth-observable}
+\end{equation}
+The sum includes every spin, all Virasoro descendants and the vacuum
+module. With this normalization, $N_\phi$ is a smoothed density of
+states, and $S_\phi$ is its spectral entropy. The logarithm is taken
+where $N_\phi>0$, as guaranteed in the large-$c$ regime below.
+The entropy is defined using the natural logarithm, and we use this
+convention throughout the paper.
+
+Equivalently, using the limiting nonvacuum primary measure
+$\mu_\infty$ in \eqref{eq:global-atomic-limit},
+\begin{equation}
+  \begin{aligned}
+    N_\phi(E)={}&N_\phi^{\mathrm{vac}}(E)\\
+      &+\sum_{N=0}^{\infty}p_2(N)\sum_{J\in\mathbb Z}
+        \int_{[|J|,\infty)}
+        \phi\!\left(\Ehat-\frac1{12}+N-E\right)
+        \dd\mu_{\infty,J}(\Ehat).
+  \end{aligned}
+  \label{eq:entropy-primary-count}
+\end{equation}
+Here $N_\phi^{\mathrm{vac}}(E)$ is the vacuum-module contribution
+with the same kernel, $J$ is the primary spin, and $N$ is the total
+descendant level. The number of pairs of left- and right-moving
+descendants at level $N$ is
+\begin{equation}
+  p_2(N)=\sum_{\ell=0}^{N}p(\ell)\,p(N-\ell),
+  \label{eq:entropy-descendant-multiplicity}
+\end{equation}
+where $p(\ell)$ is the integer partition number, with $p(0)=1$.
+The kernel tests their cylinder energy $\Ehat-1/12+N$.
+
+The energy kernel enters the bulk comparison through
+\begin{equation}
+  K_\phi(\beta)=\int_{\R}\phi(u)e^{\beta u}\dd u.
+  \label{eq:entropy-kernel-transform}
+\end{equation}
+Normalization fixes $K_\phi(0)=1$; the value at the relevant inverse
+temperature still depends on the kernel. Rescaling an unnormalized
+kernel by a positive constant rescales $N_\phi$ by the same constant
+and adds its logarithm to $S_\phi$.
+
+For example, for any fixed $w>0$, a normalized smooth bump is
+\begin{equation}
+  \phi_w(u)=\frac{1}{Z_w}
+  \begin{cases}
+    \displaystyle\exp\!\left[-\frac{1}{1-(u/w)^2}\right],
+      & |u|<w,\\[6pt]
+    0, & |u|\ge w,
+  \end{cases}
+  \label{eq:entropy-bump-kernel}
+\end{equation}
+where $Z_w$ normalizes the integral to one. The function and all its
+derivatives vanish at $u=\pm w$, so it joins smoothly to zero outside
+$[-w,w]$.
+
+A Gaussian kernel of fixed width can also be used. Although it has
+unbounded support, the matching result below extends to this case using
+the additional tail estimates in Appendix~\ref{app:entropy-transfer}.
+
+\paragraph{The perturbative BTZ prediction.}
+For pure Einstein AdS$_3$ gravity with Brown--Henneaux boundary
+conditions, the contribution of a single Euclidean BTZ saddle at
+zero angular potential is
+\begin{equation}
+  Z_{\mathrm{BTZ}}^{\mathrm{pert}}(\beta)
+    =\exp\left(\frac{\pi^2c}{3\beta}\right)
+       V\left(\frac{4\pi^2}{\beta}\right),
+  \qquad
+  V(u)=\prod_{m=2}^{\infty}(1-e^{-mu})^{-2}.
+  \label{eq:entropy-btz-partition}
+\end{equation}
+Here $c$ is the central charge appearing in the Virasoro vacuum character,
+the same $c$ used in our partition functions.
+The product is the boundary-graviton determinant; it starts at $m=2$
+because of the vacuum null states. This is the modular transform of
+the vacuum character, with the one-loop exact structure of the
+single-saddle torus contribution~\cite{GiombiMaloneyYin2008,CotlerJensen2019}.
+
+To compare densities at the same energy resolution, apply the same kernel
+before performing the inverse Laplace integral:
+\begin{equation}
+  N_\phi^{\mathrm{BTZ}}(E)
+    =\int_{\gamma-i\infty}^{\gamma+i\infty}
+       \frac{\dd\beta}{2\pi i}\,
+       e^{\beta E}K_\phi(\beta)
+       Z_{\mathrm{BTZ}}^{\mathrm{pert}}(\beta),
+  \qquad \gamma>0.
+  \label{eq:entropy-btz-observable}
+\end{equation}
+Indeed, integrating a density at $E+u$ against $\phi(u)$ multiplies
+its inverse Laplace integrand by $K_\phi(\beta)$. Thus this factor
+records the chosen energy resolution.
+Zero angular potential corresponds to summing over all spins.
+A count at fixed total spin requires an additional projection.
+
+\paragraph{The large-$c$ regime.}
+We evaluate the smoothed density of states at $E=\lambda c$, with
+$\lambda$ in a compact subset of $(0,\infty)$, and define
+\begin{equation}
+  r=\sqrt{12\lambda},
+  \qquad
+  \beta_*=\frac{2\pi}{r},
+  \qquad
+  \widetilde\beta_*=\frac{4\pi^2}{\beta_*}=2\pi r.
+  \label{eq:entropy-saddle-parameters}
+\end{equation}
+The leading exponent in \eqref{eq:entropy-btz-observable} is
+$c(\lambda\beta+\pi^2/(3\beta))$, whose positive saddle is $\beta_*$.
+Its value gives the nonrotating BTZ entropy
+\begin{equation}
+  S_{\mathrm{BTZ}}(E)=2\pi\sqrt{\frac{cE}{3}}
+                    =\frac{\pi cr}{3}.
+  \label{eq:entropy-btz-action}
+\end{equation}
+The relation to state growth is the usual BTZ entropy
+comparison~\cite{Strominger1998}. Gaussian integration around $\beta_*$
+gives a prefactor proportional to $c^{-1/2}$, while higher terms in the
+saddle-point expansion give corrections in powers of $1/c$. These arise
+from the inverse Laplace integral~\eqref{eq:entropy-btz-observable}, even
+though the single-saddle partition function is one-loop exact.
+
+Our comparison includes $0<E/c<1/12$, the intermediate range whose
+entropy is not determined by the general HKS assumptions
+\cite[Sections~2.4 and 4.2]{HartmanKellerStoica2014}.
+In this range, $\beta_*>2\pi$, and the BTZ saddle is subdominant to
+thermal AdS in the canonical ensemble at $\beta_*$. Nevertheless, its
+smoothed density of states agrees with that of our constructed partition
+functions through every finite order in $1/c$. The comparison remains
+at genus one.
+
+\subsection{Matching to every order in \texorpdfstring{$1/c$}{1/c}}
+\label{sec:entropy-matching}
+
+We prove Proposition~\ref{prop:btz-entropy} by first comparing the
+discrete spectrum with an integer-spin reference. We then compare
+that reference with the BTZ prediction and evaluate the resulting
+saddle expansion to obtain the entropy coefficients.
+
+\begin{lemma}[Comparison with the integer-spin reference]
+\label{lem:entropy-reference-comparison}
+Fix $B>0$, $M_*\ge1$ and a compactly supported kernel $\phi$ as in
+Section~\ref{sec:entropy-smooth}.
+Define $N_\phi^{\mathrm{ref}}(E)$ from the nonvacuum term in
+\eqref{eq:entropy-primary-count} by replacing $\dd\mu_{\infty,J}$
+with $\rho^{(1)}_{a,J}\,\dd\omega_J$, using the leading density
+\eqref{eq:global-leading-density}:
+\begin{equation}
+  N_\phi^{\mathrm{ref}}(E)
+    =\sum_{N=0}^{\infty}p_2(N)\sum_{J\in\mathbb Z}
+      \int_{|J|}^{\infty}
+      \phi\!\left(\Ehat-\frac1{12}+N-E\right)
+      \rho^{(1)}_{a,J}(\Ehat)\,\dd\omega_J(\Ehat).
+  \label{eq:entropy-reference-count}
+\end{equation}
+Then, for every fixed positive integer $P$,
+\begin{equation}
+  \frac{N_\phi(\lambda c)}{N_\phi^{\mathrm{ref}}(\lambda c)}
+    =1+O_P(c^{-P}).
+  \label{eq:entropy-reference-comparison}
+\end{equation}
+The estimate is uniform for $\lambda$ in compact subsets of
+$(0,\infty)$ and all admissible first-level data with
+$\delta\in[0,B)$ and total multiplicity at most $M_*$.
+The error constants may depend on $B$ and $M_*$.
+It holds for the stated selector
+and for any admissible selector satisfying the same moment
+identities and uniform construction estimates.
+\end{lemma}
+
+The proof of Lemma~\ref{lem:entropy-reference-comparison} has three
+steps: moment matching on a cell, summation, and conversion to relative
+error. Appendix~\ref{app:entropy-transfer} supplies the detailed
+uniform estimates.
+
+At fixed $c$ and $E$, compact support restricts the contributing
+nonvacuum primaries to a bounded energy band.
+Section~\ref{sec:global-limit} shows that this band reaches its final
+discrete spectrum after finitely many steps. We apply the uniform
+estimates at that stage before taking the large-$c$ limit.
+
+\paragraph{Moment matching on a single cell.}
+For a tail cell $I_n=(L_n,V_n]$ in spin row $j_n$, write the
+normalized square-root coordinate of
+\eqref{eq:construction-cell-functional} as
+\begin{equation}
+  z(\Ehat)=
+  \frac{\sqrt{\Ehat-|j_n|}-\sqrt{L_n-|j_n|}}
+       {\sqrt{V_n-|j_n|}-\sqrt{L_n-|j_n|}}.
+  \label{eq:entropy-cell-coordinate}
+\end{equation}
+The cell corresponds to $0<z\le1$, and we use the closed interval
+$[0,1]$ for polynomial approximation. Let $\Ehat_n(z)$ denote the
+inverse map. For a fixed total descendant level $N\ge0$, the tested
+function on this cell is $h_n(z)=\phi(\Ehat_n(z)-1/12+N-E)$.
+The replacement $Q_n$ and the current cell measure
+$\mu_n^{\mathrm{cell}}$ have the same moments through degree $k_n$
+and the same mass $M_n$. Hence
+\begin{equation}
+  \left|\int_{I_n}h_n(z(\Ehat))\,\dd(Q_n-\mu_n^{\mathrm{cell}})(\Ehat)\right|
+  \le
+  \bigl(M_n+\|\mu_n^{\mathrm{cell}}\|_{\mathrm{TV}}\bigr)
+  \inf_{p\in\Pi_{k_n}}\|h_n-p\|_{\infty,[0,1]}.
+  \label{eq:entropy-smooth-moment-bound}
+\end{equation}
+For any $p\in\Pi_{k_n}$, the moment identities allow us to replace
+$h_n$ by $h_n-p$ in the integral on the left. We bound the integrals
+against $Q_n$ and $\mu_n^{\mathrm{cell}}$ separately by
+$\|h_n-p\|_{\infty,[0,1]}$ times their respective total variations.
+Since $Q_n$ is positive with total
+weight $M_n$, its total variation is $M_n$. Taking the infimum over
+$p$ gives \eqref{eq:entropy-smooth-moment-bound}.
+
+In the extensive-energy cells and central spin region that dominate
+the count, \eqref{eq:global-invariant} makes the current density
+positive and exponentially close to $\rho^{(1)}_{a,J}$.
+On these cells, the current measure is positive, so its total variation
+equals its total weight $M_n$. The prefactor in
+\eqref{eq:entropy-smooth-moment-bound} is therefore $2M_n$.
+
+Under the tail-cell rules in Table~\ref{tab:construction-cell-parameters},
+$V_n-L_n\le1$, while $k_n$ grows at least linearly with $c$.
+The width bound controls the derivatives of $\Ehat_n(z)$. Since
+$\phi$ is fixed and smooth, the derivatives of $h_n$ of each fixed
+order are therefore uniformly bounded. Polynomial approximation gives
+an error bounded by a constant times $k_n^{-P}$, and hence by a
+constant times $c^{-P}$, for every fixed $P$. Combining this with
+\eqref{eq:entropy-smooth-moment-bound} gives the bound $C_P M_n c^{-P}$.
+This is an absolute error bound, proportional to the cell mass $M_n$.
+Here $C_P$ is independent of $c$, the cell, its spin and the descendant
+level; it may depend on $P$, $\phi$, and the fixed parameters of the
+comparison. Only the test function is
+differentiated; no smoothness of the evolving error density is required.
+
+\paragraph{Summing over cells, spins and descendants.}
+For each fixed descendant level, compact support confines the tested
+primary energies to an interval of fixed length. The lower width bound
+$V_n-L_n\ge1/2$ in Table~\ref{tab:construction-cell-parameters}
+then bounds the number of relevant cells in each spin row independently
+of $c$ and the descendant level. In the retained extensive-energy
+region, summing the relevant cell masses over central spins gives at
+most a constant multiple of the primary reference count tested at the
+same descendant level. The Gaussian spin profile of width of order
+$\sqrt c$ controls both sums, so summing the cell errors introduces
+no additional growing power of $c$.
+
+At descendant level $N$, the primary energy tested by the kernel is
+near $E+1/12-N$. While this energy remains in the retained
+extensive-energy range, its decrease supplies a suppression factor
+$e^{-\beta_0N}$ for some $c$-independent $\beta_0>0$. This factor
+comes from primary state growth at the reduced energy and bounds the
+sum over descendant multiplicities uniformly in $c$.
+
+The invariant \eqref{eq:global-invariant} controls the error from
+replacing the current cell measures by
+$\rho^{(1)}_{a,J}\,\dd\omega_J$. After summation, this error is
+exponentially small relative to $N_\phi^{\mathrm{ref}}(E)$. The same
+holds for the remaining tail contributions, from the outer spin
+regions and larger descendant levels. Combining these bounds with
+the cell approximation estimates gives a total tail error at most
+$C_Pc^{-P}N_\phi^{\mathrm{ref}}(E)$.
+
+\paragraph{From absolute to relative error.}
+The initial packets, the prescribed first level and their descendants,
+together with the vacuum module, contribute at most
+$\exp(O_{B,M_*}(\sqrt c))$ at these energies. Including them gives the
+absolute error estimate
+\begin{equation}
+  \bigl|N_\phi(E)-N_\phi^{\mathrm{ref}}(E)\bigr|
+  \le C_Pc^{-P}N_\phi^{\mathrm{ref}}(E)
+       +\exp\!\bigl(O_{B,M_*}(\sqrt c)\bigr).
+  \label{eq:entropy-reference-transfer-bound}
+\end{equation}
+The reference count grows exponentially in $c$: for $E=\lambda c$
+in the stated range,
+\begin{equation}
+  \log N_\phi^{\mathrm{ref}}(E)
+    =S_{\mathrm{BTZ}}(E)+O(\log c).
+  \label{eq:entropy-reference-growth}
+\end{equation}
+Since $S_{\mathrm{BTZ}}(\lambda c)$ grows linearly with $c$ with a
+uniformly positive coefficient, for every fixed $P$ we have
+\begin{equation}
+  \exp\!\bigl(O_B(\sqrt c)\bigr)
+    =o\!\left(c^{-P}N_\phi^{\mathrm{ref}}(E)\right).
+  \label{eq:entropy-initial-relative-smallness}
+\end{equation}
+Dividing \eqref{eq:entropy-reference-transfer-bound} by the reference
+count therefore proves Lemma~\ref{lem:entropy-reference-comparison}.
+
+\paragraph{The exact reference transform.}
+To obtain the entropy expansion in Proposition~\ref{prop:btz-entropy},
+we next establish the BTZ comparison: for every fixed positive
+integer $P$,
+\begin{equation}
+  \frac{N_\phi(\lambda c)}{N_\phi^{\mathrm{BTZ}}(\lambda c)}
+    =1+O_P(c^{-P}).
+  \label{eq:entropy-smooth-matching}
+\end{equation}
+The estimate has the same uniformity and applies to the same
+admissible selectors as Lemma~\ref{lem:entropy-reference-comparison}.
+The constants may depend on $B$, $\phi$, the energy-ratio interval
+and $P$. This comparison identifies the two asymptotic expansions through
+every fixed finite order. It asserts neither convergence of the
+series nor an exponentially small error.
+
+By Lemma~\ref{lem:entropy-reference-comparison}, it suffices to compare
+the integer-spin reference with the BTZ prediction. We begin with the
+Laplace transform of the smoothed count. For real $\beta>0$, define
+\begin{equation}
+  Z_{\mathrm{ref}}^{\mathbb Z}(\beta)
+    =\frac{1}{K_\phi(\beta)}
+      \int_{\R}e^{-\beta E}N_\phi^{\mathrm{ref}}(E)\dd E.
+  \label{eq:entropy-reference-laplace}
+\end{equation}
+The superscript records integer primary spins. The factor
+$K_\phi(\beta)>0$ removes the effect of smoothing. Substituting
+\eqref{eq:entropy-reference-count} and using
+\[
+  \int_{\R}e^{-\beta E}
+    \phi\!\left(\Ehat-\frac1{12}+N-E\right)\dd E
+    =K_\phi(\beta)e^{-\beta(\Ehat-1/12+N)}
+\]
+gives
+\begin{equation}
+  Z_{\mathrm{ref}}^{\mathbb Z}(\beta)
+    =e^{\beta/12}G(\beta)
+      \sum_{J\in\mathbb Z}\int_{|J|}^{\infty}
+      e^{-\beta\Ehat}\rho^{(1)}_{a,J}(\Ehat)\,
+      \dd\omega_J(\Ehat),
+  \label{eq:entropy-integer-reference-transform}
+\end{equation}
+where the descendant multiplicities in
+\eqref{eq:entropy-descendant-multiplicity} give
+\begin{equation}
+  G(\beta)=\sum_{N=0}^{\infty}p_2(N)e^{-\beta N}
+    =\prod_{m=1}^{\infty}(1-e^{-m\beta})^{-2}.
+  \label{eq:entropy-descendant-product}
+\end{equation}
+
+Extend $\rho^{(1)}_{a,J}$ in \eqref{eq:global-leading-density} to real
+$J$ and replace the primary-spin sum in
+\eqref{eq:entropy-integer-reference-transform} by an integral. The
+resulting continuous-spin transform is
+\begin{equation}
+  \begin{aligned}
+    Z_{\mathrm{ref}}^{\mathbb R}(\beta)
+      &=e^{\beta/12}G(\beta)Z_{\mathrm{ref,prim}}(\beta),\\
+    Z_{\mathrm{ref,prim}}(\beta)
+      &=\int_0^\infty e^{-\beta\Ehat}
+        \int_{-\Ehat}^{\Ehat}
+        \frac{\rho^{(1)}_{a,J}(\Ehat)}
+             {\sqrt{\Ehat^2-J^2}}\dd J\dd\Ehat\\
+      &=\frac{2\pi}{\beta}\,e^{4\pi^2a/\beta}
+        (1-e^{-4\pi^2/\beta})^2.
+  \end{aligned}
+  \label{eq:entropy-continuous-reference-transform}
+\end{equation}
+The substitution $u=\Ehat+J$, $v=\Ehat-J$ reduces the primary
+integral to a product of two elementary Gaussian integrals.
+
+At the level of the smoothed counts, Poisson summation controls this
+replacement with relative error $O_P(c^{-P})$ for every fixed $P$,
+at $E=\lambda c$ in the range of Proposition~\ref{prop:btz-entropy}.
+Appendix~\ref{app:entropy-transfer} proves the uniform estimates,
+including the descendant sum.
+
+With $\beta'=4\pi^2/\beta$, the eta identity gives
+\begin{equation}
+  G(\beta)=\frac{\beta}{2\pi}
+             e^{(\beta'-\beta)/12}G(\beta'),
+  \qquad
+  (1-e^{-\beta'})^2G(\beta')=V(\beta').
+  \label{eq:entropy-eta-identity}
+\end{equation}
+Combining these factors yields the exact identity
+\begin{equation}
+  Z_{\mathrm{ref}}^{\mathbb R}(\beta)
+    =e^{\beta/12}G(\beta)Z_{\mathrm{ref,prim}}(\beta)
+    =e^{\pi^2c/(3\beta)}V(4\pi^2/\beta)
+    =Z_{\mathrm{BTZ}}^{\mathrm{pert}}(\beta).
+  \label{eq:entropy-reference-btz}
+\end{equation}
+The identity extends to $\Re\beta>0$, where the thermal integrals
+are holomorphic.
+
+Returning to the smoothed counts at $E=\lambda c$, the Poisson
+comparison and inverse Laplace transformation give, for any $\gamma>0$,
+\begin{equation}
+  \begin{aligned}
+    N_\phi^{\mathrm{ref}}(E)
+      &=\bigl(1+O_P(c^{-P})\bigr)
+        \int_{\gamma-i\infty}^{\gamma+i\infty}
+        \frac{\dd\beta}{2\pi i}\,
+        e^{\beta E}K_\phi(\beta)Z_{\mathrm{ref}}^{\mathbb R}(\beta)\\
+      &=\bigl(1+O_P(c^{-P})\bigr)N_\phi^{\mathrm{BTZ}}(E).
+  \end{aligned}
+  \label{eq:entropy-reference-inversion}
+\end{equation}
+The second equality uses \eqref{eq:entropy-reference-btz} and the
+definition \eqref{eq:entropy-btz-observable}. Together with
+Lemma~\ref{lem:entropy-reference-comparison}, this proves
+\eqref{eq:entropy-smooth-matching}. Taking logarithms and applying
+the saddle-point expansion of \eqref{eq:entropy-btz-observable} then
+proves Proposition~\ref{prop:btz-entropy}. We evaluate the first
+coefficients below.
+
+\paragraph{Entropy and its first corrections.}
+Define
+\begin{equation}
+  A_\phi(\beta)=K_\phi(\beta)V(4\pi^2/\beta).
+  \label{eq:entropy-smooth-amplitude}
+\end{equation}
+The inverse Laplace saddle gives
+\begin{equation}
+  N_\phi(\lambda c)
+    =\frac{\sqrt6\,A_\phi(\beta_*)}
+              {\sqrt c\,r^{3/2}}\,
+          e^{\pi cr/3}
+          \bigl(1+O(c^{-1})\bigr).
+  \label{eq:entropy-smooth-count-expansion}
+\end{equation}
+Taking logarithms gives the constant term in
+\eqref{eq:btz-entropy-leading}:
+\begin{equation}
+  C_{0,\phi}(\lambda)
+    =\frac12\log6-\frac32\log r
+       +\log K_\phi(\beta_*)+\log V(\widetilde\beta_*).
+  \label{eq:entropy-smooth-constant}
+\end{equation}
+The logarithmic term comes from fixing the energy by one inverse
+Laplace integral. The constant separates the saddle prefactor,
+the energy kernel and the boundary-graviton factor.
+
+Continuing the saddle expansion to the next order gives
+\begin{equation}
+  C_{1,\phi}(\lambda)
+    =-\frac{3\beta_*}{16\pi^2}
+       \left(
+          3+12\beta_*\frac{A_\phi'(\beta_*)}{A_\phi(\beta_*)}
+            +4\beta_*^2\frac{A_\phi''(\beta_*)}{A_\phi(\beta_*)}
+       \right).
+  \label{eq:entropy-smooth-first-coefficient}
+\end{equation}
+Higher entropy coefficients follow by carrying the saddle expansion
+to higher orders and taking the logarithm.
+The general differential operator and recurrence, together with a
+bound on the rest of the inversion contour, are given in
+Appendix~\ref{app:entropy-reference-expansion}.
+The coefficients depend on $\lambda$ and the chosen kernel. They are
+independent of the prescribed first-level spins and multiplicities,
+as well as of the admissible choices of the subsequent atoms.
+
+Sharp-window counts also reproduce the leading BTZ growth. Their
+entropy can distinguish admissible atom choices at order $1/c$.
+Appendix~\ref{sec:entropy-sharp} collects the sharp-window asymptotics,
+including fixed-spin counts and growing windows.
+
+\subsection{A macroscopic gap and BTZ matching}
+\label{sec:entropy-positive-kappa}
+
+We now consider the growing-cutoff family in part~\ref{item:positive-fraction}
+of Theorem~\ref{thm:analytic}, with the atom selector of
+Section~\ref{sec:construction-moments}. Fix the admissible auxiliary
+parameters of Section~\ref{sec:construction-schedule}, then fix a
+sufficiently small $\kappa>0$. The first level has the measure
+\eqref{eq:first-level-measure}, with total multiplicity at most a fixed
+$M_*$ and spins in a fixed interval $|J|\le J_*$.
+We take $a$ large enough that $\kappa a\ge J_*$.
+The relevant scales are
+\begin{equation}
+  b=\kappa a,\qquad
+  \vartheta=R_{\mathrm{init}}\kappa,\qquad U=\vartheta a,
+  \qquad
+  \Delta_g=(1+\kappa)a,\qquad E_g=\kappa a-\frac1{12}.
+  \label{eq:entropy-kappa-scales}
+\end{equation}
+Here $\Delta_g$ is the exact first nonvacuum primary dimension, $E_g$
+is its cylinder energy, and $U$ is the initial endpoint scale in shifted
+energy. We use the same all-state counts $N_\phi(E)$ as in
+\eqref{eq:entropy-smooth-observable}, with a fixed compact smooth kernel.
+All limits in this subsection keep $\kappa$, the construction parameters,
+$M_*$ and $J_*$ fixed. The estimates are uniform over the prescribed
+first-level data within these bounds.
+
+\paragraph{Below the primary gap.}
+Let the center in dimension be $t=cx$, with $x$ in a compact subset of
+$0<x<(1+\kappa)/12$. Only vacuum descendants contribute for
+sufficiently large $c$. Their dimensions are integers;
+smoothing at fixed width can therefore retain a dependence on the
+fractional part of $t$. Define the integer sampling factor
+\begin{equation}
+  P_\phi(t)=\sum_{n\in\mathbb Z}\phi(n-t).
+  \label{eq:entropy-kappa-periodization}
+\end{equation}
+The vacuum multiplicities give
+\begin{equation}
+  N_\phi\!\left(t-\frac c{12}\right)
+    =\frac{\pi^2}{4\,3^{7/4}}\,
+       t^{-9/4}e^{2\pi\sqrt{t/3}}P_\phi(t)
+       \bigl(1+O(t^{-1/2})\bigr).
+  \label{eq:entropy-kappa-vacuum-count}
+\end{equation}
+For the bump kernel $\phi=\phi_w$ in \eqref{eq:entropy-bump-kernel},
+take $w>1/2$ fixed. Then $P_\phi(t)>0$ for every $t$, and
+$\log P_\phi(t)$ is a bounded periodic function. The entropy therefore
+has leading growth $2\pi\sqrt{t/3}$, logarithmic term
+$-\tfrac94\log t$, and a bounded term containing $\log P_\phi(t)$.
+
+\paragraph{Near the primary gap.}
+The prescribed first level has bounded total multiplicity. The initial
+discretization produces primary levels of exponentially large
+multiplicity just above it. For every fixed primary spin $J$, their
+dimensions approach $\Delta_g$ from above and their multiplicities
+are asymptotic to $M_a e^{-\chi|J|}$, where
+\begin{equation}
+  M_a=\exp\!\left(aH-\{a\sqrt\vartheta\}\log r_{\mathrm{gap}}+C_{\mathrm{sc}}\right).
+  \label{eq:entropy-kappa-packet-scale}
+\end{equation}
+The constants $H$, $r_{\mathrm{gap}}$, $C_{\mathrm{sc}}$ and $\chi$
+depend on $\kappa$ and $R_{\mathrm{init}}$ for the atom selector and
+initial degree prescription fixed above, and are independent of the
+prescribed first-level spins and multiplicities. They satisfy
+$4\pi\sqrt\kappa<H<4\pi\sqrt\vartheta$, $0<r_{\mathrm{gap}}<1$,
+and $\chi>0$. Their explicit expressions and the derivation of the
+bounds on $H$ are given in Appendix~\ref{app:entropy-positive-kappa}.
+In particular, even the leading entropy rate $H$ depends on the construction.
+The braces denote the fractional part and arise from the initial
+degree $\lfloor a\sqrt\vartheta\rfloor$.
+Appendix~\ref{app:entropy-positive-kappa} shows that changing
+the bounded first-level data preserves these asymptotics for this selector
+and degree rule.
+
+Take the bump kernel $\phi=\phi_w$ in \eqref{eq:entropy-bump-kernel}
+with fixed $w>1/2$, and evaluate the count at a fixed offset $u\ge0$
+from $E_g$. The descendants of these levels are sampled by
+\begin{equation}
+  \mathcal B_\phi(u)=\sum_{N=0}^\infty p_2(N)\phi(N-u),
+  \qquad
+  \frac{N_\phi(E_g+u)}{M_a}
+       \longrightarrow\coth(\chi/2)\mathcal B_\phi(u).
+  \label{eq:entropy-kappa-gap-count}
+\end{equation}
+The factor $\coth(\chi/2)=\sum_{J\in\mathbb Z}e^{-\chi|J|}$
+includes all primary spins, while $p_2(N)$, defined in
+\eqref{eq:entropy-descendant-multiplicity}, counts their descendants
+at total level $N$. The prescribed first level and its descendants
+contribute only $d_{\mathrm{first}}\mathcal B_\phi(u)$, which vanishes
+after division by $M_a$ at fixed $u$. For this kernel,
+$\mathcal B_\phi(u)>0$ for every
+$u\ge0$, so taking the logarithm gives
+\begin{equation}
+  \begin{aligned}
+    S_\phi(E_g+u)
+      ={}&aH-\{a\sqrt\vartheta\}\log r_{\mathrm{gap}}+C_{\mathrm{sc}}\\
+       &+\log\coth(\chi/2)+\log\mathcal B_\phi(u)+o(1).
+  \end{aligned}
+  \label{eq:entropy-kappa-gap-entropy}
+\end{equation}
+There is no $\log a$ term, and the $O(1)$ term need not converge
+because it depends on the fractional part $\{a\sqrt\vartheta\}$.
+
+\paragraph{An interval without BTZ matching.}
+The same high-multiplicity primary levels contribute descendants at
+dimensions a distance of order $a$ above the gap. Their contribution
+alone establishes a mismatch for the full spectrum.
+
+\begin{proposition}[An interval without BTZ matching]
+\label{prop:entropy-kappa-nonbtz}
+For the construction above, take the bump kernel $\phi=\phi_w$ of
+\eqref{eq:entropy-bump-kernel} with fixed $w>1/2$, and define
+\begin{equation}
+  \epsilon_H=\frac{H^2}{16\pi^2},
+  \qquad \kappa<\epsilon_H<\vartheta.
+  \label{eq:entropy-kappa-nonbtz-endpoint}
+\end{equation}
+The inequalities follow from the bounds on $H$ given above.
+Fix $\kappa<\epsilon<\epsilon_H$ and set
+$E=a\epsilon-1/12$, equivalently $\Delta=a(1+\epsilon)$.
+Then
+\begin{equation}
+  \liminf_{a\to\infty}\frac1a
+       \log\frac{N_\phi(a\epsilon-1/12)}
+                     {N_\phi^{\mathrm{BTZ}}(a\epsilon-1/12)}
+       \ge H-4\pi\sqrt\epsilon>0.
+  \label{eq:entropy-kappa-nonbtz-rate}
+\end{equation}
+\end{proposition}
+
+Indeed, the descendant level is of order $a(\epsilon-\kappa)$,
+and the large multiplicity $M_a$ gives an entropy contribution
+$aH+O(\sqrt a)$. The BTZ reference at the same cylinder energy has
+entropy $4\pi a\sqrt\epsilon+O(\log a)$. Positivity of the spectrum
+then gives the stated lower bound. Appendix~\ref{app:entropy-positive-kappa}
+retains the positive $\sqrt a$ correction and records the required
+uniform descendant estimate. The proposition is a statement about
+the full smoothed density, not a claim that these descendants exhaust
+it. The bound does not determine the full intermediate-energy profile
+or identify $\epsilon_H$ as a transition point.
+
+\paragraph{BTZ matching at higher energies.}
+Above the initial endpoint scale, the all-order comparison can be
+recovered, with a separate estimate for the initial primary levels
+and all their descendants.
+
+\begin{proposition}[BTZ matching above the initial scale]
+\label{prop:entropy-kappa-btz}
+For the fixed positive-$\kappa$ construction above, let $E=\lambda c$
+exactly, with $\lambda$ in a compact subset of
+$(\vartheta/12,\infty)$. For every fixed integer $P\ge0$,
+\begin{equation}
+  \frac{N_\phi(\lambda c)}{N_\phi^{\mathrm{BTZ}}(\lambda c)}
+       =1+O_P(c^{-P}).
+  \label{eq:entropy-kappa-btz-matching}
+\end{equation}
+The entropy has the expansion \eqref{eq:btz-entropy-leading}, with
+the same coefficients $C_{m,\phi}(\lambda)$ as in the fixed-$B$
+family, to every fixed finite order.
+\end{proposition}
+
+The total primary multiplicity from the initial stage is bounded by
+a polynomial in $a$ times $e^{4\pi a\sqrt\vartheta}$. Its descendants
+at energies of order $c$ add at most $e^{O(\sqrt a)}$. Since
+$12\lambda>\vartheta$ by a fixed positive margin, these contributions
+are exponentially smaller than the BTZ count. On the remaining
+short cells, exact moments and smooth polynomial approximation give
+the all-order comparison. The spin integral and exact reference
+transform are then those of Section~\ref{sec:entropy-matching}.
+Appendix~\ref{app:entropy-positive-kappa} records the additional estimates.
+
+The coefficients are independent of $\kappa$ and the construction
+parameters at a common admissible energy and kernel, while the error
+bounds and the range proved here can depend on those parameters.
+No uniform limit as $\kappa\to0$ is taken. The condition
+$12\lambda>\vartheta$ is sufficient for matching; it does not locate
+a sharp boundary between matching and nonmatching spectra.
+
+The asymptotic formulas and error bounds in this subsection also hold
+for a Gaussian kernel of fixed width, with the corresponding
+kernel-dependent factors. In this case, $P_\phi(t)$ is uniformly
+bounded away from zero and $\mathcal B_\phi(u)>0$ for every fixed $u$.
+The additional tail estimates are given in
+Appendix~\ref{app:entropy-positive-kappa}.

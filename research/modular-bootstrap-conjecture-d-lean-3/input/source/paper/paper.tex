@@ -1,43 +1,129 @@
 % !TEX program = pdflatex
-% Standalone paper workspace. Current draft contains Sections 2--4.
+% Standalone paper workspace. Current draft contains an abstract, Sections 1--4, 5.1--5.3, 6.1--6.3, 8, Appendices A--D and F.
 % Build: make -C paper pdf (from the repository root).
-\documentclass[11pt,a4paper]{article}
+\documentclass[12pt,letterpaper]{article}
 \input{preamble}
-\hypersetup{pdftitle={Discrete uncensored torus spectra: Sections 2--4 working draft},
-  pdfsubject={Gap families, BTZ entropy overview, local repair, and recursive construction}}
+\hypersetup{pdftitle={Large gaps and BTZ entropy in modular spectra with positive integer degeneracies},
+  pdfauthor={Chi-Ming Chang, Reiko Liu, Wen-Jie Ma},
+  pdfsubject={Gap families, local repair, recursive construction, global consistency, and BTZ matching of smoothed densities of states}}
 
 \begin{document}
+\thispagestyle{empty}
+\vspace*{1cm}
 \begin{center}
-  {\Large Discrete uncensored torus spectra\par}
-  \vspace{0.45em}
-  {\normalsize Working draft: Sections 2--4\par}
-  \vspace{0.35em}
-  {\small 20 September 2026\par}
+  {\LARGE\bfseries Large gaps and BTZ entropy in modular spectra\\[0.2em]
+    with positive integer degeneracies\par}
+  \vspace{1cm}
+  {\normalsize\bfseries Chi-Ming Chang\textsuperscript{a,b},\quad
+    Reiko Liu\textsuperscript{c},\quad
+    Wen-Jie Ma\textsuperscript{c,d}\par}
+  \vspace{9mm}
+  {\normalsize\rmfamily
+    \textsuperscript{a}Yau Mathematical Sciences Center (YMSC),\\
+    Tsinghua University, Beijing, China\par
+    \textsuperscript{b}Beijing Institute of Mathematical Sciences and Applications (BIMSA),\\
+    Beijing, China\par
+    \textsuperscript{c}Shanghai Institute for Mathematics and Interdisciplinary Sciences (SIMIS),\\
+    Shanghai 200433, China\par
+    \textsuperscript{d}Fudan Center for Mathematics and Interdisciplinary Study,\\
+    Fudan University, Shanghai 200438, China\par}
 \end{center}
+\vspace{4mm}
+\input{abstract}
+\vfill
+\begin{center}
+  {\small Working draft\par}
+  \vspace{0.35em}
+  {\small 25 September 2026\par}
+\end{center}
+\clearpage
 
 \begin{draftnote}
-This excerpt presents a two-part exact-gap theorem and a separate leading
-BTZ entropy proposition for the fixed-cutoff family. The entropy
-derivation and the refinements previewed in Section~2.3 still require
-review of their construction inputs, uniformity, and asymptotic arguments.
-Their proofs are planned for Section~6 and Appendix~F.
+The Introduction now places the construction and entropy results in
+the modular-spectrum and gravity literature.
+This draft presents a two-part exact-gap theorem and the matching of
+smoothed densities of states to the prediction of a perturbative BTZ saddle.
+The first level may have prescribed finite spin multiplicities with total
+weight bounded independently of the central charge. Appendices D and F
+include the initialization and moment-form estimates supporting this
+extension and the unchanged smoothed-entropy formulas.
+Sections 6.1--6.2 define the smoothed density of states, establish the
+matching through every finite order in $1/c$, and give
+explicit entropy coefficients. Appendix~\ref{sec:entropy-sharp}
+collects sharp-window counts and their sensitivity to the atom selector.
+The fixed-$B$ source arguments have been checked in the three audit rounds.
+Appendices~\ref{app:entropy-transfer} and
+\ref{app:entropy-reference-expansion} now supply the detailed
+smooth-transfer, spin-integral and reference-expansion proofs, including
+the fixed-width Gaussian tails. Appendix~\ref{sec:entropy-sharp}
+now gives the sharp-window proofs, including boundary atoms, fixed-spin
+counts and the global comparison of two admissible selectors. Section~\ref{sec:entropy-positive-kappa} presents
+the separately reviewed positive-$\kappa$ smoothed counts, including
+a macroscopic interval without BTZ matching and matching to every finite
+order above the initial scale. Appendix~\ref{app:entropy-positive-kappa}
+now derives the endpoint capacities, scalar multiplier, uniform spin
+and Gaussian tail bounds, and the all-order high-energy transfer.
 Section 3 develops the exact local modular repair used in the construction.
-Its complete technical proofs are reserved for Appendices A and B,
-which are not yet included. Section 4 gives the initialization, integer
-moment matching, recursive update and cell schedule. Its matching proof
-is reserved for Appendix C; the global control, admissible parameter
-bounds and limit will be developed in Section 5 and Appendix D.
-The effective realization and an actual table of unprescribed primary
+Appendix~\ref{app:canonical} now derives the canonical spectral measure,
+joint kernel bound and thermal extension to finite signed seeds.
+Appendix~\ref{app:inversion-repair} now supplies the tested positivity
+proof, the Hilbert and finite-measure inverses, the threshold anchor,
+and the complete repair and moment estimates. Section 4 gives the
+initialization, integer moment matching, recursive update and cell schedule.
+Appendix~\ref{app:integer-moments} now proves its moment-matching
+proposition and compact selector, supplies the polynomial estimates,
+and relates real endpoint weight to integer multiplicity.
+Sections 5.1--5.3 now give the main-text
+argument for uniform control, convergence and the two gap regimes;
+Section 5.1 separates the estimates it needs from the complete induction.
+Appendix D derives these estimates and the thermal comparison bound
+from the local analytic and polynomial results of Appendices A--C.
+Their domains, parameter dependence and uses in the recursion have
+been checked in a review of the assembled A--D and F argument.
+Local corrections in Appendix F leave the main results and their
+error orders unchanged.
+Section 5.4's
+effective realization and an actual table of unprescribed primary
 energies with complete exact multiplicities remain to be completed.
 Global first-level ordering and finite-$c$ DOS or entropy samples are
 optional extensions.
-The title is provisional.
+Section~\ref{sec:discussion} includes the comparison with restricted
+modular-ambiguity arguments and the bulk literature.
+Appendix~\ref{app:global-near-extremal} gives the fixed-stage
+near-extremal estimates, correcting-seed growth and the distinction
+between thermal convergence and uniform control of shrinking windows.
+This comparison uses the established positive limit and the local
+inputs of Appendices A--C, with no circular use in the existence proof.
+Section 7 is reserved for the explicit spectral computation and is not
+yet included.
 \end{draftnote}
 
-\setcounter{section}{1}
+\clearpage
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+
+\input{sections/01-introduction}
 \input{sections/02-setup}
 \input{sections/03-local-repair}
 \input{sections/04-construction}
+\input{sections/05-global-consistency}
+\input{sections/06-entropy}
+\setcounter{section}{7}
+\input{sections/08-discussion}
+
+\section*{Acknowledgements}
+\addcontentsline{toc}{section}{Acknowledgements}
+C.C. is supported by NSFC Grant No.~12575075.
+
+\appendix
+\input{appendices/A-canonical-completion}
+\input{appendices/B-inversion-repair}
+\input{appendices/C-integer-moments}
+\setcounter{section}{3}
+\input{appendices/D-global-estimates}
+\setcounter{section}{5}
+\input{appendices/F-spectral-asymptotics}
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}

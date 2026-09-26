@@ -9,7 +9,7 @@ a seed whose complete low-energy output is the desired measure, and then
 use a threshold anchor to cancel its scalar threshold coefficient.
 This section gives the resulting repair formula and the estimates that
 control its exterior spectrum. The full technical proofs are deferred
-to Appendices~A and~B.
+to Appendices~\ref{app:canonical} and~\ref{app:inversion-repair}.
 
 Throughout this section, the measures are signed primary spectral
 measures for the reduced function $F$ of \eqref{eq:reduced-function}.
@@ -158,7 +158,7 @@ These bounds make the continuous measure locally integrable, including
 at the scalar origin and the nonzero-spin edges, and give absolute
 thermal convergence after summing over output spins.
 The derivation and the joint arithmetic estimate are assigned to
-Appendix~A.
+Appendix~\ref{app:canonical-arithmetic}.
 
 \paragraph{The completion used for inversion.}
 We add a modular constant to the canonical completion so that the
@@ -270,7 +270,8 @@ size on the original band in terms of that exterior response.
 Together with $f=P_Bf-R_Bf$, this prevents the quadratic form
 from being arbitrarily small on unit vectors. Quantitative propagation
 gives the exponential bound in \eqref{eq:band-coercivity}.
-Appendix~B provides the representation of the quadratic form by absolute
+Appendices~\ref{app:band-positivity} and
+\ref{app:strict-band-inverse} provide the representation of the quadratic form by absolute
 squares and the analytic estimates used in this argument.
 
 For $0<B<2$, the same conclusion follows by extending functions in
@@ -338,7 +339,7 @@ the final atomic spectrum will come from the moment construction.
 
 An explicit operator representation is also available. Choose
 $\lambda_B>\|P_B\|_{\mathcal H_B\to\mathcal H_B}$.
-Appendix~B gives an explicit admissible choice from the kernel bounds.
+Appendix~\ref{app:strict-band-inverse} gives an explicit admissible choice from the kernel bounds.
 The strictly positive lower bound in
 Proposition~\ref{prop:controlled-band-inverse} then gives
 \begin{equation}
@@ -389,7 +390,7 @@ a bounded seed outside the band.
 
 To normalize the anchor, we need $\zeta_B(\Ehat',0)$ to be nonzero
 somewhere on $[2B,3B]$. Define $G_B(z)=\zeta_B(Bz^2,0)$ for real
-$z>0$. Appendix~B shows that $G_B$ extends analytically to the
+$z>0$. Appendix~\ref{app:threshold-anchor} shows that $G_B$ extends analytically to the
 whole complex plane and satisfies $G_B(0)=-1$.
 If $\zeta_B(\Ehat',0)$ vanished throughout $[2B,3B]$, then $G_B$
 would vanish on $[\sqrt2,\sqrt3]$. The identity theorem would force
@@ -468,7 +469,7 @@ density of the seed $\psi_B$ with respect to $\dd\omega_0$ as
   \dd\psi_{B,J}=\delta_{J,0}\rho_B^\psi\,\dd\omega_J.
   \label{eq:anchor-direct-numerator}
 \end{equation}
-Appendix~B proves the following bound for every fixed $B>0$:
+Appendix~\ref{app:threshold-anchor} proves the following bound for every fixed $B>0$:
 \begin{equation}
   \|\theta_B\|_{\TV}
    +\sum_{J'}\int\sqrt{\Ehat'}\dd|\theta_{B,J'}|(\Ehat')
@@ -583,7 +584,7 @@ For the exterior, writing $\Ehat=|J|+s$ and using
 \eqref{eq:general-exterior-bound} bounds each spin integral by
 $C_B\|\nu\|_{\TV}\sqrt{\pi/\beta}\,e^{-\beta|J|}$.
 The integral is finite at the spin edge, and the remaining spin sum
-is geometric. Appendix~A gives the integral estimate.
+is geometric. Appendix~\ref{app:canonical-finite-seeds} gives the integral estimate.
 
 This establishes convergence of each fixed repair. Convergence of the
 infinite recursion requires additional control of successive corrections,
@@ -653,7 +654,7 @@ $p$ of degree at most $k$, the moment conditions
 \end{equation}
 For a fixed cell and output $(\Ehat,J)$, the analyticity of the
 kernel in $u$ yields polynomial approximations on $[u_-,u_+]$ whose
-errors decrease geometrically with $k$. Appendix~B gives quantitative
+errors decrease geometrically with $k$. Appendix~\ref{app:complete-repair-estimates} gives quantitative
 bounds that track the dependence on the cell and output variables.
 
 We apply these approximation bounds to both terms in the exterior

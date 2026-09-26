@@ -1,50 +1,39 @@
 # BTZ 熵证明架构
 
-2026-09-23，按 Owner 确认的架构，在现有 Lake 项目中建立独立 `BTZEntropy` 库并完成 Proposition 2.3。Theorem 2.2 的 `ConjectureD` 库已经完成；新库可以单向引用它的定义、解析证明和构造部件。原有开发方式、依赖恢复和 CAS 许可继续适用，见 [ENTRY.md](../ENTRY.md)。
+同一个 Lake 项目包含独立的 `ConjectureD` 与 `BTZEntropy` 库。Theorem 2.2 由 `ConjectureD` 交付，Proposition 2.3 由 `BTZEntropy` 交付；依赖方向为 `BTZEntropy` 到 `ConjectureD`。两库共用 Lean 工具链、mathlib、vendor 和编译缓存。
+
+## 参数
+
+所有谱族使用实参数 `a : ℝ`，`gapFamilyCharge a = 12 * a + 1`。门槛以 `a₀ : ℝ` 表示，覆盖全部 `a ≥ a₀`。谱选择接口、计数误差与最终展开均使用同一实参数，避免在构造和渐近层之间改变参数域。单元序号、矩阶和 descendant 层数保持自然数。
 
 ## 文件
 
-正式项目保留 `ConjectureD/` 和 `ConjectureD.lean`，新增 `BTZEntropy/`、`BTZEntropy.lean` 与 `EntropyAudit.lean`。两个库共用 `lakefile.toml`、工具链、vendor 和 mathlib 缓存；分别执行 `lake build ConjectureD` 与 `lake build BTZEntropy`，默认 `lake build` 构建两者。
-
 | 文件或目录 | 职责 |
 | --- | --- |
-| `BTZEntropy/Observable.lean` | 平滑核、全部左右后裔和真空模的态计数、cylinder energy 与熵 |
-| `BTZEntropy/Coefficient.lean` | BTZ 振幅、鞍点及有限阶系数算法；不依赖所选离散谱 |
-| `BTZEntropy/Contract.lean` | 固定 cutoff 谱条件、全阶展开及其一致余项的精确量词 |
-| `BTZEntropy/Construction/` | 接入实际参考 seed、单元矩、递归与永久谱，建立固定 cutoff 的统一构造界 |
-| `BTZEntropy/Comparison/` | 多项式逼近、单元替换与自旋和后裔求和，将离散观测量比较到连续参考 |
-| `BTZEntropy/Analytic/` | 参考变换、eta 因子、鞍点展开、轮廓余项及取对数 |
-| `BTZEntropy/SmoothEntropy.lean` | 已闭合最终定理 `smoothBTZFamily_fixedCutoff` 与存在性表述 |
-| `BTZEntropy.lean`、`EntropyAudit.lean` | 当前可编译模块入口、实际类型与公理检查 |
+| `ConjectureD/GapFamilyContract.lean`、`GapFamilyLimit.lean` | 两族的实参数量词、精确 gap 和极限 |
+| `ConjectureD/Construction/ProportionalSpectrum.lean`、`FixedGapSpectrum.lean` | Theorem 2.2 两类实际谱族 |
+| `BTZEntropy/Observable.lean`、`Kernel.lean` | 真实非空平滑核、完整态计数与熵 |
+| `BTZEntropy/Coefficient.lean` | 与离散谱无关的 BTZ 振幅、鞍点和有限阶系数 |
+| `BTZEntropy/Contract.lean` | 固定 cutoff 谱族、实参数一致余项和熵展开的量词 |
+| `BTZEntropy/Construction/` | 固定 cutoff 的初始单元、尾部启动、共同构造界和实际选择类 |
+| `BTZEntropy/Comparison/` | 单元矩逼近、初始包、离散谱、完整整数自旋参考与 BTZ 比较 |
+| `BTZEntropy/Analytic/` | 参考逆变换、精确 eta 因子、鞍点展开、轮廓余项及取对数 |
+| `BTZEntropy/SmoothEntropy.lean` | 固定 cutoff 强结论和主 Proposition 2.3 的固定 gap 陈述 |
+| `ConjectureD.lean`、`BTZEntropy.lean` | 两个库的公开入口 |
+| `Audit.lean`、`GapAudit.lean`、`EntropyAudit.lean` | 公开陈述、实际类型与公理审计 |
 
-全部目录及最终入口均已有实际证明；当前实物和验证记录见 [STATE.md](STATE.md)。一般解析部件按需引用已有 `ConjectureD` 基础，具体谱构造的适配集中在新库的 `Construction/`。
+## 构造
 
-## 观测量
+Theorem 2.2 的存在性可由独立 gap 构造交付。Proposition 2.3 需要保留更多构造信息：固定 \(B>0\)，对全部 \(\delta\in[0,B)\) 和具有共同界的节点选择建立统一估计。
 
-现有 `Spectrum` 记录不同非真空 primary 权重对及其重数。新观测量还需要左右后裔层数、各层的分拆重数以及独立真空模。非真空后裔的 cylinder energy 为 `dimension p + nL + nR - c/12`；真空模取 `nL + nR - c/12`，其分拆不含部件 1。
+`FixedFamilyData.lean` 保存实际参考 seed、初始化、单元矩、递归和永久谱。`FixedBandInitialCell.lean` 与 `FixedBandTailData.lean` 给出实参数固定端点启动；`FixedFamilyBound.lean` 控制初始包质量；`FixedFamilyActual.lean` 提供实际非空的可容许选择类。所有熵比较均作用于这些数据给出的同一个谱。
 
-完整计数、真实光滑核、有限有效求和及其与 character 展开的精确热生成函数等价已经证明。取对数所需的大中心荷严格正性已由实际参考计数展开和谱比较推出，并保留在公开结论中。
+## 比较
 
-## 构造连接
+`DiscreteReference.lean` 将有限矩匹配与多项式逼近接入真实递归，`ReferenceLowBandActual.lean` 纳入初始包、低带、后裔和真空贡献，并接到完整整数自旋参考计数。`SpinComparison.lean` 控制非中心自旋像，将它比较到实际 BTZ 平滑计数。误差定义在实参数族上，对固定正能量比紧区间、gap 带和可容许选择统一。
 
-当前 [FixedGapSpectrum.lean](../output/ConjectureD/Construction/FixedGapSpectrum.lean) 选取随中心荷增长的清空 cutoff `b_K = κa_K`，足以证明 Theorem 2.2(ii)。Proposition 2.3 则使用固定 `B>0`，需要对 `δ ∈ [0,B)` 及具有共同构造界的一类节点选择给出一致估计。仅引用 `fixedGapFamilyExists` 会丢掉所需单元、矩和误差信息。
+## 鞍点
 
-具体实现复用 `RealTailLocalData`、`TailCell.moment`、实际递归和永久谱。`Construction/FixedFamilyActual.lean` 已建立固定 cutoff 谱族，保留同一个谱的单元历史、有限稳定化及实际节点选择；非空允许类要求同一参考和已证明共同界。
+`Coefficient.lean` 先以 BTZ 振幅定义系数，`SaddleExpansionUniform.lean` 证明真实积分的每个有限阶一致展开。`SaddleEntropyUniform.lean` 与 `LogComparison.lean` 提供严格正性和取对数控制。`SmoothEntropy.lean` 将实际谱比较与这些解析结果组合，先交付固定 cutoff 结论，再抽取每个固定 \(\delta\) 的主命题谱族。
 
-原有 `realTailLocalData` 的 `t*a ≤ T` 条件无法用于固定起始层。新增 `FixedBandTailData.lean` 已证明固定 cutoff 的尾部启动，`FixedBandInitialMass.lean` 和 `FixedFamilyBound.lean` 给出固定端点的初始质量界，规模为关于 `a` 的固定多项式乘 `exp(O_B(sqrt a))`。这些结论使用真实初始单元和修补预算。
-
-## 证明连接
-
-证明按三条线组织：
-
-* 构造线建立固定 `B` 的实际谱族及一致单元、矩阶数、自旋开口和初始包估计。
-* 比较线从精确矩恒等式和光滑多项式逼近得到任意固定逆幂精度，再控制自旋、后裔和参考比较。
-* 解析线证明连续参考的变换恰为指定 BTZ 配分函数，再给出一致鞍点展开及对数展开。
-
-系数先从同一个 BTZ 振幅独立定义；它们不以未知谱的熵反向定义。有限形式展开算法与真正逆 Laplace 积分之间的联系已在 `Analytic/SaddleExpansionUniform.lean` 证明。固定版本原文缺少 Appendix F；所需轮廓余项与统一估计已由本项目补齐。
-
-最终结论已接回同一实际构造：`Construction/FixedFamilyActual.lean` 给出非空允许类及共同界，`Comparison/ReferenceLowBandActual.lean` 接到完整整数参考，`Comparison/SpinComparison.lean` 接到实际 BTZ 计数，`SmoothEntropy.lean` 完成统一取对数与最终声明。
-
-## 文档
-
-[input/entropy.md](../input/entropy.md) 保存完整数学目标及来源；[STATE.md](STATE.md) 记录最终源码及实际验证；项目内部的 [ENTROPY-REVIEW.md](../output/ENTROPY-REVIEW.md) 展开新定义与原文的对应。Theorem 2.2 的 [人工核验说明](../output/HUMAN-REVIEW.md) 与既有公理审计继续描述已完成结果。
+完整观测量包括左右 descendant 和真空模；精确 cylinder shift 及物理中心荷 \(c=12a+1\) 在参考变换中保留。文件的当前构建与审计状态见 [STATE.md](STATE.md)。

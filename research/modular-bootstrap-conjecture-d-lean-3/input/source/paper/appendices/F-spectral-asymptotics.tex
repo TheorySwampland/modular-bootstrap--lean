@@ -1,0 +1,1908 @@
+% !TEX root = ../paper.tex
+\section{Spectral asymptotics}
+\label{app:spectral-asymptotics}
+
+We prove the counting statements of Section~\ref{sec:entropy} from
+the construction estimates in Appendices~\ref{app:integer-moments}
+and~\ref{app:global-estimates}. The first two subsections treat
+fixed-$B$ smooth counts and their reference expansion; the last two
+treat sharp windows and the fixed positive-$\kappa$ regimes.
+Each limit uses the parameter domain stated in its subsection.
+
+\subsection{Transfer to the reference and the spin integral}
+\label{app:entropy-transfer}
+
+We prove the uniform comparison in
+Lemma~\ref{lem:entropy-reference-comparison} and justify the replacement
+of integer primary spins by continuous spin in
+\eqref{eq:entropy-reference-inversion}. Fix $B>0$, $M_*\ge1$ and
+$0<\lambda_-\le\lambda\le\lambda_+<\infty$, and put
+$E=\lambda c$, $a=(c-1)/12$. Until the final paragraph of this
+subsection, $\phi$ is the fixed nonnegative normalized kernel in
+$C_c^\infty(\R)$, with $\supp\phi\subset[-R,R]$.
+All constants below are uniform in $\delta\in[0,B)$, the admissible
+first-level data with total weight at most $M_*$, and the
+admissible atom choices that obey the common construction estimates.
+They may depend on $B$, $M_*$, $\phi$, the energy-ratio interval and the
+fixed order of the estimate.
+
+\paragraph{The construction inputs.}
+The scales $T,U$ in \eqref{eq:construction-initial-scales} are fixed
+independently of $c$. Write $F_J=f_{N_{\mathrm{init}},J}$ for the
+front in row $J$ after the initial stage. The schedule gives
+\begin{equation}
+  \begin{gathered}
+    \max\{T,|J|\}\le F_J\le\max\{U+1,|J|\},\\
+    I_n=(L_n,V_n],\qquad L_n\ge\max\{T,|j_n|\},\qquad
+    \tfrac12\le V_n-L_n\le1,\qquad
+    k_n\ge A_{\mathrm{tail}}a
+       \quad(n\ge N_{\mathrm{init}}).
+  \end{gathered}
+  \label{eq:entropy-tail-contract}
+\end{equation}
+Each row is partitioned by its consecutive tail cells above $F_J$.
+The positive packet $Q_n$ has the same total weight and the same
+moments through degree $k_n$ as the entire current cell measure
+$\mu_n^{\mathrm{cell}}$. The moments use the coordinate in
+\eqref{eq:entropy-cell-coordinate}, while every packet is supported
+inside its cell. Protection and finite-band stabilization are proved
+in Section~\ref{sec:global-limit}.
+
+The prescribed first level and initial packets have energies at most
+$U+1$. Their combined weight, denoted by $M_{\mathrm{init}}$, satisfies
+\begin{equation}
+  M_{\mathrm{init}}\le \exp(C_{B,M_*}\sqrt a).
+  \label{eq:entropy-initial-mass}
+\end{equation}
+Indeed, each initial packet's weight is bounded by the total variation
+of its cell in $F_0$. The common initial repair cutoff protects all
+these cells until they are processed. Sum
+\eqref{eq:global-initial-variation} through the fixed energy $U+1$
+and add $d_{\mathrm{first}}\le M_*$; the polynomial factor in $a$
+is included in \eqref{eq:entropy-initial-mass}.
+At every later processing time, the invariant
+\eqref{eq:global-invariant} bounds the current density by
+$\rho^{(1)}_{a,J}\pm H_a$ on its cell. No derivative bound for that
+current density is used.
+
+\paragraph{Reference growth and integrated spin thresholds.}
+For this proof write
+\begin{equation}
+  S_a(Y)=4\pi\sqrt{aY},\qquad
+  g_a(\Ehat,J)=\frac{\rho^{(1)}_{a,J}(\Ehat)}
+                         {\sqrt{\Ehat^2-J^2}},\qquad \Ehat>|J|.
+  \label{eq:entropy-reference-growth-functions}
+\end{equation}
+Thus $g_a$ is the ordinary reference density with respect to
+$\dd\Ehat$; the scalar denominator is $\Ehat$.
+For $z/a$ in a fixed positive compact interval, the exact factorization
+\begin{equation}
+  \begin{gathered}
+    D_a(z)=\tfrac12 e^{A_z}
+       (1-e^{C_z-A_z})(1-e^{-A_z-C_z}),\\
+    A_z=2\pi\sqrt{az},\qquad C_z=2\pi\sqrt{(a-2)z},\qquad
+    A_z-C_z=\frac{4\pi\sqrt z}{\sqrt a+\sqrt{a-2}}
+  \end{gathered}
+  \label{eq:entropy-reference-factorization}
+\end{equation}
+shows that $D_a(z)$ is bounded above and below by fixed positive
+multiples of $e^{A_z}$. Globally, the upper bound
+$D_a(z)\le e^{A_z}$ and
+$\sqrt{1+x}+\sqrt{1-x}\le2-x^2/4$ give
+\begin{equation}
+  \rho^{(1)}_{a,J}(\Ehat)
+    \le2\exp\!\left(S_a(\Ehat)
+            -\frac{\pi\sqrt a}{2\Ehat^{3/2}}J^2\right),
+       \qquad |J|\le\Ehat.
+  \label{eq:entropy-reference-gaussian-bound}
+\end{equation}
+
+The measure at a nonzero-spin threshold is integrable. For $Z\ge T$,
+\begin{equation}
+  \begin{aligned}
+    \sum_{J\in\Z}\int_{\max\{T,|J|\}}^Z\dd\omega_J
+      &\le\log(Z/T)
+          +2\sum_{1\le J<Z}\operatorname{arcosh}(Z/J)\\
+      &\le\log(Z/T)+\pi Z.
+  \end{aligned}
+  \label{eq:entropy-integrated-spin-bound}
+\end{equation}
+A row whose lower limit exceeds $Z$ contributes zero. The last
+inequality follows because $\operatorname{arcosh}(Z/x)$ decreases
+in $x$ and its integral on $(0,Z)$ is $\pi Z/2$.
+For continuous spin the corresponding identity is
+$\int_{-\Ehat}^{\Ehat}(\Ehat^2-J^2)^{-1/2}\dd J=\pi$.
+These integrated bounds will control the spin edges; no pointwise
+bound on the sum of their singular denominators is needed.
+
+Let $P_{\mathrm{all}}(X)=\sum_J\mu_{\infty,J}([|J|,X])$ be the
+cumulative number of nonvacuum primaries. Any tail packet containing
+an atom below $X$ lies wholly below $X+1$. Its weight is at most the
+integral of $\rho^{(1)}_{a,J}+H_a$ over its entire cell. Disjointness
+of the cells in each row therefore gives
+\begin{equation}
+  P_{\mathrm{all}}(X)\le M_{\mathrm{init}}
+       +\sum_J\int_{\max\{T,|J|\}}^{X+1}
+                (\rho^{(1)}_{a,J}+H_a)\dd\omega_J.
+  \label{eq:entropy-primary-cumulative-envelope}
+\end{equation}
+The common envelope makes this valid even though the cells were
+processed at different times.
+
+For $X/c$ in a fixed positive compact interval, this implies the
+sharper bound
+\begin{equation}
+  P_{\mathrm{all}}(X)\le Cc^{-1/2}e^{S_a(X)}.
+  \label{eq:entropy-primary-cumulative-bound}
+\end{equation}
+To see the power of $c$, split the energy integral at $X/2$.
+The lower part has an order-$c$ deficit in $S_a$. In the upper
+part and $|J|\le\Ehat/2$, the denominator is of order $c$ and
+\eqref{eq:entropy-reference-gaussian-bound} gives
+$\sum_J e^{-\gamma J^2/c}\le C\sqrt c$.
+The energy integral has bounded effective width since
+$S_a'(\Ehat)$ has a positive lower bound on this interval.
+The remaining spin region has an order-$c$ action deficit, and
+\eqref{eq:entropy-integrated-spin-bound} bounds its integrated
+measure by a polynomial in $c$. Finally $7<4\pi$ suppresses the
+$H_a$ contribution, and \eqref{eq:entropy-initial-mass} controls the
+initial weight. The same proof gives
+\eqref{eq:entropy-primary-cumulative-bound} for the integer-spin
+and continuous-spin reference measures. Their contribution below
+$T$ is $\exp(O_B(\sqrt c))$, directly from $D_a$; it is finite at
+zero and at every spin threshold.
+
+\paragraph{Uniform polynomial approximation on a cell.}
+Write $\alpha=\sqrt{L_n-|j_n|}$ and
+$d=\sqrt{V_n-|j_n|}-\alpha$. In the normalized moment coordinate,
+$\Ehat_n(z)=|j_n|+(\alpha+dz)^2$ for $0\le z\le1$. Then
+\begin{equation}
+  \begin{gathered}
+    2\alpha d+d^2=V_n-L_n\le1,\\
+    0\le\Ehat_n'(z)\le2,\qquad
+    0\le\Ehat_n''(z)\le2,\qquad
+    \Ehat_n^{(m)}(z)=0\quad(m\ge3).
+  \end{gathered}
+  \label{eq:entropy-cell-derivatives}
+\end{equation}
+For a parent center $Y$, let $h_n(z)=\phi(\Ehat_n(z)-Y)$.
+Every fixed derivative of $h_n$ is uniformly bounded. The even
+periodic function $h_n((1+\cos\theta)/2)$ has the same property.
+Repeated integration by parts bounds its cosine coefficients by
+$C_m\ell^{-m}$. Truncation after degree $k_n$ is a polynomial in
+$z$, and summing the remaining coefficients proves
+\begin{equation}
+  \inf_{p\in\Pi_{k_n}}\|h_n-p\|_{\infty,[0,1]}
+       \le C_P k_n^{-P}\le C_Pc^{-P}
+       \quad\text{for every fixed }P\ge1.
+  \label{eq:entropy-uniform-polynomial-error}
+\end{equation}
+For example, $P+2$ integrations by parts suffice. The constants
+require only finitely many derivatives of the fixed kernel and are
+independent of the cell, spin and parent center.
+
+\paragraph{Positivity where the approximation is used.}
+Suppose $Y/c$ lies in a positive compact interval. The cells that
+meet $Y+\supp\phi$ lie in $[Y-R-1,Y+R+1]$. In the central rows
+$|J|\le Y/2$, both $(\Ehat+J)/a$ and $(\Ehat-J)/a$ stay in
+positive compact intervals. Equation~\eqref{eq:entropy-reference-factorization}
+and the reference exponent give
+\begin{equation}
+  H_a(\Ehat)\le Ce^{-\eta c}\rho^{(1)}_{a,J}(\Ehat)
+  \quad\text{on these cells},\qquad \eta>0.
+  \label{eq:entropy-central-positivity}
+\end{equation}
+In particular, the current cell measure is positive for sufficiently
+large $c$, so $\|\mu_n^{\mathrm{cell}}\|_{\TV}=M_n$ there.
+Combining \eqref{eq:entropy-smooth-moment-bound} and
+\eqref{eq:entropy-uniform-polynomial-error} bounds the replacement
+error on each such cell by $C_PM_nc^{-P}$.
+
+There are only $O_\phi(1)$ relevant cells per row. On their union,
+\eqref{eq:entropy-reference-gaussian-bound} bounds the ordinary
+reference density by
+$Cc^{-1}e^{S_a(Y)}e^{-\gamma J^2/c}$.
+Summing their masses over central rows therefore gives at most
+$Cc^{-1/2}e^{S_a(Y)}$. Replacing the current measures on those cells
+by the reference costs only a relatively exponentially small error
+by \eqref{eq:entropy-central-positivity}.
+In the other rows, bound each packet by its whole-cell weight in
+\eqref{eq:entropy-primary-cumulative-envelope}; the Gaussian deficit
+and \eqref{eq:entropy-integrated-spin-bound} again give a relatively
+exponentially small contribution. This last argument allows signed
+current densities at spin openings.
+
+To state the resulting primary comparison, set
+\begin{equation}
+  \begin{aligned}
+    P_\phi^{\mathrm{at}}(Y)
+       &=\sum_J\int_{[|J|,\infty)}\phi(\Ehat-Y)
+                                      \dd\mu_{\infty,J}(\Ehat),\\
+    P_\phi^{\mathbb Z}(Y)
+       &=\sum_J\int_{|J|}^\infty\phi(\Ehat-Y)
+                                      g_a(\Ehat,J)\dd\Ehat.
+  \end{aligned}
+  \label{eq:entropy-primary-smoothed-counts}
+\end{equation}
+Because a nonzero nonnegative continuous kernel is bounded below on
+some interval, retaining that interval and $|J|\le\sqrt c$ also
+gives a lower bound for the reference. Thus, uniformly on the stated
+parent-energy range,
+\begin{equation}
+  \begin{gathered}
+    C^{-1}c^{-1/2}e^{S_a(Y)}\le P_\phi^{\mathbb Z}(Y)
+          \le Cc^{-1/2}e^{S_a(Y)},\\
+    |P_\phi^{\mathrm{at}}(Y)-P_\phi^{\mathbb Z}(Y)|
+          \le C_Pc^{-P-1/2}e^{S_a(Y)}.
+  \end{gathered}
+  \label{eq:entropy-primary-smooth-comparison}
+\end{equation}
+This supplies the scale needed to turn the cell errors into relative
+errors. It does not assume that the kernel is positive throughout
+its support.
+
+\paragraph{Summing all descendant levels.}
+Put $Y_0=E+1/12$ and $Y_N=Y_0-N$. For $0\le N\le Y_0/2$,
+$Y_N/c$ remains in one positive compact interval. Concavity gives
+\begin{equation}
+  S_a(Y_0-N)\le S_a(Y_0)-\beta_0N,
+  \qquad 0<\beta_0\le\inf S_a'(Y_0),
+  \label{eq:entropy-descendant-action-bound}
+\end{equation}
+where $\beta_0$ is fixed uniformly in $c$ and $\lambda$.
+Using \eqref{eq:entropy-descendant-product}, the sum of the primary
+errors at these levels is bounded by
+\begin{equation}
+  \begin{aligned}
+    \sum_{N\le Y_0/2}p_2(N)
+       |P_\phi^{\mathrm{at}}(Y_N)-P_\phi^{\mathbb Z}(Y_N)|
+      &\le C_Pc^{-P-1/2}e^{S_a(Y_0)}
+                  \sum_{N\ge0}p_2(N)e^{-\beta_0N}\\
+      &=C_Pc^{-P-1/2}e^{S_a(Y_0)}G(\beta_0).
+  \end{aligned}
+  \label{eq:entropy-summed-descendant-error}
+\end{equation}
+The multiplicities are summed with their suppression factor; the
+number of allowed descendant levels introduces no growing factor.
+
+For $N>Y_0/2$, every contributing nonvacuum parent has energy at most
+$Y_0/2+R$. The cumulative bound
+\eqref{eq:entropy-primary-cumulative-bound} controls all such parents.
+Only $N\le Y_0+R$ can contribute. For any integer $M\ge0$,
+\begin{equation}
+  \sum_{N=0}^M p_2(N)
+     \le \exp\!\left(\beta M+\frac{\pi^2}{3\beta}\right),
+       \qquad \beta>0.
+  \label{eq:entropy-descendant-cumulative-bound}
+\end{equation}
+Indeed, $\log G(\beta)=2\sum_{m\ge1}[m(e^{m\beta}-1)]^{-1}
+\le\pi^2/(3\beta)$. Taking $\beta$ of order $c^{-1/2}$ when
+$M=O(c)$ bounds the total multiplicity by $e^{O(\sqrt c)}$.
+It cannot compensate the order-$c$ deficit between $S_a(Y_0/2+R)$
+and $S_a(Y_0)$. The same bound applies to the reference tail.
+The descendants of the initial packets contribute at most
+$e^{O_{B,M_*}(\sqrt c)}$ by \eqref{eq:entropy-initial-mass}; the vacuum
+module has the same bound since its relevant levels are $O(c)$.
+
+The $N=0$ reference term supplies the lower bound, while the same
+split gives the upper bound
+$N_\phi^{\mathrm{ref}}(E)\asymp c^{-1/2}e^{S_a(Y_0)}$.
+Equations~\eqref{eq:entropy-summed-descendant-error} and
+\eqref{eq:entropy-descendant-cumulative-bound} therefore prove
+Lemma~\ref{lem:entropy-reference-comparison}, including its
+uniformity in $\delta$ and in the admissible selectors.
+At each fixed $c$, the primary band through $Y_0+R$ stabilizes after
+finitely many steps, so these estimates apply to the limiting
+spectrum before the large-$c$ limit is taken.
+
+\paragraph{Replacing the integer-spin sum.}
+Only the explicit reference is differentiated in this step. Extend
+$g_a$ to real $J$ and choose a fixed smooth cutoff $\chi$ equal to
+one on $[-1/4,1/4]$ and zero outside $(-1/2,1/2)$. For an extensive
+parent center $Y$, define
+\begin{equation}
+  F_Y(J)=\chi(J/Y)\int_{\R}\phi(s)g_a(Y+s,J)\dd s.
+  \label{eq:entropy-poisson-test}
+\end{equation}
+On its support, factorization
+\eqref{eq:entropy-reference-factorization} writes $g_a$ as
+$e^{\Phi_a}$ times an amplitude whose $m$th spin derivative is
+$O_m(c^{-1-m})$, where
+\[
+  \Phi_a(\Ehat,J)
+       =2\pi\sqrt a\bigl(\sqrt{\Ehat+J}+\sqrt{\Ehat-J}\bigr).
+\]
+Here $\partial_J\Phi_a=O(|J|/c)$ and
+$\partial_J^m\Phi_a=O_m(c^{1-m})$ for $m\ge2$.
+Together with the Gaussian deficit in
+\eqref{eq:entropy-reference-gaussian-bound}, the product rule gives
+\begin{equation}
+  \|\partial_J^m F_Y\|_{L^1(\R)}
+       \le C_{m,\phi}e^{S_a(Y)}c^{-(m+1)/2}.
+  \label{eq:entropy-poisson-derivative-bound}
+\end{equation}
+More explicitly, each differentiated exponential is bounded by
+$c^{-m/2}$ times a fixed polynomial in $|J|/\sqrt c$, multiplying
+$e^{S_a(Y)-\gamma J^2/c}$. Its spin integral contributes
+$O(\sqrt c)$, while the ordinary density supplies $c^{-1}$.
+Derivatives of $\chi$ are supported where the action deficit is
+already of order $c$ and satisfy the same bound.
+
+With Fourier convention
+$\widehat F(\ell)=\int F(J)e^{-2\pi i\ell J}\dd J$,
+Poisson summation and $m>1$ integrations by parts give
+\begin{equation}
+  \begin{aligned}
+    \left|\sum_{J\in\Z}F_Y(J)-\int_{\R}F_Y(J)\dd J\right|
+      &\le\sum_{\ell\ne0}|\widehat F_Y(\ell)|\\
+      &\le\frac{2\zeta(m)}{(2\pi)^m}
+                                  \|\partial_J^mF_Y\|_{L^1(\R)}.
+  \end{aligned}
+  \label{eq:entropy-poisson-error}
+\end{equation}
+Restoring the removed spin region on both sides costs only a
+relatively exponentially small term, using
+\eqref{eq:entropy-integrated-spin-bound} and its continuous-spin
+counterpart. Taking $m\ge2P$ gives relative $O_P(c^{-P})$.
+The estimates are uniform for $Y=Y_N$, $N\le Y_0/2$; the descendant
+argument above controls the other levels.
+
+Denote by $N_\phi^{\mathbb R}$ the reference count
+\eqref{eq:entropy-reference-count} with the primary-spin sum replaced
+by the real-spin integral. We have proved
+\begin{equation}
+  \frac{N_\phi^{\mathrm{ref}}(\lambda c)}
+       {N_\phi^{\mathbb R}(\lambda c)}
+        =1+O_P(c^{-P})\qquad\text{for every fixed }P\ge1.
+  \label{eq:entropy-spin-integral-comparison}
+\end{equation}
+This is a comparison of smoothed counts, not a relative-error bound
+for thermal transforms along a complex inversion contour.
+
+\paragraph{The additional tails for a fixed Gaussian.}
+A Gaussian kernel of fixed positive width is covered by the same
+argument after controlling its noncompact tails. First,
+\eqref{eq:entropy-primary-cumulative-envelope},
+\eqref{eq:entropy-integrated-spin-bound} and
+\eqref{eq:entropy-descendant-cumulative-bound} give the crude global
+bound
+\begin{equation}
+  N_{\mathrm{nv}}(E_s+1/12\le X)
+    \le C_B(1+a+X)^d
+       \exp\!\left(S_a(X+1)+C\sqrt X+C_B\sqrt a\right),
+       \qquad X\ge T,
+  \label{eq:entropy-gaussian-global-envelope}
+\end{equation}
+for a fixed $d$. Here $N_{\mathrm{nv}}$ includes all descendants
+of nonvacuum primaries. The vacuum contribution has the separate
+bound $e^{C\sqrt{a+X+1}}$. These estimates follow by bounding all
+parent energies by $X$ and all descendant multiplicities through
+$X$; the reference obeys the same bounds. They establish convergence
+of the Gaussian-weighted count even at arbitrarily high energies.
+
+A sharper local bound is needed near the extensive center. Repeating
+the descendant split with
+\eqref{eq:entropy-primary-cumulative-bound} gives a full-state
+cumulative bound $Cc^{-1/2}e^{S_a(Y)}$ when $Y/c$ is in a positive
+compact interval. Dividing the bound for each unit energy interval
+near $E+s$ by the reference scale at $E$, concavity yields
+$Ce^{S_a'(Y_0)s}$, up to a uniform constant for the unit-width shift.
+Choose a fixed small $\epsilon>0$. For
+$\log c<|s|<\epsilon c$, multiplication by the Gaussian and summation
+over unit intervals is consequently
+$O(e^{-\gamma(\log c)^2})$ relative to that scale.
+For $|s|\ge\epsilon c$, the global bound
+\eqref{eq:entropy-gaussian-global-envelope} suffices: the negative
+quadratic Gaussian exponent dominates its growth, beginning with
+an order-$c^2$ loss at the near boundary. Physical energies are
+bounded below by $-c/12$, so the negative tail is controlled as well.
+
+It remains to compare the counts for $|s|\le\log c$. Multiply the
+Gaussian by a smooth cutoff equal to one there and zero for
+$|s|\ge2\log c$. Every fixed derivative of this truncated kernel
+is uniformly bounded. The relevant cells now span $O(\log c)$
+energy units, and their summed masses are at most a fixed power of
+$c$ times the reference scale, by the local bound just proved.
+Choosing the approximation order in
+\eqref{eq:entropy-uniform-polynomial-error} larger by that fixed
+power gives any prescribed relative $O_P(c^{-P})$ error.
+The same adjustment in \eqref{eq:entropy-poisson-derivative-bound}
+controls the spin integral. The descendant estimates remain uniform
+on the enlarged compact energy range. Restoring the Gaussian tails
+therefore proves both comparisons for each fixed Gaussian width;
+no uniform limit as the width tends to zero or infinity is asserted.
+
+\subsection{The exact reference transform and entropy coefficients}
+\label{app:entropy-reference-expansion}
+
+We now identify $N_\phi^{\mathbb R}$ with the BTZ integral and prove
+its expansion with a uniform remainder at every fixed order. The
+assumptions and uniform parameter range are those of
+Appendix~\ref{app:entropy-transfer}. This part concerns the explicit
+reference; it does not require inversion of the constructed atomic
+partition function.
+
+\paragraph{The primary integral.}
+For real $\beta>0$, set $u=\Ehat+J$ and $v=\Ehat-J$. The Jacobian
+is $1/2$, while $\sqrt{\Ehat^2-J^2}=\sqrt{uv}$. The factor two
+in \eqref{eq:global-leading-density} thus gives
+\begin{equation}
+  Z_{\mathrm{ref,prim}}(\beta)
+    =\left[\int_0^\infty u^{-1/2}D_a(u)e^{-\beta u/2}\dd u\right]^2.
+  \label{eq:entropy-primary-transform-square}
+\end{equation}
+Putting $u=x^2$ and completing the square in the two exponential
+terms of the hyperbolic cosine yields
+\[
+  \int_0^\infty u^{-1/2}\cosh(2\pi\sqrt{\alpha u})
+                                 e^{-\beta u/2}\dd u
+      =\sqrt{\frac{2\pi}{\beta}}e^{2\pi^2\alpha/\beta},
+       \qquad \alpha\ge0.
+\]
+Subtract the terms with $\alpha=a$ and $a-2$ to obtain
+\begin{equation}
+  \int_0^\infty u^{-1/2}D_a(u)e^{-\beta u/2}\dd u
+     =\sqrt{\frac{2\pi}{\beta}}e^{2\pi^2a/\beta}
+                       (1-e^{-4\pi^2/\beta}).
+  \label{eq:entropy-primary-gaussian-integral}
+\end{equation}
+Squaring proves \eqref{eq:entropy-continuous-reference-transform}.
+These integrals converge locally uniformly for $\Re\beta>0$:
+a fixed positive real part supplies exponential decay in $u$, whereas
+$D_a(u)$ grows only exponentially in $\sqrt u$. The resulting
+holomorphic functions therefore satisfy the same identities
+throughout that half-plane.
+
+\paragraph{Descendants and the physical energy shift.}
+The physical energy of a level-$N$ descendant is
+$\Ehat-1/12+N$. Its transform supplies exactly
+$e^{\beta/12}G(\beta)$, with no vacuum module added to the reference.
+For completeness, if $\tau=i\beta/(2\pi)$, the eta product gives
+$\eta(\tau)^{-2}=e^{\beta/12}G(\beta)$.
+Using $\eta(-1/\tau)=\sqrt{-i\tau}\,\eta(\tau)$ gives
+\eqref{eq:entropy-eta-identity}. Consequently
+\begin{equation}
+  \begin{aligned}
+    Z_{\mathrm{ref}}^{\mathbb R}(\beta)
+      &=e^{4\pi^2a/\beta+\beta'/12}
+                   (1-e^{-\beta'})^2G(\beta')\\
+      &=e^{\pi^2c/(3\beta)}V(\beta'),
+         \qquad \beta'=4\pi^2/\beta.
+  \end{aligned}
+  \label{eq:entropy-exact-thermal-normalization}
+\end{equation}
+Here $12a+1=c$, and the two factors $1-e^{-\beta'}$ remove the
+level-one factors of the nonvacuum descendant product. This is the
+exact identity with the perturbative BTZ contribution used in
+\eqref{eq:entropy-reference-btz}.
+
+The change of variable $s=E_s-E$ in the smoothing integral gives
+$\int e^{-\beta E}\phi(E_s-E)\dd E=e^{-\beta E_s}K_\phi(\beta)$.
+The sign in $K_\phi$ is therefore positive, as in
+\eqref{eq:entropy-kernel-transform}. Thermal integrability justifies
+interchanging the positive real-$\beta$ integrals and sums. The
+resulting identity extends to $\Re\beta>0$ by absolute convergence.
+Bilateral Laplace inversion then gives
+\begin{equation}
+  N_\phi^{\mathbb R}(E)
+    =\int_{\gamma-i\infty}^{\gamma+i\infty}
+       \frac{\dd\beta}{2\pi i}\,
+       e^{\beta E}K_\phi(\beta)Z_{\mathrm{ref}}^{\mathbb R}(\beta)
+    =N_\phi^{\mathrm{BTZ}}(E),\qquad \gamma>0.
+  \label{eq:entropy-continuous-reference-inversion}
+\end{equation}
+The smoothed count is continuous, and the absolute integrability
+on the inversion line established next justifies this pointwise
+inversion. Together with \eqref{eq:entropy-spin-integral-comparison}
+and Lemma~\ref{lem:entropy-reference-comparison}, this proves
+\eqref{eq:entropy-smooth-matching}.
+
+\paragraph{Control of the whole inversion line.}
+We may choose $\gamma=\beta_*$ from
+\eqref{eq:entropy-saddle-parameters}. On $\beta=\beta_*+it$, the
+original-channel product and the primary integral give
+\begin{equation}
+  \begin{gathered}
+    |G(\beta)|\le G(\beta_*),\qquad
+    |1-e^{-4\pi^2/\beta}|\le\frac{4\pi^2}{|\beta|},\qquad
+    |K_\phi(\beta)|\le K_\phi(\beta_*),\\
+    |e^{\beta E}K_\phi(\beta)Z_{\mathrm{ref}}^{\mathbb R}(\beta)|
+       \le C(1+|t|)^{-3}
+           \exp\!\left(\beta_*E+
+                   \frac{4\pi^2a\beta_*}{\beta_*^2+t^2}\right).
+  \end{gathered}
+  \label{eq:entropy-global-inversion-bound}
+\end{equation}
+For the second inequality, write $1-e^{-z}=z\int_0^1e^{-sz}\dd s$
+and use $\Re z\ge0$. The factor $|\beta|^{-3}$ comes from the
+primary prefactor and these two null-state factors. The same
+argument on any fixed positive vertical line proves the absolute
+integrability required in \eqref{eq:entropy-continuous-reference-inversion}.
+
+For each fixed $\epsilon>0$, the part $|t|\ge\epsilon$ loses
+an order-$c$ amount of the exponent relative to $t=0$.
+Indeed, the loss in the $a$-dependent term is
+$4\pi^2a t^2/[\beta_*(\beta_*^2+t^2)]$. The difference between its
+value at $t=0$ and the physical-$c$ saddle action is only the bounded
+shift $\pi^2/(3\beta_*)$.
+Since $\beta_*$ ranges over a positive compact interval,
+\eqref{eq:entropy-global-inversion-bound} makes the integral outside
+$|t|<\epsilon$ exponentially smaller than the saddle contribution,
+uniformly in $\lambda$. There are no other contributions of the
+same exponential order on the inversion line.
+
+\paragraph{The local expansion and its remainder.}
+Define the phase only for this calculation by
+\begin{equation}
+  f_\lambda(\beta)=\lambda\beta+\frac{\pi^2}{3\beta},\qquad
+  f_\lambda'(\beta_*)=0,\qquad
+  f_\lambda''(\beta_*)=\frac{r^3}{12\pi}>0.
+  \label{eq:entropy-saddle-phase}
+\end{equation}
+Near $\beta_*$ the amplitude is the analytic function $A_\phi$
+of \eqref{eq:entropy-smooth-amplitude}, with $A_\phi(\beta_*)>0$.
+Its derivatives of every fixed order are uniformly bounded on a
+common neighborhood of the compact set of saddles. Along the
+vertical line,
+\[
+  \Re\bigl[f_\lambda(\beta_*+it)-f_\lambda(\beta_*)\bigr]
+     =-\frac{\pi^2t^2}{3\beta_*(\beta_*^2+t^2)}.
+\]
+The region $c^{-2/5}\le|t|<\epsilon$ is therefore suppressed by
+$e^{-\gamma c^{1/5}}$. In the remaining region put
+$x=\sqrt{c f_\lambda''(\beta_*)}\,t$ and Taylor-expand the amplitude
+and the phase beyond its quadratic term. For each fixed requested
+order, sufficiently many Taylor terms bound the remainder by the
+corresponding inverse power of $c$ times an integrable polynomial
+in $x$ multiplying $e^{-\gamma x^2}$. Odd terms integrate to zero
+on the symmetric interval. Extending that interval to the real line
+adds an exponentially small error. This proves an expansion in
+integer powers of $c^{-1}$ with a uniform remainder at each finite
+order, rather than only a formal saddle expansion.
+
+The resulting differential operators can be written explicitly.
+Let $\mathfrak D=\beta\partial_\beta$ and define
+\begin{equation}
+  \begin{aligned}
+    \mathcal L_0 A&=A,\\
+    (\mathcal L_m A)(\beta)
+       &=\frac{(-1)^m}{m!}
+          \left(\frac{3\beta}{16\pi^2}\right)^m
+          \left\{\prod_{j=1}^m
+            \bigl[4(\mathfrak D+1)^2-(2j-1)^2\bigr]A\right\}(\beta),
+          \qquad m\ge1.
+  \end{aligned}
+  \label{eq:entropy-saddle-operators}
+\end{equation}
+The displayed power of $\beta$ multiplies the result after the
+differential operators have acted. For every fixed $P\ge0$,
+\begin{equation}
+  N_\phi^{\mathrm{BTZ}}(\lambda c)
+    =\frac{\sqrt6\,e^{\pi cr/3}}{\sqrt c\,r^{3/2}}
+       \left[\sum_{m=0}^P
+            \frac{(\mathcal L_m A_\phi)(\beta_*)}{c^m}
+             +O_P(c^{-P-1})\right].
+  \label{eq:entropy-reference-all-orders}
+\end{equation}
+
+To verify \eqref{eq:entropy-saddle-operators}, the coefficient at
+order $m$ is a linear differential functional of $A$ of order at
+most $2m$, by the preceding Gaussian expansion. It is enough to
+evaluate it on $A(\beta)=\beta^p$, $0\le p\le2m$.
+The positively oriented circle $|\beta|=\beta_*$ has the same local
+saddle and gives the exact integral
+\[
+  \frac{1}{2\pi i}\oint_{|\beta|=\beta_*}
+      \beta^p e^{c f_\lambda(\beta)}\dd\beta
+     =\beta_*^{p+1}I_{p+1}(z),\qquad
+       z=\frac{2\pi^2c}{3\beta_*},
+\]
+where, for integer $\nu$,
+$I_\nu(z)=(2\pi)^{-1}\int_{-\pi}^{\pi}
+ e^{z\cos\theta+i\nu\theta}\dd\theta$.
+Two integrations by parts give
+$z^2 I_\nu''+zI_\nu'-(z^2+\nu^2)I_\nu=0$.
+Substituting $e^zz^{-1/2}$ times an inverse-$z$ series into this
+identity gives the coefficient ratio
+$-[4\nu^2-(2m-1)^2]/(8m)$ at order $m$.
+The leading Gaussian integral is $e^z/\sqrt{2\pi z}$, so the
+relative coefficient on the monomial is
+\[
+  \frac{(-1)^m}{m!}
+      \left(\frac{3\beta_*}{16\pi^2}\right)^m
+       \prod_{j=1}^m[4(p+1)^2-(2j-1)^2].
+\]
+Since $\mathfrak D\beta^p=p\beta^p$, this agrees with
+\eqref{eq:entropy-saddle-operators}. The circle integral is used
+only to evaluate the local differential coefficients. The global
+remainder for the actual amplitude follows from
+\eqref{eq:entropy-global-inversion-bound} and the vertical-contour
+argument above.
+
+\paragraph{Passing directly to the entropy coefficients.}
+Equation~\eqref{eq:entropy-reference-all-orders} gives the leading
+prefactor in \eqref{eq:entropy-smooth-count-expansion}; its logarithm
+gives \eqref{eq:entropy-smooth-constant}. For the higher coefficients
+one can work directly with $C_{m,\phi}$, without introducing a second
+set of scalar coefficients for the count. Equivalently, as a formal
+power series in $t$,
+\begin{equation}
+  \log\!\left[
+    \frac{1}{A_\phi(\beta_*)}
+      \sum_{m\ge0}t^m(\mathcal L_m A_\phi)(\beta_*)\right]
+       =\sum_{m\ge1}C_{m,\phi}(\lambda)t^m.
+  \label{eq:entropy-formal-logarithm}
+\end{equation}
+For any fixed coefficient only finitely many terms are needed.
+Differentiating this identity with respect to $t$ and multiplying
+by the series inside the logarithm gives the recursion
+\begin{equation}
+  C_{m,\phi}
+    =\frac{(\mathcal L_m A_\phi)(\beta_*)}{A_\phi(\beta_*)}
+       -\frac{1}{mA_\phi(\beta_*)}
+          \sum_{j=1}^{m-1}j C_{j,\phi}
+                   (\mathcal L_{m-j}A_\phi)(\beta_*).
+  \label{eq:entropy-coefficient-recursion}
+\end{equation}
+In particular,
+\[
+  (\mathcal L_1 A)(\beta)
+     =-\frac{3\beta}{16\pi^2}
+                  [3A(\beta)+12\beta A'(\beta)+4\beta^2A''(\beta)],
+\]
+which gives \eqref{eq:entropy-smooth-first-coefficient} with the
+signs appropriate to the vertical contour. The positivity of
+$A_\phi(\beta_*)$ is uniform on the compact saddle interval, so
+finite-order Taylor expansion of the logarithm preserves the
+uniform remainder in \eqref{eq:entropy-reference-all-orders}.
+Using \eqref{eq:entropy-smooth-matching} at order $P+1$ transfers
+that expansion through $c^{-P}$, with remainder $O(c^{-P-1})$, to
+the constructed entropy. This completes the detailed proof of
+Proposition~\ref{prop:btz-entropy}.
+
+For a fixed Gaussian the transform $K_\phi$ is entire and bounded
+on each fixed positive vertical line, and its local derivatives
+satisfy the same compact-saddle bounds. The inversion estimate and
+the coefficient calculation therefore apply after the tail
+comparison in Appendix~\ref{app:entropy-transfer}.
+All coefficient and remainder statements concern each fixed finite
+order. They assert neither convergence of the series nor uniformity
+as the order grows. They identify the smoothed microcanonical
+count with a single perturbative saddle, without assuming canonical
+BTZ dominance or identifying the full atomic thermal transform
+with that saddle.
+
+\subsection{Sharp windows and spectral resolution}
+\label{sec:entropy-sharp}
+
+We use the fixed-cutoff family with $B>0$ held fixed as the real
+parameter $a\to\infty$, with $c=12a+1$. Unless specified otherwise,
+$\delta\in[0,B)$ and $\lambda$ ranges over a compact subset of
+$(0,\infty)$. The sharp-window statements below retain the original
+choice of one scalar primary at the first level.
+The saddle parameters $r$, $\beta_*$ and
+$\widetilde\beta_*$ are defined in
+\eqref{eq:entropy-saddle-parameters}.
+
+A sharp window gives every state inside a closed interval weight one.
+Define
+\begin{equation}
+  N_w^{\mathrm{all}}(E)=\sum_s d_s\,\mathbf1_{\{|E_s-E|\le w\}},
+  \qquad
+  N_w^J(E)=\sum_{s:\,J_s=J}d_s\,\mathbf1_{\{|E_s-E|\le w\}}.
+  \label{eq:entropy-window-counts}
+\end{equation}
+These are integer counts, including the vacuum module and all
+descendants. In particular, $N_w^{J=0}$ includes descendants of
+primaries with nonzero spin. For either ensemble,
+\begin{equation}
+  S_w(E)=\log N_w(E),
+  \qquad
+  \overline\rho_w(E)=\frac{N_w(E)}{2w},
+  \qquad
+  \log\overline\rho_w(E)=S_w(E)-\log(2w).
+  \label{eq:entropy-dos-convention}
+\end{equation}
+The interval indicator has transform
+\begin{equation}
+  W_w(\beta)=\int_{-w}^{w}e^{\beta u}\dd u
+           =\frac{2\sinh(\beta w)}{\beta}.
+  \label{eq:entropy-window-factor}
+\end{equation}
+It can be used in the reference inverse Laplace integral, but its
+discontinuities require a separate comparison with the atomic
+spectrum.
+
+\begin{proposition}[Fixed sharp windows]
+\label{prop:entropy-fixed-window}
+Fix $B>0$, $w>0$, and an integer total spin $J$. Uniformly for
+$\delta\in[0,B)$ and $\lambda$ in compact subsets of $(0,\infty)$,
+\begin{equation}
+  \begin{aligned}
+    N_w^{\mathrm{all}}(\lambda c)
+      &=\frac{\sqrt6}{\sqrt c\,r^{3/2}}\,
+         W_w(\beta_*)V(\widetilde\beta_*)\,
+         e^{\pi cr/3}[1+o(1)],\\
+    N_w^J(\lambda c)
+      &=\frac6{c\,r^3}\,
+         W_w(\beta_*)V(\widetilde\beta_*)\,
+         e^{\pi cr/3}[1+o(1)].
+  \end{aligned}
+  \label{eq:entropy-fixed-window-counts}
+\end{equation}
+For $\delta=0$, the all-spin remainder can be strengthened to
+$O(c^{-1})$.
+\end{proposition}
+
+The corresponding entropies are
+\begin{equation}
+  \begin{aligned}
+    S_w^{\mathrm{all}}(\lambda c)
+      &=\frac{\pi cr}{3}-\frac12\log c
+           +C_w^{\mathrm{all}}(\lambda)+o(1),\\
+    S_w^J(\lambda c)
+      &=\frac{\pi cr}{3}-\log c+C_w^J(\lambda)+o(1),
+  \end{aligned}
+  \label{eq:entropy-fixed-window-entropies}
+\end{equation}
+with
+\begin{equation}
+  \begin{aligned}
+    C_w^{\mathrm{all}}(\lambda)
+      &=\frac12\log6-\frac32\log r
+          +\log W_w(\beta_*)+\log V(\widetilde\beta_*),\\
+    C_w^J(\lambda)
+      &=\log6-3\log r
+          +\log W_w(\beta_*)+\log V(\widetilde\beta_*).
+  \end{aligned}
+  \label{eq:entropy-fixed-window-constants}
+\end{equation}
+The difference in logarithmic coefficients reflects the order-$\sqrt c$
+range of contributing spins. At this order the fixed-spin constant
+is independent of the chosen fixed integer $J$. For $\delta=0$,
+the all-spin entropy remainder is again $O(c^{-1})$.
+
+\paragraph{Moment matching at a sharp boundary.}
+We first prove the comparison with the discrete spectrum in
+Proposition~\ref{prop:entropy-fixed-window}. The following elementary
+moment estimate is useful because it treats atoms on the boundary.
+Let $\dd\zeta=f(s)\dd s$ be a probability measure on $[0,1]$, with
+$0\le f\le C_f$, and let $q$ be any positive probability measure with
+the same moments through degree $k\ge1$. Then
+\begin{equation}
+  \sup_{0\le x\le1}|q([0,x])-\zeta([0,x])|
+       \le \frac{C C_f}{k+1}.
+  \label{eq:entropy-moment-cdf}
+\end{equation}
+The same estimate holds for $[0,x)$, hence for intervals with either
+endpoint convention. Repeated nodes are allowed.
+
+To prove this, put $n=\lfloor(k+1)/2\rfloor$ and take the Gaussian
+quadrature nodes $x_1<\cdots<x_n$ and weights $w_i$ for $\zeta$.
+With $S_i=\sum_{j\le i}w_j$, the classical
+Chebyshev--Markov--Stieltjes inequalities give
+\[
+  S_{i-1}\le q([0,x_i))\le q([0,x_i])\le S_i.
+\]
+They follow by integrating the polynomial upper and lower bounds for
+an interval indicator against measures with the same moments; see
+\cite[Sec.~2]{GilboaPeled2015} for this quadrature formulation.
+Between two adjacent nodes, monotonicity therefore bounds the
+CDF difference by $w_i+w_{i+1}$. At a node or outside the extreme
+nodes, one weight suffices. Exactness on squares gives
+\[
+  w_i=\min_{\substack{\deg p<n\\p(x_i)=1}}
+          \int p^2\dd\zeta
+       \le C_f\min_{\substack{\deg p<n\\p(x_i)=1}}
+          \int_0^1p(s)^2\dd s.
+\]
+Here the last minimum is uniformly $O(n^{-1})$, including at the
+endpoints. For completeness, use the Fejer polynomial
+\[
+  F_n(\theta)=\frac1n
+       \left(\frac{\sin(n\theta/2)}{\sin(\theta/2)}\right)^2,
+  \qquad
+  H(\theta)=F_n(\theta-\theta_i)+F_n(\theta+\theta_i),
+\]
+where $x_i=(1+\cos\theta_i)/2$. The even polynomial
+$H(\theta)/H(\theta_i)$ has degree $n-1$ in $s=(1+\cos\theta)/2$,
+value one at $x_i$, and squared integral at most $2\pi/n$.
+Indeed, $H(\theta_i)\ge n$ and
+$\int_{-\pi}^{\pi}F_n^2=2\pi(2n^2+1)/(3n)$.
+This proves \eqref{eq:entropy-moment-cdf}; taking increasing limits
+in $x$ gives the open-endpoint version. In particular every single
+atom of $q$ is also bounded by $C C_f/(k+1)$.
+
+The continuous cell measure can be signed elsewhere in the construction,
+so its use as $\zeta$ needs justification. Retain extensive parent
+energies and $|J|\le\sqrt a\log a$. On every relevant tail cell,
+\eqref{eq:entropy-reference-factorization} and
+\eqref{eq:global-invariant} imply
+\[
+  \rho^{(1)}_{a,J}(\Ehat)
+     \ge C^{-1}e^{4\pi\sqrt{a\Ehat}-C\log^2a},
+  \qquad
+  H_a/\rho^{(1)}_{a,J}\le Ce^{-\eta a}.
+\]
+The current measure is positive there. Its ordinary reference density
+has a uniformly bounded logarithmic energy derivative, and the
+Jacobian of the moment coordinate is bounded above and below by
+positive constants, since $L-|J|\asymp a$ and
+$1/2\le V-L\le1$. Dividing the current measure by its weight $M$
+therefore gives a density bounded uniformly on the original $[0,1]$.
+No derivative of the history-dependent error is used.
+Apply \eqref{eq:entropy-moment-cdf} to that full-cell measure and
+$Q/M$, regarding $Q$ as supported in $[0,1]$. This proves
+\begin{equation}
+  \sup_{X\in[L,V]}
+    \left|Q((L,X])-\mu^{\mathrm{cell}}((L,X])\right|
+       \le \frac{CM}{k+1}.
+  \label{eq:entropy-partial-cell}
+\end{equation}
+The restriction of the node positions to $[h,1]$ changes no input
+moment and creates no additional error in this argument.
+
+\paragraph{From cell errors to full state counts.}
+Complete cells have exactly matching weights. Only the at most two
+cells cut by a window in each row use
+\eqref{eq:entropy-partial-cell}. Their weights are bounded by a
+constant times that row's reference density at the center. The
+reference integral over the fixed width $2w$ is bounded below by a
+positive, $w$-dependent multiple of the same density. As
+$k\ge A_{\mathrm{tail}}a$, the row error is at most $C/a$ times
+its reference count. This remains true when a boundary coincides
+with an atom or with a shared cell endpoint.
+
+Summing these relative bounds with the positive reference row counts
+introduces no factor equal to the number of rows. Outside
+$|J|\le\sqrt a\log a$, the Gaussian bound
+\eqref{eq:entropy-reference-gaussian-bound} gives a loss
+$e^{-\eta\log^2 a}$. For spins near their opening, first integrate
+\eqref{eq:entropy-integrated-spin-bound}; its polynomial cost is
+smaller than the macroscopic action deficit. Initial packets and
+the vacuum module contribute $e^{O_B(\sqrt a)}$.
+
+For descendants, retain initially $N\le C_0\log a$ and apply the
+same estimates to the parent center $Y_N=E+1/12-N$. Concavity in
+\eqref{eq:entropy-descendant-action-bound} sums the errors with
+$\sum_Np_2(N)e^{-\beta_0N}=G(\beta_0)<\infty$.
+The remaining levels in an extensive parent band are bounded by
+\[
+  \sum_{N>C_0\log a}p_2(N)e^{-\beta_0N}
+       \le G(\beta_0/2)a^{-\beta_0C_0/2}.
+\]
+Choose $C_0$ large enough for the requested error. Levels of order
+$a$ have an extensive primary-action deficit, while their combined
+multiplicity is only $e^{O(\sqrt a)}$ by
+\eqref{eq:entropy-descendant-cumulative-bound}.
+This proves the all-spin atomic/reference error in the proposition,
+including its stated $O(c^{-1})$ bound at $\delta=0$. The common
+initial bounds make the leading comparison uniform in
+$\delta\in[0,B)$.
+
+For fixed total spin $J$, a descendant pair $(\ell,m)$ uses parent
+spin $J-\ell+m$. At $\ell+m\le C_0\log a$ these rows belong to
+the retained range. The same cell argument applies, and the tails
+are still negligible relative to the smaller fixed-spin reference
+count of order $c^{-1}e^{S_a(Y_0)}$. For example, joint concavity of
+$2\pi\sqrt a(\sqrt{Y+J}+\sqrt{Y-J})$ bounds the loss along each
+descendant displacement by $-\beta_0(\ell+m)$ on a fixed interior
+energy cone. This supplies the same convergent descendant majorant.
+
+\paragraph{Evaluation of the reference counts.}
+For all spins, the Poisson argument of
+Appendix~\ref{app:entropy-transfer} differentiates only the explicit
+spin dependence, so it also applies to integration over a fixed
+sharp energy interval. The continuous-spin transform and contour
+calculation in Appendix~\ref{app:entropy-reference-expansion}
+then apply with $K_\phi=W_w$. This entire function is bounded on
+each vertical line. The leading saddle term gives the first line
+of \eqref{eq:entropy-fixed-window-counts}.
+
+For fixed $J$ and each fixed descendant pair, the ordinary primary
+density at $Y_0=E+1/12$ is
+\[
+  \frac{(1-e^{-2\pi\sqrt{Y_0/a}})^2}{2Y_0}
+           e^{4\pi\sqrt{aY_0}}[1+o(1)].
+\]
+The window contributes $W_w(\beta_*)$ and the descendant sum
+contributes $G(\beta_*)$. The logarithmic cutoff and majorant above
+justify summing this fixed-pair limit. Retaining the physical shift,
+\[
+  4\pi\sqrt{aY_0}
+      =\frac{\pi cr}{3}+\frac{\pi(1-r^2)}{6r}+O(c^{-1}),
+  \qquad
+  G(\beta_*)=r^{-1}e^{\pi(r-r^{-1})/6}G(2\pi r).
+\]
+The bounded exponential factors cancel and
+$(1-e^{-2\pi r})^2G(2\pi r)=V(2\pi r)$.
+Since $(2Y_0)^{-1}=6/(cr^2)[1+O(c^{-1})]$, the second line
+of \eqref{eq:entropy-fixed-window-counts} follows. Taking logarithms
+proves \eqref{eq:entropy-fixed-window-entropies} and
+\eqref{eq:entropy-fixed-window-constants}.
+
+\paragraph{Dependence on the atom selector.}
+Let $S_w^{\mathrm{BTZ}}$ be the logarithm of
+\eqref{eq:entropy-btz-observable} with $K_\phi$ replaced by $W_w$.
+For the $\delta=0$ family, the sharp comparison gives only
+\begin{equation}
+  S_w^{\mathrm{all}}(\lambda c)-S_w^{\mathrm{BTZ}}(\lambda c)
+    =O(c^{-1}).
+  \label{eq:entropy-sharp-comparison}
+\end{equation}
+A bounded value after multiplication by $c$ need not have a limit.
+The reference saddle expansion therefore does not determine an
+inverse-$c$ coefficient for the particular compact lexicographic
+selector.
+
+This sensitivity occurs in globally admissible constructions.
+At $\lambda=1/48$ and $w=1/2$, two fixed admissible selector
+prescriptions give
+\begin{equation}
+  S_w^+(\lambda c)-S_w^-(\lambda c)=\Theta(c^{-1})
+  \quad\text{along }a=100n,\quad c=1200n+1.
+  \label{eq:entropy-selector-difference}
+\end{equation}
+We give the local construction and then check that the difference
+survives the full recursion and descendant sum.
+
+Normalize a central cell as $Mf(s)\dd s$, with
+$0<m_0\le f\le M_0$. For $m\ge k+2$, put
+$g_m(s)=\sin(m\arccos(2s-1))$. The substitution
+$s=(1+\cos\theta)/2$ and cosine orthogonality give
+$\int_0^1p(s)g_m(s)\dd s=0$ for $p\in\Pi_k$.
+Thus $f\pm\epsilon g_m$, with fixed $0<\epsilon<m_0/2$,
+are positive and share the original moments. If
+$x=(1+\cos\theta_x)/2$, their CDF separation is controlled by
+\[
+  \int_0^x g_m(s)\dd s
+     =\frac14\left[
+        -\frac{\sin((m-1)\theta_x)}{m-1}
+        +\frac{\sin((m+1)\theta_x)}{m+1}\right]
+     =\frac{\sin\theta_x\cos(m\theta_x)}{2m}+O(m^{-2}).
+\]
+For $x$ in a fixed interior interval, one of $m=k+2,k+3$
+has a CDF difference bounded above and below by constant multiples
+of $1/k$: use
+$\cos^2(m\theta)+\cos^2((m+1)\theta)\ge1-|\cos\theta|$.
+Choose its sign to make the desired count difference positive.
+
+Realize both auxiliary densities by exactly $M$ unit nodes, matching
+through the larger degree $d=k^2$, while retaining the original
+$h=[64M(k+1)^3]^{-1}$. The integral estimate
+\eqref{eq:moment-integral-variation} shows that these auxiliary
+moment functionals dominate
+$cM(d+1)^{-4}\operatorname{Var}_{[0,1]}p$ for $p\ge0$ on $[0,1]$.
+Lemma~\ref{lem:moment-inward-positivity}
+subtracts only $M D_dh=O(k^3)$ from this coefficient.
+Since $M$ grows exponentially whereas $k=\Theta(a)$, even
+$M/k^{11}$ tends to infinity. The resulting
+coefficient exceeds $1/2$ for large $a$. The design argument in
+Appendix~\ref{app:integer-moments} supplies the requested $M$ nodes
+on $[h,1]$. Applying \eqref{eq:entropy-moment-cdf} at degree $d$
+costs only $O(M/k^2)$, leaving a count difference $\Theta(M/k)$.
+Both packets still satisfy every original degree-$k$ requirement.
+
+For the global comparison choose rows
+$\eta\sqrt a\le J\le R\sqrt a$, with fixed $0<\eta<R$.
+On the stated subsequence the shifted upper window endpoint is
+$Y_+=25n+29/48$. These rows start at integer fronts. On each
+movable endpoint interval the invariant and the reference lower
+bound give ordinary density at least $e^{c_\eta a^{3/4}}$ after
+polynomial factors are absorbed. Rounding the weight up to an
+integer consequently moves an endpoint from $L+1/2$ by at most
+$e^{-c_\eta a^{3/4}}$. There are $O(a)$ steps per selected row
+before the window. Its upper-boundary cell therefore has
+\[
+  L_J=25n+\tfrac12+o(a^{-P}),\qquad
+  V_J=25n+1+o(a^{-P})
+\]
+for every fixed $P$. The normalized moment coordinate of $Y_+$
+tends uniformly to $5/24$, so the preceding interior construction
+applies to every selected cell.
+
+The two recursions agree until this block. Its least repair cutoff
+exceeds $Y_+$ by $91/48+o(1)>1$. Hence a changed packet affects
+neither another selected cell's incoming moments nor any endpoint
+choice needed to finish the window: for a front $L\le Y_+$ the
+movable endpoint lies below $Y_++1$. Unmodified cells use the same
+selector on the same moment problem. After processing, protection
+preserves all these atoms. Later histories may differ.
+Moreover every modified primary has shifted energy greater than
+$L_J$, and $L_J+1-Y_+=43/48+o(1)>0$. None of its positive-level
+descendants enters the window. Lower parent levels and their
+descendants agree in the two runs. The full state-count difference
+is therefore exactly the sum of the chosen primary differences.
+
+The selected spin band captures a fixed positive fraction of the
+Gaussian spin sum, so $\sum_JM_J=\Theta(N_w^{\mathrm{BTZ}})$.
+As $k_J=\Theta(c)$, the relative difference is $\Theta(c^{-1})$,
+which proves \eqref{eq:entropy-selector-difference} after taking
+logarithms. Deterministic frequency and sign choices, followed by
+the compact lex minimum in each auxiliary moment fiber, make two
+fixed prescriptions; elsewhere use the original rule. This proves
+absence of a common sharp inverse-$c$ coefficient for the entire
+admissible class. It computes no such coefficient, or its existence,
+for the adopted selector. The smoothed count has the same expansion
+for both prescriptions by \eqref{eq:entropy-smooth-matching}.
+
+\paragraph{Growing windows.}
+The full cell weights also give useful bounds for wider sharp windows.
+Write
+\begin{equation}
+  Y=E+w+\frac1{12}.
+  \label{eq:entropy-upper-endpoint}
+\end{equation}
+For $w\ge2$, $Y/a$ in a compact positive interval, and uniformly
+in $\delta\in[0,B)$,
+\begin{equation}
+  \begin{aligned}
+    S_w^{\mathrm{all}}(E)&=4\pi\sqrt{aY}-\frac12\log a+O(1),\\
+    S_w^{J=0}(E)&=4\pi\sqrt{aY}-\log a+O(1).
+  \end{aligned}
+  \label{eq:entropy-cell-log-counts}
+\end{equation}
+For the lower bound retain primaries in $[Y-3,Y]$ and count only
+complete cells. Since their widths lie between $1/2$ and $1$, the
+union of these cells has length bounded below, stays within bounded
+distance of $Y$, and lies inside the window. In central rows its
+weight is comparable to the reference integral. Summing
+$|J|\le\sqrt a$ gives $a^{-1/2}e^{S_a(Y)}$; retaining row zero
+gives $a^{-1}e^{S_a(Y)}$. These are valid lower bounds for the full
+state counts.
+
+For the upper bound count all primary packets below $Y-N$ for each
+descendant level $N$. The proof of
+\eqref{eq:entropy-primary-cumulative-bound} gives the all-spin bound.
+In a fixed interior spin cone its row version is
+$Ca^{-1}e^{2\pi\sqrt a(\sqrt{X+J}+\sqrt{X-J})}$, obtained by
+integrating over a bounded effective energy width near $X$.
+For total spin zero and $N\le\epsilon a$, choose $\epsilon>0$
+small enough that the parent spins $-\ell+m$ remain in this cone.
+Concavity then bounds the descendant sum by $G(\beta_0)$ times
+the row-zero scale at $Y$. Levels $N>\epsilon a$ and all initial
+parents lose an extensive action, which dominates their
+$e^{O(\sqrt a)}$ descendant factor. This proves both upper bounds
+and hence \eqref{eq:entropy-cell-log-counts}, even if the lower
+window endpoint lies in the initial region.
+
+In particular, at $E=\lambda c$ and $2\le w=o(c)$, either ensemble obeys
+\begin{equation}
+  \frac{S_w(\lambda c)}c
+     =2\pi\sqrt{\frac{\lambda}{3}}
+          +O\left(\frac wc+\frac{\log c}{c}\right).
+  \label{eq:entropy-leading-error}
+\end{equation}
+This follows by expanding the square root in
+\eqref{eq:entropy-cell-log-counts} with
+$Y=\lambda c+w+1/12$ and $a=(c-1)/12$.
+The upper-window shift is retained in that estimate because it can
+exceed a logarithmic correction. For the averaged DOS,
+\eqref{eq:entropy-dos-convention} subtracts $\log(2w)$ exactly.
+
+\subsection{Smoothed counts with a macroscopic gap}
+\label{app:entropy-positive-kappa}
+
+We prove the statements in Section~\ref{sec:entropy-positive-kappa}.
+Fix all construction parameters, including $R_0$, $R_{\mathrm{init}}$
+and the tail-degree constants, subject to Appendix~\ref{app:global-estimates};
+then fix a sufficiently small $\kappa>0$. Write
+$b=\kappa a$, $U=\vartheta a$, $d=\sqrt\kappa$ and
+$D=\sqrt\vartheta$, where $\vartheta=R_{\mathrm{init}}\kappa$.
+The degree in every initial row is $k=\lfloor aD\rfloor$.
+The near-gap results use the compact lexicographic selector.
+The prescribed first-level data have total weight at most fixed $M_*$
+and spins $|J|\le J_*$, with $J_*$ fixed and $b\ge J_*$.
+Constants and the lower threshold on $a$ may depend on these bounds
+and the fixed construction parameters.
+
+\paragraph{The vacuum coefficient and integer sampling.}
+Let $v_2(N)$ be the coefficient of $e^{-\beta N}$ in
+$V(\beta)$. The exact relation to the descendant coefficients is
+\[
+  v_2(N)=p_2(N)-2p_2(N-1)+p_2(N-2),
+\]
+where negative arguments have zero coefficient. The two-color
+Rademacher formula \cite[Theorem~4 and Lemma~2]{PribitkinWilliams2018}
+gives the principal term
+\begin{equation}
+  p_2(N)=\frac{\pi}{6(N-1/12)}
+      I_2\!\left(2\pi\sqrt{\frac{N-1/12}{3}}\right)
+      +O\!\left(N^C e^{\pi\sqrt{N/3}}\right).
+  \label{eq:entropy-partition-principal-bessel}
+\end{equation}
+In that series, a denominator $q$ divides the Bessel argument by
+$q$, and the finite phase sum has modulus at most $q$.
+For $2\le q\le\sqrt N$ this bounds the terms by a polynomial times
+the half-sized principal exponential. For $q>\sqrt N$, the
+small-argument estimate $I_2(z)=O(z^2)$ makes the remaining
+$O(q^{-2})$ bound summable. This justifies the error in
+\eqref{eq:entropy-partition-principal-bessel} at coefficient level.
+
+Apply the Bessel expansion to its principal term before taking
+the exact second difference. The arithmetic error stays
+exponentially smaller, whereas the leading second difference
+multiplies the $p_2$ asymptotic by $\pi^2/(3N)$.
+Consequently,
+\begin{equation}
+  \begin{aligned}
+    p_2(N)&=\frac{N^{-5/4}}{4\,3^{3/4}}
+        e^{2\pi\sqrt{N/3}}\bigl(1+O(N^{-1/2})\bigr),\\
+    v_2(N)&=\frac{\pi^2N^{-9/4}}{4\,3^{7/4}}
+        e^{2\pi\sqrt{N/3}}\bigl(1+O(N^{-1/2})\bigr).
+  \end{aligned}
+  \label{eq:entropy-kappa-partition-coefficients}
+\end{equation}
+An expansion of the principal Bessel term through any fixed order
+justifies the cancellation; a relative error estimate for $p_2$
+alone would not suffice.
+
+At a dimension center $t=cx$ an extensive distance below
+$\Delta_g=(1+\kappa)a$, a compact kernel sees only
+$\sum_{N\ge0}v_2(N)\phi(N-t)$. Every term has $N=t+O(1)$.
+Its common relative coefficient error is $O(t^{-1/2})$, so the
+integer sum remains exactly the periodization $P_\phi(t)$ in
+\eqref{eq:entropy-kappa-periodization}. This proves
+\eqref{eq:entropy-kappa-vacuum-count}. For the chosen bump with
+$w>1/2$, some integer is always in its positive interior;
+continuity and periodicity give a positive minimum for $P_\phi$.
+Its logarithm is therefore bounded, as used in the entropy formula.
+
+For a fixed Gaussian the same expansion holds on $|N-t|\le t/2$:
+the Taylor remainders are polynomial in $|N-t|$ and summable against
+a slightly wider Gaussian. The bound
+$v_2(N)\le e^{C\sqrt{N+1}}$ controls the complement by
+$e^{-\eta t^2}$. Nonvacuum leakage is also negligible. Indeed,
+complete tail cells, the integrated spin bound and the descendant
+bound give, for a dimension cutoff $Z\ge\Delta_g$,
+\begin{equation}
+  \#\{\text{nonvacuum states with }\Delta\le Z\}
+     \le C(1+a+Z)^C
+          e^{Ca+C\sqrt{a(1+Z)}+C\sqrt{1+Z}}.
+  \label{eq:entropy-kappa-global-envelope}
+\end{equation}
+The $Ca$ term includes all initial packets, whose weight is at most
+$\operatorname{poly}(a)e^{4\pi aD}$ by
+\eqref{eq:global-initial-variation}. For the tail part, a packet
+meeting the cutoff ends at most one unit above it; sum its full
+weight with \eqref{eq:entropy-integrated-spin-bound} and then use
+\eqref{eq:entropy-descendant-cumulative-bound}.
+All nonvacuum states lie at offset at least $\eta c$ from $t$.
+Multiplying the bound on successive unit bins by the Gaussian gives
+$e^{-\eta'c^2}$, including arbitrarily large positive offsets.
+Thus the vacuum formula applies to the full Gaussian count too.
+
+\paragraph{Stability under changes of the first level.}
+For an initial row
+$|J|\le T$, let $\Lambda_{a,J,V}$ be its continuous moment functional
+on the full normalized interval $[0,1]$, with $V\in[U,U+1]$.
+Let $\Lambda^{(1)}_{a,J,V}$ use the leading vacuum density on the
+same interval.
+
+\begin{lemma}[Stability of the initial moment forms]
+\label{lem:entropy-first-level-stability}
+With the preceding parameter choices, there are constants
+$\eta_*,C_*>0$ such that, uniformly over the allowed first-level
+data, initial rows and endpoints,
+\begin{equation}
+  \begin{gathered}
+  |\Lambda_{a,J,V}(p)-\Lambda^{(1)}_{a,J,V}(p)|
+       \le\epsilon_a\Lambda^{(1)}_{a,J,V}(p),\\
+  \epsilon_a=C_{\kappa,M_*,J_*}a^{C_*}e^{-\eta_*aD},
+  \qquad p\in\Pi_k,\quad p\ge0\text{ on }[0,1].
+  \end{gathered}
+  \label{eq:entropy-first-level-form-stability}
+\end{equation}
+The sufficient range \eqref{eq:global-kappa-choice} is unchanged.
+\end{lemma}
+
+\begin{proof}
+Relative to the scalar-unit initialization, set
+$\eta_a=\nu_{\mathrm{first}}-\delta_{(b,0)}$ and
+$v=\mathcal I_b[\eta_a]$. Linearity gives the complete change in
+the continuous response,
+\begin{equation}
+  \delta\rho_J
+     =-t(v)\delta_{J,0}\rho_b^\psi
+       +\bigl(R[v-t(v)\theta_b]\bigr)_J.
+  \label{eq:entropy-first-level-response}
+\end{equation}
+The first term is the direct anchor density on $[2b,3b]$.
+Since $\|\eta_a\|_{\TV}\le M_*+1$, the inverse, anchor and kernel
+estimates bound this response by
+$C(1+M_*)b^{C_*}\sqrt{\Ehat}\,e^{C_{\mathrm{ref}}b}$.
+The original initialization has the larger exponential rate
+\[
+  \zeta=4\pi\sqrt\kappa+C_{\mathrm{ref}}\kappa
+     <7\sqrt{R_0\kappa}\le\frac74D.
+\]
+Integration through a spin opening preserves this rate, since
+$\sqrt{\Ehat}\,\dd\omega_J
+\le(\Ehat-|J|)^{-1/2}\dd\Ehat$.
+Thus the full initialization response in each initial cell has
+total variation at most $C_{\kappa,M_*}a^{C_*}e^{a\zeta}$.
+
+Let $S_p$ be the maximum of $p$ on the upper quarter of the
+square-root interval. Chebyshev extrapolation gives
+$\|p\|_{\infty,[0,1]}\le C14^kS_p$. In that quarter,
+$\sqrt{(\Ehat-|J|)/a}\ge(3/4)\sqrt{15/16}\,D$.
+The leading density and the polynomial derivative bound therefore give
+\[
+  \Lambda^{(1)}_{a,J,V}(p)
+     \ge c_\kappa(k+1)^{-3}S_p
+            e^{3\pi\sqrt{15/16}\,aD}.
+\]
+Here \eqref{eq:moment-polynomial-integral} is applied on the upper
+quarter. Its polynomial cost does not change the exponential comparison.
+The response and the higher-denominator vacuum remainder are smaller
+as moment functionals because both
+\[
+  3\pi\sqrt{15/16}-\tfrac74-\log14>0,
+  \qquad
+  3\pi\sqrt{15/16}-2\pi-\log14>0.
+\]
+Choose $\eta_*$ smaller than these two margins. The remaining
+polynomial factors give \eqref{eq:entropy-first-level-form-stability}.
+This comparison does not require the signed cell density to be
+pointwise positive.
+\end{proof}
+
+\paragraph{Endpoint capacity and the integer selector.}
+The endpoint ceiling changes an initial row's integrated weight by
+less than one. Its density on $[U,U+1]$ is exponentially large,
+uniformly in the initial rows, so
+$0\le V_J-U\le C_\kappa a^C e^{-\eta aD}$.
+The moment comparison in
+\eqref{eq:entropy-first-level-form-stability} uses this same actual
+endpoint $V_J$ on both sides. For a fixed row its cell weight
+$M_{a,J}$ has logarithm $4\pi aD+O(\log a)$.
+Thus $h_J=[64M_{a,J}(k+1)^3]^{-1}$ is exponentially small, and the
+energy at $h_J$ is $b+\xi_{a,J}$ with
+$0<\xi_{a,J}=O(ah_J)\to0$.
+
+Write $\Lambda=\Lambda_{a,J,V_J}$ and use the normalized cell
+coordinate $s$. The initial polynomial inequality and
+Lemma~\ref{lem:moment-inward-positivity} give
+\begin{equation}
+  \Lambda(p)\ge\beta_{h,J}\operatorname{Var}_{[h_J,1]}p,
+  \qquad p\in\Pi_k,\quad p\ge0\text{ on }[h_J,1],
+  \qquad \beta_{h,J}\ge a^{-C}e^{\eta aD}.
+  \label{eq:entropy-inward-moment-bound}
+\end{equation}
+The inward restriction costs only $1/16$ in the coefficient of
+\eqref{eq:global-initial-reserve}. Define $\lambda_{a,J}$ as the
+largest real weight that can be subtracted at $h_J$ while leaving
+a positive functional on this degree-$k$ cone. The moments still
+come from the entire original cell.
+Lemma~\ref{lem:moment-endpoint-multiplicity} proves that the actual
+lexicographic multiplicity satisfies
+\begin{equation}
+  \left\lfloor(1-\beta_{h,J}^{-1})\lambda_{a,J}\right\rfloor
+       \le m_{a,J}\le\lambda_{a,J}.
+  \label{eq:entropy-first-level-capacity}
+\end{equation}
+In particular its relative error is at most
+$\beta_{h,J}^{-1}+\lambda_{a,J}^{-1}$.
+The elementary endpoint packing from the same lemma already gives
+$\lambda_{a,J}\ge\lfloor\beta_{h,J}/2\rfloor$.
+Hence rounding and the integer constraint change each fixed-row
+capacity by a relatively exponentially small amount.
+
+Here is the quadratic-form expression for that real capacity.
+Let $v_n(s)=(1,s,\ldots,s^n)^T$,
+$H_n=\Lambda[v_n v_n^T]$ and
+$H_n^+=\Lambda[(1-s)v_n v_n^T]$. Then
+\begin{equation}
+  \lambda_{a,J}=
+  \begin{cases}
+    [v_n(h_J)^TH_n^{-1}v_n(h_J)]^{-1},& k=2n,\\
+    [(1-h_J)v_n(h_J)^T(H_n^+)^{-1}v_n(h_J)]^{-1},& k=2n+1.
+  \end{cases}
+  \label{eq:entropy-capacity-quadratic-forms}
+\end{equation}
+For even degree, a nonnegative interval polynomial is a sum of
+squares plus $(s-h_J)(1-s)$ times a sum of squares. Endpoint
+subtraction affects only the first form. For odd degree the two
+factors are $s-h_J$ and $1-s$, so only the second form changes.
+The maximal permitted rank-one subtraction gives
+\eqref{eq:entropy-capacity-quadratic-forms}. These interval
+factorizations follow by mapping to $\cos\theta$ and factoring a
+nonnegative trigonometric polynomial as a squared modulus.
+Strict positivity in \eqref{eq:entropy-inward-moment-bound}
+ensures that the matrices being inverted are positive definite.
+The active test polynomials $q^2$ and $(1-s)q^2$ are nonnegative
+on the original $[0,1]$; thus the relative comparison in
+\eqref{eq:entropy-first-level-form-stability} applies to them.
+The other interval form is controlled by the inward inequality,
+without discarding any part of the input measure.
+
+\paragraph{The scalar capacity: exponential weight.}
+In row zero put $\Ehat=ax^2$, $d\le x\le D$.
+The reference measure, including its $\dd\Ehat/\Ehat$ factor, is
+\[
+  \rho^{(1)}_{a,0}(\Ehat)\dd\omega_0
+     =g(x)e^{4\pi ax}[1+O(a^{-1})]\dd x,
+  \qquad g(x)=\frac{(1-e^{-2\pi x})^2}{x}.
+\]
+The error is uniform on this fixed positive interval. Change to
+$y=4\pi a(D-x)$, and set
+$Y=4\pi a(D-d)$ and $C_a=e^{4\pi aD}/(4\pi a)$.
+The measure becomes $C_a g(D-y/(4\pi a))e^{-y}\dd y$ on $[0,Y]$.
+For the moment omit $g$. The orthonormal polynomials for
+$y^\alpha e^{-y}\dd y$ on $[0,\infty)$ are
+\[
+  p_m^{(\alpha)}(y)
+      =\frac{(-1)^m L_m^\alpha(y)}
+                    {\sqrt{\Gamma(m+\alpha+1)/m!}},
+  \qquad \alpha=0,1.
+\]
+Their positive leading coefficients fix the sign convention below.
+The generating function and orthogonality used here are the
+standard Laguerre identities \cite[Secs.~18.3, 18.9, 18.12]{NISTDLMF}.
+
+For $z>4$ define $r=r(z)\in(0,1)$ by
+$z=2+r+r^{-1}$ and $\Psi(z)=1+r-\log r$.
+The coefficient integral from
+$\sum_mL_m^\alpha(y)t^m=(1-t)^{-\alpha-1}e^{-yt/(1-t)}$
+has a saddle at $t=-r$. On $t=-re^{i\theta}$ the unique maximum
+of its real exponent is at $\theta=0$, with value $1+r$ and
+negative second derivative $(1-r)/(1+r)$. Thus
+\begin{equation}
+  L_n^\alpha(nz)
+    =\frac{(-1)^ne^{n\Psi(z)}}{\sqrt{2\pi n}}
+       (1+r)^{-\alpha-1/2}(1-r)^{-1/2}
+       [1+O(n^{-1})].
+  \label{eq:entropy-laguerre-saddle}
+\end{equation}
+All constants are uniform on compact subsets of $z>4$.
+
+The half-line measure can be used despite the finite interval.
+The same coefficient contour bounds
+$|L_m^\alpha(y)|\le C r^{-m}e^{yr/(1+r)}$ for $m\le n$ and
+$y\ge nz$. Writing
+$\mathcal K_n^{(\alpha)}(y,y')=\sum_{m=0}^np_m^{(\alpha)}(y)
+ p_m^{(\alpha)}(y')$, integration gives
+\begin{equation}
+  \int_{nz}^\infty\mathcal K_n^{(\alpha)}(y,y)
+                          y^\alpha e^{-y}\dd y
+       \le n^C e^{-n\mathcal J(z)},
+  \quad \mathcal J(z)=z-2\Psi(z)>0.
+  \label{eq:entropy-laguerre-projection-tail}
+\end{equation}
+Indeed, $\mathcal J(4)=0$ and
+$\mathcal J'(z)=(1-r)/(1+r)>0$.
+The left side bounds the operator norm of the discarded positive
+Gram form, so truncation changes capacities only relatively
+exponentially little. A bounded multiplier preserves this bound.
+
+The recurrence for the $p_m^{(\alpha)}$ has diagonal
+$2m+\alpha+1$ and off-diagonal $\sqrt{m(m+\alpha)}$.
+Choose any $q\in(r(z),1)$ with $z>2+q+q^{-1}$.
+The ratio recurrence then bounds
+$p_{m-1}^{(\alpha)}(nz)/p_m^{(\alpha)}(nz)\le q$ for $m\le n$
+and large $n$. Each fixed number of ratios down from degree $n$
+tends to $r(z)$ by \eqref{eq:entropy-laguerre-saddle}.
+The normalized reversed evaluation vector therefore converges in
+$\ell^2$ to $(1,r,r^2,\ldots)$, with a geometric bound on its tail.
+Consequently $\mathcal K_n^{(\alpha)}(nz,nz)$ is asymptotic to
+$p_n^{(\alpha)}(nz)^2/(1-r^2)$.
+
+For $k=2n$ the capacity without $g$ is
+$C_a/\mathcal K_n^{(0)}(Y,Y)$, hence
+\[
+  \lambda_{2n}^{\exp}
+    =\frac{n}{2a}(1-r^2)^2
+         e^{4\pi aD-2n\Psi(Y/n)}[1+o(1)].
+\]
+For $k=2n+1$ it is
+$C_a/[Y\mathcal K_n^{(1)}(Y,Y)]$.
+The additional factor relative to the even expression at the same
+$n$ is $(n+1)(1+r)^2/Y=r[1+o(1)]$.
+Equivalently replace $n$ by $k/2$ in the even expression.
+There is no remaining parity-dependent constant.
+Since $z\Psi'(z)=1+r$, differentiation at fixed $Y$ gives
+$\partial_k[-k\Psi(2Y/k)]=\log r$.
+Putting $k=aD-\{aD\}$ yields
+\begin{equation}
+  \log\lambda_k^{\exp}
+     =aH-\{aD\}\log r_{\mathrm{gap}}
+        +\log\!\left[\frac D4(1-r_{\mathrm{gap}}^2)^2\right]+o(1),
+  \label{eq:entropy-unweighted-capacity}
+\end{equation}
+where
+\begin{equation}
+  \begin{gathered}
+    z=8\pi(1-d/D),\qquad
+    r_{\mathrm{gap}}=\frac{2}{z-2+\sqrt{z(z-4)}},\\
+    H=D(4\pi-1-r_{\mathrm{gap}}+\log r_{\mathrm{gap}}),\qquad
+    4\pi\sqrt\kappa<H<4\pi\sqrt\vartheta.
+  \end{gathered}
+  \label{eq:entropy-kappa-rate-constants}
+\end{equation}
+To verify the stated bounds, $R_{\mathrm{init}}\ge16R_0>80$
+implies $4<z<8\pi$ and $r_{\mathrm{gap}}>1/(8\pi)$.
+Thus $D[4\pi-2-\log(8\pi)]<H<4\pi D$; the lower bound exceeds
+$4\pi d$ because $D/d>\sqrt{80}$.
+This also proves the bounds on $\epsilon_H$ in
+\eqref{eq:entropy-kappa-nonbtz-endpoint}.
+
+\paragraph{The scalar capacity: the multiplier.}
+A two-sided comparison with $g$ would not determine its bounded
+contribution to the logarithm. We compute the required inverse-form
+limit. Extend $g(D-y/(4\pi a))$ by the constant $g(d)$ for $y>Y$.
+The extension has a common strictly positive lower bound and a
+finite upper bound. In the Laguerre basis, reverse indices about
+$n$ and scale the Jacobi matrix by $n$. Regard the reversed operator
+as acting on $\ell^2(\Z)$ by adjoining a decoupled positive operator
+on the missing indices $i>n$. On finitely supported vectors its
+coefficients tend to those of the bilateral operator
+$2I+S+S^*$, where $S$ shifts the index by one. This implies strong
+resolvent convergence: apply the resolvent identity first to the
+dense set $(2I+S+S^*-z)u$, with $u$ finitely supported and
+$\Im z\ne0$, then use the uniform resolvent bound.
+
+All the Jacobi operators are nonnegative, so only $t\ge0$ enters
+their functional calculus. In the scaled variable $t=y/n$, the multipliers
+$g(\max\{D-nt/(4\pi a),d\})$ converge uniformly to
+$g(\max\{D-Dt/(8\pi),d\})$. Subtracting $g(d)$ leaves continuous
+functions with common compact support on this half-line; extend them
+continuously with compact support to $\R$. Functional calculus, approximating
+these functions by resolvent polynomials, therefore gives strong
+convergence of their multiplication operators in the reversed
+basis. Compression to indices $0,1,\ldots$ after this step gives
+the Toeplitz operator $T(\mathfrak g)$ with symbol
+\[
+  \mathfrak g(\theta)
+       =g\!\left(D-\frac{D}{8\pi}(2+2\cos\theta)\right).
+\]
+Pad each finite Gram matrix $A_n$ by a fixed positive scalar on
+the remaining indices. They have a common positive lower bound,
+so strong convergence also holds for the inverses, by
+$A_n^{-1}-T^{-1}=A_n^{-1}(T-A_n)T^{-1}$.
+Together with the strong convergence of the evaluation vectors,
+this determines the multiplier correction to the kernel.
+
+For clarity, its scalar value can be calculated directly. Define
+\[
+  \mathcal O(\zeta)=\exp\!\left[
+     \frac1{4\pi}\int_{-\pi}^{\pi}
+       \frac{e^{i\theta}+\zeta}{e^{i\theta}-\zeta}
+                \log\mathfrak g(\theta)\dd\theta\right],
+       \qquad |\zeta|<1.
+\]
+On the unit circle $|\mathcal O|^2=\mathfrak g$.
+Multiplication by $\mathcal O$ identifies the analytic-function
+norm weighted by $\mathfrak g$ with the ordinary Hardy norm.
+Its evaluation kernel at $r$ consequently has squared norm
+$[(1-r^2)|\mathcal O(r)|^2]^{-1}$.
+The capacity is therefore multiplied by $|\mathcal O(r)|^2$.
+The Poisson kernel identity
+\[
+  \frac{1-r^2}{1-2r\cos\theta+r^2}
+      =\frac{\sqrt{z(z-4)}}{z-2-2\cos\theta}
+\]
+and $t=2+2\cos\theta$ give the constants
+\begin{equation}
+  \begin{aligned}
+    g(x)&=\frac{(1-e^{-2\pi x})^2}{x},\qquad
+       s_*=D\left(1-\frac1{2\pi}\right),\\
+    \mathcal G&=\frac{\sqrt{z(z-4)}}\pi
+       \int_0^4\frac{\log g(D-Dt/(8\pi))}
+                         {(z-t)\sqrt{t(4-t)}}\dd t,\\
+    C_{\mathrm{sc}}&=\log\!\left[\frac D4(1-r_{\mathrm{gap}}^2)^2\right]+\mathcal G,\\
+    \chi&=\frac{2\pi\sqrt{(s_*-d)(D-d)}}d
+             \left(\frac1{\sqrt{s_*D}}-\frac1D\right)>0.
+  \end{aligned}
+  \label{eq:entropy-kappa-gap-constants}
+\end{equation}
+Here $\mathcal G=\log|\mathcal O(r_{\mathrm{gap}})|^2$.
+The evaluation is at positive $r_{\mathrm{gap}}$ because the
+Laguerre polynomials were given positive leading coefficients.
+
+The relative form error in
+\eqref{eq:entropy-first-level-form-stability}, the $O(a^{-1})$
+reference-density error, and the discarded tail in
+\eqref{eq:entropy-laguerre-projection-tail} preserve this inverse
+limit. The upper endpoint may be replaced by
+$D_V=\sqrt{V_0/a}$ while holding the integer degree fixed:
+$k-aD_V=-\{aD\}+O(V_0-U)$. Thus its exponentially small displacement
+does not alter the floor term, even near a degree crossing.
+The lower displacement from $h_0$ is also exponentially small.
+The saddle and evaluation-vector estimates are uniform on these
+shrinking neighborhoods. Finally
+\eqref{eq:entropy-first-level-capacity} transfers the capacity to
+the integer multiplicity. We have proved
+$\log m_{a,0}=aH-\{aD\}\log r_{\mathrm{gap}}+C_{\mathrm{sc}}+o(1)$,
+which is the scale $M_a$ in \eqref{eq:entropy-kappa-packet-scale}.
+Strong inverse convergence supplies $o(1)$ here, without a
+quantitative $O(a^{-1})$ rate.
+
+\paragraph{Fixed-spin response.}
+Let $j=|J|$ be fixed. In row $J$ use
+$x=\sqrt{\Ehat/a-j/a}$ and translate to $v=x+j/(2aD)$.
+The upper endpoint is $D+O(a^{-2})$ and the lower endpoint is
+$d+(j/(2a))(D^{-1}-d^{-1})+O(a^{-2})$.
+The reference exponent becomes
+\[
+  2\pi a\bigl(x+\sqrt{x^2+2j/a}\bigr)
+      =4\pi av+2\pi j(v^{-1}-D^{-1})+O(a^{-1}),
+\]
+while the amplitude tends to $g(v)$ with no additional
+order-one Jacobian. The preceding multiplier calculation applies
+to $g(v)e^{2\pi j(v^{-1}-D^{-1})}$.
+Writing $\ell_* =\sqrt{(s_*-d)(D-d)}$, its Poisson average in
+this variable uses the probability measure
+\[
+  \dd\varpi_d(v)
+    =\frac{\ell_*\dd v}
+        {\pi(v-d)\sqrt{(v-s_*)(D-v)}},\qquad s_*<v<D.
+\]
+The elementary arcsine integral gives
+\[
+  \int v^{-1}\dd\varpi_d(v)
+      =\frac1d\left(1-\frac{\ell_*}{\sqrt{s_*D}}\right),
+  \qquad \partial_dH=\frac{8\pi r_{\mathrm{gap}}}{1+r_{\mathrm{gap}}}.
+\]
+Thus the coefficient of $j$ in the capacity ratio is
+\[
+  \frac{\partial_dH}{2}(D^{-1}-d^{-1})
+      +2\pi\left(\int v^{-1}\dd\varpi_d-D^{-1}\right)
+       =-\chi.
+\]
+The simplification uses
+$\ell_*=(D-d)(1-r_{\mathrm{gap}})/(1+r_{\mathrm{gap}})$.
+This proves, with the integer transfer and endpoint displacement,
+\begin{equation}
+  \frac{m_{a,J}}{M_a}\longrightarrow e^{-\chi|J|},
+  \qquad \xi_{a,J}\longrightarrow0^+.
+  \label{eq:entropy-kappa-endpoint-atoms}
+\end{equation}
+The degree is common to all rows, so its floor phase cancels in
+this fixed-spin ratio. The initial data need not be invariant under
+$J\mapsto-J$: their effect on the forms is exponentially small,
+while the leading vacuum reference is even in $J$.
+
+\paragraph{Other atoms in a fixed gap neighborhood.}
+For a fixed row, let $P_J$ be the nonnegative extremal polynomial
+for the endpoint capacity, normalized by $P_J(h_J)=1$.
+Exact moments give the identity
+\begin{equation}
+  \sum_{s_i\ne h_J}P_J(s_i)=\lambda_{a,J}-m_{a,J}.
+  \label{eq:entropy-nonendpoint-moment-identity}
+\end{equation}
+A positive lower bound on $P_J$ is needed to turn this weighted
+sum into an atom count. It follows from the off-diagonal kernel,
+not merely from equivalence of quadratic-form norms.
+For a fixed physical offset $x=\Ehat-b\in[0,W]$, the Laguerre
+coordinate has displacement $y(x)-Y=-2\pi x/d+o(1)$.
+The normalized reversed evaluation vectors $w_n(y(x))$ converge
+uniformly to the same $(1,r_{\mathrm{gap}},r_{\mathrm{gap}}^2,\ldots)$
+as at $Y$, by the ratio bound used above. If $A_n$ is the multiplier
+Gram matrix, the endpoint-normalized kernel polynomial factors as
+\[
+  \frac{\mathcal K_{n,a}(y(x),Y)}{\mathcal K_{n,a}(Y,Y)}
+    =\frac{p_n(y(x))}{p_n(Y)}
+       \frac{w_n(y(x))^TA_n^{-1}w_n(Y)}
+            {w_n(Y)^TA_n^{-1}w_n(Y)}.
+\]
+Uniform upper and lower bounds on $A_n$ make the second factor
+tend uniformly to one. The saddle gives the first factor's limit
+$\exp[-2\pi x r_{\mathrm{gap}}/(d(1+r_{\mathrm{gap}}))]$.
+In the odd case the additional factor $y(x)/Y$ tends to one.
+Relative form perturbations change these kernel ratios by $o(1)$,
+using the same bounded evaluation norms. Consequently
+\begin{equation}
+  P_J(b+x)\longrightarrow
+     \exp\!\left[-\frac{4\pi r_{\mathrm{gap}}}{d(1+r_{\mathrm{gap}})}x\right]
+       \quad\text{uniformly on }[0,W],
+  \label{eq:entropy-gap-extremal-polynomial}
+\end{equation}
+where $P_J$ is now evaluated through the physical row coordinate.
+Equations~\eqref{eq:entropy-first-level-capacity} and
+\eqref{eq:entropy-nonendpoint-moment-identity} show that all other
+atoms in this row and band have total weight $o(m_{a,J})$.
+Protection ensures that later repairs do not change them or add
+atoms to this initial band.
+
+\paragraph{Uniform control of the spin sum.}
+Fixed-spin limits alone do not permit summing all rows. For
+$\gamma=|J|/a\le\kappa$, the dimensionless energy at normalized
+coordinate $s$ is
+\[
+  X_\gamma(s)=(1-s)\kappa+s\vartheta
+       -s(1-s)\bigl(\sqrt{\vartheta-\gamma}
+                          -\sqrt{\kappa-\gamma}\bigr)^2.
+\]
+It decreases with $\gamma$. Its action
+$\Phi_\gamma(s)=2\pi(\sqrt{X_\gamma(s)+\gamma}
+                         +\sqrt{X_\gamma(s)-\gamma})$
+is strictly smaller than $\Phi_0(s)$ for every $\gamma>0$.
+At zero spin,
+\[
+  \left.\partial_\gamma\Phi_\gamma(s)\right|_{\gamma=0}
+    =-\frac{2\pi(D-d)^2}{dD}
+             \frac{s(1-s)}{d+(D-d)s}.
+\]
+Choose $0<s_0<(s_*-d)/(D-d)$.
+For some $q_0>0$ and small $0<\gamma_0<\kappa/2$, this gives
+\[
+  \Phi_\gamma(s)\le4\pi[d+(D-d)s]-q_0\gamma(1-s),
+       \quad s\ge s_0,\quad 0\le\gamma\le\gamma_0.
+\]
+Use the nonnegative endpoint trial polynomial for the comparison
+exponential with slope $B_\gamma=4\pi(D-d)+q_0\gamma$.
+Its capacity has action
+$4\pi D-D\Psi(2B_\gamma/D)$, whose derivative in $\gamma$ is
+$-2q_0\Psi'(2B_\gamma/D)<0$. Its prefactors are bounded uniformly
+on this compact slope interval.
+
+The part $s<s_0$ also needs control. In the comparison variable
+$y=aB_\gamma(1-s)$, its lower cutoff obeys $y/n>4+\eta_0$.
+Cauchy--Schwarz for the projection kernel and
+\eqref{eq:entropy-laguerre-projection-tail} bound the fraction of
+the trial norm in this part by $a^C e^{-\eta_1a}$.
+The actual exponential exceeds the comparison there by at most
+$e^{q_0\gamma a}$. Shrink $\gamma_0$ until
+$q_0\gamma_0<\eta_1/2$; this omitted norm is still exponentially
+small. The bounded reference prefactors and
+\eqref{eq:entropy-first-level-form-stability} now give trial
+polynomials $P_{a,J}$, normalized to one at the left endpoint, with
+\begin{equation}
+  \Lambda_{a,J}(P_{a,J})
+      \le C M_a e^{-\chi_1|J|},
+      \qquad |J|\le\gamma_0a,\qquad \chi_1>0.
+  \label{eq:entropy-small-spin-trial-bound}
+\end{equation}
+Their values on a fixed physical band $[b,b+W]$ have a uniform
+positive lower bound by the same exterior kernel ratios.
+Thus \eqref{eq:entropy-small-spin-trial-bound} bounds all atoms
+there, not only the endpoint multiplicity, by
+$C_WM_a e^{-\chi_1|J|}$.
+
+For $\gamma_0\le\gamma\le\kappa$, compactness and the strict
+action inequality give $\Phi_\gamma\le\Phi_0-\eta_2$ on the
+whole interval. The scalar trial polynomial therefore has row
+norm at most $M_a a^C e^{-\eta_2a}$.
+This remains true at a spin opening: in the square-root coordinate
+the integrable threshold measure has at most a polynomial cost,
+and the signed correction is bounded as a form.
+For $\kappa<\gamma\le\kappa+W/a$ the row starts at zero
+square-root coordinate and
+$X_\gamma(s)=\gamma+(\vartheta-\gamma)s^2$.
+This map joins continuously at $\gamma=\kappa$, preserving a
+fixed action gap. More distant rows cannot contribute to the band.
+
+At such an opening, $[b,b+W]$ occupies $s=O_W(a^{-1/2})$.
+The scalar trial's zeros stay a fixed distance from $s=0$:
+the Christoffel--Darboux formula writes its polynomial factor as
+a Laguerre combination with one exterior root $Y$; the remaining
+roots interlace the Laguerre roots and are at most $4n+O(1)$.
+The latter bound follows also from row sums of the Laguerre Jacobi
+matrix. Since $Y/n>4$ by a fixed margin, the zeros in $s$ are
+bounded below by some $s_{\min}>0$ independent of $a$.
+The product over $O(a)$ zeros bounds the trial from below by
+$e^{-C_W\sqrt a}$ on the physical band. Its odd-degree factor
+$1-s$ obeys the same bound. Summing the $O(a)$ macroscopic rows
+therefore gives at most $M_a a^C e^{-\eta_2a/2+C_W\sqrt a}=o(M_a)$.
+
+Now truncate to finitely many spins, use
+\eqref{eq:entropy-kappa-endpoint-atoms} and
+\eqref{eq:entropy-gap-extremal-polynomial}, and remove the spin
+truncation using the geometric majorant and macroscopic bound.
+The primary measure at offsets $x=\Delta-\Delta_g$ divided by
+$M_a$ converges against every compact continuous test function to
+$\coth(\chi/2)\delta_0$. Only finitely many descendant levels
+contribute on a fixed compact offset interval. Their convolution
+therefore gives \eqref{eq:entropy-kappa-gap-count}.
+The prescribed first level contributes exactly
+$d_{\mathrm{first}}\mathcal B_\phi(u)$, independently of its spins
+because all total spins are counted. It and the vacuum descendants
+are $o(M_a)$. For the bump with $w>1/2$ and $u\ge0$, a nonnegative
+integer lies in its positive support, so $\mathcal B_\phi(u)>0$;
+taking logarithms proves \eqref{eq:entropy-kappa-gap-entropy}.
+The available remainder is $o(M_a)$ and does not identify the
+bounded first-level contribution as a controlled next term.
+
+\paragraph{A cumulative bound and the Gaussian near-gap limit.}
+The preceding trial polynomials give more than a fixed-band bound.
+Their zeros in the normalized coordinate satisfy $s_i\ge s_{\min}>0$
+uniformly over the small-spin comparison slopes and the scalar
+trial. The product over at most $O(a)$ zeros gives
+$P(s)\ge e^{-Cas}$ for $0\le s\le s_{\min}/2$.
+For $|J|\le\gamma_0a$ and a physical band $[b,b+X]$,
+$s\le CX/a$. Combining this with
+\eqref{eq:entropy-small-spin-trial-bound} and exact positive node
+moments gives
+\[
+  Q_{a,J}([b,b+X])\le C M_a e^{-\chi_1|J|+CX},
+       \qquad 0\le X\le\epsilon_0a.
+\]
+Here $\epsilon_0>0$ is small and fixed. For the remaining rows,
+the weaker coordinate bound $s\le C\sqrt{X/a}$ gives a loss
+$e^{C\sqrt{aX}}$, while their norms have the strict loss
+$e^{-\eta_2a}$. Choose
+$\epsilon_0<(R_0-1)\kappa$ and $\epsilon_0<\vartheta-\kappa$
+so that all relevant rows are initial rows, and decrease it until
+$C\sqrt{\epsilon_0}<\eta_2/2$.
+The action gap extends continuously through openings up to
+$\gamma=\kappa+\epsilon_0$. The sum of these rows is bounded by
+$M_a a^C e^{-\eta_2a/2}$. Summing the small-spin geometric series
+and adding the at most $M_*$ prescribed primaries proves the
+primary cumulative bound $C M_a e^{CX}$ in this band.
+
+Let $\mathsf M_a(X)$ count all nonvacuum states whose dimensions
+lie in $[\Delta_g,\Delta_g+X]$. Convolution with descendants costs
+only $\sum_Np_2(N)e^{-LN}=G(L)$ after increasing $L>0$.
+For $X\ge\epsilon_0a$, the global bound
+\eqref{eq:entropy-kappa-global-envelope} is at most $Ce^{LX}$:
+use $a\le X/\epsilon_0$ to absorb its square roots and polynomial
+factors. Since $M_a\ge1$ eventually, both ranges give
+\begin{equation}
+  \mathsf M_a(X)\le C M_a e^{LX},\qquad X\ge0,
+  \label{eq:entropy-kappa-gap-tail}
+\end{equation}
+with $C,L$ independent of large $a$, $X$ and the bounded first-level
+data. This controls every actual nonvacuum atom, including ones
+away from the endpoint levels.
+
+For a fixed Gaussian the normalized contribution above offset $R$
+is bounded by
+\[
+  C\sum_{m\ge\lfloor R\rfloor}e^{L(m+1)}
+       \sup_{x\in[m,m+1]}\phi(x-u),
+\]
+which tends to zero uniformly in large $a$ as $R\to\infty$.
+Thus the compact-offset limit can be integrated against the full
+Gaussian. Vacuum descendants contribute $e^{O(\sqrt a)}$ after
+Gaussian weighting: use
+$\sqrt N\le\sqrt{\Delta_g}+\sqrt{|N-\Delta_g|}$ and the
+coefficient bound above. They remain negligible compared with
+$M_a$. This proves the fixed-Gaussian version of
+\eqref{eq:entropy-kappa-gap-count} and its entropy, with the same
+$o(1)$ precision.
+
+\paragraph{Descendants in the intermediate region.}
+Set $X_a=a(\epsilon-\kappa)$ for fixed $\epsilon>\kappa$.
+Count only descendants of the endpoint levels in rows $|J|\le b$.
+Their inward energy shifts tend uniformly to zero: the initial
+cell weights have a uniform exponential lower bound, so the
+formula for $h_J$ gives $\sup_{|J|\le b}\xi_{a,J}\le a^Ce^{-\eta a}$.
+The spin bounds just proved imply
+$\sum_{|J|\le b}m_{a,J}=M_a[\coth(\chi/2)+o(1)]$.
+For a compact kernel, apply
+\eqref{eq:entropy-kappa-partition-coefficients} to
+$N=X_a+O_\phi(1)$ and use the uniform shift bound. This gives
+\begin{equation}
+  \begin{aligned}
+    N_\phi^{\mathrm{gap}}(a\epsilon-1/12)
+      ={}&\frac{M_a\coth(\chi/2)}{4\,3^{3/4}}
+          X_a^{-5/4}e^{2\pi\sqrt{X_a/3}}\\
+       &\times\bigl[P_\phi(X_a)+o(1)\bigr].
+  \end{aligned}
+  \label{eq:entropy-kappa-descendant-lower-bound}
+\end{equation}
+For a fixed Gaussian, the coefficient bound and quadratic decay
+justify the same expansion, as in the vacuum calculation above.
+This is a contribution to the positive full spectrum, so
+$N_\phi\ge N_\phi^{\mathrm{gap}}$.
+When $P_\phi(X_a)$ has a uniform positive lower bound, comparison
+with the continuous BTZ reference gives
+\begin{equation}
+  \begin{aligned}
+    \log\frac{N_\phi(a\epsilon-1/12)}
+                  {N_\phi^{\mathrm{BTZ}}(a\epsilon-1/12)}
+      \ge{}&a(H-4\pi\sqrt\epsilon)
+          +\frac{2\pi}{\sqrt3}\sqrt{a(\epsilon-\kappa)}\\
+       &-\frac34\log a-C.
+  \end{aligned}
+  \label{eq:entropy-kappa-nonbtz-bound}
+\end{equation}
+Indeed, Appendix~\ref{app:entropy-reference-expansion}, uniformly
+at $\lambda_a=(a\epsilon-1/12)/(12a+1)$, gives reference logarithm
+$4\pi a\sqrt\epsilon-\tfrac12\log a+O(1)$.
+The descendant prefactor supplies $-\tfrac54\log a$;
+subtracting produces $-\tfrac34\log a$.
+The floor phase and the exact cylinder-energy shift affect only
+bounded terms. The chosen bump with $w>1/2$, and every fixed
+Gaussian, satisfy the sampling condition. Dividing by $a$ proves
+Proposition~\ref{prop:entropy-kappa-nonbtz}. At
+$\epsilon=\epsilon_H$ the positive $\sqrt a$ term still forces
+the ratio to diverge. No matching upper bound for the full
+intermediate profile follows from this subfamily of states.
+
+\paragraph{Transfer above the initial scale.}
+Fix a compact range with $12\lambda\ge\vartheta+\eta$, where
+$\eta>0$, and set $Y_0=\lambda c+1/12$ exactly.
+The front and short-cell rules in \eqref{eq:entropy-tail-contract}
+still hold, but now $T$ and $U$ grow linearly with $a$.
+The initial weight must therefore be estimated afresh.
+At $W=U+1$, \eqref{eq:global-initial-variation} bounds it by a
+polynomial times the sum of
+$e^{4\pi\sqrt{a(U+1)}}$ and
+$e^{a(4\pi\sqrt\kappa+C_{\mathrm{ref}}\kappa)}$.
+The admissibility inequalities make the second exponent smaller
+than $4\pi aD$. Summing the $O(a)$ initial rows and adding the
+bounded prescribed weight yields
+$M_{\mathrm{init}}\le C_{\kappa,M_*,J_*}a^Ce^{4\pi aD}$.
+For a compact kernel at $E=\lambda c$, all their descendants thus
+contribute at most
+\begin{equation}
+  C_{\kappa,M_*,J_*}\operatorname{poly}(a)
+     \exp\!\left(4\pi a\sqrt\vartheta+O(\sqrt a)\right).
+  \label{eq:entropy-kappa-initial-descendants}
+\end{equation}
+Here \eqref{eq:entropy-descendant-cumulative-bound} bounds all
+allowed levels by $e^{O(\sqrt a)}$. The target action
+$S_a(Y_0)$ exceeds $4\pi aD$ by a fixed positive multiple of $a$,
+so these descendants are negligible, including those which reach
+the observation window. The vacuum module is smaller still.
+
+Choose fixed $0<\eta'<\eta/4$ small enough that for
+$N\le\eta'a$, the parent centers $Y_N=Y_0-N$ remain above
+$U$ by an extensive margin. On every central row
+$|J|\le Y_N/2$, the reference dominates $H_a$ exponentially:
+the smallest reference exponent in that cone has coefficient
+$2\pi(\sqrt{3/2}+\sqrt{1/2})>7$.
+Thus the current cell measure is positive there. Equations
+\eqref{eq:entropy-cell-derivatives} and
+\eqref{eq:entropy-uniform-polynomial-error} apply unchanged to
+the smooth test function, with constants independent of these
+cells. Exact moments bound the error by $C_PM_na^{-P}$.
+Summing cell weights with the reference Gaussian spin bound gives
+$C_Pa^{-P-1/2}e^{S_a(Y_N)}$.
+The excluded spins have an extensive action loss, with their
+threshold measures integrated using
+\eqref{eq:entropy-integrated-spin-bound}.
+
+Concavity then bounds the sum of all retained errors by
+\[
+  C_Pa^{-P-1/2}e^{S_a(Y_0)}
+                  \sum_{N\ge0}p_2(N)e^{-\beta_0N}
+     =C_Pa^{-P-1/2}e^{S_a(Y_0)}G(\beta_0).
+\]
+For $N>\eta'a$, tail parents lie at least $\eta'a-O_\phi(1)$
+below the target. The complete-cell envelope bounds their primary
+action by $S_a(Y_0-\eta'a+O_\phi(1))$, with polynomial losses.
+The full descendant factor is $e^{O(\sqrt a)}$, leaving an
+extensive deficit. Initial parents have already been bounded by
+\eqref{eq:entropy-kappa-initial-descendants}. The same split
+controls the reference tail. A positive subinterval of the kernel
+and $|J|\le\sqrt a$ give reference lower bound
+$C^{-1}a^{-1/2}e^{S_a(Y_0)}$.
+This proves every fixed relative inverse-power accuracy for
+transfer to the integer-spin reference.
+
+For its spin integral, the explicit derivative bound
+\eqref{eq:entropy-poisson-derivative-bound} is uniform on this
+parent-energy compact. Choose more than $2P$ derivatives in
+\eqref{eq:entropy-poisson-error} and sum descendants with the
+same majorant. The exact continuous-spin transform is still
+\eqref{eq:entropy-reference-btz}, with physical $c=12a+1$.
+Appendix~\ref{app:entropy-reference-expansion} therefore proves
+Proposition~\ref{prop:entropy-kappa-btz}, including its identical
+entropy coefficients at every fixed finite order.
+
+For a fixed Gaussian, fix the requested order $P$ and cut off
+at offsets $R_a=A_P\sqrt{\log a}$, with a smooth transition up
+to $2R_a$. Its derivative norms of any fixed order remain bounded.
+The number of relevant cells is $O(R_a)$ per row and their total
+unweighted mass grows by at most $e^{C R_a}$ relative to the
+central scale. Increasing the fixed polynomial approximation
+order absorbs this factor. In the remaining band
+$R_a<|s|<\epsilon a$, choose $\epsilon$ small enough to retain
+the extensive margin above $U$. Unit-bin complete-cell and
+descendant estimates cost at most $a^Ce^{C|s|}$ relative to the
+central scale. Taking $A_P$ large makes the Gaussian-weighted
+sum $O(a^{-P})$. For $|s|\ge\epsilon a$,
+\eqref{eq:entropy-kappa-global-envelope}, with the analogous
+vacuum and reference bounds, has logarithm at most
+$C(a+\sqrt{a s_+}+\sqrt{s_+})+C\log(1+a+s_+)$.
+Quadratic Gaussian decay dominates this uniformly, including the
+initial weight $e^{O(a)}$ and arbitrarily large positive offsets.
+The far contribution is smaller than every fixed inverse power.
+This completes the fixed-Gaussian high-energy proof.
+
+All these limits keep the kernel, $\kappa$ and the construction
+parameters fixed. The proofs give no quantitative inverse-$a$
+near-gap expansion, full intermediate profile, or uniform result
+as the high-energy margin closes or $\kappa\to0$.

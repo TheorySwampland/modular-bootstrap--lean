@@ -1,5 +1,9 @@
 # 当前状态
 
+## Upstream 复核
+
+2026-09-26 已对照最新 upstream/main `9116027bf2876591a0283459e8a1dd0d26270f43`，详见 [版本差异](upstream-comparison-2026-09-26.md)。下方完成记录对应固定版本 `c4e141e`。新版 Theorem 2.2 和 Proposition 2.3 将中心荷从离散序列扩展到全部充分大的实数；现有最终接口尚未覆盖这一范围。正文另加入有界首能级自旋与重数的统一自由度。熵公式、误差阶数及原有参数范围内的证明未发现冲突；本轮没有修改 Lean 证明或变更采用版本。
+
 ## 当前任务
 
 2026-09-23，Proposition 2.3 的最终 Lean 定理已闭合并直接编译通过。入口为 [SmoothEntropy.lean](../output/BTZEntropy/SmoothEntropy.lean)，公开声明是 `BTZEntropy.smoothBTZFamily_fixedCutoff` 与 `BTZEntropy.smoothBTZFamily_exists`。前者给出明确的实际 selector 类和谱族，后者给出存在性表述；二者只要求固定 cutoff 为正，没有待调用者提供的构造或解析前提。

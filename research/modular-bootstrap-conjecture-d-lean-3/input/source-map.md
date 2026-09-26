@@ -1,6 +1,6 @@
 # 数学来源
 
-本单元已完成当前参考论文的 [Theorem 2.2](theorem.md)，继续形式化 [Proposition 2.3：平滑 BTZ 熵](entropy.md)。二者采用 upstream `chimingchang/modular-bootstrap` 的固定提交 `c4e141e2159d44db5008f6993bbd9e0cd71212c9`；熵结果在独立的 `BTZEntropy` 库中组织，按需复用已有证明。继承的 marker 构造来自[原始中文评论](source/marker.md)，它是已有 Lean 工程的数学背景。题面、参考证明和论文原文保存在 `source/`，当前目标与继承来源分别标注如下。
+本单元已完成固定参考版本的 [Theorem 2.2](theorem.md) 与 [Proposition 2.3：平滑 BTZ 熵](entropy.md)。二者采用 upstream `chimingchang/modular-bootstrap` 的固定提交 `c4e141e2159d44db5008f6993bbd9e0cd71212c9`；熵结果在独立的 `BTZEntropy` 库中组织，按需复用已有证明。2026-09-26 对最新 `9116027b` 的[差异复核](../work/upstream-comparison-2026-09-26.md)发现新增全部实中心荷的范围；这一更新尚未纳入正式目标。继承的 marker 构造来自[原始中文评论](source/marker.md)，它是已有 Lean 工程的数学背景。题面、参考证明和论文原文保存在 `source/`，当前目标与继承来源分别标注如下。
 
 ## 当前目标
 

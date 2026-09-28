@@ -13,7 +13,7 @@ the existing physical reference transform and absolute Fourier summability.
 
 noncomputable section
 
-open MeasureTheory ConjectureD.Analytic
+open MeasureTheory GapFamily.Analytic
 open scoped FourierTransform
 
 namespace BTZEntropy

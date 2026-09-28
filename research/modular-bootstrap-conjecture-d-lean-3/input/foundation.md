@@ -12,13 +12,13 @@ F(\tau)=\sqrt{\operatorname{Im}\tau}\,|\eta(\tau)|^2Z(\tau).
 
 论文的 canonical vacuum completion 给出带正确真空模的模函数。非真空部分包含阈值系数 \(-6\) 和支撑于 \(\widehat E\ge|J|\) 的有符号连续测度。Appendix A 推导 canonical completion、核估计及对有限有符号种子的热延拓。
 
-Lean 的 `ConjectureD/Analytic/` 按 Bessel、Poincare、Cusp、Modular、Spatial 等数学主题组织这些基础。连续密度和核估计对实数 \(a\) 直接陈述；自然数指标用于级数、矩阶和递归步骤。
+Lean 的 `GapFamily/Analytic/` 按 Bessel、Poincare、Cusp、Modular、Spatial 等数学主题组织这些基础。连续密度和核估计对实数 \(a\) 直接陈述；自然数指标用于级数、矩阶和递归步骤。
 
 ## 局部修补
 
 对固定 \(B>0\)，有限带上的逆将目标有符号测度变为可模完成的种子。threshold anchor 在 \((\widehat E,J)=(0,0)\) 的系数为一，在 \(0<\widehat E\le B\) 没有谱测度。二者组合得到精确局部修补：目标有限带被精确修改，阈值由 anchor 单独控制，外部误差具有定量密度与热界。
 
-原文为 [§3](source/paper/sections/03-local-repair.tex) 和 [Appendix B](source/paper/appendices/B-inversion-repair.tex)。这些输入由 `ConjectureD/Construction/` 中的参考谱、局部修补和尾部数据接口使用。
+原文为 [§3](source/paper/sections/03-local-repair.tex) 和 [Appendix B](source/paper/appendices/B-inversion-repair.tex)。这些输入由 `GapFamily/Construction/` 中的参考谱、局部修补和尾部数据接口使用。
 
 ## 极限
 

@@ -7,7 +7,7 @@ noncomputable section
 namespace BTZEntropy
 
 open Set MeasureTheory
-open ConjectureD.Analytic ConjectureD.Analytic.CosRootLaplace
+open GapFamily.Analytic GapFamily.Analytic.CosRootLaplace
 
 /-- One hyperbolic-cosine term of the chiral reference transform. -/
 def complexChiralCoshLaplace (a : ℝ) (z : ℂ) (u : ℝ) : ℂ :=

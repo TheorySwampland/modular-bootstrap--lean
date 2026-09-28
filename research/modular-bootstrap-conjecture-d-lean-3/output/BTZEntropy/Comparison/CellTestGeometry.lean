@@ -15,7 +15,7 @@ noncomputable section
 
 open Set
 open scoped ContDiff
-open ConjectureD.Construction
+open GapFamily.Construction
 
 namespace BTZEntropy.Comparison
 

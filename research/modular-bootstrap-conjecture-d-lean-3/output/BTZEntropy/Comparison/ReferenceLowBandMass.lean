@@ -1,5 +1,5 @@
 import BTZEntropy.Comparison.ReferenceMass
-import ConjectureD.Analytic.Foundation.VacuumRemainder
+import GapFamily.Analytic.Foundation.VacuumRemainder
 
 /-! Ordinary leading-reference mass down to zero energy. The four-seed
 vacuum cancellation retains a factor of energy, making the scalar integral
@@ -8,7 +8,7 @@ against `dE / E` finite as well as every nonzero-spin opening edge. -/
 noncomputable section
 
 open Set MeasureTheory Real
-open ConjectureD.Analytic ConjectureD.Construction
+open GapFamily.Analytic GapFamily.Construction
 open scoped BigOperators
 
 namespace BTZEntropy.Comparison

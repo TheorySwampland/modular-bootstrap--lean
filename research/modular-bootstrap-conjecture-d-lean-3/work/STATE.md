@@ -6,9 +6,9 @@
 
 | 结果 | 最终声明 | 已证明内容 |
 | --- | --- | --- |
-| Theorem 2.2(i) | `ConjectureD.proportionalGapFamilyExists` | 每个充分小固定 \(\kappa>0\) 的实参数族，精确 shifted gap \(\kappa a\)，维数比趋于 \((1+\kappa)/12>1/12\) |
-| Theorem 2.2(ii) | `ConjectureD.fixedGapFamilyExists` | 每个固定 \(\delta\ge0\) 的实参数族，精确 shifted gap \(\delta\)，含零端点及两个实变量极限 |
-| Theorem 2.2 | `ConjectureD.gap_families` | 两部分合并结论 |
+| Theorem 2.2(i) | `GapFamily.proportionalGapFamilyExists` | 每个充分小固定 \(\kappa>0\) 的实参数族，精确 shifted gap \(\kappa a\)，维数比趋于 \((1+\kappa)/12>1/12\) |
+| Theorem 2.2(ii) | `GapFamily.fixedGapFamilyExists` | 每个固定 \(\delta\ge0\) 的实参数族，精确 shifted gap \(\delta\)，含零端点及两个实变量极限 |
+| Theorem 2.2 | `GapFamily.gap_families` | 两部分合并结论 |
 | Proposition 2.3 | `BTZEntropy.smoothBTZEntropy_fixedGap` | 每个固定 \(\delta\ge0\) 的同一谱族满足两条 gap 极限，且对所有平滑核均有完整态计数正性、指定 BTZ 系数及每个有限阶的一致余项 |
 | 固定 cutoff 强结论 | `BTZEntropy.smoothBTZFamily_fixedCutoff`、`smoothBTZFamily_exists` | 对整个 gap 带 \([0,B)\) 及实际非空可容许节点选择类一致 |
 
@@ -16,7 +16,7 @@
 
 ## 结构
 
-`ConjectureD` 包含谱类、character、局部修补、整数矩匹配、递归和 Theorem 2.2。`BTZEntropy` 单向依赖它，包含完整态观测量、固定 cutoff 谱族、离散到参考谱的比较、真实 BTZ 鞍点与 Proposition 2.3。
+`GapFamily` 包含谱类、character、局部修补、整数矩匹配、递归和 Theorem 2.2。`BTZEntropy` 单向依赖它，包含完整态观测量、固定 cutoff 谱族、离散到参考谱的比较、真实 BTZ 鞍点与 Proposition 2.3。
 
 公共中心荷为 `gapFamilyCharge (a : ℝ) = 12 * a + 1`。存在门槛及渐近门槛均为实数；单元编号、矩阶与 descendant 层级为自然数。实际构造、误差接口、参考比较和最终极限使用同一实参数。证明连接见 [entropy-architecture.md](entropy-architecture.md)。
 

@@ -6,5 +6,5 @@ defaultTargets = ["Supplement"]
 name = "Supplement"
 
 [[require]]
-name = "conjecture_d"
+name = "modular_bootstrap"
 path = "../../output"

@@ -44,9 +44,9 @@ theorem qParam_thermalPoint (β : ℝ) (hβ : 0 < β) (h : ℝ) :
   ring
 
 theorem qPower_thermalPoint (β : ℝ) (hβ : 0 < β) (r : ℝ) :
-    ConjectureD.qPower r (thermalPoint β hβ) = (Real.exp (-β * r) : ℂ) := by
+    GapFamily.qPower r (thermalPoint β hβ) = (Real.exp (-β * r) : ℂ) := by
   rw [Complex.ofReal_exp]
-  unfold ConjectureD.qPower thermalPoint
+  unfold GapFamily.qPower thermalPoint
   congr 1
   push_cast
   have hπ : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
@@ -92,58 +92,58 @@ theorem eta_thermalPoint (β : ℝ) (hβ : 0 < β) :
 
 /-- The physical chiral primary character includes its exact cylinder ground energy. -/
 theorem primaryCharacter_thermalPoint (β : ℝ) (hβ : 0 < β) (c h : ℝ) :
-    ConjectureD.primaryCharacter c h (thermalPoint β hβ) =
+    GapFamily.primaryCharacter c h (thermalPoint β hβ) =
       ((Real.exp (-β * (h - c / 24)) * descendantEuler β : ℝ) : ℂ) := by
-  unfold ConjectureD.primaryCharacter
+  unfold GapFamily.primaryCharacter
   rw [qPower_thermalPoint, eta_thermalPoint, ← Complex.ofReal_div]
   apply congrArg Complex.ofReal
-  have hexp : Real.exp (-β * (h - ConjectureD.shift c / 2)) /
+  have hexp : Real.exp (-β * (h - GapFamily.shift c / 2)) /
       Real.exp (-β / 24) = Real.exp (-β * (h - c / 24)) := by
     rw [← Real.exp_sub]
     congr 1
-    unfold ConjectureD.shift
+    unfold GapFamily.shift
     ring
   rw [div_mul_eq_div_div, div_inv_eq_mul, hexp]
 
 /-- The vacuum character removes the level-one null module and keeps the full
 finite-charge vacuum energy. -/
 theorem vacuumCharacter_thermalPoint (β : ℝ) (hβ : 0 < β) (c : ℝ) :
-    ConjectureD.vacuumCharacter c (thermalPoint β hβ) =
+    GapFamily.vacuumCharacter c (thermalPoint β hβ) =
       ((Real.exp (β * c / 24) * (1 - Real.exp (-β)) * descendantEuler β : ℝ) : ℂ) := by
-  unfold ConjectureD.vacuumCharacter
+  unfold GapFamily.vacuumCharacter
   rw [qPower_thermalPoint, qPower_thermalPoint, eta_thermalPoint]
   simp only [mul_one]
   rw [← Complex.ofReal_one, ← Complex.ofReal_sub, ← Complex.ofReal_mul,
     ← Complex.ofReal_div]
   apply congrArg Complex.ofReal
-  have hexp : Real.exp (-β * (-ConjectureD.shift c / 2)) /
+  have hexp : Real.exp (-β * (-GapFamily.shift c / 2)) /
       Real.exp (-β / 24) = Real.exp (β * c / 24) := by
     rw [← Real.exp_sub]
     congr 1
-    unfold ConjectureD.shift
+    unfold GapFamily.shift
     ring
   rw [div_mul_eq_div_div, div_inv_eq_mul, mul_div_right_comm, hexp]
 
 theorem primaryCharacter_product_thermalPoint (β : ℝ) (hβ : 0 < β)
     (c : ℝ) (p : ℝ × ℝ) :
-    ConjectureD.primaryCharacter c p.1 (thermalPoint β hβ) *
-      star (ConjectureD.primaryCharacter c p.2 (thermalPoint β hβ)) =
-      ((Real.exp (β * c / 12) * Real.exp (-β * ConjectureD.dimension p) *
+    GapFamily.primaryCharacter c p.1 (thermalPoint β hβ) *
+      star (GapFamily.primaryCharacter c p.2 (thermalPoint β hβ)) =
+      ((Real.exp (β * c / 12) * Real.exp (-β * GapFamily.dimension p) *
         descendantEuler β ^ 2 : ℝ) : ℂ) := by
   rw [primaryCharacter_thermalPoint, primaryCharacter_thermalPoint]
   simp only [Complex.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul]
   apply congrArg Complex.ofReal
   rw [← Real.exp_add]
-  have he : β * c / 12 + -β * ConjectureD.dimension p =
+  have he : β * c / 12 + -β * GapFamily.dimension p =
       -β * (p.1 - c / 24) + -β * (p.2 - c / 24) := by
-    unfold ConjectureD.dimension
+    unfold GapFamily.dimension
     ring
   rw [he, Real.exp_add]
   ring
 
 theorem vacuumCharacter_product_thermalPoint (β : ℝ) (hβ : 0 < β) (c : ℝ) :
-    ConjectureD.vacuumCharacter c (thermalPoint β hβ) *
-      star (ConjectureD.vacuumCharacter c (thermalPoint β hβ)) =
+    GapFamily.vacuumCharacter c (thermalPoint β hβ) *
+      star (GapFamily.vacuumCharacter c (thermalPoint β hβ)) =
       ((Real.exp (β * c / 12) *
         ((1 - Real.exp (-β)) * descendantEuler β) ^ 2 : ℝ) : ℂ) := by
   rw [vacuumCharacter_thermalPoint]
@@ -155,17 +155,17 @@ theorem vacuumCharacter_product_thermalPoint (β : ℝ) (hβ : 0 < β) (c : ℝ)
 /-- The literal character partition function on the thermal axis. Both the
 vacuum and every primary use the same actual eta product. -/
 theorem partitionFunction_thermalPoint (β : ℝ) (hβ : 0 < β)
-    (c : ℝ) (s : ConjectureD.Spectrum) :
-    ConjectureD.partitionFunction c s (thermalPoint β hβ) =
+    (c : ℝ) (s : GapFamily.Spectrum) :
+    GapFamily.partitionFunction c s (thermalPoint β hβ) =
       ((Real.exp (β * c / 12) *
         (((1 - Real.exp (-β)) * descendantEuler β) ^ 2 +
           primaryThermal β s * descendantEuler β ^ 2) : ℝ) : ℂ) := by
-  unfold ConjectureD.partitionFunction
+  unfold GapFamily.partitionFunction
   rw [vacuumCharacter_product_thermalPoint]
   have hterm (p : s.support) :
       (s.multiplicity p : ℂ) *
-        ConjectureD.primaryCharacter c p.val.1 (thermalPoint β hβ) *
-        star (ConjectureD.primaryCharacter c p.val.2 (thermalPoint β hβ)) =
+        GapFamily.primaryCharacter c p.val.1 (thermalPoint β hβ) *
+        star (GapFamily.primaryCharacter c p.val.2 (thermalPoint β hβ)) =
       ((Real.exp (β * c / 12) * primaryThermalTerm β s p *
         descendantEuler β ^ 2 : ℝ) : ℂ) := by
     rw [mul_assoc, primaryCharacter_product_thermalPoint]

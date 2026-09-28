@@ -1,5 +1,5 @@
-import ConjectureD.Construction.TailCellReference
-import ConjectureD.Analytic.Kernel.HigherKernelResponseMoment
+import GapFamily.Construction.TailCellReference
+import GapFamily.Analytic.Kernel.HigherKernelResponseMoment
 import Mathlib.Data.Int.Interval
 
 /-!
@@ -13,7 +13,7 @@ bound is independent of the spin and is suitable for summing density errors.
 noncomputable section
 
 open Set MeasureTheory
-open ConjectureD.Analytic ConjectureD.Construction
+open GapFamily.Analytic GapFamily.Construction
 open scoped BigOperators
 
 namespace BTZEntropy

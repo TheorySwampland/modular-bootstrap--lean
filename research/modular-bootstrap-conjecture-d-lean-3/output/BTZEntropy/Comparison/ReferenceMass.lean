@@ -1,5 +1,5 @@
-import ConjectureD.Construction.ThermalEnvelopeBound
-import ConjectureD.Analytic.Kernel.HigherKernelSmoothing
+import GapFamily.Construction.ThermalEnvelopeBound
+import GapFamily.Analytic.Kernel.HigherKernelSmoothing
 import Mathlib.Data.Int.Interval
 
 /-!
@@ -14,7 +14,7 @@ and no additional exponential factor are introduced.
 noncomputable section
 
 open MeasureTheory Set Real
-open ConjectureD.Analytic ConjectureD.Construction
+open GapFamily.Analytic GapFamily.Construction
 open scoped BigOperators
 
 namespace BTZEntropy.Comparison

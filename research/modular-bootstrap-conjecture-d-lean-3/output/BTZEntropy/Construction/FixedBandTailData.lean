@@ -1,12 +1,12 @@
 import BTZEntropy.Construction.FixedBandTailCell
-import ConjectureD.Construction.RealTailData
+import GapFamily.Construction.RealTailData
 
 /-! Fixed-threshold local data for the actual canonical tail recursion.
 The starting layer and cutoff stay fixed as the real charge tends to infinity. -/
 
 noncomputable section
 open Set MeasureTheory Real Filter
-open ConjectureD.Analytic ConjectureD.Construction
+open GapFamily.Analytic GapFamily.Construction
 
 namespace BTZEntropy.Construction
 

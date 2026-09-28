@@ -1,4 +1,4 @@
-import ConjectureD.Analytic.Transform.CosRootHigherFourier
+import GapFamily.Analytic.Transform.CosRootHigherFourier
 import BTZEntropy.Comparison.SpinFourier
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.Asymptotics.Defs
@@ -14,7 +14,7 @@ kernel, not a presumed Poisson or spectral-comparison error.
 
 noncomputable section
 
-open ConjectureD.Analytic ConjectureD.Analytic.CosRootLaplace
+open GapFamily.Analytic GapFamily.Analytic.CosRootLaplace
 
 namespace BTZEntropy
 

@@ -1,7 +1,7 @@
 import BTZEntropy.Observable
-import ConjectureD.Analytic.Foundation.MomentCancellation
-import ConjectureD.Construction.InitialReferenceCellResidual
-import ConjectureD.Construction.TailCellAtomic
+import GapFamily.Analytic.Foundation.MomentCancellation
+import GapFamily.Construction.InitialReferenceCellResidual
+import GapFamily.Construction.TailCellAtomic
 
 /-!
 # A smooth test of a moment-matched physical cell
@@ -15,7 +15,7 @@ regularity of the signed continuum density is assumed beyond integrability.
 noncomputable section
 
 open Set MeasureTheory
-open ConjectureD.Analytic ConjectureD.Construction
+open GapFamily.Analytic GapFamily.Construction
 open scoped BigOperators
 
 namespace BTZEntropy.Comparison

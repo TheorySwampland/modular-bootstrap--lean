@@ -1,5 +1,5 @@
 import BTZEntropy.Comparison.DensityErrorBand
-import ConjectureD.Construction.ThermalEnvelope
+import GapFamily.Construction.ThermalEnvelope
 
 /-!
 # Bounded-energy mass of the signed-cell envelope
@@ -13,7 +13,7 @@ exponential rate `exp (4 pi sqrt (a X))`, including all spin openings.
 noncomputable section
 
 open Set MeasureTheory Real
-open ConjectureD.Analytic ConjectureD.Construction
+open GapFamily.Analytic GapFamily.Construction
 open scoped BigOperators
 
 namespace BTZEntropy.Comparison

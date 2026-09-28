@@ -1,9 +1,9 @@
-import ConjectureD.Analytic.Spatial.SpatialOrbitOperator
+import GapFamily.Analytic.Spatial.SpatialOrbitOperator
 import Mathlib.Analysis.InnerProductSpace.Positive
 
 /-! Literal spatial-kernel quadratic tests of the actual positive Hilbert operator. -/
 noncomputable section
-namespace ConjectureD.Analytic.SpatialPointScratch
+namespace GapFamily.Analytic.SpatialPointScratch
 
 open Set Filter MeasureTheory UpperHalfPlane
 open SpatialPoint SchurIntegralOperator SchurKernelPairing
@@ -79,4 +79,4 @@ theorem spatialOrbit_quadratic_nonneg_of_operator_positive (s : ℝ) (hs : 1 < s
       star (f x) * spatialOrbitKernel (s : ℂ) x y * f y ∂modularMeasure ∂modularMeasure).re :=
   spatialOrbit_quadratic_nonneg_of_memLp s hs hpos (spatialOrbit_test_memLp_of_bounded f hf hb)
 
-end ConjectureD.Analytic.SpatialPointScratch
+end GapFamily.Analytic.SpatialPointScratch

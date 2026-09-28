@@ -1,9 +1,9 @@
-name = "conjecture_d"
+name = "modular_bootstrap"
 version = "0.1.0"
-defaultTargets = ["ConjectureD", "BTZEntropy"]
+defaultTargets = ["GapFamily", "BTZEntropy"]
 
 [[lean_lib]]
-name = "ConjectureD"
+name = "GapFamily"
 
 [[lean_lib]]
 name = "BTZEntropy"

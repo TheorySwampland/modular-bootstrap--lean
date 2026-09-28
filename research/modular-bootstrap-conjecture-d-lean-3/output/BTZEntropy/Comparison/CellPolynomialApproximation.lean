@@ -7,7 +7,7 @@ noncomputable section
 
 open Set Polynomial
 open scoped ContDiff
-open ConjectureD.Construction
+open GapFamily.Construction
 
 namespace BTZEntropy.Comparison
 

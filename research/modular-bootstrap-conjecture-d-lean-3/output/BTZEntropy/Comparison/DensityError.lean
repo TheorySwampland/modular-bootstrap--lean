@@ -14,7 +14,7 @@ its size.
 noncomputable section
 
 open Set MeasureTheory Real
-open ConjectureD.Analytic
+open GapFamily.Analytic
 
 namespace BTZEntropy.Comparison
 

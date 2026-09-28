@@ -8,7 +8,7 @@ leading reference. The initial-front boundary band is retained explicitly. -/
 
 noncomputable section
 open Set MeasureTheory Real
-open ConjectureD ConjectureD.Analytic ConjectureD.Construction
+open GapFamily GapFamily.Analytic GapFamily.Construction
 open BTZEntropy.Construction
 open scoped BigOperators Classical
 

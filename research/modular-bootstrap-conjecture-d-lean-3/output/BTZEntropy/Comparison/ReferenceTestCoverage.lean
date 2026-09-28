@@ -1,4 +1,4 @@
-import ConjectureD.Construction.RealTailCellThermal
+import GapFamily.Construction.RealTailCellThermal
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 /-! Exact coverage of each reference row by the literal finite tail cells.
@@ -8,7 +8,7 @@ are retained throughout the finite telescoping identity. -/
 noncomputable section
 
 open Set MeasureTheory
-open ConjectureD.Analytic ConjectureD.Construction
+open GapFamily.Analytic GapFamily.Construction
 open scoped Classical
 
 namespace BTZEntropy.Comparison

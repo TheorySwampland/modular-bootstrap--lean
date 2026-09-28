@@ -1,4 +1,4 @@
-import ConjectureD.Construction.RealPermanentSpectrumData
+import GapFamily.Construction.RealPermanentSpectrumData
 
 /-!
 # Support above a fixed clearing cutoff
@@ -12,7 +12,7 @@ noncomputable section
 
 namespace BTZEntropy.Construction
 
-open ConjectureD ConjectureD.Construction
+open GapFamily GapFamily.Construction
 
 /-- If every initial and tail occurrence is above `B`, every supported
 coordinate other than the scalar marker has shifted energy above `B`. -/
@@ -22,7 +22,7 @@ theorem permanentSpectrumData_support_energy_gt_cutoff {δ : ℝ}
     (hlayer : ∀ m i, B < D.layerEnergy m i)
     (p : ℝ × ℝ) (hp : p ∈ (D.spectrum c).support)
     (hne : p ≠ ((shift c + δ) / 2, (shift c + δ) / 2)) :
-    B < ConjectureD.energy c p := by
+    B < GapFamily.energy c p := by
   obtain ⟨i, rfl⟩ := hp
   rw [energy_nodeCoordinate]
   rcases i with u | i | ⟨m, i⟩
@@ -45,7 +45,7 @@ theorem realPermanentSpectrumData_support_energy_gt_cutoff
     (p : ℝ × ℝ)
     (hp : p ∈ ((d.permanentSpectrumData δ hδ hδT initial hinitial).spectrum c).support)
     (hne : p ≠ ((shift c + δ) / 2, (shift c + δ) / 2)) :
-    B < ConjectureD.energy c p := by
+    B < GapFamily.energy c p := by
   apply permanentSpectrumData_support_energy_gt_cutoff
     (d.permanentSpectrumData δ hδ hδT initial hinitial) B c ?_ ?_ p hp hne
   · intro i

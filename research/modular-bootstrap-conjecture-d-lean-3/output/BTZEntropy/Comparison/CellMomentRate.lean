@@ -1,7 +1,7 @@
 import BTZEntropy.Comparison.CellPolynomialApproximation
 import BTZEntropy.Comparison.CellMomentSum
-import ConjectureD.Construction.RealTailMomentSchedule
-import ConjectureD.Construction.RealTailCellThermal
+import GapFamily.Construction.RealTailMomentSchedule
+import GapFamily.Construction.RealTailCellThermal
 
 /-!
 # Uniform inverse-charge error on the actual tail cells
@@ -15,7 +15,7 @@ current density is used only to identify its variation with its actual mass.
 noncomputable section
 
 open Set MeasureTheory
-open ConjectureD.Analytic ConjectureD.Construction
+open GapFamily.Analytic GapFamily.Construction
 open scoped BigOperators
 
 namespace BTZEntropy.Comparison

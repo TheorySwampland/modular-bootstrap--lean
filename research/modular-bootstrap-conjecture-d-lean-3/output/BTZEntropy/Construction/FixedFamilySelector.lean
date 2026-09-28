@@ -15,7 +15,7 @@ open Set
 
 namespace BTZEntropy.Construction
 
-open ConjectureD
+open GapFamily
 
 /-- One simultaneous choice of actual construction data. The charge
 threshold precedes every marker and every individual node selector. -/

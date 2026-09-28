@@ -1,5 +1,5 @@
-import ConjectureD.Analytic.Transform.CosRootReferenceLaplace
-import ConjectureD.Analytic.Foundation.Vacuum
+import GapFamily.Analytic.Transform.CosRootReferenceLaplace
+import GapFamily.Analytic.Foundation.Vacuum
 
 /-!
 # Fourier coefficient of the vacuum image
@@ -12,7 +12,7 @@ against the physical reference measure, including the scalar spin.
 noncomputable section
 
 open MeasureTheory
-open ConjectureD.Analytic ConjectureD.Analytic.CosRootLaplace
+open GapFamily.Analytic GapFamily.Analytic.CosRootLaplace
 
 namespace BTZEntropy
 

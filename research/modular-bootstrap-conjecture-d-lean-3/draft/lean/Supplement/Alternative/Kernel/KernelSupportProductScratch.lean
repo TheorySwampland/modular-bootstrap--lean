@@ -1,8 +1,8 @@
-import ConjectureD.Analytic.Foundation.SupportAverage
+import GapFamily.Analytic.Foundation.SupportAverage
 import Mathlib.MeasureTheory.Integral.Prod
 
 noncomputable section
-namespace ConjectureD.Analytic.KernelSupportScratch
+namespace GapFamily.Analytic.KernelSupportScratch
 open MeasureTheory Set Filter
 open scoped Topology
 
@@ -42,4 +42,4 @@ theorem tendsto_kernel_setAverage_rectangles [BorelSpace X] [SecondCountableTopo
       (integrable_continuous_bounded_kernel μ hK hB) hK.continuousAt
       (mem_support_prod_of_mem_support μ hx hy))
 
-end ConjectureD.Analytic.KernelSupportScratch
+end GapFamily.Analytic.KernelSupportScratch

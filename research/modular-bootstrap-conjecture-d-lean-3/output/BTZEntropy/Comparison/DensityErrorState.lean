@@ -1,6 +1,6 @@
 import BTZEntropy.Comparison.DensityError
 import BTZEntropy.Construction.FixedFamilyData
-import ConjectureD.Construction.ThermalEnvelopeBound
+import GapFamily.Construction.ThermalEnvelopeBound
 
 /-!
 # Density-error estimates for the actual finite repair state
@@ -14,7 +14,7 @@ introduced.
 noncomputable section
 
 open Set MeasureTheory Real
-open ConjectureD ConjectureD.Analytic ConjectureD.Construction
+open GapFamily GapFamily.Analytic GapFamily.Construction
 
 namespace BTZEntropy.Comparison
 

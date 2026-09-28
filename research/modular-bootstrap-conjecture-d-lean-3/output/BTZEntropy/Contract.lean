@@ -1,6 +1,6 @@
 import BTZEntropy.Observable
 import BTZEntropy.Coefficient
-import ConjectureD.GapFamilyContract
+import GapFamily.GapFamilyContract
 
 /-!
 # The uniform smooth-entropy target
@@ -24,19 +24,19 @@ universe u
 /-- A spectrum at gap `δ`, with every other primary strictly above the fixed
 clearing cutoff `B`. The scalar marker itself is allowed below `B`. -/
 def RealizesFixedCutoff (B : ℝ) (a : ℝ) (δ : ℝ)
-    (s : ConjectureD.Spectrum) : Prop :=
-  ConjectureD.RealizesGap a δ s ∧
+    (s : GapFamily.Spectrum) : Prop :=
+  GapFamily.RealizesGap a δ s ∧
     ∀ p ∈ s.support,
       p ≠ ((a + δ) / 2,
         (a + δ) / 2) →
-      B < ConjectureD.energy (ConjectureD.gapFamilyCharge a) p
+      B < GapFamily.energy (GapFamily.gapFamilyCharge a) p
 
 /-- The fixed-cutoff family property, with one threshold for all admitted
 selectors and all `δ ∈ [0,B)`. This is stronger than `FixedGapFamilyExists`.
 The selector class is nonempty; identifying it with actual construction
 choices is not hidden in the definition. -/
 def UniformFixedCutoffFamily {ι : Type u} (B : ℝ) (selectors : Set ι)
-    (family : ι → ℝ → ℝ → ConjectureD.Spectrum) : Prop :=
+    (family : ι → ℝ → ℝ → GapFamily.Spectrum) : Prop :=
   0 < B ∧ selectors.Nonempty ∧
     ∃ a₀ : ℝ, 1 ≤ a₀ ∧ ∀ σ ∈ selectors, ∀ a, a₀ ≤ a →
       ∀ δ ∈ Ico (0 : ℝ) B, RealizesFixedCutoff B a δ (family σ a δ)
@@ -51,17 +51,17 @@ def UniformRemainder {ι : Type u} (B : ℝ) (selectors : Set ι) (q : ℕ)
     ∃ C : ℝ, 0 < C ∧ ∃ a₀ : ℝ, 1 ≤ a₀ ∧
       ∀ σ ∈ selectors, ∀ a, a₀ ≤ a → ∀ δ ∈ Ico (0 : ℝ) B,
         ∀ x ∈ Icc L U,
-          |error σ a δ x| ≤ C / (ConjectureD.gapFamilyCharge a) ^ q
+          |error σ a δ x| ≤ C / (GapFamily.gapFamilyCharge a) ^ q
 
 /-- The entropy is used only where its full-state count is strictly positive,
 uniformly on the same parameter sets as the asymptotic expansion. -/
 def UniformCountPositive {ι : Type u} (B : ℝ) (selectors : Set ι)
-    (family : ι → ℝ → ℝ → ConjectureD.Spectrum) (φ : SmoothKernel) : Prop :=
+    (family : ι → ℝ → ℝ → GapFamily.Spectrum) (φ : SmoothKernel) : Prop :=
   ∀ L U : ℝ, 0 < L → L ≤ U →
     ∃ a₀ : ℝ, 1 ≤ a₀ ∧ ∀ σ ∈ selectors, ∀ a, a₀ ≤ a →
       ∀ δ ∈ Ico (0 : ℝ) B, ∀ x ∈ Icc L U,
-        0 < smoothCount φ (ConjectureD.gapFamilyCharge a) (family σ a δ)
-          (x * ConjectureD.gapFamilyCharge a)
+        0 < smoothCount φ (GapFamily.gapFamilyCharge a) (family σ a δ)
+          (x * GapFamily.gapFamilyCharge a)
 
 /-- The prescribed entropy polynomial, including its constant term. The
 coefficient sequence depends only on the kernel and the energy ratio. -/
@@ -72,18 +72,18 @@ def entropyTruncation (φ : SmoothKernel) (x c : ℝ) (P : ℕ) : ℝ :=
 /-- Proposition 2.3's expansion property for a supplied family. `P = 0`
 is included, and the remainder has order `c ^ (-(P+1))`. -/
 def UniformSmoothEntropyExpansion {ι : Type u} (B : ℝ) (selectors : Set ι)
-    (family : ι → ℝ → ℝ → ConjectureD.Spectrum) (φ : SmoothKernel) : Prop :=
+    (family : ι → ℝ → ℝ → GapFamily.Spectrum) (φ : SmoothKernel) : Prop :=
   UniformCountPositive B selectors family φ ∧
     ∀ P : ℕ, UniformRemainder B selectors (P + 1)
       (fun σ a δ x =>
-        smoothEntropy φ (ConjectureD.gapFamilyCharge a) (family σ a δ)
-            (x * ConjectureD.gapFamilyCharge a) -
-          entropyTruncation φ x (ConjectureD.gapFamilyCharge a) P)
+        smoothEntropy φ (GapFamily.gapFamilyCharge a) (family σ a δ)
+            (x * GapFamily.gapFamilyCharge a) -
+          entropyTruncation φ x (GapFamily.gapFamilyCharge a) P)
 
 /-- The full smooth BTZ property of a fixed-cutoff family and its
 admissible selector class. -/
 def SmoothBTZFamily {ι : Type u} (B : ℝ) (selectors : Set ι)
-    (family : ι → ℝ → ℝ → ConjectureD.Spectrum) : Prop :=
+    (family : ι → ℝ → ℝ → GapFamily.Spectrum) : Prop :=
   UniformFixedCutoffFamily B selectors family ∧
     ∀ φ : SmoothKernel, UniformSmoothEntropyExpansion B selectors family φ
 
@@ -93,22 +93,22 @@ and every expansion order. The error
 bound is uniform over each compact positive energy-ratio interval, at every
 sufficiently large real `a`; the energy is exactly `x * (12*a + 1)`. -/
 def FixedGapSmoothEntropyFamilyExists : Prop :=
-  ∀ δ : ℝ, 0 ≤ δ → ∃ a₀ : ℝ, 1 ≤ a₀ ∧ ∃ family : ℝ → ConjectureD.Spectrum,
-    (∀ a : ℝ, a₀ ≤ a → ConjectureD.RealizesGap a δ (family a)) ∧
+  ∀ δ : ℝ, 0 ≤ δ → ∃ a₀ : ℝ, 1 ≤ a₀ ∧ ∃ family : ℝ → GapFamily.Spectrum,
+    (∀ a : ℝ, a₀ ≤ a → GapFamily.RealizesGap a δ (family a)) ∧
     Filter.Tendsto
-      (fun a => ConjectureD.firstShiftedEnergy (ConjectureD.gapFamilyCharge a) (family a))
+      (fun a => GapFamily.firstShiftedEnergy (GapFamily.gapFamilyCharge a) (family a))
       Filter.atTop (nhds δ) ∧
     Filter.Tendsto
-      (fun a => ConjectureD.firstShiftedEnergy (ConjectureD.gapFamilyCharge a) (family a) / a)
+      (fun a => GapFamily.firstShiftedEnergy (GapFamily.gapFamilyCharge a) (family a) / a)
       Filter.atTop (nhds 0) ∧
     ∀ (φ : SmoothKernel) (P : ℕ) (L U : ℝ), 0 < L → L ≤ U →
       ∃ C : ℝ, 0 < C ∧ ∃ A : ℝ, a₀ ≤ A ∧
         ∀ a : ℝ, A ≤ a → ∀ x ∈ Icc L U,
-          0 < smoothCount φ (ConjectureD.gapFamilyCharge a) (family a)
-            (x * ConjectureD.gapFamilyCharge a) ∧
-          |smoothEntropy φ (ConjectureD.gapFamilyCharge a) (family a)
-              (x * ConjectureD.gapFamilyCharge a) -
-            entropyTruncation φ x (ConjectureD.gapFamilyCharge a) P| ≤
-            C / ConjectureD.gapFamilyCharge a ^ (P + 1)
+          0 < smoothCount φ (GapFamily.gapFamilyCharge a) (family a)
+            (x * GapFamily.gapFamilyCharge a) ∧
+          |smoothEntropy φ (GapFamily.gapFamilyCharge a) (family a)
+              (x * GapFamily.gapFamilyCharge a) -
+            entropyTruncation φ x (GapFamily.gapFamilyCharge a) P| ≤
+            C / GapFamily.gapFamilyCharge a ^ (P + 1)
 
 end BTZEntropy

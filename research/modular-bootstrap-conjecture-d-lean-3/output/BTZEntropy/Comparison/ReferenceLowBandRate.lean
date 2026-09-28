@@ -15,7 +15,7 @@ inverse charge order.
 
 noncomputable section
 
-open Set Filter Real ConjectureD
+open Set Filter Real GapFamily
 
 namespace BTZEntropy.Comparison
 

@@ -2,7 +2,7 @@
 
 本单元已完成参考论文的 Theorem 2.2 与 Proposition 2.3 的 Lean 形式化，统一使用实参数 \(a\to\infty\) 及中心荷 \(c=12a+1\)。当前执行入口为 [ENTRY.md](ENTRY.md)，进度及验证状态见 [work/STATE.md](work/STATE.md)。
 
-正式交付在同一个 Lake 项目中分为两个库：`ConjectureD` 证明两类精确 gap 谱族；`BTZEntropy` 单向引用其数学基础，证明固定 gap 谱族的完整态平滑 BTZ 熵展开。项目的构建和依赖恢复见 [output/README.md](output/README.md)。
+正式交付在同一个 Lake 项目中分为两个库：`GapFamily` 证明两类精确 gap 谱族；`BTZEntropy` 单向引用其数学基础，证明固定 gap 谱族的完整态平滑 BTZ 熵展开。项目的构建和依赖恢复见 [output/README.md](output/README.md)。
 
 | 位置 | 内容 |
 | --- | --- |

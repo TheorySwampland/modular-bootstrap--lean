@@ -1,4 +1,4 @@
-import ConjectureD.Construction.FixedCutoffInitialRepair
+import GapFamily.Construction.FixedCutoffInitialRepair
 
 /-! Uniform mass of the actual fixed-band initial packet. Every bound applies
 to any moment-matched cell, independently of its selector and marker position. -/
@@ -6,7 +6,7 @@ to any moment-matched cell, independently of its selector and marker position. -
 noncomputable section
 
 open Set MeasureTheory Real
-open ConjectureD.Analytic ConjectureD.Construction
+open GapFamily.Analytic GapFamily.Construction
 open scoped BigOperators
 
 namespace BTZEntropy.Construction

@@ -5,7 +5,7 @@
     {
       "type": "path",
       "dir": "../../output",
-      "name": "conjecture_d",
+      "name": "modular_bootstrap",
       "scope": "",
       "inherited": false,
       "configFile": "lakefile.toml",

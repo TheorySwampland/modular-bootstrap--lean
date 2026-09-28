@@ -4,7 +4,7 @@ import Mathlib.Topology.UrysohnsLemma
 /-! Compact localization removes the global boundedness hypothesis from the
 integral-to-Gram theorem on locally compact metric spaces. -/
 noncomputable section
-namespace ConjectureD.Analytic.KernelSupportScratch
+namespace GapFamily.Analytic.KernelSupportScratch
 open MeasureTheory Set Filter
 open scoped Topology ComplexOrder
 
@@ -100,4 +100,4 @@ theorem gram_posSemidef_of_integral_nonneg_locallyCompact [LocallyCompactSpace X
     simpa only [Pi.one_apply] using hone (Set.mem_range_self i)
   simpa only [cutoffKernel, hχp, Complex.ofReal_one, one_mul, mul_one] using hgram
 
-end ConjectureD.Analytic.KernelSupportScratch
+end GapFamily.Analytic.KernelSupportScratch

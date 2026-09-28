@@ -6,7 +6,7 @@
 
 先用零阈值局部修补清除指定正能带，并以 anchor 控制阈值系数。正比例 gap 在 \(b=\kappa a\) 放置单位标量首能级，固定 gap 在 \(\delta\ge0\) 放置单位标量首能级。\(\delta=0\) 通过 anchor 处理，正能带逆不作用于原点原子。
 
-[ProportionalParameter.lean](../output/ConjectureD/Construction/ProportionalParameter.lean) 固定小比例范围与辅助参数。[ProportionalInitialData.lean](../output/ConjectureD/Construction/ProportionalInitialData.lean) 和 [FixedCutoffInitialData.lean](../output/ConjectureD/Construction/FixedCutoffInitialData.lean) 提供实际初始单元、整数矩节点与外部修补预算。[FixedCutoffReference.lean](../output/ConjectureD/Construction/FixedCutoffReference.lean) 将清除 cutoff 与指定 gap 分别参数化。
+[ProportionalParameter.lean](../output/GapFamily/Construction/ProportionalParameter.lean) 固定小比例范围与辅助参数。[ProportionalInitialData.lean](../output/GapFamily/Construction/ProportionalInitialData.lean) 和 [FixedCutoffInitialData.lean](../output/GapFamily/Construction/FixedCutoffInitialData.lean) 提供实际初始单元、整数矩节点与外部修补预算。[FixedCutoffReference.lean](../output/GapFamily/Construction/FixedCutoffReference.lean) 将清除 cutoff 与指定 gap 分别参数化。
 
 ## 单元与递归
 
@@ -16,7 +16,7 @@
 
 ## Gap
 
-[ProportionalSpectrum.lean](../output/ConjectureD/Construction/ProportionalSpectrum.lean) 和 [FixedGapSpectrum.lean](../output/ConjectureD/Construction/FixedGapSpectrum.lean) 分别组装两类谱族。保护首能级后，所有新 primary 严格位于首能级之上，`HasUnitScalarGap` 给出精确第一维数，`GapFamilyLimit.lean` 给出实变量极限。
+[ProportionalSpectrum.lean](../output/GapFamily/Construction/ProportionalSpectrum.lean) 和 [FixedGapSpectrum.lean](../output/GapFamily/Construction/FixedGapSpectrum.lean) 分别组装两类谱族。保护首能级后，所有新 primary 严格位于首能级之上，`HasUnitScalarGap` 给出精确第一维数，`GapFamilyLimit.lean` 给出实变量极限。
 
 ## 固定 cutoff 熵族
 

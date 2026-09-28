@@ -1,9 +1,9 @@
 import BTZEntropy.Construction.FixedFamilyBound
 import BTZEntropy.Construction.FixedBandInitialMass
 import BTZEntropy.Construction.FixedBandDegree
-import ConjectureD.Construction.RealTailMomentSchedule
-import ConjectureD.Construction.CanonicalTailParameterConstant
-import ConjectureD.Construction.FixedCutoffReferenceOutput
+import GapFamily.Construction.RealTailMomentSchedule
+import GapFamily.Construction.CanonicalTailParameterConstant
+import GapFamily.Construction.FixedCutoffReferenceOutput
 
 /-!
 # Common bounds for the fixed reference model
@@ -19,7 +19,7 @@ open Set MeasureTheory Real
 
 namespace BTZEntropy.Construction
 
-open ConjectureD ConjectureD.Construction ConjectureD.Analytic
+open GapFamily GapFamily.Construction GapFamily.Analytic
 
 /-- The uniform mass bound for each initial spin row. -/
 def fixedFamilyInitialMassBound {B : ℝ} (g : FixedFamilyGeometry B) (a : ℝ) : ℝ :=

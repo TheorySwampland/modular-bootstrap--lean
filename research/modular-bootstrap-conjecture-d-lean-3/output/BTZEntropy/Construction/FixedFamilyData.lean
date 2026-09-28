@@ -1,6 +1,6 @@
 import BTZEntropy.Contract
 import BTZEntropy.Construction.FixedFamilySupport
-import ConjectureD.Construction.RealInitialConstructionEndpoint
+import GapFamily.Construction.RealInitialConstructionEndpoint
 
 /-!
 # Actual data for a fixed clearing cutoff
@@ -18,7 +18,7 @@ open scoped BigOperators
 
 namespace BTZEntropy.Construction
 
-open ConjectureD ConjectureD.Construction ConjectureD.Analytic
+open GapFamily GapFamily.Construction GapFamily.Analytic
 
 /-- Common finite geometry for every charge and marker in a fixed family.
 The clearing cutoff may be enlarged beyond the requested cutoff `B`. -/

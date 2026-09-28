@@ -1,5 +1,5 @@
 import BTZEntropy.Observable
-import ConjectureD.Construction.PermanentSpectrumData
+import GapFamily.Construction.PermanentSpectrumData
 
 /-!
 # Descendant tests on the permanent spectrum
@@ -14,7 +14,7 @@ noncomputable section
 
 namespace BTZEntropy
 
-open ConjectureD ConjectureD.Construction
+open GapFamily GapFamily.Construction
 
 /-- A finite descendant packet as a test of reduced primary energy. The
 `1 / 12` shift is the exact difference from physical cylinder energy. -/

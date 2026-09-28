@@ -16,7 +16,7 @@ noncomputable section
 set_option maxHeartbeats 600000
 
 open Set Filter MeasureTheory Real
-open ConjectureD ConjectureD.Analytic ConjectureD.Construction
+open GapFamily GapFamily.Analytic GapFamily.Construction
 open BTZEntropy.Construction
 open scoped BigOperators Classical
 

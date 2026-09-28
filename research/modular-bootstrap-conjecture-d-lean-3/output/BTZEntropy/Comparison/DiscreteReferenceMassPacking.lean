@@ -11,7 +11,7 @@ retained when this bound is applied to the relevant cell and level pairs.
 
 noncomputable section
 
-open Set MeasureTheory ConjectureD.Analytic ConjectureD.Construction
+open Set MeasureTheory GapFamily.Analytic GapFamily.Construction
 open scoped BigOperators Classical
 
 namespace BTZEntropy.Comparison

@@ -1,5 +1,5 @@
 import BTZEntropy.Analytic.DescendantEta
-import ConjectureD.Analytic.Foundation.Eta
+import GapFamily.Analytic.Foundation.Eta
 
 /-!
 # Modular inversion of the descendant Euler product
@@ -58,7 +58,7 @@ theorem descendantEuler_sq_dual (β : ℝ) (hβ : 0 < β) :
       (β / (2 * Real.pi)) * Real.exp ((dualTemperature β - β) / 12) *
         descendantEuler (dualTemperature β) ^ 2 := by
   have hdual := dualTemperature_pos hβ
-  have h := ConjectureD.Analytic.eta_norm_sq_neg_inv (thermalPoint β hβ)
+  have h := GapFamily.Analytic.eta_norm_sq_neg_inv (thermalPoint β hβ)
   rw [← thermalPoint_dual, norm_thermalPoint,
     eta_norm_sq_thermalPoint, eta_norm_sq_thermalPoint] at h
   have hcross : Real.exp (-dualTemperature β / 12) * descendantEuler β ^ 2 =

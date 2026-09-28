@@ -1,5 +1,5 @@
 import BTZEntropy.Comparison.SpinFourier
-import ConjectureD.Analytic.Kernel.HigherKernelThermalSpin
+import GapFamily.Analytic.Kernel.HigherKernelThermalSpin
 
 /-!
 # Absolute summability of the vacuum image coefficient
@@ -12,7 +12,7 @@ for Poisson summation of the vacuum image.
 noncomputable section
 
 open MeasureTheory
-open ConjectureD.Analytic ConjectureD.Analytic.CosRootLaplace
+open GapFamily.Analytic GapFamily.Analytic.CosRootLaplace
 open scoped FourierTransform
 
 namespace BTZEntropy

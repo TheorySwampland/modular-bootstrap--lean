@@ -7,7 +7,7 @@ import BTZEntropy.Comparison.DiscreteReferenceBoundary
 noncomputable section
 
 open Set MeasureTheory Real
-open ConjectureD ConjectureD.Analytic ConjectureD.Construction
+open GapFamily GapFamily.Analytic GapFamily.Construction
 open BTZEntropy.Construction
 open scoped BigOperators Classical
 

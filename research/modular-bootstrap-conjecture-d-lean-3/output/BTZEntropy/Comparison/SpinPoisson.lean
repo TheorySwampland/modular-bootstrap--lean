@@ -16,7 +16,7 @@ requires the complex inversion and contour estimates.
 
 noncomputable section
 
-open MeasureTheory ConjectureD.Analytic
+open MeasureTheory GapFamily.Analytic
 open scoped FourierTransform
 
 namespace BTZEntropy

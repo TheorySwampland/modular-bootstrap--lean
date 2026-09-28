@@ -1,5 +1,5 @@
-import ConjectureD.Analytic.Foundation.Vacuum
-import ConjectureD.Analytic.Foundation.VacuumFactor
+import GapFamily.Analytic.Foundation.Vacuum
+import GapFamily.Analytic.Foundation.VacuumFactor
 import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
@@ -14,7 +14,7 @@ reference measure written explicitly.
 noncomputable section
 
 open MeasureTheory Set
-open ConjectureD.Analytic
+open GapFamily.Analytic
 
 namespace BTZEntropy
 

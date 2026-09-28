@@ -11,7 +11,7 @@ cells. It controls every atom selector satisfying the initial-cell contract.
 noncomputable section
 
 open Filter Real Set MeasureTheory
-open ConjectureD.Analytic ConjectureD.Construction
+open GapFamily.Analytic GapFamily.Construction
 open scoped Topology BigOperators
 
 namespace BTZEntropy.Construction

@@ -9,7 +9,7 @@ noncomputable section
 
 namespace BTZEntropy
 
-open Set MeasureTheory ConjectureD.Analytic
+open Set MeasureTheory GapFamily.Analytic
 
 /-- Compact smoothing of the complete integer-spin reference distribution. -/
 def integerReferenceSmoothCount (φ : SmoothKernel) (a E : ℝ) : ℝ :=

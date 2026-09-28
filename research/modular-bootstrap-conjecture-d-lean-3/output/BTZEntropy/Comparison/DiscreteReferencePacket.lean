@@ -7,7 +7,7 @@ reference comparison is bounded by its actual complete descendant count. -/
 noncomputable section
 
 open Set Real
-open ConjectureD ConjectureD.Construction BTZEntropy.Construction
+open GapFamily GapFamily.Construction BTZEntropy.Construction
 open scoped BigOperators
 
 namespace BTZEntropy.Comparison

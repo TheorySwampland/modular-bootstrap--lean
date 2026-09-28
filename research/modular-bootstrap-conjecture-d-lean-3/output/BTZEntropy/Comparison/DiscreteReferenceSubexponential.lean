@@ -12,7 +12,7 @@ by the BTZ count scale, including its square root prefactor.
 noncomputable section
 
 open Set Filter Real
-open ConjectureD BTZEntropy.Construction
+open GapFamily BTZEntropy.Construction
 
 namespace BTZEntropy.Comparison
 

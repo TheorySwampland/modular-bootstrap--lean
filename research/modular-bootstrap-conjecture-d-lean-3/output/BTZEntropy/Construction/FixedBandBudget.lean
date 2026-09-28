@@ -1,4 +1,4 @@
-import ConjectureD.Construction.FixedCutoffInitialRepair
+import GapFamily.Construction.FixedCutoffInitialRepair
 
 /-!
 # Exterior repair estimate at a fixed processing endpoint
@@ -11,7 +11,7 @@ same normalized exterior estimate, uniformly in the marker position.
 noncomputable section
 
 open Set MeasureTheory Real
-open ConjectureD.Analytic ConjectureD.Construction
+open GapFamily.Analytic GapFamily.Construction
 open scoped BigOperators
 
 namespace BTZEntropy.Construction

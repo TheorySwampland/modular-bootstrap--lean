@@ -1,6 +1,6 @@
 # BTZ 熵证明架构
 
-同一个 Lake 项目包含独立的 `ConjectureD` 与 `BTZEntropy` 库。Theorem 2.2 由 `ConjectureD` 交付，Proposition 2.3 由 `BTZEntropy` 交付；依赖方向为 `BTZEntropy` 到 `ConjectureD`。两库共用 Lean 工具链、mathlib、vendor 和编译缓存。
+同一个 Lake 项目包含独立的 `GapFamily` 与 `BTZEntropy` 库。Theorem 2.2 由 `GapFamily` 交付，Proposition 2.3 由 `BTZEntropy` 交付；依赖方向为 `BTZEntropy` 到 `GapFamily`。两库共用 Lean 工具链、mathlib、vendor 和编译缓存。
 
 ## 参数
 
@@ -10,8 +10,8 @@
 
 | 文件或目录 | 职责 |
 | --- | --- |
-| `ConjectureD/GapFamilyContract.lean`、`GapFamilyLimit.lean` | 两族的实参数量词、精确 gap 和极限 |
-| `ConjectureD/Construction/ProportionalSpectrum.lean`、`FixedGapSpectrum.lean` | Theorem 2.2 两类实际谱族 |
+| `GapFamily/GapFamilyContract.lean`、`GapFamilyLimit.lean` | 两族的实参数量词、精确 gap 和极限 |
+| `GapFamily/Construction/ProportionalSpectrum.lean`、`FixedGapSpectrum.lean` | Theorem 2.2 两类实际谱族 |
 | `BTZEntropy/Observable.lean`、`Kernel.lean` | 真实非空平滑核、完整态计数与熵 |
 | `BTZEntropy/Coefficient.lean` | 与离散谱无关的 BTZ 振幅、鞍点和有限阶系数 |
 | `BTZEntropy/Contract.lean` | 固定 cutoff 谱族、实参数一致余项和熵展开的量词 |
@@ -19,7 +19,7 @@
 | `BTZEntropy/Comparison/` | 单元矩逼近、初始包、离散谱、完整整数自旋参考与 BTZ 比较 |
 | `BTZEntropy/Analytic/` | 参考逆变换、精确 eta 因子、鞍点展开、轮廓余项及取对数 |
 | `BTZEntropy/SmoothEntropy.lean` | 固定 cutoff 强结论和主 Proposition 2.3 的固定 gap 陈述 |
-| `ConjectureD.lean`、`BTZEntropy.lean` | 两个库的公开入口 |
+| `GapFamily.lean`、`BTZEntropy.lean` | 两个库的公开入口 |
 | `Audit.lean`、`GapAudit.lean`、`EntropyAudit.lean` | 公开陈述、实际类型与公理审计 |
 
 ## 构造

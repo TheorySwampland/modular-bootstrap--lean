@@ -8,7 +8,7 @@ zero-energy cancellation in every integrability statement. -/
 noncomputable section
 
 open Set MeasureTheory Real
-open ConjectureD.Analytic
+open GapFamily.Analytic
 open scoped BigOperators
 
 namespace BTZEntropy.Comparison

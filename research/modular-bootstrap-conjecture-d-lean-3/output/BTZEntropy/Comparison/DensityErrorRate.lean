@@ -1,5 +1,5 @@
 import BTZEntropy.Comparison.InitialPacketSubexponential
-import ConjectureD.GapFamilyLimit
+import GapFamily.GapFamilyLimit
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
@@ -162,19 +162,19 @@ in the energy ratio. The shift in the square root is exactly `a`. -/
 theorem densityError_eventually_gapFamilyCharge_le {L R C D : ℝ} (hL : 0 < L)
     (hR : 0 ≤ R) (hC : 0 ≤ C) (p n : ℕ) :
     ∀ᶠ a : ℝ in atTop, ∀ x : ℝ, L ≤ x →
-      C * (1 + ConjectureD.gapFamilyCharge a) ^ p *
+      C * (1 + GapFamily.gapFamilyCharge a) ^ p *
         exp (7 * sqrt (a *
-          (x * ConjectureD.gapFamilyCharge a + R)) +
-            D * sqrt (ConjectureD.gapFamilyCharge a)) ≤
-        exp (2 * π * ConjectureD.gapFamilyCharge a * sqrt (x / 3) -
-          (sqrt L / 3) * ConjectureD.gapFamilyCharge a) /
-            (1 + ConjectureD.gapFamilyCharge a) ^ n := by
-  have h := ConjectureD.tendsto_gapFamilyCharge_atTop.eventually
+          (x * GapFamily.gapFamilyCharge a + R)) +
+            D * sqrt (GapFamily.gapFamilyCharge a)) ≤
+        exp (2 * π * GapFamily.gapFamilyCharge a * sqrt (x / 3) -
+          (sqrt L / 3) * GapFamily.gapFamilyCharge a) /
+            (1 + GapFamily.gapFamilyCharge a) ^ n := by
+  have h := GapFamily.tendsto_gapFamilyCharge_atTop.eventually
     (densityError_eventually_le (D := D) hL hR hC p n)
   filter_upwards [h] with a ha x hx
-  have hs : (ConjectureD.gapFamilyCharge a - 1) / 12 =
+  have hs : (GapFamily.gapFamilyCharge a - 1) / 12 =
       a := by
-    unfold ConjectureD.gapFamilyCharge
+    unfold GapFamily.gapFamilyCharge
     ring
   simpa only [hs] using ha x hx
 

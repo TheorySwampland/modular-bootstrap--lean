@@ -1,11 +1,11 @@
 import Supplement.Alternative.Kernel.KernelCompactGramScratch
-import ConjectureD.Analytic.Modular.ModularMeasureSupport
+import GapFamily.Analytic.Modular.ModularMeasureSupport
 import Supplement.Alternative.Spatial.SpatialOrbitQuadraticPositiveScratch
 
 /-! Actual modular-kernel finite Gram positivity, conditional only on positivity
 of its genuine integral operator in the real convergence half-plane. -/
 noncomputable section
-namespace ConjectureD.Analytic.SpatialPointScratch
+namespace GapFamily.Analytic.SpatialPointScratch
 open MeasureTheory UpperHalfPlane KernelSupportScratch SpatialPoint
 open scoped ComplexOrder MatrixGroups
 
@@ -43,4 +43,4 @@ theorem spatialOrbitGram_posSemidef_of_operator_positive
     (fun i => γ i • p i) hγ
   simpa only [spatialOrbitKernel_modular_left, spatialOrbitKernel_modular_right] using h
 
-end ConjectureD.Analytic.SpatialPointScratch
+end GapFamily.Analytic.SpatialPointScratch

@@ -13,7 +13,7 @@ marker and selector.
 noncomputable section
 
 open Set Filter MeasureTheory Real
-open ConjectureD.Analytic
+open GapFamily.Analytic
 
 namespace BTZEntropy.Comparison
 
@@ -79,12 +79,12 @@ theorem state_densityError_eventually_inverse_pow (φ : SmoothKernel)
     ∀ᶠ a : ℝ in atTop, ∀ {B : ℝ} {g : BTZEntropy.Construction.FixedFamilyGeometry B}
       {δ : ℝ} (d : BTZEntropy.Construction.FixedFamilyDatum g a δ) (n : ℕ)
       (F : Finset (ℕ × ℕ)) (x : ℝ), x ∈ Icc L U →
-      |densityErrorFullPacket φ (x * ConjectureD.gapFamilyCharge a) F
-        (finiteStateDensityError (ConjectureD.shift (ConjectureD.gapFamilyCharge a))
+      |densityErrorFullPacket φ (x * GapFamily.gapFamilyCharge a) F
+        (finiteStateDensityError (GapFamily.shift (GapFamily.gapFamilyCharge a))
           (d.state n)) (d.state n).front| /
-        exp (2 * π * ConjectureD.gapFamilyCharge a * sqrt (x / 3)) ≤
-          1 / ConjectureD.gapFamilyCharge a ^ P := by
-  have hr := ConjectureD.tendsto_gapFamilyCharge_atTop.eventually
+        exp (2 * π * GapFamily.gapFamilyCharge a * sqrt (x / 3)) ≤
+          1 / GapFamily.gapFamilyCharge a ^ P := by
+  have hr := GapFamily.tendsto_gapFamilyCharge_atTop.eventually
     (densityErrorFullPacket_eventually_inverse_pow φ hL hLU hR0 hH hR hφ P)
   filter_upwards [hr] with a ha
   intro B g δ d n F x hx

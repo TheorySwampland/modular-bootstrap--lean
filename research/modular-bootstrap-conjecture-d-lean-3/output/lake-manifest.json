@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "conjecture_d",
+  "name": "modular_bootstrap",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

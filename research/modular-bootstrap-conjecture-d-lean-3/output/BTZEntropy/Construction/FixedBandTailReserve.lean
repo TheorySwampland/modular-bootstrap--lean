@@ -1,4 +1,4 @@
-import ConjectureD.Construction.TailReserve
+import GapFamily.Construction.TailReserve
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
@@ -10,7 +10,7 @@ endpoint still dominates every fixed logarithmic loss as charge tends to infinit
 
 open Set Filter
 open scoped Topology
-open ConjectureD.Construction
+open GapFamily.Construction
 
 namespace BTZEntropy.Construction
 

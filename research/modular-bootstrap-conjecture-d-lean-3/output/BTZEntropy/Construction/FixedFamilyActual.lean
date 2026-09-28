@@ -4,7 +4,7 @@ import BTZEntropy.Construction.FixedBandGeometry
 import BTZEntropy.Construction.FixedBandInitialCell
 import BTZEntropy.Construction.FixedBandBudgetEndpoint
 import BTZEntropy.Construction.FixedBandTailData
-import ConjectureD.GapFamilyLimit
+import GapFamily.GapFamilyLimit
 
 /-!
 # Inhabited fixed-cutoff families with actual cell data
@@ -22,7 +22,7 @@ open scoped BigOperators
 
 namespace BTZEntropy.Construction
 
-open ConjectureD ConjectureD.Construction ConjectureD.Analytic
+open GapFamily GapFamily.Construction GapFamily.Analytic
 
 /-- The common local admission condition for the explicit fixed geometry.
 It fixes the actual reference and degrees, and retains the quantitative

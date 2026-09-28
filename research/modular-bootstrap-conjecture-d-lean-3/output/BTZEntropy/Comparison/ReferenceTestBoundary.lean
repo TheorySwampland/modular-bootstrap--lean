@@ -8,7 +8,7 @@ and is bounded uniformly by the finite leading-reference mass. -/
 noncomputable section
 
 open Set MeasureTheory Real
-open ConjectureD.Analytic
+open GapFamily.Analytic
 open scoped BigOperators
 
 namespace BTZEntropy.Comparison
@@ -173,7 +173,7 @@ theorem frontBoundaryTest_le_exp {a T X H : ℝ}
       mul_le_mul_of_nonneg_left (leadingMass_le ha hT hX) hH
     _ = _ := by ring
 
-open BTZEntropy.Construction ConjectureD
+open BTZEntropy.Construction GapFamily
 
 /-- The fixed family's actual initial fronts lie in the same fixed energy
 band, uniformly in the charge, marker, and selector. -/

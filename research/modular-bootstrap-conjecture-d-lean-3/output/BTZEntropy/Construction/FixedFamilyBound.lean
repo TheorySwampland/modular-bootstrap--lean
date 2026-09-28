@@ -15,7 +15,7 @@ open scoped BigOperators
 
 namespace BTZEntropy.Construction
 
-open ConjectureD ConjectureD.Construction ConjectureD.Analytic
+open GapFamily GapFamily.Construction GapFamily.Analytic
 
 /-- Quantitative bounds fixed before selecting the marker or cell nodes.
 Counts and variations have real upper bounds; degrees have natural lower

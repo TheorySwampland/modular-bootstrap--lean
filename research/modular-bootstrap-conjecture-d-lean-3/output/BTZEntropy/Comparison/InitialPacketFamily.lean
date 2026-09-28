@@ -17,7 +17,7 @@ open scoped BigOperators
 
 namespace BTZEntropy.Comparison
 
-open ConjectureD ConjectureD.Construction BTZEntropy.Construction
+open GapFamily GapFamily.Construction BTZEntropy.Construction
 
 variable {B : ℝ} {g : FixedFamilyGeometry B} {a : ℝ} {δ : ℝ}
 

@@ -1,6 +1,6 @@
 import BTZEntropy.Analytic.Prefactor
 import BTZEntropy.Contract
-import ConjectureD.GapFamilyLimit
+import GapFamily.GapFamilyLimit
 
 /-!
 # Normalizing the discrete-reference comparison
@@ -12,7 +12,7 @@ becomes an inverse-charge remainder after division by the saddle count scale.
 
 noncomputable section
 
-open Set Filter ConjectureD
+open Set Filter GapFamily
 
 namespace BTZEntropy.Comparison
 

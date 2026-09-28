@@ -11,7 +11,7 @@ the local cell integrals.
 noncomputable section
 
 open Set MeasureTheory Real
-open ConjectureD.Analytic
+open GapFamily.Analytic
 open scoped BigOperators
 
 namespace BTZEntropy.Comparison

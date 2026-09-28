@@ -6,7 +6,7 @@ import Mathlib.Analysis.Complex.Order
 /-! Finite Gram positivity at actual measure-support points, derived from
 positivity of genuine localized integral quadratic forms. -/
 noncomputable section
-namespace ConjectureD.Analytic.KernelSupportScratch
+namespace GapFamily.Analytic.KernelSupportScratch
 open MeasureTheory Set Filter KernelLocalizedQuadraticScratch
 open scoped Topology ComplexOrder
 
@@ -70,4 +70,4 @@ theorem gram_posSemidef_of_integral_nonneg {K : X → X → ℂ}
     simp only [Complex.star_def, Complex.conj_im] at hs
     linarith
 
-end ConjectureD.Analytic.KernelSupportScratch
+end GapFamily.Analytic.KernelSupportScratch

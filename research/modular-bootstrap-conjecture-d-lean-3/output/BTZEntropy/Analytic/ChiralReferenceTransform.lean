@@ -1,5 +1,5 @@
-import ConjectureD.Analytic.Foundation.Vacuum
-import ConjectureD.Analytic.Transform.CosRootHalfLaplace
+import GapFamily.Analytic.Foundation.Vacuum
+import GapFamily.Analytic.Transform.CosRootHalfLaplace
 import BTZEntropy.Analytic.ChiralGaussianNormalization
 
 /-! The real chiral reference density and its ordinary half-line Laplace transform. -/
@@ -9,7 +9,7 @@ noncomputable section
 namespace BTZEntropy
 
 open Set MeasureTheory
-open ConjectureD.Analytic ConjectureD.Analytic.CosRootLaplace
+open GapFamily.Analytic GapFamily.Analytic.CosRootLaplace
 
 /-- The denominator-one chiral vacuum factor, with its threshold weight. -/
 def chiralReferenceDensity (a u : ℝ) : ℝ := vacuumDifference a u / Real.sqrt u

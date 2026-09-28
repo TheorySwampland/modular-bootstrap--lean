@@ -8,7 +8,7 @@ energy and full descendant packet as the actual spectral observable. -/
 
 noncomputable section
 open Set MeasureTheory Real
-open ConjectureD.Analytic
+open GapFamily.Analytic
 open scoped BigOperators
 
 namespace BTZEntropy.Comparison

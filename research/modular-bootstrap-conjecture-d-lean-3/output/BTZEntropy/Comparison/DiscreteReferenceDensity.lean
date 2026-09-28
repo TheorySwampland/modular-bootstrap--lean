@@ -1,7 +1,7 @@
 import BTZEntropy.Comparison.DensityErrorUniform
 import BTZEntropy.Comparison.DensityErrorCell
 import BTZEntropy.Comparison.DiscreteReferenceScale
-import ConjectureD.Construction.RealTailCellThermal
+import GapFamily.Construction.RealTailCellThermal
 
 /-! Density comparison for the literal cells in a fixed-cutoff construction.
 Each integral uses the numerator from its own preceding repair state. -/
@@ -9,7 +9,7 @@ Each integral uses the numerator from its own preceding repair state. -/
 noncomputable section
 
 open Set Filter MeasureTheory Real
-open ConjectureD ConjectureD.Analytic ConjectureD.Construction
+open GapFamily GapFamily.Analytic GapFamily.Construction
 open scoped BigOperators
 
 namespace BTZEntropy.Comparison

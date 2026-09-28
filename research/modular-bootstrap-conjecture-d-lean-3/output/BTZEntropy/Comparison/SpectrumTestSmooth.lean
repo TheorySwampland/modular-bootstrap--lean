@@ -5,7 +5,7 @@ import BTZEntropy.Comparison.SpectrumTestCell
 finite construction. The same cutoff works uniformly on an energy window. -/
 
 noncomputable section
-open ConjectureD ConjectureD.Construction
+open GapFamily GapFamily.Construction
 open scoped Classical
 
 namespace BTZEntropy.Comparison

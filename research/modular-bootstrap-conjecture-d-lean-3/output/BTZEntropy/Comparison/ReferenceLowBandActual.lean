@@ -8,7 +8,7 @@ all-descendant estimate. -/
 
 noncomputable section
 
-open Set ConjectureD BTZEntropy.Construction
+open Set GapFamily BTZEntropy.Construction
 
 namespace BTZEntropy
 

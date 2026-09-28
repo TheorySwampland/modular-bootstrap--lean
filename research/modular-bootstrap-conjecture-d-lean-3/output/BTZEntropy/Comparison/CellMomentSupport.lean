@@ -11,7 +11,7 @@ window enlarged by its width, which is at most one.
 
 noncomputable section
 
-open Set MeasureTheory ConjectureD.Analytic ConjectureD.Construction
+open Set MeasureTheory GapFamily.Analytic GapFamily.Construction
 open scoped BigOperators Classical
 
 namespace BTZEntropy.Comparison

@@ -4,7 +4,7 @@
 
 ## 公开陈述
 
-公开入口为 [ConjectureD.lean](ConjectureD.lean) 和 [GapFamily.lean](ConjectureD/GapFamily.lean)。`gap_families` 合并 `proportionalGapFamilyExists` 与 `fixedGapFamilyExists`。详细类型位于 [GapFamilyContract.lean](ConjectureD/GapFamilyContract.lean)。
+公开入口为 [GapFamily.lean](GapFamily.lean) 和 [GapFamily.lean](GapFamily/GapFamily.lean)。`gap_families` 合并 `proportionalGapFamilyExists` 与 `fixedGapFamilyExists`。详细类型位于 [GapFamilyContract.lean](GapFamily/GapFamilyContract.lean)。
 
 正比例部分为：存在 \(\kappa_0>0\)，使对每个实数 \(0<\kappa<\kappa_0\)，存在实数门槛 \(A\ge1\) 和族 \(a\mapsto Z_a\)，对所有实数 \(a\ge A\)，\(Z_a\in\mathcal U_{12a+1}\)，且
 
@@ -28,7 +28,7 @@
 
 ## 谱条件
 
-`PureAdmissible c s` 包含非真空左右权重下界 \((c-1)/24\)、正整数重数、整数自旋、局部有限性、所有正温参数的绝对热收敛，以及加入唯一重数一真空模后的完整 S/T 模不变性。`Spectrum` 的 primary 支撑按不同权重对合并，重数记录每个点的总贡献。character 与谱类的完整定义见 [Contract.lean](ConjectureD/Contract.lean)。
+`PureAdmissible c s` 包含非真空左右权重下界 \((c-1)/24\)、正整数重数、整数自旋、局部有限性、所有正温参数的绝对热收敛，以及加入唯一重数一真空模后的完整 S/T 模不变性。`Spectrum` 的 primary 支撑按不同权重对合并，重数记录每个点的总贡献。character 与谱类的完整定义见 [Contract.lean](GapFamily/Contract.lean)。
 
 `RealizesGap a g s` 表示 `PureAdmissible (12*a+1) s`，且第一维数为 \(a+g\)。实际见证还满足 `HasUnitScalarGap`：首点恰为 \(((a+g)/2,(a+g)/2)\)，重数为一，所有达到第一维数的点等于该点。这个具体选择满足主定理的谱族存在性。
 
@@ -40,4 +40,4 @@
 
 ## 验证
 
-从本目录运行 `lake build ConjectureD`、`lake env lean Audit.lean` 和 `lake env lean GapAudit.lean`。2026-09-26，默认两库构建通过（5725 个任务），上述两个审计入口均成功。最终两项及合并定理仅依赖 `propext`、`Classical.choice`、`Quot.sound`；没有 `sorry` 或额外 CAS 公理。完整记录见 [README.md](README.md)。
+从本目录运行 `lake build GapFamily`、`lake env lean Audit.lean` 和 `lake env lean GapAudit.lean`。2026-09-26，默认两库构建通过（5725 个任务），上述两个审计入口均成功。最终两项及合并定理仅依赖 `propext`、`Classical.choice`、`Quot.sound`；没有 `sorry` 或额外 CAS 公理。完整记录见 [README.md](README.md)。

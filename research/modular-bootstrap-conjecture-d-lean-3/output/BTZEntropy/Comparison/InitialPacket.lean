@@ -41,7 +41,7 @@ def vacuumSmoothCount (φ : SmoothKernel) (c E : ℝ) : ℝ :=
 /-- The vacuum packet is exactly the vacuum part of the full-state
 observable, with the same null-subtracted multiplicities. -/
 theorem vacuumSmoothCount_eq_observable (φ : SmoothKernel) (c E : ℝ)
-    (s : ConjectureD.Spectrum) :
+    (s : GapFamily.Spectrum) :
     vacuumSmoothCount φ c E = ∑' v : ℕ × ℕ, smoothTerm φ c s E (.inl v) := by
   unfold vacuumSmoothCount moduleSmoothCount
   apply tsum_congr
@@ -53,10 +53,10 @@ theorem vacuumSmoothCount_eq_observable (φ : SmoothKernel) (c E : ℝ)
 /-- A primary module is exactly its part of the full-state observable;
 its natural multiplicity counts every primary occurrence. -/
 theorem primaryModuleSmoothCount_eq_observable (φ : SmoothKernel) (c E : ℝ)
-    (s : ConjectureD.Spectrum) (p : s.support) :
+    (s : GapFamily.Spectrum) (p : s.support) :
     (s.multiplicity p : ℝ) *
         moduleSmoothCount φ (fun n => (partitionCount n : ℝ))
-          (ConjectureD.energy c p - 1 / 12) E =
+          (GapFamily.energy c p - 1 / 12) E =
       ∑' v : ℕ × ℕ, smoothTerm φ c s E (.inr (p, v)) := by
   unfold moduleSmoothCount
   rw [← tsum_mul_left]

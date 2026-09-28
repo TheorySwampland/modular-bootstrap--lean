@@ -1,5 +1,5 @@
 import BTZEntropy.Construction.FixedBandDegree
-import ConjectureD.Construction.FixedCutoffReferenceDensityMass
+import GapFamily.Construction.FixedCutoffReferenceDensityMass
 
 /-! Fixed-band initial cells. A quadratic polynomial in the moment degree
 absorbs charge growth while the processing endpoint stays fixed. -/
@@ -7,7 +7,7 @@ absorbs charge growth while the processing endpoint stays fixed. -/
 noncomputable section
 
 open Set MeasureTheory Real
-open ConjectureD.Analytic ConjectureD.Construction
+open GapFamily.Analytic GapFamily.Construction
 
 namespace BTZEntropy.Construction
 

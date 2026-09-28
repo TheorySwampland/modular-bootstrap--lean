@@ -1,12 +1,12 @@
 import BTZEntropy.Construction.FixedBandTailReserve
-import ConjectureD.Construction.RealTailCell
+import GapFamily.Construction.RealTailCell
 
 /-! Actual signed tail cells above a fixed energy threshold. The threshold
 does not grow with the charge; only the charge required for the reserve does. -/
 
 noncomputable section
 open Set MeasureTheory Real Filter
-open ConjectureD.Analytic ConjectureD.Construction
+open GapFamily.Analytic GapFamily.Construction
 
 namespace BTZEntropy.Construction
 

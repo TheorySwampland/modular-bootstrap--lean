@@ -1,11 +1,11 @@
-import ConjectureD.Construction.RealPermanentSpectrumData
+import GapFamily.Construction.RealPermanentSpectrumData
 
 /-! Compact energy tests of the actual permanent spectrum stabilize exactly.
 Every repeated node remains an individual occurrence in the finite prefix. -/
 
 noncomputable section
 open Set Filter
-open ConjectureD ConjectureD.Construction
+open GapFamily GapFamily.Construction
 
 namespace BTZEntropy.Comparison
 

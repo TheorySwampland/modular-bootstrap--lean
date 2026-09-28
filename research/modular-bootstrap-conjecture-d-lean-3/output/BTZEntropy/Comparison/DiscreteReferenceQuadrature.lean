@@ -14,7 +14,7 @@ uniformly in the marker, selector, finite cell set and descendant cutoff.
 noncomputable section
 
 open Set MeasureTheory Real
-open ConjectureD ConjectureD.Analytic ConjectureD.Construction
+open GapFamily GapFamily.Analytic GapFamily.Construction
 open scoped BigOperators
 
 namespace BTZEntropy.Comparison

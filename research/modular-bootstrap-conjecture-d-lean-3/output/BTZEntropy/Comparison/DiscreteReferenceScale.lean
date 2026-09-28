@@ -1,5 +1,5 @@
 import BTZEntropy.Coefficient
-import ConjectureD.GapFamilyLimit
+import GapFamily.GapFamilyLimit
 
 /-!
 # Charge normalization of the discrete reference comparison
@@ -124,12 +124,12 @@ retains both the descendant cylinder shift and the full cell width. -/
 theorem discreteReference_gapFamilyCharge_le {L U R M : ℝ}
     (hL : 0 < L) (_hLU : L ≤ U) (hR : 0 ≤ R) (hM : 0 ≤ M) (P : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 0 ≤ a → ∀ x ∈ Icc L U,
-      M * (1 + (x * ConjectureD.gapFamilyCharge a + R + 13 / 12)) ^ 2 *
+      M * (1 + (x * GapFamily.gapFamilyCharge a + R + 13 / 12)) ^ 2 *
           exp (4 * π * sqrt (a *
-            (x * ConjectureD.gapFamilyCharge a + R + 13 / 12))) /
+            (x * GapFamily.gapFamilyCharge a + R + 13 / 12))) /
           (1 + a) ^ (P + 4) ≤
-        C * exp (leadingAction x (ConjectureD.gapFamilyCharge a)) /
-          (sqrt (ConjectureD.gapFamilyCharge a) * ConjectureD.gapFamilyCharge a ^ P) := by
+        C * exp (leadingAction x (GapFamily.gapFamilyCharge a)) /
+          (sqrt (GapFamily.gapFamilyCharge a) * GapFamily.gapFamilyCharge a ^ P) := by
   let D : ℝ := R + 13 / 12
   let C₀ : ℝ := M * (1 + U + D) ^ 2 * 12 ^ (P + 4) *
     exp (4 * π * D / sqrt (12 * L))
@@ -137,13 +137,13 @@ theorem discreteReference_gapFamilyCharge_le {L U R M : ℝ}
   have hC₀ : 0 ≤ C₀ := by dsimp [C₀]; positivity
   refine ⟨C₀ + 1, by positivity, ?_⟩
   intro a ha x hx
-  have hc : ConjectureD.gapFamilyCharge a = 12 * a + 1 := rfl
-  have hc0 : 0 ≤ ConjectureD.gapFamilyCharge a := by rw [hc]; positivity
+  have hc : GapFamily.gapFamilyCharge a = 12 * a + 1 := rfl
+  have hc0 : 0 ≤ GapFamily.gapFamilyCharge a := by rw [hc]; positivity
   have h := discreteReference_normalized_le ha hc hL hx hD hM P
-  change _ ≤ C₀ * exp (leadingAction x (ConjectureD.gapFamilyCharge a)) / _ at h
+  change _ ≤ C₀ * exp (leadingAction x (GapFamily.gapFamilyCharge a)) / _ at h
   calc
-    _ ≤ C₀ * exp (leadingAction x (ConjectureD.gapFamilyCharge a)) /
-        (sqrt (ConjectureD.gapFamilyCharge a) * ConjectureD.gapFamilyCharge a ^ P) := by
+    _ ≤ C₀ * exp (leadingAction x (GapFamily.gapFamilyCharge a)) /
+        (sqrt (GapFamily.gapFamilyCharge a) * GapFamily.gapFamilyCharge a ^ P) := by
       simpa only [D, add_assoc] using h
     _ ≤ _ := by
       apply div_le_div_of_nonneg_right _ (by positivity)
@@ -154,12 +154,12 @@ normalization has the required square-root and inverse-power factors. -/
 theorem discreteReference_eventually_gapFamilyCharge_le {L U R M : ℝ}
     (hL : 0 < L) (hLU : L ≤ U) (hR : 0 ≤ R) (hM : 0 ≤ M) (P : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ a : ℝ in atTop, ∀ x ∈ Icc L U,
-      M * (1 + (x * ConjectureD.gapFamilyCharge a + R + 13 / 12)) ^ 2 *
+      M * (1 + (x * GapFamily.gapFamilyCharge a + R + 13 / 12)) ^ 2 *
           exp (4 * π * sqrt (a *
-            (x * ConjectureD.gapFamilyCharge a + R + 13 / 12))) /
+            (x * GapFamily.gapFamilyCharge a + R + 13 / 12))) /
           (1 + a) ^ (P + 4) ≤
-        C * exp (leadingAction x (ConjectureD.gapFamilyCharge a)) /
-          (sqrt (ConjectureD.gapFamilyCharge a) * ConjectureD.gapFamilyCharge a ^ P) := by
+        C * exp (leadingAction x (GapFamily.gapFamilyCharge a)) /
+          (sqrt (GapFamily.gapFamilyCharge a) * GapFamily.gapFamilyCharge a ^ P) := by
   obtain ⟨C, hC, hbound⟩ := discreteReference_gapFamilyCharge_le hL hLU hR hM P
   refine ⟨C, hC, ?_⟩
   filter_upwards [eventually_ge_atTop (0 : ℝ)] with a ha
@@ -169,12 +169,12 @@ theorem discreteReference_eventually_gapFamilyCharge_le {L U R M : ℝ}
 theorem exists_discreteReference_gapFamilyCharge_threshold {L U R M : ℝ}
     (hL : 0 < L) (hLU : L ≤ U) (hR : 0 ≤ R) (hM : 0 ≤ M) (P : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ a₀ : ℝ, 1 ≤ a₀ ∧ ∀ a, a₀ ≤ a → ∀ x ∈ Icc L U,
-      M * (1 + (x * ConjectureD.gapFamilyCharge a + R + 13 / 12)) ^ 2 *
+      M * (1 + (x * GapFamily.gapFamilyCharge a + R + 13 / 12)) ^ 2 *
           exp (4 * π * sqrt (a *
-            (x * ConjectureD.gapFamilyCharge a + R + 13 / 12))) /
+            (x * GapFamily.gapFamilyCharge a + R + 13 / 12))) /
           (1 + a) ^ (P + 4) ≤
-        C * exp (leadingAction x (ConjectureD.gapFamilyCharge a)) /
-          (sqrt (ConjectureD.gapFamilyCharge a) * ConjectureD.gapFamilyCharge a ^ P) := by
+        C * exp (leadingAction x (GapFamily.gapFamilyCharge a)) /
+          (sqrt (GapFamily.gapFamilyCharge a) * GapFamily.gapFamilyCharge a ^ P) := by
   obtain ⟨C, hC, hbound⟩ := discreteReference_gapFamilyCharge_le hL hLU hR hM P
   exact ⟨C, hC, 1, le_rfl, fun a ha => hbound a (zero_le_one.trans ha)⟩
 

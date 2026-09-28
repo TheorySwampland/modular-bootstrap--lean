@@ -2,7 +2,7 @@ import BTZEntropy.Comparison.ReferenceLowBandActual
 import BTZEntropy.Comparison.SpinComparison
 import BTZEntropy.Analytic.SaddleExpansionUniform
 import BTZEntropy.Analytic.SaddleRelative
-import ConjectureD.GapFamilyLimit
+import GapFamily.GapFamilyLimit
 
 /-!
 # Proposition 2.3: smooth BTZ entropy
@@ -15,7 +15,7 @@ and applies the proved BTZ saddle and logarithmic estimates.
 
 noncomputable section
 
-open Set Filter ConjectureD
+open Set Filter GapFamily
 open BTZEntropy.Construction BTZEntropy.Comparison
 
 namespace BTZEntropy

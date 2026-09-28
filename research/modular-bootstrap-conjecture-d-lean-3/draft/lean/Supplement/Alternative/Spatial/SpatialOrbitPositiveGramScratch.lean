@@ -1,10 +1,10 @@
 import Supplement.Alternative.Spatial.SpatialOrbitGramScratch
-import ConjectureD.Analytic.Spatial.SpatialOrbitPositive
+import GapFamily.Analytic.Spatial.SpatialOrbitPositive
 
 /-! Unconditional positive semidefiniteness of the actual spatial orbit kernel
 in its real convergence half-plane. -/
 noncomputable section
-namespace ConjectureD.Analytic.SpatialPointScratch
+namespace GapFamily.Analytic.SpatialPointScratch
 open UpperHalfPlane SpatialPoint
 open scoped ComplexOrder
 
@@ -24,4 +24,4 @@ theorem spatialOrbitKernel_gram_nonneg (s : ℝ) (hs : 1 < s)
   simpa only [dotProduct, Matrix.mulVec, Pi.star_apply, Finset.mul_sum, mul_assoc] using
     (spatialOrbitGram_posSemidef s hs p).dotProduct_mulVec_nonneg c
 
-end ConjectureD.Analytic.SpatialPointScratch
+end GapFamily.Analytic.SpatialPointScratch

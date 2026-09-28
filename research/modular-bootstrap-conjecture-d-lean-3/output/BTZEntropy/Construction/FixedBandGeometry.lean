@@ -1,5 +1,5 @@
 import BTZEntropy.Construction.FixedFamilyData
-import ConjectureD.Construction.FixedCutoffReferenceDensityMass
+import GapFamily.Construction.FixedCutoffReferenceDensityMass
 
 /-!
 # Explicit geometry for a fixed cutoff
@@ -12,7 +12,7 @@ initial row radius is also the integer starting layer of the tail.
 noncomputable section
 
 open Real
-open ConjectureD.Construction
+open GapFamily.Construction
 
 namespace BTZEntropy.Construction
 

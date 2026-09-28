@@ -35,7 +35,7 @@ Z(\tau,\bar\tau)=|\chi_{\mathrm{vac}}(\tau)|^2+
 
 | 数学概念 | Lean 定义 |
 | --- | --- |
-| 非真空 primary 支撑与重数 | `ConjectureD.Spectrum` |
+| 非真空 primary 支撑与重数 | `GapFamily.Spectrum` |
 | 维数、自旋、shifted energy | `dimension`、`spin`、`energy` |
 | 纯谱与完整可容许性 | `PureAdmissible` |
 | 第一非真空维数与精确 gap | `firstDimension`、`HasGap` |
@@ -43,4 +43,4 @@ Z(\tau,\bar\tau)=|\chi_{\mathrm{vac}}(\tau)|^2+
 | 实参数中心荷 | `gapFamilyCharge (a : ℝ) = 12 * a + 1` |
 | 精确 shifted gap 的谱 | `RealizesGap a g s` |
 
-定义位于 [Contract.lean](../output/ConjectureD/Contract.lean)、[SpectralClass.lean](../output/ConjectureD/SpectralClass.lean) 和 [GapFamilyContract.lean](../output/ConjectureD/GapFamilyContract.lean)。非真空 primary 的 cylinder energy 为 \(\widehat E-1/12\)，完整后裔的能量与真空项见 [Proposition 2.3](proposition-2-3.md)。
+定义位于 [Contract.lean](../output/GapFamily/Contract.lean)、[SpectralClass.lean](../output/GapFamily/SpectralClass.lean) 和 [GapFamilyContract.lean](../output/GapFamily/GapFamilyContract.lean)。非真空 primary 的 cylinder energy 为 \(\widehat E-1/12\)，完整后裔的能量与真空项见 [Proposition 2.3](proposition-2-3.md)。

@@ -13,7 +13,7 @@ root exponential growth in charge.
 noncomputable section
 
 open Set Filter Real
-open ConjectureD ConjectureD.Analytic BTZEntropy.Construction
+open GapFamily GapFamily.Analytic BTZEntropy.Construction
 
 namespace BTZEntropy.Comparison
 

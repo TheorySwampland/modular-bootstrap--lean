@@ -11,7 +11,7 @@ noncomputable section
 
 namespace BTZEntropy.Construction
 
-open ConjectureD ConjectureD.Construction Real
+open GapFamily GapFamily.Construction Real
 
 /-- A fixed coefficient accounting for every initial spin row. -/
 def fixedFamilyPacketMassCoefficient {B : ℝ} (g : FixedFamilyGeometry B) : ℝ :=

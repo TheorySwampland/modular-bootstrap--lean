@@ -14,7 +14,7 @@ Existence of the actual fixed-band cells is a separate construction theorem.
 noncomputable section
 
 open Real
-open ConjectureD.Analytic ConjectureD.Construction
+open GapFamily.Analytic GapFamily.Construction
 open scoped BigOperators
 
 namespace BTZEntropy.Comparison

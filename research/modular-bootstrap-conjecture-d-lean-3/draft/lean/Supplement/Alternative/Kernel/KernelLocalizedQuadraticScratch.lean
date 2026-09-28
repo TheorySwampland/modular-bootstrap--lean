@@ -6,7 +6,7 @@ import Mathlib.Algebra.Star.BigOperators
 import Mathlib.Tactic.Ring
 
 noncomputable section
-namespace ConjectureD.Analytic.KernelLocalizedQuadraticScratch
+namespace GapFamily.Analytic.KernelLocalizedQuadraticScratch
 
 open Set MeasureTheory
 
@@ -128,4 +128,4 @@ theorem localizedTest_quadratic_eq_sum_setAverage {S : Fin n → Set X}
     mul_inv_rev, Complex.ofReal_mul]
   ring
 
-end ConjectureD.Analytic.KernelLocalizedQuadraticScratch
+end GapFamily.Analytic.KernelLocalizedQuadraticScratch

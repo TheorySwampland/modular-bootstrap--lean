@@ -1,5 +1,5 @@
 import BTZEntropy.Observable
-import ConjectureD.SpectralClass
+import GapFamily.SpectralClass
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 
 /-!
@@ -29,19 +29,19 @@ def vacuumThermalTerm (β : ℝ) (n : ℕ) : ℝ :=
 def vacuumThermal (β : ℝ) : ℝ := ∑' n, vacuumThermalTerm β n
 
 /-- Primary-only thermal weight, before adding the cylinder vacuum shift. -/
-def primaryThermalTerm (β : ℝ) (s : ConjectureD.Spectrum) (p : s.support) : ℝ :=
-  (s.multiplicity p : ℝ) * Real.exp (-β * ConjectureD.dimension p)
+def primaryThermalTerm (β : ℝ) (s : GapFamily.Spectrum) (p : s.support) : ℝ :=
+  (s.multiplicity p : ℝ) * Real.exp (-β * GapFamily.dimension p)
 
 /-- The primary thermal sum uses the exact same support and multiplicities. -/
-def primaryThermal (β : ℝ) (s : ConjectureD.Spectrum) : ℝ :=
+def primaryThermal (β : ℝ) (s : GapFamily.Spectrum) : ℝ :=
   ∑' p, primaryThermalTerm β s p
 
 /-- Complete-state Boltzmann weight for the observable's state labels. -/
-def stateThermalTerm (β c : ℝ) (s : ConjectureD.Spectrum) (v : StateLevel s) : ℝ :=
+def stateThermalTerm (β c : ℝ) (s : GapFamily.Spectrum) (v : StateLevel s) : ℝ :=
   (stateMultiplicity s v : ℝ) * Real.exp (-β * stateEnergy c s v)
 
 /-- The full-state thermal partition function. -/
-def stateThermal (β c : ℝ) (s : ConjectureD.Spectrum) : ℝ :=
+def stateThermal (β c : ℝ) (s : GapFamily.Spectrum) : ℝ :=
   ∑' v, stateThermalTerm β c s v
 
 theorem partitionCount_pred_le {n : ℕ} (hn : 0 < n) :
@@ -66,11 +66,11 @@ theorem partitionThermalTerm_nonneg (β : ℝ) (n : ℕ) :
 theorem vacuumThermalTerm_nonneg (β : ℝ) (n : ℕ) :
     0 ≤ vacuumThermalTerm β n := by unfold vacuumThermalTerm; positivity
 
-theorem primaryThermalTerm_nonneg (β : ℝ) (s : ConjectureD.Spectrum)
+theorem primaryThermalTerm_nonneg (β : ℝ) (s : GapFamily.Spectrum)
     (p : s.support) : 0 ≤ primaryThermalTerm β s p := by
   unfold primaryThermalTerm; positivity
 
-theorem stateThermalTerm_nonneg (β c : ℝ) (s : ConjectureD.Spectrum)
+theorem stateThermalTerm_nonneg (β c : ℝ) (s : GapFamily.Spectrum)
     (v : StateLevel s) : 0 ≤ stateThermalTerm β c s v := by
   unfold stateThermalTerm; positivity
 
@@ -114,14 +114,14 @@ theorem vacuumThermal_eq_of_summable {β : ℝ}
   linarith
 
 /-- The admissible primary thermal summability uses any positive inverse temperature. -/
-theorem summable_primaryThermalTerm {c β : ℝ} {s : ConjectureD.Spectrum}
-    (hs : ConjectureD.TorusAdmissible c s) (hβ : 0 < β) :
+theorem summable_primaryThermalTerm {c β : ℝ} {s : GapFamily.Spectrum}
+    (hs : GapFamily.TorusAdmissible c s) (hβ : 0 < β) :
     Summable (primaryThermalTerm β s) := hs.thermal_summable_exp β hβ
 
 /-- Factorization of the actual full-state sum, assuming the chiral series
 convergence that is later discharged by the Euler-product theorem. -/
 theorem hasSum_stateThermalTerm_of_partition {c β : ℝ}
-    {s : ConjectureD.Spectrum} (hs : ConjectureD.TorusAdmissible c s) (hβ : 0 < β)
+    {s : GapFamily.Spectrum} (hs : GapFamily.TorusAdmissible c s) (hβ : 0 < β)
     (h : Summable (partitionThermalTerm β)) :
     HasSum (stateThermalTerm β c s)
       (Real.exp (β * c / 12) *
@@ -155,8 +155,8 @@ theorem hasSum_stateThermalTerm_of_partition {c β : ℝ}
       rcases n with ⟨p, nL, nR⟩
       simp only [Function.comp_apply, stateThermalTerm, stateMultiplicity,
         stateEnergy, Nat.cast_mul, primaryThermalTerm, partitionThermalTerm]
-      rw [show -β * (ConjectureD.dimension p + (nL : ℝ) + (nR : ℝ) - c / 12) =
-        β * c / 12 + (-β * ConjectureD.dimension p) +
+      rw [show -β * (GapFamily.dimension p + (nL : ℝ) + (nR : ℝ) - c / 12) =
+        β * c / 12 + (-β * GapFamily.dimension p) +
           (-β * (nL : ℝ)) + (-β * (nR : ℝ)) by ring,
         Real.exp_add, Real.exp_add, Real.exp_add]
       ring

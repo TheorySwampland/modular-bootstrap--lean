@@ -13,7 +13,7 @@ remain arbitrary; only their genuine moment-degree lower bound is needed.
 noncomputable section
 
 open Set MeasureTheory Real
-open ConjectureD.Analytic ConjectureD.Construction
+open GapFamily.Analytic GapFamily.Construction
 open scoped BigOperators Classical
 
 namespace BTZEntropy.Comparison

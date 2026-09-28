@@ -1,11 +1,11 @@
 import BTZEntropy.Comparison.SpectrumTestPrefix
-import ConjectureD.Construction.RealTailCellThermal
+import GapFamily.Construction.RealTailCellThermal
 
 /-! Exact decomposition of compact spectral tests into actual repair cells.
 The cell at each slot is the one selected at its literal preceding state. -/
 
 noncomputable section
-open ConjectureD ConjectureD.Construction
+open GapFamily GapFamily.Construction
 open scoped Classical
 
 namespace BTZEntropy.Comparison

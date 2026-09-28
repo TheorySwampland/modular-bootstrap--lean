@@ -1,4 +1,4 @@
-import ConjectureD.Analytic.Transform.CosRootHalfLaplace
+import GapFamily.Analytic.Transform.CosRootHalfLaplace
 
 noncomputable section
 namespace BTZEntropy

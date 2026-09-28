@@ -13,7 +13,7 @@ known, the only remaining bound is on the displayed weighted node count.
 
 noncomputable section
 
-open Set MeasureTheory ConjectureD ConjectureD.Analytic ConjectureD.Construction
+open Set MeasureTheory GapFamily GapFamily.Analytic GapFamily.Construction
 open scoped BigOperators Classical
 
 namespace BTZEntropy.Comparison

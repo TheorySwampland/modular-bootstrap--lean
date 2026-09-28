@@ -1,10 +1,10 @@
 # Lean 形式化
 
-本任务基于 `lean-2` 的已有工程，已完成参考论文 [Theorem 2.2](input/theorem-2-2.md) 两部分及 [Proposition 2.3](input/proposition-2-3.md) 的 Lean 形式化，并在 `output/` 交付了一份架构清楚、能够独立构建和分发的项目。采用的原文版本与完整数学陈述见 `input/`；交付以这两个目标为准，无需维护旧目标的兼容接口。
+本任务基于 `lean-2` 的已有工程，已完成[两类精确 gap 谱族](input/gap-family.md)与[平滑 BTZ 熵](input/btz-entropy.md)的 Lean 形式化，分别对应参考论文的 Theorem 2.2 与 Proposition 2.3。`output/` 交付了一份架构清楚、能够独立构建和分发的项目。采用的原文版本与完整数学陈述见 `input/`；交付以这两个目标为准，无需维护旧目标的兼容接口。
 
 Owner 负责确认最终定理的实际完整陈述是否符合原题，证明的正确性交给 Lean。交付时把陈述整理得便于阅读，说明其中自定义概念的含义，并明示采用的 CAS 公理等额外假设。最终项目需要通过构建，必要源码、修改过的第三方代码、工具链和依赖的版本与恢复说明随项目保留，使它能够离开研究目录使用。
 
-接手时先读 [当前状态](work/STATE.md)，了解哪些结论已经有实现、哪些还只是待满足的条件。目标与原文位置见 [Theorem 2.2](input/theorem-2-2.md)、[Proposition 2.3](input/proposition-2-3.md) 和 [来源说明](input/source-map.md)。已有工程积累了大量解析部件，[解析基础](input/foundation.md) 和 [构造说明](input/construction.md) 可以帮助梳理数学依赖。
+接手时先读 [当前状态](work/STATE.md)，了解哪些结论已经有实现、哪些还只是待满足的条件。目标与原文位置见 [gap 谱族](input/gap-family.md)、[BTZ 熵](input/btz-entropy.md)和[来源说明](input/source-map.md)。已有工程积累了大量解析部件，[解析基础](input/foundation.md) 和 [构造说明](input/construction.md) 可以帮助梳理数学依赖。
 
 以开发效率为先。日常专注于写证明和推进形式化，按需对正在开发的模块做增量构建，复用已有编译结果。额外检查能省则省，只在解决具体问题确有需要时做，处理完就继续开发。
 

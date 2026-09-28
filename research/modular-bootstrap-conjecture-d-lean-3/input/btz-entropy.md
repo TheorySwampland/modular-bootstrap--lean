@@ -1,10 +1,10 @@
-# Proposition 2.3：平滑 BTZ 熵
+# 平滑 BTZ 熵
 
-原文为 [paper/sections/02-setup.tex](source/paper/sections/02-setup.tex) 的 `prop:btz-entropy`，标题 *BTZ entropy*。观测量与系数定义见 [§6.1–6.2](source/paper/sections/06-entropy.tex)，详细比较与鞍点证明见 [Appendix F](source/paper/appendices/F-spectral-asymptotics.tex)。采用版本见 [source-map.md](source-map.md)。
+原文为 [input/source/paper/sections/02-setup.tex](source/paper/sections/02-setup.tex) 的 Proposition 2.3（`prop:btz-entropy`），标题 *BTZ entropy*。观测量与系数定义见 [§6.1–6.2](source/paper/sections/06-entropy.tex)，详细比较与鞍点证明见 [Appendix F](source/paper/appendices/F-spectral-asymptotics.tex)。采用版本见 [input/source-map.md](source-map.md)。
 
 ## 谱族
 
-采用 [Theorem 2.2(ii)](theorem-2-2.md) 的实参数固定 gap 谱族，\(a\to\infty\)，\(c=12a+1\)。命题要求这些谱族可以选择得同时满足下述熵展开：对每个固定 \(\delta\ge0\)、每个固定非负整数 \(P\)，结论对能量比 \(\lambda\) 的任意正紧区间一致。
+采用[实参数固定 gap 谱族](gap-family.md)（原文 Theorem 2.2(ii)），\(a\to\infty\)，\(c=12a+1\)。命题要求这些谱族可以选择得同时满足下述熵展开：对每个固定 \(\delta\ge0\)、每个固定非负整数 \(P\)，结论对能量比 \(\lambda\) 的任意正紧区间一致。
 
 形式化使用更强的固定 cutoff 接口：先固定 \(B>0\)，对全部 \(\delta\in[0,B)\) 及满足共同构造界的可容许节点选择一致。所构造的首能级是唯一重数为一的标量 primary，其他非真空 primary 严格位于 \(\widehat E>B\)。取任意固定 \(B>\delta\) 即得到主命题的固定 gap 量词。谱族在选择平滑核与展开阶数之前固定。
 
@@ -25,7 +25,7 @@ E_s=\widehat E_{\mathrm{prim}}-\frac1{12}+n+\bar n,
 
 真空 descendant 的能量为 \(-c/12+n+\bar n\)。非真空 descendant 的分拆允许部件 1，真空分拆从部件 2 开始，排除真空 level-one null state。最终渐近区间要求 \(N_\phi(\lambda c)>0\)，\(\log\) 为自然对数。
 
-Lean 的 `SmoothKernel` 使用 `ContDiff ℝ ∞` 表达 \(C^\infty\)，并记录紧支撑、非负性和归一化。`Kernel.lean` 给出具体归一化 bump，因此该核类有实际见证。
+Lean 的 `SmoothKernel` 使用 `ContDiff ℝ ∞` 表达 \(C^\infty\)，并记录紧支撑、非负性和归一化。`output/BTZEntropy/Kernel.lean` 给出具体归一化 bump，因此该核类有实际见证。
 
 ## 一致展开
 
@@ -102,7 +102,7 @@ Appendix F 的等价算子表达为 \(\mathfrak D=\beta\partial_\beta\)、\(\mat
 C_m=u_m-\frac1m\sum_{j=1}^{m-1}jC_j u_{m-j}.
 \]
 
-Lean 的 `Coefficient.lean` 使用有限 Taylor 多项式、Gaussian 矩和有限形式对数定义同一鞍点展开的系数；`SaddleExpansionUniform.lean` 将该系数算法接到实际逆 Laplace 积分及一致余项。系数的定义先于任何离散谱选择。
+Lean 的 `output/BTZEntropy/Coefficient.lean` 使用有限 Taylor 多项式、Gaussian 矩和有限形式对数定义同一鞍点展开的系数；`output/BTZEntropy/Analytic/SaddleExpansionUniform.lean` 将该系数算法接到实际逆 Laplace 积分及一致余项。系数的定义先于任何离散谱选择。
 
 ## 证明连接
 
@@ -121,4 +121,4 @@ e^{\beta/12}G(\beta)Z_{\mathrm{ref,prim}}(\beta)
 =e^{\pi^2c/(3\beta)}V(4\pi^2/\beta),\qquad c=12a+1.
 \]
 
-最后使用严格正性和对数余项控制，将计数的任意逆幂比较转为相应阶的熵展开。源码架构见 [entropy-architecture.md](../work/entropy-architecture.md)，交付陈述核验见 [ENTROPY-REVIEW.md](../output/ENTROPY-REVIEW.md)。
+最后使用严格正性和对数余项控制，将计数的任意逆幂比较转为相应阶的熵展开。源码架构见 [work/entropy-architecture.md](../work/entropy-architecture.md)，交付陈述核验见 [output/doc/human-review-btz-entropy.md](../output/doc/human-review-btz-entropy.md)。

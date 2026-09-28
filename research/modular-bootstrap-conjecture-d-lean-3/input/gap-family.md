@@ -1,6 +1,6 @@
-# Theorem 2.2：两类精确 gap 谱族
+# 两类精确 gap 谱族
 
-原文为 [paper/sections/02-setup.tex](source/paper/sections/02-setup.tex) 的 `thm:analytic`，标题 *Gap families*，采用版本见 [source-map.md](source-map.md)。本文件展开主定理的量词和能量约定，数学陈述以原文为准。
+原文为 [input/source/paper/sections/02-setup.tex](source/paper/sections/02-setup.tex) 的 Theorem 2.2（`thm:analytic`），标题 *Gap families*，采用版本见 [input/source-map.md](source-map.md)。本文件展开主定理的量词和能量约定，数学陈述以原文为准。
 
 ## 参数
 
@@ -15,7 +15,7 @@
 
 ## 谱类
 
-\(\mathcal U_c\) 包含唯一重数一的真空模；非真空 primary 满足 \(h,\bar h\ge(c-1)/24\)，具有整数自旋和正整数重数。按重数计数的 primary 在每个有界维数区间内有限，对每个 \(t>0\) 的热和收敛，完整 character 展开在整个上半平面满足 S/T 模不变性。定义与 Lean 对应见 [statement.md](statement.md)。
+\(\mathcal U_c\) 包含唯一重数一的真空模；非真空 primary 满足 \(h,\bar h\ge(c-1)/24\)，具有整数自旋和正整数重数。按重数计数的 primary 在每个有界维数区间内有限，对每个 \(t>0\) 的热和收敛，完整 character 展开在整个上半平面满足 S/T 模不变性。定义与 Lean 对应见 [input/statement.md](statement.md)。
 
 ## 正比例 gap
 
@@ -60,4 +60,4 @@ Z_{a,\kappa}\in\mathcal U_{12a+1},\qquad
 
 形式化选用单位标量首能级：在 \(p=((a+g)/2,(a+g)/2)\) 放置一个重数为一的 primary，所有达到最小维数的支撑点都等于 \(p\)。这给出主定理要求的精确 gap 存在性。原文主定理不要求指定额外首能级数据。
 
-Proposition 2.3 使用固定 \(B>0\) 的更强构造：一个共同实数门槛对全部 \(\delta\in[0,B)\) 有效，除首能级外的非真空 primary 均严格位于 \(\widehat E>B\)。实现与公开类型的对应见 [HUMAN-REVIEW.md](../output/HUMAN-REVIEW.md)，当前状态见 [STATE.md](../work/STATE.md)。
+平滑 BTZ 熵结论（原文 Proposition 2.3）使用固定 \(B>0\) 的更强构造：一个共同实数门槛对全部 \(\delta\in[0,B)\) 有效，除首能级外的非真空 primary 均严格位于 \(\widehat E>B\)。实现与公开类型的对应见 [output/doc/human-review-gap-family.md](../output/doc/human-review-gap-family.md)，当前状态见 [work/STATE.md](../work/STATE.md)。

@@ -43,4 +43,4 @@ Z(\tau,\bar\tau)=|\chi_{\mathrm{vac}}(\tau)|^2+
 | 实参数中心荷 | `gapFamilyCharge (a : ℝ) = 12 * a + 1` |
 | 精确 shifted gap 的谱 | `RealizesGap a g s` |
 
-定义位于 [Contract.lean](../output/GapFamily/Contract.lean)、[SpectralClass.lean](../output/GapFamily/SpectralClass.lean) 和 [GapFamilyContract.lean](../output/GapFamily/GapFamilyContract.lean)。非真空 primary 的 cylinder energy 为 \(\widehat E-1/12\)，完整后裔的能量与真空项见 [Proposition 2.3](proposition-2-3.md)。
+定义位于 [output/GapFamily/Contract.lean](../output/GapFamily/Contract.lean)、[output/GapFamily/SpectralClass.lean](../output/GapFamily/SpectralClass.lean) 和 [output/GapFamily/GapFamilyContract.lean](../output/GapFamily/GapFamilyContract.lean)。非真空 primary 的 cylinder energy 为 \(\widehat E-1/12\)，完整后裔的能量与真空项见[平滑 BTZ 熵的观测量说明](btz-entropy.md)。

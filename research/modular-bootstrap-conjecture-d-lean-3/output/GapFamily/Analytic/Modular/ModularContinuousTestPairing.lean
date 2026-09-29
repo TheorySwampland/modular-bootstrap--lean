@@ -41,7 +41,8 @@ theorem inner_value_periodizedUpperCore (G : ModularHilbert) (f : ℂ → ℂ)
     inner ℂ G (value (periodizedUpperCore ψ hψ hc hs)) =
       ∫ τ : UpperHalfPlane, star (f τ) * ψ τ ∂volume := by
   have hi : Integrable (fun τ : UpperHalfPlane => star (f τ) * ψ τ) volume :=
-    upperSeed_integrable (continuous_conj_mul_upperSeed f hf hψ.continuous hs)
+    upperSeed_integrable (ψ := fun z => star (f z) * ψ z)
+      (continuous_conj_mul_upperSeed f hf hψ.continuous hs)
       hc.mul_left (tsupport_mul_subset_right.trans hs)
   rw [L2.inner_def]
   calc
@@ -66,7 +67,8 @@ theorem test_mul_representative_integrable (f : ℂ → ℂ)
     (hs : tsupport ψ ⊆ upperHalfPlaneSet) :
     Integrable (fun τ : UpperHalfPlane => star (ψ τ) * f τ) volume := by
   have hi : Integrable (fun τ : UpperHalfPlane => star (f τ) * ψ τ) volume :=
-    upperSeed_integrable (continuous_conj_mul_upperSeed f hf hψ.continuous hs)
+    upperSeed_integrable (ψ := fun z => star (f z) * ψ z)
+      (continuous_conj_mul_upperSeed f hf hψ.continuous hs)
       hc.mul_left (tsupport_mul_subset_right.trans hs)
   have hstar := Complex.conjCLE.toContinuousLinearMap.integrable_comp hi
   simpa only [ContinuousLinearEquiv.coe_coe, Complex.conjCLE_apply, map_mul,

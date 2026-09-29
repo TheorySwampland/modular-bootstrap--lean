@@ -50,4 +50,4 @@ lake env lean Audit/GapFamily.lean
 
 `output/Audit/Summary.lean` 导入两个正式库，检查六个公开终点的公理；`output/Audit/GapFamily.lean` 展开 gap 谱族的类型并检查构造接口。
 
-2026-09-29，两个正式库构建通过，上述两个审计入口均成功。正比例 gap、固定 gap 及其合并定理仅依赖 `propext`、`Classical.choice`、`Quot.sound`；没有 `sorry` 或额外 CAS 公理。完整记录见 [output/README.md](../README.md)。
+2026-09-29，Lean `v4.35.0-rc3` 下两个正式库构建通过，上述两个审计入口均成功。正比例 gap、固定 gap 及其合并定理仅依赖 `propext`、`Classical.choice`、`Quot.sound`；没有 `sorry` 或额外 CAS 公理。完整记录见 [output/README.md](../README.md)。

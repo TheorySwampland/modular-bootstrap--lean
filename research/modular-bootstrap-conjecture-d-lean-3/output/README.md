@@ -37,7 +37,7 @@ gap 谱族的公开量词和谱定义见 [output/GapFamily/GapFamilyContract.lea
 使用 elan 管理 Lean 工具链，从 Lake 项目根目录（`output/`）运行：
 
 ```sh
-elan toolchain install leanprover/lean4:v4.34.0
+elan toolchain install leanprover/lean4:v4.35.0-rc3
 lake build
 lake build BTZEntropy.Comparison.ReferenceMassDescendant
 lake env lean Audit/Summary.lean
@@ -47,13 +47,15 @@ lake env lean Audit/BTZEntropy.lean
 
 默认构建包含两个库。熵审计还导入辅助模块 `BTZEntropy.Comparison.ReferenceMassDescendant`，需按上述顺序单独构建。日常可用 `lake build GapFamily`、`lake build BTZEntropy`，或 `lake build <module>` 进行增量构建，例如 `lake build BTZEntropy.SmoothEntropy`。Lake 会复用仍然有效的缓存。
 
-2026-09-29，`lake build GapFamily BTZEntropy BTZEntropy.Comparison.ReferenceMassDescendant` 通过，共 5726 个任务；上述三个审计入口均成功执行，共完成 54 次公理检查。正比例 gap、固定 gap 及其合并定理，以及 BTZ 熵的直接固定 gap 终点和固定 cutoff 终点均仅依赖三个标准公理。构建复用了锁定外部依赖的有效缓存。
+2026-09-29，Lean `v4.35.0-rc3` 下两个正式库及熵审计辅助模块构建通过；三个审计入口共完成 54 次公理检查，仅涉及上述三个标准公理。
 
-mathlib 固定为 `5ed2965256430c3649e86755f9576b54eca72435`，其余依赖版本见 `output/lake-manifest.json`。标准 Lake 命令按锁定配置恢复依赖。两份人工核验说明位于 `output/doc/`，分别说明 gap 谱族与 BTZ 熵的完整数学陈述及证明连接。
+本机另已通过 `lake check --inadvisably-no-sandbox`，检查两个默认库的声明及其依赖。此命令使用 macOS 本机非沙箱模式。
+
+mathlib 固定为 `c55e6e786f49471c72fbddbec5415808896aec1e`，其余依赖版本见 `output/lake-manifest.json`。标准 Lake 命令按锁定配置恢复依赖。两份人工核验说明位于 `output/doc/`，分别说明 gap 谱族与 BTZ 熵的完整数学陈述及证明连接。
 
 ## 共享依赖
 
-可将 `$HOME/.local/share/lean/mathlib/v4.34.0` 用作共享 mathlib 位置。使用共享库时，先在选定目录准备上述版本及其锁定依赖，再按实际位置调整 `output/config/package-overrides.json`；可在共享 mathlib 目录运行 `lake exe cache get` 获取匹配缓存。
+可将 `$HOME/.local/share/lean/mathlib/v4.35.0-rc3` 用作共享 mathlib 位置。使用共享库时，先在选定目录准备上述版本及其锁定依赖，再按实际位置调整 `output/config/package-overrides.json`；可在共享 mathlib 目录运行 `lake exe cache get` 获取匹配缓存。
 
 Lake 不展开 JSON 中的环境变量。首次使用共享配置时，在 Lake 项目根目录生成可再生成的本机配置：
 

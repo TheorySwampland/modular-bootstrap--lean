@@ -26,7 +26,7 @@ cd lean
 lake build
 ```
 
-工程固定 Lean `v4.34.0`，依赖正式项目 `output/` 中的 `modular_bootstrap` 包，mathlib 与其余包版本由 `draft/lean/lake-manifest.json` 锁定。它可复用正式项目的编译结果；本机 `.lake/package-overrides.json` 可复用 [正式项目的共享依赖配置](../output/README.md)。本机配置与缓存不纳入分发。
+工程固定 Lean `v4.35.0-rc3`，依赖正式项目 `output/` 中的 `modular_bootstrap` 包，mathlib 与其余包版本由 `draft/lean/lake-manifest.json` 锁定。它可复用正式项目的编译结果；本机 `.lake/package-overrides.json` 可复用 [正式项目的共享依赖配置](../output/README.md)。本机配置与缓存不纳入分发。
 
 补充模块使用 `Supplement.GapFamily`、`Supplement.BTZEntropy` 与 `Supplement.Alternative` 三组模块路径；其中 gap 谱族与 BTZ 熵的补充声明分别使用 `GapFamily` 与 `BTZEntropy` 下的数学命名空间。补充模块之间通过 `Supplement.` 前缀导入；正式模块通过 `GapFamily` 或 `BTZEntropy` 前缀导入。正式项目不导入补充工程，补充模块也没有复制正式源码。
 
@@ -37,4 +37,4 @@ import Supplement.GapFamily.Analytic.Foundation.CompactSelfAdjointPencil
 import Supplement.BTZEntropy.Analytic.IntegerReferenceInversionImage
 ```
 
-2026-09-29，补充工程的 `lake build` 通过，共 5651 个构建任务，覆盖全部 110 个证明模块及聚合入口；正式项目和第三方依赖复用有效缓存。当前状态见 [work/STATE.md](../work/STATE.md)。新增未完成的研究材料应另行说明其缺口，保持与已验证补充模块的区别。
+2026-09-29，补充工程的 `lake build` 通过，覆盖全部 110 个证明模块及聚合入口，复用正式项目和第三方依赖的有效缓存。当前状态见 [work/STATE.md](../work/STATE.md)。新增未完成的研究材料应另行说明其缺口，保持与已验证补充模块的区别。

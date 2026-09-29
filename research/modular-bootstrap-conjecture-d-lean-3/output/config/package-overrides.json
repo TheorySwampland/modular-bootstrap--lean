@@ -8,7 +8,7 @@
       "configFile": "lakefile.lean",
       "manifestFile": "lake-manifest.json",
       "type": "path",
-      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0"
+      "dir": "$HOME/.local/share/lean/mathlib/v4.35.0-rc3"
     },
     {
       "name": "plausible",
@@ -17,7 +17,7 @@
       "configFile": "lakefile.toml",
       "manifestFile": "lake-manifest.json",
       "type": "path",
-      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0/.lake/packages/plausible"
+      "dir": "$HOME/.local/share/lean/mathlib/v4.35.0-rc3/.lake/packages/plausible"
     },
     {
       "name": "LeanSearchClient",
@@ -26,7 +26,7 @@
       "configFile": "lakefile.toml",
       "manifestFile": "lake-manifest.json",
       "type": "path",
-      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0/.lake/packages/LeanSearchClient"
+      "dir": "$HOME/.local/share/lean/mathlib/v4.35.0-rc3/.lake/packages/LeanSearchClient"
     },
     {
       "name": "importGraph",
@@ -35,7 +35,7 @@
       "configFile": "lakefile.toml",
       "manifestFile": "lake-manifest.json",
       "type": "path",
-      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0/.lake/packages/importGraph"
+      "dir": "$HOME/.local/share/lean/mathlib/v4.35.0-rc3/.lake/packages/importGraph"
     },
     {
       "name": "proofwidgets",
@@ -44,7 +44,7 @@
       "configFile": "lakefile.lean",
       "manifestFile": "lake-manifest.json",
       "type": "path",
-      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0/.lake/packages/proofwidgets"
+      "dir": "$HOME/.local/share/lean/mathlib/v4.35.0-rc3/.lake/packages/proofwidgets"
     },
     {
       "name": "aesop",
@@ -53,7 +53,7 @@
       "configFile": "lakefile.toml",
       "manifestFile": "lake-manifest.json",
       "type": "path",
-      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0/.lake/packages/aesop"
+      "dir": "$HOME/.local/share/lean/mathlib/v4.35.0-rc3/.lake/packages/aesop"
     },
     {
       "name": "Qq",
@@ -62,7 +62,7 @@
       "configFile": "lakefile.toml",
       "manifestFile": "lake-manifest.json",
       "type": "path",
-      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0/.lake/packages/Qq"
+      "dir": "$HOME/.local/share/lean/mathlib/v4.35.0-rc3/.lake/packages/Qq"
     },
     {
       "name": "batteries",
@@ -71,7 +71,7 @@
       "configFile": "lakefile.toml",
       "manifestFile": "lake-manifest.json",
       "type": "path",
-      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0/.lake/packages/batteries"
+      "dir": "$HOME/.local/share/lean/mathlib/v4.35.0-rc3/.lake/packages/batteries"
     },
     {
       "name": "Cli",
@@ -80,7 +80,7 @@
       "configFile": "lakefile.toml",
       "manifestFile": "lake-manifest.json",
       "type": "path",
-      "dir": "$HOME/.local/share/lean/mathlib/v4.34.0/.lake/packages/Cli"
+      "dir": "$HOME/.local/share/lean/mathlib/v4.35.0-rc3/.lake/packages/Cli"
     }
   ]
 }

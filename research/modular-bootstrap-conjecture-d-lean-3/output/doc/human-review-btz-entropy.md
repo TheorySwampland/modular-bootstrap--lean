@@ -55,4 +55,4 @@ lake build BTZEntropy.Comparison.ReferenceMassDescendant
 lake env lean Audit/BTZEntropy.lean
 ```
 
-默认 `lake build` 构建两个库；熵审计另需上述辅助模块。2026-09-29，两个正式库及熵审计辅助模块构建通过，BTZ 熵审计入口成功执行。审计覆盖直接固定 gap 终点、固定 cutoff 强结论、真实非空核以及实际谱构造和比较接口。最终定理仅依赖 `propext`、`Classical.choice`、`Quot.sound`；没有 `sorry` 或额外 CAS 公理。完整记录见 [output/README.md](../README.md)。
+默认 `lake build` 构建两个库；熵审计另需上述辅助模块。2026-09-29，Lean `v4.35.0-rc3` 下两个正式库及熵审计辅助模块构建通过，BTZ 熵审计入口成功执行。审计覆盖直接固定 gap 终点、固定 cutoff 强结论、真实非空核以及实际谱构造和比较接口。最终定理仅依赖 `propext`、`Classical.choice`、`Quot.sound`；没有 `sorry` 或额外 CAS 公理。完整记录见 [output/README.md](../README.md)。

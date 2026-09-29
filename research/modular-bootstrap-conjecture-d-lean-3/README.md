@@ -17,4 +17,5 @@
 | [work/entropy-architecture.md](work/entropy-architecture.md) | BTZ 熵库的文件职责及其对 gap 谱族库的依赖 |
 | [output/doc/human-review-gap-family.md](output/doc/human-review-gap-family.md) | gap 谱族的人工陈述核验 |
 | [output/doc/human-review-btz-entropy.md](output/doc/human-review-btz-entropy.md) | BTZ 熵的人工陈述核验 |
+| [work/comparator/](work/comparator/README.md) | 两个公开目标的 Comparator 比较与独立内核检查 |
 | [draft/](draft/README.md) | 可复用的补充证明、备选路线与未完成材料 |

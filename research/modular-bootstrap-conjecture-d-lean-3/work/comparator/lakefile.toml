@@ -1,0 +1,13 @@
+name = "modular_bootstrap_audit"
+version = "0.1.0"
+defaultTargets = ["Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[require]]
+name = "modular_bootstrap"
+path = "../../output"

@@ -22,14 +22,14 @@ Lake 包 `modular_bootstrap` 包含两个库。`GapFamily` 交付谱类、charac
 
 ## 验证
 
-2026-09-29，在 Lake 项目根目录 `output/` 执行以下检查，均成功：
+当前工具链为 Lean `v4.35.0-rc3`，mathlib 固定为 `c55e6e786f49471c72fbddbec5415808896aec1e`。2026-09-29，在 macOS 本机完成：
 
-* `lake build GapFamily BTZEntropy BTZEntropy.Comparison.ReferenceMassDescendant`：两个正式库及熵审计辅助模块构建通过，共 5726 个任务。
-* `lake env lean Audit/Summary.lean`：六个公开终点的公理检查通过。
-* `lake env lean Audit/GapFamily.lean`：完整实参数 gap 类型、构造接口与公理审计通过。
-* `lake env lean Audit/BTZEntropy.lean`：实参数熵类型、实际谱族、计数比较与最终声明审计通过。
+* `output/`：两个正式库及熵审计辅助模块构建通过；`Audit/Summary.lean`、`Audit/GapFamily.lean`、`Audit/BTZEntropy.lean` 的 54 次公理检查通过，仅涉及 `propext`、`Classical.choice`、`Quot.sound`。
+* `draft/lean/`：全部 110 个补充证明模块及聚合入口构建通过。
+* `output/`：`lake check --inadvisably-no-sandbox` 通过，检查两个默认库的声明及其依赖。
+* `work/comparator/`：两个公开目标与单独编译的目标模块匹配，Lean 内核及 NanoDa 均接受证明；公理白名单为上述三个标准公理。
 
-三个审计入口共执行 54 次公理检查，输出仅涉及 `propext`、`Classical.choice`、`Quot.sound`。正式项目没有 `sorry` 或额外 CAS 公理。Lean 为 `v4.34.0`，mathlib 固定为 `5ed2965256430c3649e86755f9576b54eca72435`。构建复用了锁定外部依赖的有效缓存；本次检查范围为构建与声明、公理审计。构建和分发说明见 [output/README.md](../output/README.md)。
+正式项目没有 `sorry` 或额外 CAS 公理。Comparator 的 `Challenge.lean` 只用占位声明固定待证目标，不被正式证明导入。核验工具使用本机非沙箱模式。复现命令见 [output/README.md](../output/README.md) 和 [work/comparator/README.md](comparator/README.md)。
 
 ## 交付
 
@@ -39,4 +39,4 @@ Lake 包 `modular_bootstrap` 包含两个库。`GapFamily` 交付谱类、charac
 
 [draft/lean/](../draft/README.md) 是包名为 `spectral_supplement` 的独立 Lake 工程，包含 110 个可复用证明模块：93 个解析模块、7 个通用构造辅助模块、3 个 BTZ 比较辅助模块，以及 7 个积分正性到有限 Gram 正性的备选证明模块。它们提供当前两个主命题之外的独立结果或通用接口；用途、未进入正式项目的原因和复用方式见该目录 README。
 
-补充模块使用 `Supplement.` 模块前缀，单向引用当前 `output/`，复用相同工具链和依赖。2026-09-29，从 `draft/lean/` 运行 `lake build` 成功（5651 个构建任务），全部补充模块及聚合入口通过编译。正式交付源码和两个库的默认构建入口保持不变。`draft/` 也可继续保存明确标注缺口的未完成研究材料。
+补充模块使用 `Supplement.` 模块前缀，单向引用当前 `output/`，复用相同工具链和依赖。从 `draft/lean/` 运行 `lake build` 可构建全部补充模块及聚合入口。正式交付源码和两个库的默认构建入口保持不变。`draft/` 也可继续保存明确标注缺口的未完成研究材料。

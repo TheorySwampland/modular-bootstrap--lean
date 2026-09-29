@@ -1,6 +1,6 @@
 # BTZ 熵陈述核验
 
-本文核验同一固定 gap 谱族的平滑 BTZ 熵展开，对应参考论文 [Proposition 2.3](https://github.com/chimingchang/modular-bootstrap/blob/9116027bf2876591a0283459e8a1dd0d26270f43/paper/sections/02-setup.tex)。谱参数是每个充分大的实数 \(a\)，\(c=12a+1\)，观测量和 BTZ 系数采用同版本 §6.1–6.2 及 Appendix F。形式化已完成，最终构建和公理结果见 [output/README.md](../README.md)。
+本文核验同一固定 gap 谱族的平滑 BTZ 熵展开，对应参考论文 [Proposition 2.3](https://github.com/chimingchang/modular-bootstrap/blob/9116027bf2876591a0283459e8a1dd0d26270f43/paper/sections/02-setup.tex)。谱参数是每个充分大的实数 \(a\)，\(c=12a+1\)，观测量和 BTZ 系数采用同版本 §6.1–6.2 及 Appendix F。
 
 ## 公开陈述
 
@@ -47,12 +47,4 @@
 
 ## 验证
 
-从 Lake 项目根目录（`output/`）依次运行：
-
-```sh
-lake build BTZEntropy
-lake build BTZEntropy.Comparison.ReferenceMassDescendant
-lake env lean Audit/BTZEntropy.lean
-```
-
-默认 `lake build` 构建两个库；熵审计另需上述辅助模块。2026-09-29，Lean `v4.35.0-rc3` 下两个正式库及熵审计辅助模块构建通过，BTZ 熵审计入口成功执行。审计覆盖直接固定 gap 终点、固定 cutoff 强结论、真实非空核以及实际谱构造和比较接口。最终定理仅依赖 `propext`、`Classical.choice`、`Quot.sound`；没有 `sorry` 或额外 CAS 公理。完整记录见 [output/README.md](../README.md)。
+`output/Audit/BTZEntropy.lean` 覆盖直接固定 gap 终点、固定 cutoff 强结论、真实非空核以及实际谱构造和比较接口。公理说明和完整构建、审计命令见 [output/README.md](../README.md#构建)，其中包含熵审计辅助模块的预构建步骤。

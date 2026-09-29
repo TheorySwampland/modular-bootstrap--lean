@@ -1,6 +1,6 @@
 # Gap 谱族陈述核验
 
-本文核验两类精确 gap 谱族的存在性结论，对应参考论文 [Theorem 2.2](https://github.com/chimingchang/modular-bootstrap/blob/9116027bf2876591a0283459e8a1dd0d26270f43/paper/sections/02-setup.tex)，覆盖每个充分大的实参数 \(a\)，中心荷为 \(c=12a+1\)。形式化已完成，构建与公理结果登记于 [项目说明](../README.md)。本文件供 Owner 核对完整数学含义。
+本文核验两类精确 gap 谱族的存在性结论，对应参考论文 [Theorem 2.2](https://github.com/chimingchang/modular-bootstrap/blob/9116027bf2876591a0283459e8a1dd0d26270f43/paper/sections/02-setup.tex)，覆盖每个充分大的实参数 \(a\)，中心荷为 \(c=12a+1\)。本文件供 Owner 核对完整数学含义。
 
 ## 公开陈述
 
@@ -40,14 +40,4 @@
 
 ## 验证
 
-从 Lake 项目根目录（`output/`）依次运行：
-
-```sh
-lake build
-lake env lean Audit/Summary.lean
-lake env lean Audit/GapFamily.lean
-```
-
-`output/Audit/Summary.lean` 导入两个正式库，检查六个公开终点的公理；`output/Audit/GapFamily.lean` 展开 gap 谱族的类型并检查构造接口。
-
-2026-09-29，Lean `v4.35.0-rc3` 下两个正式库构建通过，上述两个审计入口均成功。正比例 gap、固定 gap 及其合并定理仅依赖 `propext`、`Classical.choice`、`Quot.sound`；没有 `sorry` 或额外 CAS 公理。完整记录见 [output/README.md](../README.md)。
+`output/Audit/Summary.lean` 检查六个公开终点的公理；`output/Audit/GapFamily.lean` 展开 gap 谱族的类型并检查构造接口。公理说明和完整构建、审计命令见 [output/README.md](../README.md#构建)。

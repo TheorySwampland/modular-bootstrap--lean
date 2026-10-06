@@ -4,6 +4,8 @@
 
 正式交付为 Lake 包 `modular_bootstrap`，包含两个库：`GapFamily` 证明两类精确 gap 谱族；`BTZEntropy` 单向引用其数学基础，证明固定 gap 谱族的完整态平滑 BTZ 熵展开。项目的构建和依赖恢复见 [output/README.md](output/README.md)。
 
+独立发布仓库为 [ReikoAntoneva/modular-bootstrap-lean](https://github.com/ReikoAntoneva/modular-bootstrap-lean)，只保留主结果及其依赖；本研究单元保留完整研究材料和补充证明。发布版的核验结果见 [work/STATE.md](work/STATE.md#发布版核验)。
+
 | 位置 | 内容 |
 | --- | --- |
 | [ENTRY.md](ENTRY.md) | 任务目标与长期工作约定；随目标或工作方式变化作必要适配 |

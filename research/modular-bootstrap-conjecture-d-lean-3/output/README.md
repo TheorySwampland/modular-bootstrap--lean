@@ -29,6 +29,7 @@ gap 谱族的公开量词和谱定义见 [output/GapFamily/GapFamilyContract.lea
 | `output/vendor/` | 适配后的第三方源码、许可证和必要补丁 |
 | `output/lean-toolchain`、`output/lake-manifest.json` | 工具链与依赖锁定 |
 | `output/config/package-overrides.json` | 可选的共享依赖位置模板 |
+| `output/script/verify.sh` | 构建与公理审计入口 |
 
 分发时排除可再生成的 `.lake/` 缓存。本目录构建不依赖研究单元中的其他目录，vendor 补丁已经应用。
 
@@ -38,14 +39,12 @@ gap 谱族的公开量词和谱定义见 [output/GapFamily/GapFamilyContract.lea
 
 ```sh
 elan toolchain install "$(cat lean-toolchain)"
-lake build
-lake build BTZEntropy.Comparison.ReferenceMassDescendant
-lake env lean Audit/Summary.lean
-lake env lean Audit/GapFamily.lean
-lake env lean Audit/BTZEntropy.lean
+./script/verify.sh
 ```
 
-默认构建包含两个库。熵审计还导入辅助模块 `BTZEntropy.Comparison.ReferenceMassDescendant`，需按上述顺序单独构建。日常可用 `lake build GapFamily`、`lake build BTZEntropy`，或 `lake build <module>` 进行增量构建，例如 `lake build BTZEntropy.SmoothEntropy`。Lake 会复用仍然有效的缓存。
+脚本构建两个库及审计辅助模块，并检查三份 `Audit/` 文件的全部 54 项公理输出，只允许 `propext`、`Classical.choice`、`Quot.sound`；输出缺失也会失败。日志保存在 `.lake/verification/`。
+
+日常可用 `lake build GapFamily`、`lake build BTZEntropy`，或 `lake build <module>` 进行增量构建，例如 `lake build BTZEntropy.SmoothEntropy`。Lake 会复用仍然有效的缓存。
 
 可另运行 `lake check --inadvisably-no-sandbox`，复核两个默认库的声明及其依赖。
 

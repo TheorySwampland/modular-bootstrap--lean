@@ -125,7 +125,7 @@ theorem norm_higherKernelResponse_le {ι : Type*} [Fintype ι]
         (mul_le_mul_of_nonneg_left (PiLp.norm_apply_le f i) (mul_nonneg hC hB.le))
     _ = _ := by simp; ring
 
-/-- The quadratic output-energy curve is the holomorphic F6 parametrization. -/
+/-- The quadratic output-energy curve gives the holomorphic response parametrization. -/
 def higherKernelScaledResponse {ι : Type*} [Fintype ι] (J : ι → ℤ) (B : ℝ)
     (f : LowBandHilbert J B) (j : ℤ) (z : ℂ) : ℂ :=
   higherKernelResponse J B f j (((|(j : ℝ)| : ℝ) : ℂ) + (B : ℂ) * z ^ 2)
@@ -168,7 +168,7 @@ theorem higherKernelScaledResponse_scalar_zero {ι : Type*} [Fintype ι]
     higherKernelScaledResponse J B f 0 0 = 0 := by
   simp [higherKernelScaledResponse]
 
-/-- The scalar F6 quotient with its removable value, defined by the derivative slope. -/
+/-- The scalar quotient with its removable value, defined by the derivative slope. -/
 def higherKernelScalarNormalizedResponse {ι : Type*} [Fintype ι]
     (J : ι → ℤ) (B : ℝ) (f : LowBandHilbert J B) : ℂ → ℂ :=
   dslope (higherKernelScaledResponse J B f 0) 0

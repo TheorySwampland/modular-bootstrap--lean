@@ -4,7 +4,7 @@ import GapFamily.Analytic.Foundation.ReferenceMeasure
 # The ordinary scalar reference measure on the anchor band
 
 The exterior band carries the actual measure `dE/E`. Its finite mass and
-atomlessness are separate from the signed numerator used to build F8's anchor.
+atomlessness are separate from the signed numerator used to build the threshold anchor.
 -/
 
 noncomputable section

@@ -114,7 +114,7 @@ theorem correctedSignedOutputMeasure_eq_zero_of_disjoint
   rw [correctedSignedOutputMeasure_apply _ _ _ _ _ _ _ hset,
     Measure.restrict_restrict hset, hdis.inter_eq, Measure.restrict_empty, integral_zero_measure]
 
-/-- F7's ordinary total-variation estimate for the actual signed measure output. -/
+/-- The ordinary total-variation estimate for the actual signed measure output. -/
 theorem sum_totalVariation_correctedSignedOutputMeasure_le_physical
     {ι κ : Type*} [Fintype ι] [Fintype κ]
     (ν : ι → SignedMeasure ℝ) (J : ι → ℤ) (j : κ → ℤ)

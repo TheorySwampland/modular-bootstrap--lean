@@ -101,7 +101,7 @@ theorem exists_centralKernel_bound :
     rw [abs_mul] at hb
     nlinarith
 
-/-- F2 for the full corrected kernel, with one constant uniform in both spins
+/-- A physical bound for the full corrected kernel, with one constant uniform in both spins
 and both physical energies. -/
 theorem exists_correctedKernel_physical_bound :
     ∃ C : ℝ, 0 < C ∧ ∀ (j J : ℤ) (e E : ℝ),

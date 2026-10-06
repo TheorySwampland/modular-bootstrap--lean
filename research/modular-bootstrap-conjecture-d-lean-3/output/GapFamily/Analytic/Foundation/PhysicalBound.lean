@@ -127,7 +127,7 @@ theorem norm_higherKernelTerm_physical_le_min (j J : ℤ) (e E : ℝ)
   · rw [min_eq_right (le_of_not_ge h)]
     exact norm_higherKernelTerm_physical_le_div j J e E he hE n
 
-/-- The higher-order physical kernel has the square-root growth required by F2.
+/-- The higher-order physical kernel obeys a square-root growth bound.
 The separately continued zero-order term is not part of `higherKernel`. -/
 theorem norm_higherKernel_physical_le_sqrt (j J : ℤ) (e E : ℝ)
     (he : |(j : ℝ)| ≤ e) (hE : |(J : ℝ)| ≤ E) :

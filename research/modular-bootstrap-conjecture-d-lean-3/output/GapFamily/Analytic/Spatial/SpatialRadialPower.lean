@@ -5,7 +5,7 @@ namespace GapFamily.Analytic.SpatialPoint
 open Filter Set
 open scoped Topology ContDiff
 
-/-- The source F4 normalization has constant one-quarter prefactor. -/
+/-- The radial-power normalization has constant one-quarter prefactor. -/
 def radialPower (s : ℂ) (q : ℝ) : ℂ := (1 / 4 : ℂ) * (q : ℂ) ^ (-s)
 
 theorem radialPower_contDiffAt (s : ℂ) {q : ℝ} (hq : 0 < q) :

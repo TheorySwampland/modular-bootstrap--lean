@@ -115,7 +115,7 @@ theorem norm_scalarAnchorResponseHol_le_exp_of_positive
           have := correctedResponseDiskExponent_pos R hR
           positivity) hB
 
-/-- F8: every fixed disk admits one positive rate for all physical bands. -/
+/-- Every fixed disk admits one positive rate for all physical bands. -/
 theorem exists_scalarAnchorResponse_fixedDisk_bound (R : ℝ) (hR : 0 ≤ R) :
     ∃ C : ℝ, 0 < C ∧ ∀ (ι : Type*) [Fintype ι] (J : ι → ℤ)
       (_hJ : Function.Injective J) (B : ℝ) (hB : 1 ≤ B)

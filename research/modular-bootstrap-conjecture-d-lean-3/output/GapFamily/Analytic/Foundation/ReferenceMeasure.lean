@@ -179,7 +179,7 @@ theorem laplaceReferenceMeasure_eq_withDensity (j : ℤ) :
   ext E
   rw [Pi.mul_apply, mul_comm (laplaceWeight E), ENNReal.ofReal_mul (referenceDensity_nonneg j E)]
 
-/-- The F5 regularized weighted reference measure is finite for every integer spin. -/
+/-- The regularized weighted reference measure is finite for every integer spin. -/
 instance instIsFiniteMeasureLaplaceReferenceMeasure (j : ℤ) :
     IsFiniteMeasure (laplaceReferenceMeasure j) := by
   rw [laplaceReferenceMeasure_eq_withDensity]

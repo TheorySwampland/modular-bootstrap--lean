@@ -354,7 +354,7 @@ private theorem signedSeed_mass_coefficient_le {B : ℝ} (hB : 1 ≤ B) :
       exact sqrt_triple_le_twice hB
     _ = _ := by ring
 
-/-- F7 Hilbert smoothing at the physical input cutoff `3 B`; the number of
+/-- Hilbert smoothing at the physical input cutoff `3 B`; the number of
 distinct physical output spins is estimated internally. -/
 theorem norm_correctedSignedResponseHilbert_le_physical
     {ι κ : Type*} [Fintype ι] [Fintype κ]
@@ -378,7 +378,7 @@ theorem norm_correctedSignedResponseHilbert_le_physical
       · exact signedSeed_hilbert_coefficient_le hB
     _ = _ := by rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 5)]; ring
 
-/-- F7 ordinary mass smoothing for the same genuine compact signed seed. -/
+/-- Ordinary mass smoothing for the same genuine compact signed seed. -/
 theorem sum_integral_norm_correctedSignedResponse_lowBand_le_physical
     {ι κ : Type*} [Fintype ι] [Fintype κ]
     (ν : ι → SignedMeasure ℝ) (J : ι → ℤ) (j : κ → ℤ)

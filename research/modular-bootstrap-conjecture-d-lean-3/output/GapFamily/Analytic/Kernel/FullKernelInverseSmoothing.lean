@@ -187,7 +187,7 @@ theorem correctedLowBandInverse_signedSeed_integrable
   correctedLowBandInverse_integrable j B hB hunit _
     (correctedSignedResponseHilbert_integrable ν J j M B hM hB hs) k
 
-/-- F7's inverse ordinary-mass estimate for actual compact physical signed seeds. -/
+/-- The inverse ordinary-mass estimate for actual compact physical signed seeds. -/
 theorem sum_integral_norm_correctedLowBandInverse_signedSeed_le_physical
     {ι κ : Type*} [Fintype ι] [Fintype κ]
     (ν : ι → SignedMeasure ℝ) (J : ι → ℤ) (j : κ → ℤ)

@@ -294,7 +294,7 @@ theorem fixedDisk_observation_intervalIntegrable {F : ℂ → ℂ}
   exact (((fixedDisk_continuousOn_real hf).mono hsub).norm.pow 2).intervalIntegrable_of_Icc
     (Real.sqrt_le_sqrt (by norm_num))
 
-/-- Quantitative F6 propagation with the exact default disk, exponent, and
+/-- Quantitative propagation with the exact default disk, exponent, and
 constant. The inner square root is the actual ordinary L² norm on `[√2,√3]`. -/
 theorem norm_le_sqrt_l2_of_fixed_disk {F : ℂ → ℂ} {A : ℝ} (hA : 0 ≤ A)
     (hf : DiffContOnCl ℂ F (ball 0 16384))

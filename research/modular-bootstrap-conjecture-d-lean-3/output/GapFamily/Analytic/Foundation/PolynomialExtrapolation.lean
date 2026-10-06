@@ -11,7 +11,7 @@ Chebyshev extremality bounds a degree-`k` real polynomial outside an interval
 by the corresponding Chebyshev polynomial. On the normalized region `[1,10]`,
 the elementary three-term recurrence gives the explicit growth factor `21^k`.
 The physical observation interval `[√2,√3]` and target `[0,1]` fit inside this
-region after affine reflection. This is the polynomial step of propagation F6.
+region after affine reflection. This is the polynomial step of the propagation estimate.
 -/
 
 open Set Polynomial
@@ -121,7 +121,7 @@ theorem polynomial_extrapolation_of_affine_coordinate
 
 
 /-- The actual observation and target intervals in the fixed-disk propagation
-lemma of foundation F6. -/
+lemma. -/
 theorem polynomial_extrapolation_sqrt_interval
     (p : Polynomial ℝ) (k : ℕ) {M x : ℝ}
     (hdeg : p.natDegree ≤ k)

@@ -4,7 +4,7 @@ import GapFamily.Analytic.Kernel.FullKernelScalarAnchorBound
 import GapFamily.Analytic.Kernel.LowBandSpinSet
 
 /-! The actual physical low-band inverse. Spatial positivity and its proved
-energy pairing discharge the positivity premises in quantitative F6.
+energy pairing discharge the positivity premises in the quantitative coercivity estimate.
 The scalar Fourier–Laplace formula used by the spatial-energy bridge is
 proved from the Gamma integral and ordinary Fourier inversion. -/
 

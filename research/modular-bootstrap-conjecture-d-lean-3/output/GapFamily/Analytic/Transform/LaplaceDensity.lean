@@ -217,7 +217,7 @@ theorem exists_laplacePolynomial_eLpNorm_sub_lt_of_ae_above {a : ℝ} (ha : 0 �
   rwa [eLpNorm_subtype_eq_of_ae_support measurableSet_Ioi hsupport
     (fun E => f E - p.eval (Real.exp (-E) : ℂ))] at herr
 
-/-- Concrete F5 polynomial density for the proved finite measure
+/-- Polynomial density for the proved finite measure
 `ψ(E)^2 * (1+E)^4 dω_j` in every physical spin, including the scalar channel. -/
 theorem exists_laplacePolynomial_reference_eLpNorm_sub_lt (j : ℤ)
     {f : ℝ → ℂ} (hf : MemLp f 2 (laplaceReferenceMeasure j))

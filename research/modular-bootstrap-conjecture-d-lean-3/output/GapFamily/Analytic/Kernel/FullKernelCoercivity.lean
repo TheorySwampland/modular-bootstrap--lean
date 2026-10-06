@@ -3,7 +3,7 @@ import GapFamily.Analytic.Kernel.FullKernelObservation
 import GapFamily.Analytic.Foundation.PositiveOperatorEnergy
 import GapFamily.Analytic.Foundation.CoercivityEstimate
 
-/-! F6 assembly for the actual kernel. Positivity of the enlarged physical
+/-! Coercivity estimate for the actual kernel. Positivity of the enlarged physical
 compression is an explicit premise at this layer. `FullKernelInverse`
 discharges it using the proved spatial-energy bridge and kernel positivity. -/
 

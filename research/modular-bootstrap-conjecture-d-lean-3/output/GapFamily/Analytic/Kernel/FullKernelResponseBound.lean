@@ -98,7 +98,7 @@ theorem fullKernelScaledCardBound_le_exp {ι : Type*} [Fintype ι]
         polynomial_mul_exp_le_exp (D := 8 * π * sqrt (R ^ 2 + 2))
           (correctedResponseDiskPolynomial_pos R hR).le hB 3
 
-/-- F6's full corrected response has a fixed-disk `exp(C_R B)` Hilbert bound,
+/-- The full corrected response has a fixed-disk `exp(C_R B)` Hilbert bound,
 uniform over every injective family of physical input spins. -/
 theorem norm_correctedKernelScaledResponse_le_exp {ι : Type*} [Fintype ι]
     (J : ι → ℤ) (hJ : Function.Injective J) (B : ℝ) (hB : 1 ≤ B)
@@ -112,7 +112,7 @@ theorem norm_correctedKernelScaledResponse_le_exp {ι : Type*} [Fintype ι]
     (mul_le_mul_of_nonneg_right
       (fullKernelScaledCardBound_le_exp J hJ B R hB hR hband j hj) (norm_nonneg _))
 
-/-- The scalar removable quotient obeys the same F6 exponential control, using
+/-- The scalar removable quotient obeys the same exponential control, using
 the enclosing disk of radius `R + 1`. This includes its actual value at zero. -/
 theorem norm_correctedKernelScalarNormalizedResponse_le_exp {ι : Type*} [Fintype ι]
     (J : ι → ℤ) (hJ : Function.Injective J) (B : ℝ) (hB : 1 ≤ B)

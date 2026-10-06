@@ -197,7 +197,7 @@ theorem correctedKernelRowResponse_eq_full_add_rank (j J : ℤ) (B : ℝ)
       mul_assoc, integral_const_mul, lowBandHalfMoment]
   · simp [scalarRankKernel, h]
 
-/-- F6's full holomorphic response, including the prescribed scalar rank term. -/
+/-- The full holomorphic response, including the prescribed scalar rank term. -/
 def correctedKernelScaledResponse {ι : Type*} [Fintype ι] (J : ι → ℤ) (B : ℝ)
     (f : LowBandHilbert J B) (j : ℤ) (z : ℂ) : ℂ :=
   fullKernelResponse J B f j (|(j : ℝ)| + (B : ℂ) * z ^ 2) +

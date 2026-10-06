@@ -46,7 +46,7 @@ theorem eLpNorm_mul_eq_withDensity_sq {α : Type*} [MeasurableSpace α]
   intro x
   simp only [enorm_mul, ENNReal.rpow_two, mul_pow, Pi.mul_apply]
 
-/-- The row norm in F5 is `L²((1+E)^4 dω_j)`. -/
+/-- The weighted row norm is `L²((1+E)^4 dω_j)`. -/
 noncomputable def energySpaceMeasure (j : ℤ) : Measure ℝ :=
   (referenceMeasure j).withDensity (fun E => ENNReal.ofReal ((1 + E) ^ 4))
 

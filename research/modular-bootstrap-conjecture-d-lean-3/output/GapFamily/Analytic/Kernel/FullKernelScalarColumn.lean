@@ -75,7 +75,7 @@ theorem norm_correctedScalarColumn_le {ι : Type*} [Fintype ι]
       exact norm_correctedKernelHolInput_scalar_toLp_le (J i) B R hB hR z hz
     _ = _ := by simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
-/-- F8's scalar column has one fixed-disk exponential bound, uniform in the
+/-- The scalar column has one fixed-disk exponential bound, uniform in the
 physical band and its injective finite spin family. -/
 theorem norm_correctedScalarColumn_le_exp {ι : Type*} [Fintype ι]
     (J : ι → ℤ) (hJ : Function.Injective J) (B : ℝ) (hB : 1 ≤ B)

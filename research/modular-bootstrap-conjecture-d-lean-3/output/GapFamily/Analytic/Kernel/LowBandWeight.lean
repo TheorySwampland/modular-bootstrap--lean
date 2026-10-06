@@ -33,7 +33,7 @@ theorem energySpaceMeasure_eLpNorm_eq (j : ℤ) {f : ℝ → ℂ}
   rfl
 
 /-- Zero extension from the open physical band has the explicit weighted
-`L²` bound needed in F5. No finiteness of scalar reference mass is asserted. -/
+`L²` bound. No finiteness of scalar reference mass is asserted. -/
 theorem eLpNorm_lowBand_zeroExtension_le (j : ℤ) (B : ℝ) {f : ℝ → ℂ}
     (hf : AEStronglyMeasurable f
       ((referenceMeasure j).restrict (Set.Ioo |(j : ℝ)| B))) :

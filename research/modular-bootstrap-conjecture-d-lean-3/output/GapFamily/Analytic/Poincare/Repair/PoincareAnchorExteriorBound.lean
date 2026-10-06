@@ -71,7 +71,7 @@ theorem canonicalAnchorExteriorExponent_pos : 0 < canonicalAnchorExteriorExponen
   have := canonicalLocalAnchorExponent_pos
   positivity
 
-/-- F8's actual exterior anchor bound, uniform in every physical exterior
+/-- The exterior anchor bound, uniform in every physical exterior
 output energy and spin, with no inverse or positivity premise. -/
 theorem abs_canonicalAnchorExteriorNumerator_le_energy_mul_exp
     (B : ℝ) (hB : 1 ≤ B) (j : ℤ) (e : ℝ)

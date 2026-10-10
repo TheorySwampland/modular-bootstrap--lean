@@ -1,14 +1,7 @@
-.DS_Store
-.lake/
+# Build output
 **/.lake/
-.venv/
-**/.venv/
-__pycache__/
-**/__pycache__/
-*.pyc
-.aux/
-**/.aux/
-*.olean
 *.ilean
+*.olean
 *.olean.private
 *.olean.server
+.lake/

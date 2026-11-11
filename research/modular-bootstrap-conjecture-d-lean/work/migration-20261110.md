@@ -6,10 +6,13 @@ The repository moved from `$HOME/Project/Research/modular-bootstrap/` to `$HOME/
 
 Read `$HOME/Project/Research/modular-bootstrap/` in them as `$HOME/Project/Research/Topic/modular-bootstrap/`, and `$HOME/Project/Research/reference/modular-bootstrap/` as `$HOME/Project/Research/TopicRef/modular-bootstrap/`.
 
-A check that opens the recorded paths runs after temporarily linking the old location; remove the link afterwards:
+A check that opens the recorded paths runs after temporarily linking both old locations; remove the links afterwards:
 
 ```sh
 ln -s "$HOME/Project/Research/Topic/modular-bootstrap" "$HOME/Project/Research/modular-bootstrap"
+mkdir "$HOME/Project/Research/reference"
+ln -s "$HOME/Project/Research/TopicRef/modular-bootstrap" "$HOME/Project/Research/reference/modular-bootstrap"
 # run the check
-rm "$HOME/Project/Research/modular-bootstrap"
+rm "$HOME/Project/Research/modular-bootstrap" "$HOME/Project/Research/reference/modular-bootstrap"
+rmdir "$HOME/Project/Research/reference"
 ```

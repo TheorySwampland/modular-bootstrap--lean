@@ -1,6 +1,6 @@
 # Conjecture D: archived Lean formalization
 
-This unit preserves the first formalization attempt through commit `bd33d69` (2026-09-20). Its result is **incomplete**: substantial analytic and construction components were proved, but the actual counterexample family and unconditional negation of D remain absent. Subsequent work is in [lean-2](../modular-bootstrap-conjecture-d-lean-2/README.md).
+This unit preserves the first formalization attempt through commit `b2d1730` (2026-09-20). Its result is **incomplete**: substantial analytic and construction components were proved, but the actual counterexample family and unconditional negation of D remain absent. Subsequent work is in [lean-2](../modular-bootstrap-conjecture-d-lean-2/README.md).
 
 ## Material
 
@@ -16,7 +16,7 @@ This unit preserves the first formalization attempt through commit `bd33d69` (20
 | `vendor/` | Pinned third-party proof sources, provenance, licence and compatibility patch |
 | [ACCEPTANCE.md](ACCEPTANCE.md), [FORMALIZATION.md](FORMALIZATION.md) | Original acceptance criteria and engineering guidance, retained as history |
 
-The 2026-09-23 cleanup keeps the formal source layout and proof contents. Build caches, repeated reports, temporary logs and the retired full-export verification framework have been removed after extracting useful drafts. Original tracked process records remain available in Git at `bd33d69`; earlier checkpoints include `1872447` and `096483a`. Historical notes may mention those removed artifacts or commands; these are records of earlier work, not current usage instructions.
+The 2026-09-23 cleanup keeps the formal source layout and proof contents. Build caches, repeated reports, temporary logs and the retired full-export verification framework have been removed after extracting useful drafts. Original tracked process records remain available in Git at `b2d1730`; earlier checkpoints include `0704cd7` and `7390d36`. Historical notes may mention those removed artifacts or commands; these are records of earlier work, not current usage instructions.
 
 ## Build
 

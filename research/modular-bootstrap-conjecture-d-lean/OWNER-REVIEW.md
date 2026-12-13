@@ -1,13 +1,13 @@
 # Owner review: Conjecture D formalization
 
-Historical review packet for the original [acceptance criteria](ACCEPTANCE.md), ending at the incomplete `bd33d69` checkpoint. The retained material and verification scope are recorded in [work/STATE.md](work/STATE.md).
+Historical review packet for the original [acceptance criteria](ACCEPTANCE.md), ending at the incomplete `b2d1730` checkpoint. The retained material and verification scope are recorded in [work/STATE.md](work/STATE.md).
 
 ## Claim
 
 * Result and trust classification: **incomplete**. No actual counterexample family or unconditional negation of D has been proved.
 * The endpoint reduction remains `ConjectureD.markerFamily_refutes_uniform : ConjectureD.MarkerFamilyExists → ¬ ConjectureD.UniformConjectureD`. Its family-existence hypothesis is unresolved.
 * The fixed 181-module promotion (85 canonical-seed modules and 96 arithmetic/spatial modules) is integrated. Targeted covering leaf and root builds pass. Its clean pinned build passed. Owner then stopped exhaustive export; the legacy report remains failed. A subsequent bounded safety repair has a passing incremental root build and separate readable checks. This checkpoint ends in an Owner-directed pause; no prior report is extended to new identities.
-* Pushed `1872447` preserves the preceding 109-module checkpoint, its interrupted audit, scoped recovery, and four separately checked complete type fields. That audit remains incomplete. The [historical verification summary](work/STATE.md#historical-verification) distinguishes that interrupted audit from the later targeted checks.
+* Pushed `0704cd7` preserves the preceding 109-module checkpoint, its interrupted audit, scoped recovery, and four separately checked complete type fields. That audit remains incomplete. The [historical verification summary](work/STATE.md#historical-verification) distinguishes that interrupted audit from the later targeted checks.
 
 The new [canonical seed](work/poincare-canonical-seed.md) is modular and spatially real `C∞` for every complex energy and integer spin. Its compact continuation agrees with the original Poincaré series throughout `Re s>1`. Ordinary signed finite-input superposition has proved integrability and compact norm analyticity. [Actual Fourier unfolding and continuation](work/poincare-spinning-fourier.md) identify the literal ordinary zero-energy coefficients, without claiming convergence of the original denominator sum at threshold.
 
@@ -40,7 +40,7 @@ Before the two-file safety repair, the clean pinned build passed. The subsequent
 
 The [explicit-recursion repair](work/promotion-181/safety-repair/README.md) preserved the definition type and both defining equations, with one downstream definitionally equal goal restatement. Its [incremental root build](work/promotion-181/safety-repair/build.json) and final [readable check](work/promotion-181/targeted-check/command.json) passed. The retained [output](work/promotion-181/targeted-check/stdout.log) contains 21 actual theorem types, four semantic definitions and the transitive axiom check; the [review](work/promotion-181/targeted-check/review.json) records its scope. The [source delta](work/promotion-181/safety-repair/source-delta.json) identifies the two repaired files. A post-repair clean build was not run.
 
-Earlier failed or incomplete audits have not been relabeled. Full historical reports, recovery packets and the retired verification framework remain in Git at `bd33d69`; the cleaned archive retains selected original evidence. Its JSON paths and identities describe the original runs, not the current documentation and script layout.
+Earlier failed or incomplete audits have not been relabeled. Full historical reports, recovery packets and the retired verification framework remain in Git at `b2d1730`; the cleaned archive retains selected original evidence. Its JSON paths and identities describe the original runs, not the current documentation and script layout.
 
 ## External input
 

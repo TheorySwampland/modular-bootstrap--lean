@@ -38,7 +38,7 @@ form-valued response asserted at κ = 0.
 ## Verification
 
 The three sources were promoted from the frozen `.lake/threshold-next/` archive
-on baseline `8f86588`. Both preservation anchors and exact non-import proof text
+on baseline `f3fde0e`. Both preservation anchors and exact non-import proof text
 match; signatures are unchanged. The preserved 31-declaration type/axiom audit
 and independent operator-norm/normalization/threshold review are reused. Only
 `propext`, `Classical.choice` and `Quot.sound` occur. The targeted

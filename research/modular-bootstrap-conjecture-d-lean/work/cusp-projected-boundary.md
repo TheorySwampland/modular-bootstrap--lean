@@ -29,7 +29,7 @@ imposed on an arbitrary completed form vector.
 The earlier complete 13-declaration type/axiom audit and independent semantic
 review remain applicable because the proof bodies are unchanged; their record
 is `/tmp/lacia-cusp-projected-boundary-audit.log`. Promotion validation from
-base commit `8129bdc` used
+base commit `47d4143` used
 `lake build ConjectureD.Analytic.CuspProjectedBoundary`, which terminated with
 exit 0, 3361 jobs, no warnings. A focused audit of the two component bounds
 and the main trace endpoint also terminated with exit 0:

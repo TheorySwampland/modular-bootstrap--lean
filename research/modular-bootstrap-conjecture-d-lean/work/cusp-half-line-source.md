@@ -8,7 +8,7 @@ These are ambient Hilbert-space results. They do not assert scalar form-domain m
 
 ## Promotion
 
-The frozen package at `.lake/weighted-source-next/embedding/source/` was promoted from baseline `6e17586` with the following exact filename mapping into `ConjectureD/Analytic/`:
+The frozen package at `.lake/weighted-source-next/embedding/source/` was promoted from baseline `31bfb5d` with the following exact filename mapping into `ConjectureD/Analytic/`:
 
 | Frozen file | Durable file |
 |---|---|

@@ -22,7 +22,7 @@ result; a Poincaré sum still needs its separate normal-convergence proof.
 ## Promotion and validation
 
 The three frozen sources from `.lake/source-analytic-next/power/` were
-promoted on baseline `6e17586bceb3f609773a2e43a6db45482a11052d`:
+promoted on baseline `31bfb5dde1e026b8728937032fa50154cdf8fdb2`:
 
 - `PositivePowerClampBound.lean` is byte-identical; its scalar theorem stays
   in namespace `ConjectureD.Analytic`.

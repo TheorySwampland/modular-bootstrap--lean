@@ -8,7 +8,7 @@
 
 **X — English expansion.** Use the original [standalone TeX at `09655955244e982cae6344d1ccfdc423b6e14277`](https://github.com/yuriever/modular-bootstrap/blob/09655955244e982cae6344d1ccfdc423b6e14277/notes/conjecture-d-counterexample/conjecture-d-counterexample.tex), blob `5604c7c0aa916a4d6fbd91502ec3a73fb5736b9d`. Its detailed analytic and quantile proofs are reference material. It uses a theta baseline and a different schedule; it is not identical to D.
 
-**C — common foundations.** The [C-unit entry](../../modular-bootstrap-conjecture-c/README.md) and [result](../../modular-bootstrap-conjecture-c/output/counterexample.md) locate the shared work. Exact sources at `ef00b7c00b5108527a731ea43a7b8406b0685d71` are listed in the [manifest](source-manifest.json). Research completion and internal review labels are not Lean certificates.
+**C — common foundations.** The [C-unit entry](https://github.com/ACACIA0047/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/README.md) and [result](https://github.com/ACACIA0047/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/output/counterexample.md) locate the shared work. Exact sources at `ef00b7c00b5108527a731ea43a7b8406b0685d71` are listed in the [manifest](source-manifest.json). Research completion and internal review labels are not Lean certificates.
 
 ## Local access
 

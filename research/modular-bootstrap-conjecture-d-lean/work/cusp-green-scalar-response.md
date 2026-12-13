@@ -51,7 +51,7 @@ module discharges the intermediate density and smooth-representative premises.
 
 ## Verification
 
-Promotion started from `8129bdc`. All seven preserved Green source hashes matched
+Promotion started from `47d4143`. All seven preserved Green source hashes matched
 the snapshot manifest; the comparison is recorded in
 `.lake/cusp-green-promotion-hashes.json`. The combined scratch was split into one
 coherent fourteen-module source closure, with project imports and no repeated

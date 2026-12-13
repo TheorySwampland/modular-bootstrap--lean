@@ -19,7 +19,7 @@ family or extend observations across fundamental-domain seams.
 
 The frozen `.lake/local-coherence-next/restriction/CuspLocalSchurRestrictionScratch.lean`
 was promoted as `ConjectureD.Analytic.CuspLocalSchurRestriction` on baseline
-`6e17586bceb3f609773a2e43a6db45482a11052d`. Namespace
+`31bfb5dde1e026b8728937032fa50154cdf8fdb2`. Namespace
 `CuspSchurRestrictionScratch` becomes `CuspSchurRestriction`; the parent import
 and references become `ConjectureD.Analytic.CuspLocalSchurCoherence` and
 `CuspSchurCoherence`. Only this mechanical normalization changed. All six

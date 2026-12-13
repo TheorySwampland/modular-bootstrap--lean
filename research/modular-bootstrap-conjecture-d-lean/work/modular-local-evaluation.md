@@ -48,7 +48,7 @@ boundary point. The final bound is
 
 The four files were promoted from the immutable
 `.lake/threshold-next/source/` snapshot on base
-`8f86588fa0b002208c89af552e860147fe6413ba`. All public names, namespaces,
+`f3fde0eb700240e1970b86966a3f7aaf80c3e0f2`. All public names, namespaces,
 signatures, premises, and proof bodies are unchanged. Only three bare scratch
 imports became qualified project imports, and two module headings dropped
 “Scratch”. The first two sources remain byte-identical.

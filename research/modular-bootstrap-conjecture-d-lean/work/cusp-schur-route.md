@@ -1,7 +1,7 @@
 # Constant-coordinate gluing route
 
 This is a mathematical implementation proposal, independently reviewed during
-the frozen audit based at `5d0023d`. None of the new operator identities below is
+the frozen audit based at `4c07959`. None of the new operator identities below is
 a proved Lean endpoint. The actual scalar lift, form decomposition, orthogonality
 and half-line domain bridges must first be supplied.
 

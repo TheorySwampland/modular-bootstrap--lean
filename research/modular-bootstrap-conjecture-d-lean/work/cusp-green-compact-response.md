@@ -33,7 +33,7 @@ representative is asserted.
 
 ## Verification
 
-Promotion starts from `8f86588`. All five sources match both preservation anchors
+Promotion starts from `f3fde0e`. All five sources match both preservation anchors
 under `.lake/threshold-next/`. Import qualification and removal of audit commands
 are the only changes; proof text and signatures are unchanged. The identity records
 are `.lake/cusp-green-threshold-promotion-identity.json` and

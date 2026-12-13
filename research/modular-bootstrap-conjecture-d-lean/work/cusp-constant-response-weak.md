@@ -34,7 +34,7 @@ The rational expression can be used separately for scalar continuation, but thes
 
 ## Provenance and verification
 
-Promotion in cycle `8129bdc` starts from preserved `.lake/scalar-gluing-next/CuspConstantWeakAll.lean`, whose SHA256 `24f33cd84d4d9bc227f9e0cbb10382dda32750ca0d76da59cb00d1de05750e1a` matched the manifest before writing. The validated proof was split into the three durable weak modules; imports and namespace were adjusted, inline audit commands removed, and the generic closure helper renamed `cuspScalarForm_test_weak_of_compact`. The new pencil application uses the actual proved uniqueness theorem.
+Promotion in cycle `47d4143` starts from preserved `.lake/scalar-gluing-next/CuspConstantWeakAll.lean`, whose SHA256 `24f33cd84d4d9bc227f9e0cbb10382dda32750ca0d76da59cb00d1de05750e1a` matched the manifest before writing. The validated proof was split into the three durable weak modules; imports and namespace were adjusted, inline audit commands removed, and the generic closure helper renamed `cuspScalarForm_test_weak_of_compact`. The new pencil application uses the actual proved uniqueness theorem.
 
 The target `lake build ConjectureD.Analytic.CuspConstantResponsePencil` passes without warnings. A focused type and axiom audit checked all 19 public theorems across the four new modules: only `propext`, `Classical.choice`, and `Quot.sound` occur. Local evidence is `.lake/CuspConstantResponseWeakAudit.lean` and its `.log`. Source scans found no sorry/admit, added axiom, native evaluation, residual Scratch namespace, or inline audit command. The prior independent weak-proof review remains applicable to the preserved proof; the new uniqueness application and complete endpoint types were inspected.
 

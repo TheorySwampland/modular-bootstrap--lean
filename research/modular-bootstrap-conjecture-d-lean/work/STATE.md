@@ -2,7 +2,7 @@
 
 ## Result
 
-This historical unit ends at `bd33d69` (2026-09-20). The result is **incomplete**: the concrete admissible family and unconditional negation of D were not proved. The endpoint reduction remains `ConjectureD.MarkerFamilyExists → ¬ ConjectureD.UniformConjectureD`, with the family-existence hypothesis unresolved. Subsequent development is in [lean-2](../../modular-bootstrap-conjecture-d-lean-2/README.md).
+This historical unit ends at `b2d1730` (2026-09-20). The result is **incomplete**: the concrete admissible family and unconditional negation of D were not proved. The endpoint reduction remains `ConjectureD.MarkerFamilyExists → ¬ ConjectureD.UniformConjectureD`, with the family-existence hypothesis unresolved. Subsequent development is in [lean-2](../../modular-bootstrap-conjecture-d-lean-2/README.md).
 
 The original import root covers 904 project proof modules, the root itself, five Brouwer modules and 139 elliptic modules: **1,049 local modules**. Lean is `leanprover/lean4:v4.34.0`; mathlib is pinned at `5ed2965256430c3649e86755f9576b54eca72435`. The formal sources and locked dependencies are preserved at their original paths.
 
@@ -30,12 +30,12 @@ These are the gaps at the archived checkpoint, not a new work schedule. Later un
 ## Historical verification
 
 * Before the final two-file safety repair, the clean pinned build passed in 693.669 seconds. The [original build log](verification/log/344-clean-project-build.log) and [stop receipt](promotion-181/owner-stop-result.json) are retained.
-* Owner stopped the subsequent exhaustive export (exit `143`). The legacy verifier finalized **failed**, exit `1`; export-dependent checks remained failed and actual endpoints were not run. The full report is preserved in Git at `bd33d69`, not as a current report.
+* Owner stopped the subsequent exhaustive export (exit `143`). The legacy verifier finalized **failed**, exit `1`; export-dependent checks remained failed and actual endpoints were not run. The full report is preserved in Git at `b2d1730`, not as a current report.
 * The explicit-recursion [safety repair](promotion-181/safety-repair/README.md) changed exactly two files. Its [patch](promotion-181/safety-repair/repair.patch), [source delta](promotion-181/safety-repair/source-delta.json) and passing [incremental root build](promotion-181/safety-repair/build.json) are retained. There was no post-repair clean-build result.
 * The final [readable check](promotion-181/targeted-check/command.json), [actual output](promotion-181/targeted-check/stdout.log) and [review](promotion-181/targeted-check/review.json) passed for 15,248 local declarations. They record only `propext`, `Classical.choice` and `Quot.sound`, with no unsafe/partial local declarations. The output contains 21 actual theorem types and four semantic definitions.
-* The earlier 109-module audit at `1872447` remained interrupted; its four-type supplement did not complete that audit. The older full audit at `096483a` passed its 22 implemented gates but returned incomplete/exit `2` because actual construction endpoints were absent. Neither result extends to later sources.
+* The earlier 109-module audit at `0704cd7` remained interrupted; its four-type supplement did not complete that audit. The older full audit at `7390d36` passed its 22 implemented gates but returned incomplete/exit `2` because actual construction endpoints were absent. Neither result extends to later sources.
 
-These are historical observations on their recorded source identities. The retained JSON records are original bytes; paths and hashes inside them may refer to removed reports or scripts available in Git at `bd33d69`. They are not an executable verification bundle for the cleaned directory. Current build instructions are in [README.md](../README.md).
+These are historical observations on their recorded source identities. The retained JSON records are original bytes; paths and hashes inside them may refer to removed reports or scripts available in Git at `b2d1730`. They are not an executable verification bundle for the cleaned directory. Current build instructions are in [README.md](../README.md).
 
 ## Cleanup
 

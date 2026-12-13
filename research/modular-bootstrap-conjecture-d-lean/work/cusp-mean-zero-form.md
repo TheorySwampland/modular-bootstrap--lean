@@ -61,7 +61,7 @@ do not identify the Hilbert closure of the constrained form image with an
 independently defined spectral cusp subspace, or construct an orthogonal cusp
 projection.
 
-Validation on the cycle based at `47975fa`:
+Validation on the cycle based at `35f64d3`:
 
 - `lake build ConjectureD.Analytic.CuspMeanZeroFormTruncation` succeeded,
   3265 jobs. The two new modules compiled in 3.2 and 2.6 seconds.

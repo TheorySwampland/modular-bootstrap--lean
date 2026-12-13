@@ -57,7 +57,7 @@ zero L² domain; no assertion of operator norm exactly one is made.
 
 ## Verification
 
-Promotion in the cycle based at `8129bdc` used the preserved
+Promotion in the cycle based at `47d4143` used the preserved
 `.lake/scalar-gluing-next/manifest.json`. All four original SHA256 values were
 checked before writing the new project files:
 

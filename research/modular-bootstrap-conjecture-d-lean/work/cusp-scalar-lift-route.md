@@ -1,7 +1,7 @@
 # Scalar cusp lift into the actual form domain
 
 This is a read-only implementation review during the clean audit based at
-`5d0023d`. No Lean source was changed and no build was run. Every construction
+`4c07959`. No Lean source was changed and no build was run. Every construction
 below is a proposed next proof, not an additional established endpoint.
 
 ## Target

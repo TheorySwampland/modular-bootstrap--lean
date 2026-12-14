@@ -38,13 +38,13 @@
       "argv": [
         "lake",
         "--packages",
-        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/package-overrides.json",
+        "/Users/Reiko/Project/Research/Topic/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/package-overrides.json",
         "--rehash",
         "--no-cache",
         "build",
         "ConjectureD"
       ],
-      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "cwd": "/Users/Reiko/Project/Research/Topic/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 0,
       "duration_seconds": 693.669,
       "log": "log/344-clean-project-build.log",
@@ -66,12 +66,12 @@
       "argv": [
         "lake",
         "--packages",
-        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/package-overrides.json",
+        "/Users/Reiko/Project/Research/Topic/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/.lake/package-overrides.json",
         "env",
         "lean",
-        "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/work/verification/audit-driver.lean"
+        "/Users/Reiko/Project/Research/Topic/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean/work/verification/audit-driver.lean"
       ],
-      "cwd": "/Users/Reiko/Project/Research/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
+      "cwd": "/Users/Reiko/Project/Research/Topic/modular-bootstrap/research/modular-bootstrap-conjecture-d-lean",
       "exit_status": 143,
       "duration_seconds": 300.087,
       "log": "log/345-declaration-audit.log",

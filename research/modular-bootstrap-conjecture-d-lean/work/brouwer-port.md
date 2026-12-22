@@ -94,4 +94,4 @@ lake build FixedPointTheorems.brouwer
 lake env lean BrouwerAudit.lean
 ```
 
-The project retains the five-file closure, license, exact source hashes and patch. Its historical verifier checked upstream Git identity and patch reproduction as well as builds and axiom closure; that tooling is now retained in [Git history](https://github.com/ACACIA0047/modular-bootstrap--lean/blob/b2d17308fda1d8f83c4ea431cf5262a1d7ee895d/research/modular-bootstrap-conjecture-d-lean/script/verify.py). The port alone does not complete the finite-moment or prescribed-count quadrature construction.
+The project retains the five-file closure, license, exact source hashes and patch. Its historical verifier checked upstream Git identity and patch reproduction as well as builds and axiom closure; that tooling is now retained in [Git history](https://github.com/TheorySwampland/modular-bootstrap--lean/blob/b2d17308fda1d8f83c4ea431cf5262a1d7ee895d/research/modular-bootstrap-conjecture-d-lean/script/verify.py). The port alone does not complete the finite-moment or prescribed-count quadrature construction.

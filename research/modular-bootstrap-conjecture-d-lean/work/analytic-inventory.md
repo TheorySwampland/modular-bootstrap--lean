@@ -30,7 +30,7 @@ The search did locate a stronger eta result than the original handoff advertised
 
 ## Checked interface
 
-The machine-generated full types and transitive axiom lists are in [analytic-inspection.log](https://github.com/ACACIA0047/modular-bootstrap--lean/blob/7d2ce431c896df3baa8c6ef49458dd0ffc512827/research/modular-bootstrap-conjecture-d-lean/work/analytic-inspection.log), reproduced from [analytic-inspection.lean](https://github.com/ACACIA0047/modular-bootstrap--lean/blob/7d2ce431c896df3baa8c6ef49458dd0ffc512827/research/modular-bootstrap-conjecture-d-lean/work/analytic-inspection.lean). These are candidate and bridge checks; they do not establish the counterexample endpoint.
+The machine-generated full types and transitive axiom lists are in [analytic-inspection.log](https://github.com/TheorySwampland/modular-bootstrap--lean/blob/7d2ce431c896df3baa8c6ef49458dd0ffc512827/research/modular-bootstrap-conjecture-d-lean/work/analytic-inspection.log), reproduced from [analytic-inspection.lean](https://github.com/TheorySwampland/modular-bootstrap--lean/blob/7d2ce431c896df3baa8c6ef49458dd0ffc512827/research/modular-bootstrap-conjecture-d-lean/work/analytic-inspection.lean). These are candidate and bridge checks; they do not establish the counterexample endpoint.
 
 | Requirement | Actual available declaration | Scope |
 |---|---|---|

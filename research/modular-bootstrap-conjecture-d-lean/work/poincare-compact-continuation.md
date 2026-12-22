@@ -71,4 +71,4 @@ kernel, the construction estimates and the actual counterexample family remain
 open. A canonical global full threshold seed and stronger agreement throughout
 `Re s > 1` have separate scratch evidence and are excluded from this promotion.
 The current verification status and exact delivered source scope are recorded in
-[STATE.md](STATE.md) and the [report](https://github.com/ACACIA0047/modular-bootstrap--lean/blob/b2d17308fda1d8f83c4ea431cf5262a1d7ee895d/research/modular-bootstrap-conjecture-d-lean/work/verification/report.json).
+[STATE.md](STATE.md) and the [report](https://github.com/TheorySwampland/modular-bootstrap--lean/blob/b2d17308fda1d8f83c4ea431cf5262a1d7ee895d/research/modular-bootstrap-conjecture-d-lean/work/verification/report.json).

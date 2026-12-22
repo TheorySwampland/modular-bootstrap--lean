@@ -27,4 +27,4 @@ The complete endpoint assumes only `K.PosSemidef`, joint continuity of `K`, and 
 
 ## Verification
 
-Targeted Lake compilation and axiom inspection check the actual feature and integral declarations. The unit-wide clean audit exports their full types and transitive dependencies with the delivered source manifest; see [verification/report.json](https://github.com/ACACIA0047/modular-bootstrap--lean/blob/7d2ce431c896df3baa8c6ef49458dd0ffc512827/research/modular-bootstrap-conjecture-d-lean/work/verification/report.json).
+Targeted Lake compilation and axiom inspection check the actual feature and integral declarations. The unit-wide clean audit exports their full types and transitive dependencies with the delivered source manifest; see [verification/report.json](https://github.com/TheorySwampland/modular-bootstrap--lean/blob/7d2ce431c896df3baa8c6ef49458dd0ffc512827/research/modular-bootstrap-conjecture-d-lean/work/verification/report.json).

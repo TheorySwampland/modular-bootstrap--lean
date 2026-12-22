@@ -31,7 +31,7 @@
 
 ## 发布版核验
 
-2026-09-30 对发布基线 `de17606` 完成以下核验。交付版本 [`e93b193`](https://github.com/ReikoAntoneva/modular-bootstrap-lean/commit/e93b193922a9439be992c2ae81efecaf65a41013) 的非注释源码与该基线一致。
+2026-09-30 对发布基线 `de17606` 完成以下核验。交付版本 `e93b193` 的非注释源码与该基线一致；发布仓库后来重建，该提交已无法访问，现存版本为 [`fc56a26`](https://github.com/ReikoAntoneva/modular-bootstrap-lean/commit/fc56a26e5bbc4053884acf061ef5f2cd7facce93)。
 
 * 发布源码干净构建通过，共 5,738 个构建任务；只复用锁定公共依赖的匹配缓存，未复制研究目录的项目编译产物。
 * 发布版 53 项公理审计通过，公理与上节相同。

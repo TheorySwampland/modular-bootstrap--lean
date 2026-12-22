@@ -4,7 +4,7 @@ Date: 2026-09-11. Status: the exact identity, vacuum estimate, elliptic absolute
 
 ## Setup
 
-Use the [authoritative spectrum definition](../input/source/notes/conjectures/conjectures.tex). Set
+Use the [authoritative spectrum definition](../statement/conjectures.tex). Set
 
 \[
 a=\frac{c-1}{12},\quad b=\frac1{4\pi},\quad

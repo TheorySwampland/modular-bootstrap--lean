@@ -4,7 +4,7 @@
 
 ## 核验入口
 
-对照原文是 `yuriever/modular-bootstrap` 在提交 `755460af76c93d9468280a52d8010ad09aa78dc6` 的 [conjectures.tex](https://github.com/yuriever/modular-bootstrap/blob/755460af76c93d9468280a52d8010ad09aa78dc6/notes/conjectures/conjectures.tex)。按下表核对原文、本文展开的含义和实际 Lean 定义；源码中的声明名称仅用于定位。
+对照原文是 `ACACIA0047/modular-bootstrap--research--chimingchang` 在提交 `755460af76c93d9468280a52d8010ad09aa78dc6` 的 [conjectures.tex](https://github.com/ACACIA0047/modular-bootstrap--research--chimingchang/blob/755460af76c93d9468280a52d8010ad09aa78dc6/notes/conjectures/conjectures.tex)。按下表核对原文、本文展开的含义和实际 Lean 定义；源码中的声明名称仅用于定位。
 
 | 核对对象 | 原文位置 | 形式化入口 |
 |---|---|---|

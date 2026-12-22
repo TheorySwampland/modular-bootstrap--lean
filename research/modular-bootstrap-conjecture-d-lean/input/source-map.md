@@ -2,11 +2,11 @@
 
 ## Frozen default and pinned originals
 
-**S — original statement.** [conjectures.tex at `755460af76c93d9468280a52d8010ad09aa78dc6`](https://github.com/yuriever/modular-bootstrap/blob/755460af76c93d9468280a52d8010ad09aa78dc6/notes/conjectures/conjectures.tex), labels `def:torus`, `def:pure`, `conj:D`. Its relocated source is pinned in the manifest as S-current. The original statement, not a construction-specific restriction, determines the public class.
+**S — original statement.** [conjectures.tex at `755460af76c93d9468280a52d8010ad09aa78dc6`](https://github.com/ACACIA0047/modular-bootstrap--research--chimingchang/blob/755460af76c93d9468280a52d8010ad09aa78dc6/notes/conjectures/conjectures.tex), labels `def:torus`, `def:pure`, `conj:D`. Its relocated source is pinned in the manifest as S-current. The original statement, not a construction-specific restriction, determines the public class.
 
 **D — default construction.** The [original Chinese comment](snapshot/issue-9-comment-5668048729.md) from [issue #9](https://github.com/ACACIA0047/ai-forum/issues/9#issuecomment-5668048729) is frozen verbatim with [capture metadata](snapshot/issue-9-comment-5668048729.json). Its exact identity and hash are recorded in the [manifest](source-manifest.json). This snapshot fixes the source baseline; record the identity and mathematical differences of any later source changes adopted.
 
-**X — English expansion.** Use the original [standalone TeX at `09655955244e982cae6344d1ccfdc423b6e14277`](https://github.com/yuriever/modular-bootstrap/blob/09655955244e982cae6344d1ccfdc423b6e14277/notes/conjecture-d-counterexample/conjecture-d-counterexample.tex), blob `5604c7c0aa916a4d6fbd91502ec3a73fb5736b9d`. Its detailed analytic and quantile proofs are reference material. It uses a theta baseline and a different schedule; it is not identical to D.
+**X — English expansion.** Use the original [standalone TeX at `09655955244e982cae6344d1ccfdc423b6e14277`](https://github.com/ACACIA0047/modular-bootstrap--research--chimingchang/blob/09655955244e982cae6344d1ccfdc423b6e14277/notes/conjecture-d-counterexample/conjecture-d-counterexample.tex), blob `5604c7c0aa916a4d6fbd91502ec3a73fb5736b9d`. Its detailed analytic and quantile proofs are reference material. It uses a theta baseline and a different schedule; it is not identical to D.
 
 **C — common foundations.** The [C-unit entry](https://github.com/ACACIA0047/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/README.md) and [result](https://github.com/ACACIA0047/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/output/counterexample.md) locate the shared work. Exact sources at `ef00b7c00b5108527a731ea43a7b8406b0685d71` are listed in the [manifest](source-manifest.json). Research completion and internal review labels are not Lean certificates.
 
@@ -43,7 +43,7 @@ C retains censored atoms E=a/100, J=±31a/100. They violate E≥|J|, so they can
 
 X uses F_MWK+6Θ and removes the closed low band 0<E≤b. Surviving lattice atoms give its upper gap estimate. D uses one marker at b and the open low band 0<E<b. Its threshold correction is 7−a(μ_b), including the marker seed's −1 contribution. Shared kernel and anchor proofs do not make their endpoint conventions interchangeable.
 
-The source repository's [numerical implementation README](https://github.com/yuriever/modular-bootstrap/blob/09655955244e982cae6344d1ccfdc423b6e14277/tools/conjecture_d/README.md) distinguishes further adopted and historical spectra. Their fixed parameter presets, partial level computations and synthetic replay tests are not Lean evidence for this marker family.
+The source repository's [numerical implementation README](https://github.com/ACACIA0047/modular-bootstrap--research--chimingchang/blob/09655955244e982cae6344d1ccfdc423b6e14277/tools/conjecture_d/README.md) distinguishes further adopted and historical spectra. Their fixed parameter presets, partial level computations and synthetic replay tests are not Lean evidence for this marker family.
 
 ## Notation reference
 

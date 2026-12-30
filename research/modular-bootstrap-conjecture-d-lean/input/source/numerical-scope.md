@@ -63,7 +63,7 @@ python3 tools/conjecture_d/spectrum.py active
 
 `active` reports stored adoption metadata with `verified_on_read: false`;
 it does not freshly verify the pinned runtime or mathematical proofs.
-See the [adoption record](../../research/conjecture-d/exact-levels/2026-09-15-adopted-spectrum/README.md)
+See the adoption record
 for the instance identity, evidence, and remaining practical limits.
 
 Python callers can use the same public interface:
@@ -90,7 +90,7 @@ Never infer a computed level merely from the existence of a plan or transcript.
 ## Preserved historical state-prefix commands
 
 The preserved `prefix`, `preflight`, and `replay` commands target the **original lexicographic construction** in
-[`torus-spectrum-proof-review.tex`](../../notes/torus-spectrum-proof-review/torus-spectrum-proof-review.tex).
+`torus-spectrum-proof-review.tex`.
 The historical `prefix` command computes an **exact, conditional prefix for one sufficient
 parameter regime**, using a mathematical shortcut. It is not a general-purpose
 numerical implementation of all the inverse and moment equations.
@@ -135,7 +135,7 @@ E=b,\quad J=0,\quad \Delta=a+b,\quad h=\bar h=(a+b)/2.
 
 No giant node array or inverse matrix is allocated. The method proves this
 prefix without materializing even the first complete cell. See
-[`endpoint-reservation.md`](endpoint-reservation.md) for the argument and
+`endpoint-reservation.md` for the argument and
 the exact qualifications. The output is marked `conditional_exact_prefix`:
 it assumes the analytical existence, positivity, and completion results in
 the manuscript and frozen research notes. Exact arithmetic checks and file
@@ -220,7 +220,7 @@ has 26 passing tests and 5 failures, and the historical supported `prefix`
 fails closed with `incomplete`. The saved pre-adoption entry produces the
 same result. Adoption preserves this behavior and does not rewrite evidence
 hashes to bypass it; the adopted `levels` entry uses its own pinned sources.
-See the [legacy comparison record](../../research/conjecture-d/exact-levels/2026-09-15-adopted-spectrum/legacy-public-entry-checks.json).
+See the legacy comparison record.
 
 Exit code 0 means the selected operation returned its documented result;
 it does not mean the whole construction was certified. Code 2 means the

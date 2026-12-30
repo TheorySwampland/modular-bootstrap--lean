@@ -8,7 +8,7 @@ Branch: main
 
 ## 0. 基础依赖与约定
 
-* **[S] 权威题面**：[conjectures.tex，Definition 3.1 与第 5 节](https://github.com/yuriever/modular-bootstrap/blob/755460af76c93d9468280a52d8010ad09aa78dc6/notes/conjectures/conjectures.tex)。固定提交 `755460af76c93d9468280a52d8010ad09aa78dc6`。
+* **[S] 权威题面**：[conjectures.tex，Definition 3.1 与第 5 节](https://github.com/CAMELLYA8000/modular-bootstrap--research--chimingchang/blob/755460af76c93d9468280a52d8010ad09aa78dc6/notes/conjectures/conjectures.tex)。固定提交 `755460af76c93d9468280a52d8010ad09aa78dc6`。
 * **[KM] Keller–Maloney**：[Poincaré Series, 3D Gravity and CFT Spectroscopy, arXiv:1407.6008v1](https://arxiv.org/html/1407.6008v1)，§3、§4、Appendix A。使用固定点种子的 canonical 正则化、光滑模不变性和逐个 Fourier 系数／阈值公式；全自旋增长界和有限测度扩张在本文证明。
 * **[HX] Huang–Xu**：[The sup-norm bounds for Eisenstein series, arXiv:1508.02799v2](https://arxiv.org/pdf/1508.02799v2)，§2.3，(2.27) 后的非紧 pretrace 展开。先在其收敛范围使用，参数继续在 §2.5 证明。
 * **[Xi] Ping Xi**：[An elementary proof of Selberg's identity for Kloosterman sums, arXiv:2306.16929v1](https://arxiv.org/html/2306.16929v1)，(1.1)、§2。使用对所有符号整数成立的有限除数恒等式。

@@ -1,6 +1,6 @@
 # Conjecture C: a discrete integer torus counterexample
 
-Date: 13 September 2026. The construction below disproves Conjecture C for the complete torus spectrum class in the [authoritative definition](../input/source/notes/conjectures/conjectures.tex). The [full proof](../work/discrete-counterexample.md) gives the source, exact modular correction, prescribed integer quadrature and convergence argument. The earlier investigations remain in the [historical result](result.md).
+Date: 13 September 2026. The construction below disproves Conjecture C for the complete torus spectrum class in the authoritative definition. The [full proof](https://github.com/TheorySwampland/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/work/discrete-counterexample.md) gives the source, exact modular correction, prescribed integer quadrature and convergence argument. The earlier investigations remain in the historical result.
 
 ## Result
 
@@ -37,14 +37,14 @@ Every \(Z_K\) has the unique prescribed Virasoro vacuum, strictly positive nonva
 
 ## Construction
 
-Put \(b=\kappa a\). Begin with the [positive censored-pair baseline](../work/gapped-continuous-reference.md#positive-censored-pair), whose fixed atoms have integer multiplicities and whose full continuum has the all-spin lower bound
+Put \(b=\kappa a\). Begin with the [positive censored-pair baseline](https://github.com/TheorySwampland/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/work/gapped-continuous-reference.md#positive-censored-pair), whose fixed atoms have integer multiplicities and whose full continuum has the all-spin lower bound
 
 \[
 q_{C_a,j}(e)\ge c_*a^{-3/2}e^{D\sqrt{ae}},
 \qquad e\ge\max(1,|j|),\qquad D=2\pi\sqrt{0.59}.
 \]
 
-The [finite-measure inverse](../work/low-band-kernel.md#finite-measure-inverse) and [continuous threshold anchor](../work/global-integer-correction.md#continuous-anchor-and-linear-moment-degree) remove its entire positive-energy low measure and scalar threshold exactly. The resulting reference is signed only in \(b<e<R_0b\), for one absolute \(R_0\), and retains at least half the baseline continuum above \(R_0b\). Its negative variation and absolute interval masses have the uniform bounds needed below. This construction works at every \(2\le b<a/100\); it has no compatibility-denominator or actual-continuum sign premise.
+The [finite-measure inverse](https://github.com/TheorySwampland/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/work/low-band-kernel.md#finite-measure-inverse) and [continuous threshold anchor](https://github.com/TheorySwampland/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/work/global-integer-correction.md#continuous-anchor-and-linear-moment-degree) remove its entire positive-energy low measure and scalar threshold exactly. The resulting reference is signed only in \(b<e<R_0b\), for one absolute \(R_0\), and retains at least half the baseline continuum above \(R_0b\). Its negative variation and absolute interval masses have the uniform bounds needed below. This construction works at every \(2\le b<a/100\); it has no compatibility-denominator or actual-continuum sign premise.
 
 For each \(|J|\le R_0b\), take a finite initial cell extending to \(U=R_{\rm init}b\), with one sufficiently large absolute \(R_{\rm init}\). In the coordinate \(x=\sqrt{E-|J|}\), the positive upper half of the cell dominates the complete negative contribution to every nonnegative polynomial through degree \(k\asymp\sqrt{aU}\). The signed moment functional is therefore strictly positive on that polynomial cone, with a large variation margin.
 
@@ -58,6 +58,6 @@ The fronts exhaust every compact energy region, so the final measure is locally 
 
 ## Verification
 
-The lead read both complete component proofs and reconstructed their join. Independent source and foundation reviews checked the baseline, scalar threshold normalization, finite-measure domain, exponential inverse bound and continuous anchor. Separate signed-moment and tail reviewers checked the new quadrature and convergence arguments. Two fresh complete adversarial reviews accepted the joined construction and fixed-margin conclusion, including direct inspection of Kane's positive-measure and prescribed-count hypotheses. The final integrated proof and repository verification are recorded in the [verification log](../work/verification.md).
+The lead read both complete component proofs and reconstructed their join. Independent source and foundation reviews checked the baseline, scalar threshold normalization, finite-measure domain, exponential inverse bound and continuous anchor. Separate signed-moment and tail reviewers checked the new quadrature and convergence arguments. Two fresh complete adversarial reviews accepted the joined construction and fixed-margin conclusion, including direct inspection of Kane's positive-measure and prescribed-count hypotheses. The final integrated proof and repository verification are recorded in the verification log.
 
 No finite derivative or spin truncation is used to infer a full spectrum. The earlier actual limiting family's finite-window sign remains a separate question about that family; it is not a hypothesis of this counterexample.

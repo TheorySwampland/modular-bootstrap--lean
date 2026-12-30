@@ -1,6 +1,6 @@
 # Continuous reference and gap repair
 
-Date: 12 September 2026. Scope: the [complete torus class and Conjecture C](../input/statement.md). This note constructs a positive modular baseline with a censored spinning pair and an exact compact repair of a prescribed low band at generic cutoffs. A positive vacuumless modular reserve permits a strictly positive exterior anchor at every such cutoff. At the fixed cutoff \(b=1/100\), one finite positive anchor suffices to preserve the entire continuum: this gives an actual positive continuous reference with support gap \(a+1/100\), where \(a=(c-1)/12\).
+Date: 12 September 2026. Scope: the [complete torus class and Conjecture C](../../statement.md). This note constructs a positive modular baseline with a censored spinning pair and an exact compact repair of a prescribed low band at generic cutoffs. A positive vacuumless modular reserve permits a strictly positive exterior anchor at every such cutoff. At the fixed cutoff \(b=1/100\), one finite positive anchor suffices to preserve the entire continuum: this gives an actual positive continuous reference with support gap \(a+1/100\), where \(a=(c-1)/12\).
 
 For cutoffs proportional to \(a\), exact gap cancellation, nonnegative remaining atoms and eventual continuum positivity are established, but the continuum sign in a finite intermediate energy region remains unresolved. No positive reference with a fixed positive asymptotic ratio margin, discrete integer spectrum or counterexample to C is claimed. The construction does not impose OPE or higher-genus conditions. Its chosen baseline is parity invariant; that is a construction choice, not a restriction on the target class.
 
@@ -20,7 +20,7 @@ Use the canonical regularized Keller–Maloney completion \(\mathcal P_{E,J}\) i
 B_a=F_{\rm MWK}+6\Theta
 \]
 
-from the [Hecke note](hecke-wave-route.md#baseline), including its exact Virasoro vacuum. Its scalar threshold atom is zero.
+from the [Hecke note](https://github.com/TheorySwampland/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/work/hecke-wave-route.md#baseline), including its exact Virasoro vacuum. Its scalar threshold atom is zero.
 
 Write
 
@@ -655,7 +655,7 @@ For \(\alpha>0\), its weighted negative continuum mass is at least \(\alpha W(M)
 
 For a fixed other repaired background \(\mu_0\), a constant reserve with coefficient \(t\) gives \(\mu_0+t\nu\) by linearity. On any finite interval \(I\) with \(\nu(I)<0\), positivity requires \(t\le\mu_0(I)/[-\nu(I)]\). Thus increasing a finite-anchor constant reserve without bound cannot be a monotone method for establishing continuum positivity at these cutoffs. A bounded useful choice of reserve, coupled to the original source, is not excluded.
 
-When \(L_b\ne0\), the constant direction has compatibility \(\sqrt2L_b\), and (36) gives \(\alpha\sim\sqrt2/(12\sqrt M)>0\). Its finite-anchor negative continuum is consistent with the [zero thermal-variation limit](research-log.md#threshold-compatible-limiting-source) as \(M\to\infty\). When \(L_b=0\), its anchor coefficient is zero for every permitted \(M\), and the same nonzero-continuum argument forces both signs. This limitation concerns the exact constant-reserve direction; it excludes neither another source or anchor choice nor positive gapped spectra in general.
+When \(L_b\ne0\), the constant direction has compatibility \(\sqrt2L_b\), and (36) gives \(\alpha\sim\sqrt2/(12\sqrt M)>0\). Its finite-anchor negative continuum is consistent with the zero thermal-variation limit as \(M\to\infty\). When \(L_b=0\), its anchor coefficient is zero for every permitted \(M\), and the same nonzero-continuum argument forces both signs. This limitation concerns the exact constant-reserve direction; it excludes neither another source or anchor choice nor positive gapped spectra in general.
 
 ## Positive fixed-cutoff construction
 
@@ -817,7 +817,7 @@ The [exact cutoff-response equation](cutoff-response.md#threshold-compatible-flo
 
 ## Verification
 
-The separate [remote-anchor edge certificate](remote-anchor-edge.md) proves failure of the unreserved construction at \(b=1/2\) for every sufficiently remote fixed \(M\), at all sufficiently large allowed charges. Its anchor is positive, but the spin-\(\pm2\) continuum is negative on an open interval above its edge. Exact Taylor coefficients include the full scalar low-band kernel, with a verified analytic remainder. This does not change Proposition 4 or determine proportional-cutoff signs.
+The separate [remote-anchor edge certificate](https://github.com/TheorySwampland/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/work/remote-anchor-edge.md) proves failure of the unreserved construction at \(b=1/2\) for every sufficiently remote fixed \(M\), at all sufficiently large allowed charges. Its anchor is positive, but the spin-\(\pm2\) continuum is negative on an open interval above its edge. Exact Taylor coefficients include the full scalar low-band kernel, with a verified analytic remainder. This does not change Proposition 4 or determine proportional-cutoff signs.
 
 The fixed-input arithmetic estimate is inherited from the independently reviewed seed note. The Selberg reduction, scalar coefficient comparison and nonzero-spin two-region argument were independently reconstructed during this investigation. The low-band kernel, Hilbert and total-variation correspondence, strict cutoff monotonicity and scalar compatibility also received independent subagent checks.
 

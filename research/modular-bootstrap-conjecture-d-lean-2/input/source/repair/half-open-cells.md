@@ -332,7 +332,7 @@ the invariant.
 ## 5. Can the existing interior-node algorithm be used directly?
 
 Yes, at the one-cell level under its stated input contract. The
-[collision-avoiding quadrature theorem](../exact-levels/2026-09-15-discrete-decisions/theory/alternative-collision-avoiding-quadrature.md)
+collision-avoiding quadrature theorem
 requires exact integer M, exact degree k, effective normalized moment
 oracles and physical coordinate map, and beta > k+3/2. It produces
 integer-weight support strictly inside (L,V), with total mass M and
@@ -353,7 +353,7 @@ M, V and moments. Extra avoidance of cross-row energy coincidences
 is unnecessary for the first-level conclusion.
 
 The corresponding
-[implementation contract](../exact-levels/2026-09-15-discrete-decisions/alternative/selector.md)
+implementation contract
 treats M as supplied, not as the result of a solved computable-real
 ceiling. Its separate global integration proposal changes masses,
 degrees and scheduling to eliminate those computational gates.

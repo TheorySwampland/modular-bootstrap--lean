@@ -14,7 +14,7 @@ This note joins the ordinary finite-measure inverse, the positive censored-pair 
 a=\frac{100K}{31},\qquad c=12a+1=\frac{1200K}{31}+1,
 \]
 
-there is a partition function in the complete class \(\mathcal T_c\) of the [authoritative statement](../input/statement.md) whose nonvacuum primary gap is at least \((1+\kappa)a\). Its vacuum is unique with multiplicity one; every other primary has strictly positive left and right weights and positive integer multiplicity. Its spectrum is discrete and locally finite, converges at every positive temperature, and obeys full \(S,T\) modular invariance on the upper half-plane.
+there is a partition function in the complete class \(\mathcal T_c\) of the [authoritative statement](../../statement.md) whose nonvacuum primary gap is at least \((1+\kappa)a\). Its vacuum is unique with multiplicity one; every other primary has strictly positive left and right weights and positive integer multiplicity. Its spectrum is discrete and locally finite, converges at every positive temperature, and obeys full \(S,T\) modular invariance on the upper half-plane.
 
 The constant is chosen by strict inequalities between the proved universal bounds. No numerical value of \(\kappa\) is claimed. In particular, putting \(\varepsilon=\kappa/24\) gives a fixed positive asymptotic margin. The construction does not impose OPE or higher-genus consistency, which are not part of \(\mathcal T_c\).
 

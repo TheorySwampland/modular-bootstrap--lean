@@ -1,6 +1,6 @@
 # Continuous reference and gap repair
 
-Date: 12 September 2026. Scope: the [complete torus class and Conjecture C](../input/statement.md). This note constructs a positive modular baseline with a censored spinning pair and an exact compact repair of a prescribed low band at generic cutoffs. A positive vacuumless modular reserve permits a strictly positive exterior anchor at every such cutoff. At the fixed cutoff \(b=1/100\), one finite positive anchor suffices to preserve the entire continuum: this gives an actual positive continuous reference with support gap \(a+1/100\), where \(a=(c-1)/12\).
+Date: 12 September 2026. Scope: the [complete torus class and Conjecture C](../statement.md). This note constructs a positive modular baseline with a censored spinning pair and an exact compact repair of a prescribed low band at generic cutoffs. A positive vacuumless modular reserve permits a strictly positive exterior anchor at every such cutoff. At the fixed cutoff \(b=1/100\), one finite positive anchor suffices to preserve the entire continuum: this gives an actual positive continuous reference with support gap \(a+1/100\), where \(a=(c-1)/12\).
 
 For cutoffs proportional to \(a\), exact gap cancellation, nonnegative remaining atoms and eventual continuum positivity are established, but the continuum sign in a finite intermediate energy region remains unresolved. No positive reference with a fixed positive asymptotic ratio margin, discrete integer spectrum or counterexample to C is claimed. The construction does not impose OPE or higher-genus conditions. Its chosen baseline is parity invariant; that is a construction choice, not a restriction on the target class.
 
@@ -14,13 +14,13 @@ e=\Delta-a,\qquad j=h-\bar h,\qquad
 F=\sqrt y\,|\eta|^2Z.
 \]
 
-Use the canonical regularized Keller–Maloney completion \(\mathcal P_{E,J}\) in the [seed note](spinning-seed-route.md#seed-and-regularization), with its ordinary primary inverse measure. This does not assert absolute convergence of the original individual Poincaré sums at the continued parameter. Its direct seed is \(\sqrt y e^{-2\pi Ey+2\pi iJx}\). Its induced primary measure is supported on \(e\ge |j|\). The baseline is
+Use the canonical regularized Keller–Maloney completion \(\mathcal P_{E,J}\) in the [seed note](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/spinning-seed-route.md#seed-and-regularization), with its ordinary primary inverse measure. This does not assert absolute convergence of the original individual Poincaré sums at the continued parameter. Its direct seed is \(\sqrt y e^{-2\pi Ey+2\pi iJx}\). Its induced primary measure is supported on \(e\ge |j|\). The baseline is
 
 \[
 B_a=F_{\rm MWK}+6\Theta
 \]
 
-from the [Hecke note](hecke-wave-route.md#baseline), including its exact Virasoro vacuum. Its scalar threshold atom is zero.
+from the [Hecke note](https://github.com/TheorySwampland/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/work/hecke-wave-route.md#baseline), including its exact Virasoro vacuum. Its scalar threshold atom is zero.
 
 Write
 
@@ -45,7 +45,7 @@ Q_{jJ}(e,E)={}&
 \tag{2}
 \]
 
-The higher-order formula and the continued zeroth term are justified in the [compact seed calculation](spinning-seed-route.md#compact-uncensored-repair). Each cosine is interpreted by its even entire power series. Equation (2) is entire in each energy variable and locally normally convergent, since the bracket is \(O(s^{-2})\) and \(|S(j,J;s)|\le s\). For real uncensored variables,
+The higher-order formula and the continued zeroth term are justified in the [compact seed calculation](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/spinning-seed-route.md#compact-uncensored-repair). Each cosine is interpreted by its even entire power series. Equation (2) is entire in each energy variable and locally normally convergent, since the bracket is \(O(s^{-2})\) and \(|S(j,J;s)|\le s\). For real uncensored variables,
 
 \[
 \left|Q^{(\ge1)}_{jJ}(e,E)\right|\le C\sqrt{Ee}.
@@ -63,7 +63,7 @@ where \(d(n)\) is the divisor count. The direct seed is not included in (2) or (
 
 ## Joint arithmetic estimate
 
-The [fixed-input estimate](spinning-seed-route.md#fixed-input-spin-estimate) gives
+The [fixed-input estimate](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/spinning-seed-route.md#fixed-input-spin-estimate) gives
 
 \[
 |Z_{N,1}(1/2)|\le C|N|,\qquad N\in\mathbb Z\setminus\{0\},
@@ -400,7 +400,7 @@ But \(f\) vanishes on the new interval \((b_1,b_2)\) in every old spin sector. E
 
 Each negative branch crosses \(-1\) at most once. Below a fixed upper cutoff \(B\), any crossing with index \(k\) forces \(\lambda_k(B)\le-1\), and compactness leaves only finitely many such indices. Norm continuity follows from Hilbert–Schmidt convergence of the compressed kernels \(P_bK_BP_b\). At an integer spin threshold, the new nonzero-spin reference mass is \(O(\sqrt{b-|j|})\), so this continuity includes the thresholds. This proves the proposition.
 
-The subsequent [kernel theorem](low-band-kernel.md#unique-exceptional-cutoff) strengthens this conclusion: \(\mathcal E=\{b_*\}\), where \(\sqrt{\zeta(3)/(4\pi^2\zeta(2))}<b_*<1/4\). It proves a full spectral Gram identity after adding the scalar rank-one term \(12|\sqrt e\rangle\langle\sqrt e|\), with support in spin zero. The resulting compressed operator is strictly positive. Thus every \(b\ge1/4\) is invertible, in both the Hilbert and total-variation formulations.
+The subsequent [kernel theorem](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/low-band-kernel.md#unique-exceptional-cutoff) strengthens this conclusion: \(\mathcal E=\{b_*\}\), where \(\sqrt{\zeta(3)/(4\pi^2\zeta(2))}<b_*<1/4\). It proves a full spectral Gram identity after adding the scalar rank-one term \(12|\sqrt e\rangle\langle\sqrt e|\), with support in spin zero. The resulting compressed operator is strictly positive. Thus every \(b\ge1/4\) is invertible, in both the Hilbert and total-variation formulations.
 
 Neither compactness nor strict eigenvalue monotonicity supplies a lower bound on
 
@@ -411,7 +411,7 @@ Neither compactness nor strict eigenvalue monotonicity supplies a lower bound on
 
 as \(b\) grows.
 
-The [conditioning bound](low-band-kernel.md#conditioning-bound) gives an upper bound on this spectral distance, \(C b^{7/2}e^{-2\pi\sqrt{2b}}\), using an exact null seed for the full Poincaré map. Consequently the Hilbert inverse has no polynomial bound at large cutoff. This does not estimate its action on the particular source or decide the exterior continuum sign.
+The [conditioning bound](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/low-band-kernel.md#conditioning-bound) gives an upper bound on this spectral distance, \(C b^{7/2}e^{-2\pi\sqrt{2b}}\), using an exact null seed for the full Poincaré map. Consequently the Hilbert inverse has no polynomial bound at large cutoff. This does not estimate its action on the particular source or decide the exterior continuum sign.
 
 ## Exact signed cancellation
 
@@ -472,7 +472,7 @@ Then \(u_L+\alpha\delta_{(M,0)}\), together with the finite preprocessing seeds,
 D-\alpha+\mathfrak a_b(u_L)=0.
 \]
 
-This proves actual signed cancellation of every low nonvacuum continuum and atom. The continuous direct seed in \(u_L\) is essential; the [finite-seed moment obstruction](spinning-seed-route.md#finite-correction-obstruction) does not apply to it.
+This proves actual signed cancellation of every low nonvacuum continuum and atom. The continuous direct seed in \(u_L\) is essential; the [finite-seed moment obstruction](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/spinning-seed-route.md#finite-correction-obstruction) does not apply to it.
 
 All completed signed primary measures have absolute thermal convergence, by compact seed support, (8), and the exponential-in-\(\sqrt e\) bounds for the vacuum and the finite censored pair. The construction is a full modular function in the specified continuation, preserves the exact unit vacuum, and introduces no primary with a zero chiral weight.
 
@@ -624,7 +624,7 @@ Choose any \(M>b\) with \(h_b(M)\ne0\), and a radius whose compatibility has the
 
 Both reserves have positive primary measures and no censored atom. Their finitely many low atoms are removed exactly, their high atoms remain positive, and the compact correction introduces only the positive anchor above the band. Their positive continuum, when present, does not weaken the established eventual tail margin. The coefficients \(t\) and \(\alpha\) need only be positive real numbers. No bound uniform in \(a\), \(b\), the inverse norm or the reserve scale has been established.
 
-The [constant-response theorem](low-band-kernel.md#constant-response-zero) now proves that the zeros of \(\mathfrak a_b(P_b^{-1}g_b)\), and hence of \(L_b\) away from the exceptional cutoff, are locally finite. Thus a cutoff in any proportional interval can be chosen to use the constant branch and the threshold-compatible limiting formula. This does not prove nonvanishing at the preassigned cutoff (34), or a quantitative lower bound on the response. The theta branch remains available at its zeros.
+The [constant-response theorem](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/low-band-kernel.md#constant-response-zero) now proves that the zeros of \(\mathfrak a_b(P_b^{-1}g_b)\), and hence of \(L_b\) away from the exceptional cutoff, are locally finite. Thus a cutoff in any proportional interval can be chosen to use the constant branch and the threshold-compatible limiting formula. This does not prove nonvanishing at the preassigned cutoff (34), or a quantitative lower bound on the response. The theta branch remains available at its zeros.
 
 ### Finite constant-reserve direction
 
@@ -638,7 +638,7 @@ with ordinary signed primary measure \(\nu\). It is vacuumless and supported on 
 
 This repaired constant direction is nonzero at every finite \(M\). Its exterior scalar continuum numerator is \(\sqrt2\sqrt e+A(e)\), where the compact repair makes \(A\) entire and \(A(e)=O(e)\) at zero. If it vanished identically for \(e>b\), real analytic continuation would imply \(A(e)=-\sqrt2\sqrt e\) for every \(e>0\), contradicting that endpoint behavior.
 
-The [thermal derivative identity](thermal-control.md) applies equally to an ordinary signed vacuumless measure. Absolute thermal variation at height \(1/2\) justifies differentiation at height one, where modular invariance gives
+The [thermal derivative identity](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/thermal-control.md) applies equally to an ordinary signed vacuumless measure. Absolute thermal variation at height \(1/2\) justifies differentiation at height one, where modular invariance gives
 
 \[
 \sum_j\int W(e)\,d\nu_j(e)=0,
@@ -655,7 +655,7 @@ For \(\alpha>0\), its weighted negative continuum mass is at least \(\alpha W(M)
 
 For a fixed other repaired background \(\mu_0\), a constant reserve with coefficient \(t\) gives \(\mu_0+t\nu\) by linearity. On any finite interval \(I\) with \(\nu(I)<0\), positivity requires \(t\le\mu_0(I)/[-\nu(I)]\). Thus increasing a finite-anchor constant reserve without bound cannot be a monotone method for establishing continuum positivity at these cutoffs. A bounded useful choice of reserve, coupled to the original source, is not excluded.
 
-When \(L_b\ne0\), the constant direction has compatibility \(\sqrt2L_b\), and (36) gives \(\alpha\sim\sqrt2/(12\sqrt M)>0\). Its finite-anchor negative continuum is consistent with the [zero thermal-variation limit](research-log.md#threshold-compatible-limiting-source) as \(M\to\infty\). When \(L_b=0\), its anchor coefficient is zero for every permitted \(M\), and the same nonzero-continuum argument forces both signs. This limitation concerns the exact constant-reserve direction; it excludes neither another source or anchor choice nor positive gapped spectra in general.
+When \(L_b\ne0\), the constant direction has compatibility \(\sqrt2L_b\), and (36) gives \(\alpha\sim\sqrt2/(12\sqrt M)>0\). Its finite-anchor negative continuum is consistent with the zero thermal-variation limit as \(M\to\infty\). When \(L_b=0\), its anchor coefficient is zero for every permitted \(M\), and the same nonzero-continuum argument forces both signs. This limitation concerns the exact constant-reserve direction; it excludes neither another source or anchor choice nor positive gapped spectra in general.
 
 ## Positive fixed-cutoff construction
 
@@ -813,11 +813,11 @@ Spinwise zero-moment endpoint compensation changes \(A_b\) by a finite-rank oper
 
 The scalar proof of Proposition 4 uses a small cutoff with only one spin sector, a positivity-preserving Neumann inverse and a global scalar kernel bound. These estimates do not extend to \(b\asymp a\) as stated. Positive coupling at a fixed asymptotic ratio margin remains unresolved; even such a continuous coupling would still require a separate discrete integer-spectrum construction for C.
 
-The [exact cutoff-response equation](cutoff-response.md#threshold-compatible-flow) tracks this continuum through finite band increments, integer-spin openings and mandatory atom-subtraction jumps. Its kernel has mixed signs. It also proves a distinct failure regime: at fixed baseline, first sending the anchor to infinity and then the cutoff to zero forces a negative scalar interval. That order of limits does not include the positive finite anchor \(M=2b\) used in Proposition 4. At proportional cutoff, the [actual source packet](cutoff-response.md#actual-proportional-cutoff-source) has a fixed energy width and a Gaussian spin width of order \(\sqrt a\); its inverse response and exterior signs still need control.
+The [exact cutoff-response equation](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/cutoff-response.md#threshold-compatible-flow) tracks this continuum through finite band increments, integer-spin openings and mandatory atom-subtraction jumps. Its kernel has mixed signs. It also proves a distinct failure regime: at fixed baseline, first sending the anchor to infinity and then the cutoff to zero forces a negative scalar interval. That order of limits does not include the positive finite anchor \(M=2b\) used in Proposition 4. At proportional cutoff, the [actual source packet](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/cutoff-response.md#actual-proportional-cutoff-source) has a fixed energy width and a Gaussian spin width of order \(\sqrt a\); its inverse response and exterior signs still need control.
 
 ## Verification
 
-The separate [remote-anchor edge certificate](remote-anchor-edge.md) proves failure of the unreserved construction at \(b=1/2\) for every sufficiently remote fixed \(M\), at all sufficiently large allowed charges. Its anchor is positive, but the spin-\(\pm2\) continuum is negative on an open interval above its edge. Exact Taylor coefficients include the full scalar low-band kernel, with a verified analytic remainder. This does not change Proposition 4 or determine proportional-cutoff signs.
+The separate [remote-anchor edge certificate](https://github.com/TheorySwampland/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/work/remote-anchor-edge.md) proves failure of the unreserved construction at \(b=1/2\) for every sufficiently remote fixed \(M\), at all sufficiently large allowed charges. Its anchor is positive, but the spin-\(\pm2\) continuum is negative on an open interval above its edge. Exact Taylor coefficients include the full scalar low-band kernel, with a verified analytic remainder. This does not change Proposition 4 or determine proportional-cutoff signs.
 
 The fixed-input arithmetic estimate is inherited from the independently reviewed seed note. The Selberg reduction, scalar coefficient comparison and nonzero-spin two-region argument were independently reconstructed during this investigation. The low-band kernel, Hilbert and total-variation correspondence, strict cutoff monotonicity and scalar compatibility also received independent subagent checks.
 

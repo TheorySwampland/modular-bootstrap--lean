@@ -2,7 +2,7 @@
 
 ## Authoritative statement
 
-The source is [the fixed conjectures manuscript](https://github.com/yuriever/modular-bootstrap/blob/755460af76c93d9468280a52d8010ad09aa78dc6/notes/conjectures/conjectures.tex), `def:torus`, `def:pure`, and `conj:D`. The [source map](source-map.md) also identifies its relocated path. This English restatement supplies the semantic contract; the actual public Lean definitions must be compared with the source, not just given matching names.
+The source is [the fixed conjectures manuscript](https://github.com/CAMELLYA8000/modular-bootstrap--research--chimingchang/blob/755460af76c93d9468280a52d8010ad09aa78dc6/notes/conjectures/conjectures.tex), `def:torus`, `def:pure`, and `conj:D`. The [source map](source-map.md) also identifies its relocated path. This English restatement supplies the semantic contract; the actual public Lean definitions must be compared with the source, not just given matching names.
 
 ## Charges, characters, and spectra
 

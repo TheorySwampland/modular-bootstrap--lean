@@ -1,6 +1,6 @@
 # Actual clearing at every fixed positive cutoff
 
-Date: 2026-09-17. Supplement to [fixed-cutoff-gaps.md](fixed-cutoff-gaps.md).
+Date: 2026-09-17. Supplement to fixed-cutoff-gaps.md.
 This is an analytic research note; no numerical calculation or manuscript
 change accompanies it.
 
@@ -51,7 +51,7 @@ S and T invariance. The threshold coefficient is one at delta = 0
 and zero at delta > 0. No higher-genus or OPE completion is asserted.
 
 The source is the
-[recursive manuscript](../../../notes/recursive-torus-spectrum/recursive-torus-spectrum.tex).
+recursive manuscript.
 We retain its canonical Poincare continuation, kernel and Gram identity,
 large-cutoff inverse and anchor bounds, vacuum estimates, and
 prescribed-count quadrature input. Relevant labels are listed in

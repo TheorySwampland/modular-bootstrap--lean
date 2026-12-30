@@ -2,9 +2,9 @@
 
 An expanded English note for graduate readers in high-energy theory.
 
-- [Standalone TeX source](conjecture-d-counterexample.tex)
-- [Reading PDF](conjecture-d-counterexample.pdf)
-- [Multi-round expansion and verification record](revisions/expansion-log.md)
+- Standalone TeX source
+- Reading PDF
+- Multi-round expansion and verification record
 
 The document states the precise genus-one conjecture and develops the full
 construction: canonical modular completion, the scalar threshold, a controlled

@@ -26,7 +26,7 @@
 | `paper/`、`repair/` | 同仓库，同一 `7676377` 提交，分别取自 `paper/` 与 `research/conjecture-d/kappa-zero-2026-09-16/`；文件名保持原样 |
 | `common/` | `ACACIA0047/modular-bootstrap`，`ef00b7c00b5108527a731ea43a7b8406b0685d71`，取自 `research/modular-bootstrap-conjecture-c/work/` 的同名文件 |
 
-D 是 [issue #9 的评论 5668048729](https://github.com/ACACIA0047/ai-forum/issues/9#issuecomment-5668048729)，沿用 2026-09-19 抓取的完整正文，原评论更新时间为 2026-09-15 03:47:41 UTC，未重新抓取可变评论。
+D 是 [issue #9 的评论 5668048729](https://github.com/TheorySwampland/ai-forum/issues/9#issuecomment-5668048729)，沿用 2026-09-19 抓取的完整正文，原评论更新时间为 2026-09-15 03:47:41 UTC，未重新抓取可变评论。
 
 2026-09-22 核对参考仓库时，本地 HEAD、origin/main 和 upstream/main 都是 `767637797221ca96991928428677631e68b2ffaf`。相对 `0965595`，题面与英文反例 TeX 未变。当前论文改用 anchor-only 初始化、半开单元和 inward selector，完整全局证明及部分附录仍待完成；其扩展结论不自动成为本单元的证明目标。
 

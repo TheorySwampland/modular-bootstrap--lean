@@ -381,7 +381,7 @@ No globally defined infinite completion with this singular behavior, positive fu
 
 ## Compact uncensored repair
 
-A compact seed measure can have a continuous direct identity contribution, so Proposition 2, which treats finite seed lists, does not address that proposed low-band cancellation. There is a separate global positivity obstruction. Fix \(a>2\), and take the baseline \(B_a=F_{\mathrm{vac}}+6\Theta\) defined in the [Hecke wave note](hecke-wave-route.md#baseline). Its scalar threshold atom is zero. Let \(\nu_J\) be real signed finite measures with
+A compact seed measure can have a continuous direct identity contribution, so Proposition 2, which treats finite seed lists, does not address that proposed low-band cancellation. There is a separate global positivity obstruction. Fix \(a>2\), and take the baseline \(B_a=F_{\mathrm{vac}}+6\Theta\) defined in the [Hecke wave note](https://github.com/TheorySwampland/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/work/hecke-wave-route.md#baseline). Its scalar threshold atom is zero. Let \(\nu_J\) be real signed finite measures with
 
 \[
 \operatorname{supp}\nu_J\subset\{E:|J|\leq E\leq M\},
@@ -414,7 +414,7 @@ k_{jJ}(e,E)=\frac2{w_j(e)}\sum_{s\geq1}f_{j,J;s}
 \tag{22}
 \]
 
-This kernel is obtained by resumming the exact inverse coefficients in [Keller–Maloney, equations (72) and (76)–(78)](https://arxiv.org/pdf/1407.6008v1), with the same normalization as [equation (17a) of the Hecke wave note](hecke-wave-route.md#nonzero-requirement-at-large-central-charge). The subtracted constant is essential: the omitted zeroth-order term is separately continued. For \(j\ne0\), that term is
+This kernel is obtained by resumming the exact inverse coefficients in [Keller–Maloney, equations (72) and (76)–(78)](https://arxiv.org/pdf/1407.6008v1), with the same normalization as [equation (17a) of the Hecke wave note](https://github.com/TheorySwampland/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/work/hecke-wave-route.md#nonzero-requirement-at-large-central-charge). The subtracted constant is essential: the omitted zeroth-order term is separately continued. For \(j\ne0\), that term is
 
 \[
 \frac{2Z_{j,J}(1/2)}{w_j(e)}\,de.
@@ -467,7 +467,7 @@ At any fixed height \(t>0\), boundedness of this residual and the positive large
 |Z_{j,J}(1/2)|\leq C_{J,t}\sqrt{|j|}e^{2\pi|j|t}.
 \]
 
-For each desired temperature \(y>0\), choose \(t=y/2\). This first establishes absolute thermal convergence of (23) at every temperature, and smooth convergence after derivatives by taking a smaller \(t\). This is the fixed-height argument already used in [equations (2b)–(2d)](hecke-wave-route.md#baseline); it precedes, and does not assume, a bound at a height depending on \(j\).
+For each desired temperature \(y>0\), choose \(t=y/2\). This first establishes absolute thermal convergence of (23) at every temperature, and smooth convergence after derivatives by taking a smaller \(t\). This is the fixed-height argument already used in [equations (2b)–(2d)](https://github.com/TheorySwampland/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/work/hecke-wave-route.md#baseline); it precedes, and does not assume, a bound at a height depending on \(j\).
 
 The now justified full Fourier expansion gives, uniformly in \(x\),
 

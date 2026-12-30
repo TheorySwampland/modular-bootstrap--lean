@@ -14,7 +14,7 @@ This note joins the ordinary finite-measure inverse, the positive censored-pair 
 a=\frac{100K}{31},\qquad c=12a+1=\frac{1200K}{31}+1,
 \]
 
-there is a partition function in the complete class \(\mathcal T_c\) of the [authoritative statement](../input/statement.md) whose nonvacuum primary gap is at least \((1+\kappa)a\). Its vacuum is unique with multiplicity one; every other primary has strictly positive left and right weights and positive integer multiplicity. Its spectrum is discrete and locally finite, converges at every positive temperature, and obeys full \(S,T\) modular invariance on the upper half-plane.
+there is a partition function in the complete class \(\mathcal T_c\) of the [authoritative statement](../statement.md) whose nonvacuum primary gap is at least \((1+\kappa)a\). Its vacuum is unique with multiplicity one; every other primary has strictly positive left and right weights and positive integer multiplicity. Its spectrum is discrete and locally finite, converges at every positive temperature, and obeys full \(S,T\) modular invariance on the upper half-plane.
 
 The constant is chosen by strict inequalities between the proved universal bounds. No numerical value of \(\kappa\) is claimed. In particular, putting \(\varepsilon=\kappa/24\) gives a fixed positive asymptotic margin. The construction does not impose OPE or higher-genus consistency, which are not part of \(\mathcal T_c\).
 
@@ -58,7 +58,7 @@ Q_{jJ}(e,E)={}&2\mathbf1_{jJ\ne0}Z_{j,J}(1/2)\\
 
 Each cosine of a square root means its even entire series. The central Kloosterman-zeta coefficient uses the fixed canonical continuation. It is independent of \(E\) and vanishes if either index is zero. Thus no branch choice or omitted central coefficient is hidden in the displayed formula. Put \(R=Q+12g\otimes g\).
 
-The [canonical compact-seed prescription](spinning-seed-route.md) assigns direct measure \(\sigma\), induced ordinary measure \(Q\sigma\,d\omega\), and scalar threshold atom \(\mathfrak a(\sigma)\delta_0\). Adding the reduced modular constant \(12m_g(\sigma)/\sqrt2\) replaces \(Q\) by \(R\) in its ordinary output, because
+The [canonical compact-seed prescription](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/spinning-seed-route.md) assigns direct measure \(\sigma\), induced ordinary measure \(Q\sigma\,d\omega\), and scalar threshold atom \(\mathfrak a(\sigma)\delta_0\). Adding the reduced modular constant \(12m_g(\sigma)/\sqrt2\) replaces \(Q\) by \(R\) in its ordinary output, because
 
 \[
 \sqrt y\int_0^\infty
@@ -69,7 +69,7 @@ The [canonical compact-seed prescription](spinning-seed-route.md) assigns direct
 
 A reduced constant is not an atom at \(E=0\), whose transform would instead be proportional to \(\sqrt y\).
 
-The [complete compact-kernel estimate](cutoff-response.md#complete-compact-kernel-estimate), including its signed-index arithmetic proof, gives
+The [complete compact-kernel estimate](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/cutoff-response.md#complete-compact-kernel-estimate), including its signed-index arithmetic proof, gives
 
 \[
 |R_{jJ}(e,E)|\le C\log(2+B)\sqrt{eE},
@@ -77,20 +77,20 @@ The [complete compact-kernel estimate](cutoff-response.md#complete-compact-kerne
 \tag{K5}
 \]
 
-It also gives the corresponding bound for \(Q\); the scalar-origin refinement of the higher kernel retains a factor \(e\). The [joint arithmetic estimate](gapped-continuous-reference.md#joint-arithmetic-estimate) supplies the weaker bound \(|Z_{j,J}(1/2)|\le C|jJ|\) used for the finite vacuum/pair input list below. Both are proved bounds, with the continued constants included.
+It also gives the corresponding bound for \(Q\); the scalar-origin refinement of the higher kernel retains a factor \(e\). The [joint arithmetic estimate](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/gapped-continuous-reference.md#joint-arithmetic-estimate) supplies the weaker bound \(|Z_{j,J}(1/2)|\le C|jJ|\) used for the finite vacuum/pair input list below. Both are proved bounds, with the continued constants included.
 
-For the full physical band \(\mathcal L_B=\{(E,J):0<E<B,\ |J|\le E\}\), with a fixed upper-endpoint convention for atoms, let \(P_{B,\mathcal M}=I+R_{\mathcal L_B\mathcal L_B}\) on ordinary divisor-weighted finite measures. The [finite-measure inverse theorem](low-band-kernel.md#finite-measure-inverse) states
+For the full physical band \(\mathcal L_B=\{(E,J):0<E<B,\ |J|\le E\}\), with a fixed upper-endpoint convention for atoms, let \(P_{B,\mathcal M}=I+R_{\mathcal L_B\mathcal L_B}\) on ordinary divisor-weighted finite measures. The [finite-measure inverse theorem](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/low-band-kernel.md#finite-measure-inverse) states
 
 \[
 \|P_{B,\mathcal M}^{-1}\|_c\le e^{CB},\qquad B\ge1.
 \tag{R1}
 \]
 
-It applies at every real cutoff, including spin births and finite atoms at a closed upper cutoff. Its singular part is the input singular part, while the smoothing part has finite ordinary scalar mass and integrable nonzero-spin edges. The underlying [exponential inverse bound](low-band-kernel.md#exponential-inverse-upper-bound) and finite-measure passage do not require a nonzero scalar compatibility denominator. A fixed consistent convention for an atom exactly at a cutoff is used throughout.
+It applies at every real cutoff, including spin births and finite atoms at a closed upper cutoff. Its singular part is the input singular part, while the smoothing part has finite ordinary scalar mass and integrable nonzero-spin edges. The underlying [exponential inverse bound](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/low-band-kernel.md#exponential-inverse-upper-bound) and finite-measure passage do not require a nonzero scalar compatibility denominator. A fixed consistent convention for an atom exactly at a cutoff is used throughout.
 
 ## Continuous threshold anchor
 
-The [continuous-anchor construction](global-integer-correction.md#continuous-anchor-and-linear-moment-degree), (A1)–(A9), will be needed both for the signed reference and for its later corrections. Its proof is recorded here to make the normalization and domain explicit.
+The [continuous-anchor construction](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/global-integer-correction.md#continuous-anchor-and-linear-moment-degree), (A1)–(A9), will be needed both for the signed reference and for its later corrections. Its proof is recorded here to make the normalization and domain explicit.
 
 For any compact physical input \(p=(E,J)\), define the extended row
 
@@ -115,7 +115,7 @@ P_{B,\mathcal M}^{-1}[(R\psi)_{\mathcal L_B}\,d\omega]
 
 The scalar function \(F_B(z)=\zeta_B(Bz^2,0)\), with rank branch \(\sqrt{Bz^2}=\sqrt B\,z\), is entire, real on the real axis, and satisfies \(F_B(0)=-1\). To check the ordinary domain directly, on the fixed disk \(|z|\le1000\) the scalar-input central coefficient is zero, and the complete subtracted cosine sum is bounded by \(CBe\,e^{CB}\) at every low physical output. The squared arguments give \(Be/s^2\), their imaginary parts give \(C\sqrt{Be}/s\), and summation uses \(|S(j,0;s)|/s\le1\). Each reference-weight integral \(\int_{|j|}^B e\,dE/w_j(E)\) is at most \(B\), and \(\sum_{1\le j<B}d(j)\le CB\log(2+B)\). The scalar rank has finite ordinary mass too. The column is therefore entire in the finite-measure norm and bounded by \(e^{CB}\) on that disk. Composition with (R1) preserves this bound. At \(z=0\) the complete scalar column vanishes, leaving exactly \(c_0=-1\).
 
-Apply the proved [fixed-disk propagation estimate](low-band-kernel.md#a-fixed-disk-propagation-estimate), (R161), on this disk, observing \([\sqrt2,\sqrt3]\). Since the supremum on \([0,1]\) is at least one, it gives a lower bound \(14^{-3}e^{-CB}\) for the observed \(L^2\) norm, after changing \(C\). Hence
+Apply the proved [fixed-disk propagation estimate](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/low-band-kernel.md#a-fixed-disk-propagation-estimate), (R161), on this disk, observing \([\sqrt2,\sqrt3]\). Since the supremum on \([0,1]\) is at least one, it gives a lower bound \(14^{-3}e^{-CB}\) for the observed \(L^2\) norm, after changing \(C\). Hence
 
 \[
 I_B=\int_{2B}^{3B}\zeta_B(E,0)^2\,\frac{dE}{E}
@@ -159,7 +159,7 @@ The anchor has zero complete positive-energy output on the low band after the mo
 
 ## Signed gapped reference
 
-Use the [proved positive censored-pair baseline](gapped-continuous-reference.md#positive-censored-pair)
+Use the [proved positive censored-pair baseline](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/gapped-continuous-reference.md#positive-censored-pair)
 
 \[
 C_a=F_{\rm MWK}+6\Theta+
@@ -354,7 +354,7 @@ These are reference-weight integrals, not integrals against the signed continuum
 
 ## Square-root cell completion
 
-This section gives the approximation refinement of the exact [continuous-anchor correction](global-integer-correction.md#exact-cell-completion-without-the-scalar-denominator), (A11)–(A15). It retains the entire denominator sum and the direct remote continuum.
+This section gives the approximation refinement of the exact [continuous-anchor correction](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/global-integer-correction.md#exact-cell-completion-without-the-scalar-denominator), (A11)–(A15). It retains the entire denominator sum and the direct remote continuum.
 
 ### Initial cell
 

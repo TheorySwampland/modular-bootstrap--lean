@@ -381,7 +381,7 @@ No globally defined infinite completion with this singular behavior, positive fu
 
 ## Compact uncensored repair
 
-A compact seed measure can have a continuous direct identity contribution, so Proposition 2, which treats finite seed lists, does not address that proposed low-band cancellation. There is a separate global positivity obstruction. Fix \(a>2\), and take the baseline \(B_a=F_{\mathrm{vac}}+6\Theta\) defined in the [Hecke wave note](hecke-wave-route.md#baseline). Its scalar threshold atom is zero. Let \(\nu_J\) be real signed finite measures with
+A compact seed measure can have a continuous direct identity contribution, so Proposition 2, which treats finite seed lists, does not address that proposed low-band cancellation. There is a separate global positivity obstruction. Fix \(a>2\), and take the baseline \(B_a=F_{\mathrm{vac}}+6\Theta\) defined in the [Hecke wave note](https://github.com/TheorySwampland/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/work/hecke-wave-route.md#baseline). Its scalar threshold atom is zero. Let \(\nu_J\) be real signed finite measures with
 
 \[
 \operatorname{supp}\nu_J\subset\{E:|J|\leq E\leq M\},
@@ -414,7 +414,7 @@ k_{jJ}(e,E)=\frac2{w_j(e)}\sum_{s\geq1}f_{j,J;s}
 \tag{22}
 \]
 
-This kernel is obtained by resumming the exact inverse coefficients in [Keller–Maloney, equations (72) and (76)–(78)](https://arxiv.org/pdf/1407.6008v1), with the same normalization as [equation (17a) of the Hecke wave note](hecke-wave-route.md#nonzero-requirement-at-large-central-charge). The subtracted constant is essential: the omitted zeroth-order term is separately continued. For \(j\ne0\), that term is
+This kernel is obtained by resumming the exact inverse coefficients in [Keller–Maloney, equations (72) and (76)–(78)](https://arxiv.org/pdf/1407.6008v1), with the same normalization as [equation (17a) of the Hecke wave note](https://github.com/TheorySwampland/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/work/hecke-wave-route.md#nonzero-requirement-at-large-central-charge). The subtracted constant is essential: the omitted zeroth-order term is separately continued. For \(j\ne0\), that term is
 
 \[
 \frac{2Z_{j,J}(1/2)}{w_j(e)}\,de.
@@ -467,7 +467,7 @@ At any fixed height \(t>0\), boundedness of this residual and the positive large
 |Z_{j,J}(1/2)|\leq C_{J,t}\sqrt{|j|}e^{2\pi|j|t}.
 \]
 
-For each desired temperature \(y>0\), choose \(t=y/2\). This first establishes absolute thermal convergence of (23) at every temperature, and smooth convergence after derivatives by taking a smaller \(t\). This is the fixed-height argument already used in [equations (2b)–(2d)](hecke-wave-route.md#baseline); it precedes, and does not assume, a bound at a height depending on \(j\).
+For each desired temperature \(y>0\), choose \(t=y/2\). This first establishes absolute thermal convergence of (23) at every temperature, and smooth convergence after derivatives by taking a smaller \(t\). This is the fixed-height argument already used in [equations (2b)–(2d)](https://github.com/TheorySwampland/modular-bootstrap/blob/main/research/modular-bootstrap-conjecture-c/work/hecke-wave-route.md#baseline); it precedes, and does not assume, a bound at a height depending on \(j\).
 
 The now justified full Fourier expansion gives, uniformly in \(x\),
 
@@ -498,7 +498,7 @@ The direct seed coefficient is at most \(n^{-1/2}\). Comparing (26) with (28) th
 
 The distinction from a joint arithmetic bound matters. [BOSW, §6.1 after (6.7)](https://arxiv.org/html/1906.04184v2#S6.SS1) uses a polynomial Kloosterman estimate attributed to MWK. [Keller–Maloney, Appendix B, final paragraph and (B14)](https://arxiv.org/pdf/1407.6008v1) calls its full extension conjectural. Lemma 3 supplies only the fixed-input estimate needed here, using smooth modular continuation and explicit ordinary inverse densities. It does not import that conjecture or an \(L^2\) resolvent estimate for \(A_J\).
 
-The subsequent [continuous reference construction](gapped-continuous-reference.md) combines the case \(J=1\) of Lemma 3 with Selberg's finite divisor identity. It obtains the uniform bound \(|Z_{m,n}(1/2)|\leq C|mn|\) for all nonzero integer indices, of either sign. This is an additional deduction from the fixed-input result and the exact arithmetic identity; the proof above does not assume it. The new bound permits input spin proportional to central charge in an explicit positive censored-pair reference.
+The subsequent [continuous reference construction](../../../modular-bootstrap-conjecture-d-lean-2/input/source/common/gapped-continuous-reference.md) combines the case \(J=1\) of Lemma 3 with Selberg's finite divisor identity. It obtains the uniform bound \(|Z_{m,n}(1/2)|\leq C|mn|\) for all nonzero integer indices, of either sign. This is an additional deduction from the fixed-input result and the exact arithmetic identity; the proof above does not assume it. The new bound permits input spin proportional to central charge in an explicit positive censored-pair reference.
 
 ### Odd spin edge
 

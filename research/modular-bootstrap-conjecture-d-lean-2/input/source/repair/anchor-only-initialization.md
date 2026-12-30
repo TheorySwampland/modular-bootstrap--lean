@@ -2,7 +2,7 @@
 
 Date: 2026-09-17. Analytic supplement to
 [positive-cutoff-gaps.md](positive-cutoff-gaps.md) and the
-[recursive manuscript](../../../notes/recursive-torus-spectrum/recursive-torus-spectrum.tex).
+recursive manuscript.
 Only research notes are changed; no numerical calculation is used.
 
 **Conclusion.** The spectral construction can omit the added function

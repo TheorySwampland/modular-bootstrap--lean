@@ -35,7 +35,7 @@ These are the gaps at the archived checkpoint, not a new work schedule. Later un
 * The final [readable check](promotion-181/targeted-check/command.json), [actual output](promotion-181/targeted-check/stdout.log) and [review](promotion-181/targeted-check/review.json) passed for 15,248 local declarations. They record only `propext`, `Classical.choice` and `Quot.sound`, with no unsafe/partial local declarations. The output contains 21 actual theorem types and four semantic definitions.
 * The earlier 109-module audit at `0704cd7` remained interrupted; its four-type supplement did not complete that audit. The older full audit at `7390d36` passed its 22 implemented gates but returned incomplete/exit `2` because actual construction endpoints were absent. Neither result extends to later sources.
 
-These are historical observations on their recorded source identities. The retained JSON records are original bytes; paths and hashes inside them may refer to removed reports or scripts available in Git at `b2d1730`. They are not an executable verification bundle for the cleaned directory. Current build instructions are in [README.md](../README.md).
+These are historical observations on their recorded source identities. Paths and hashes inside the retained JSON records may refer to removed reports or scripts available in Git at `b2d1730`. They are not an executable verification bundle for the cleaned directory. Current build instructions are in [README.md](../README.md).
 
 ## Cleanup
 

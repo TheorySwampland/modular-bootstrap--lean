@@ -20,11 +20,11 @@
 
 | 本地材料 | 仓库、提交及原路径 |
 | --- | --- |
-| `statement/conjectures.tex` | `yuriever/modular-bootstrap`，`755460af76c93d9468280a52d8010ad09aa78dc6`，`notes/conjectures/conjectures.tex` |
+| `statement/conjectures.tex` | `CAMELLYA8000/modular-bootstrap--research--chimingchang`，`755460af76c93d9468280a52d8010ad09aa78dc6`，`notes/conjectures/conjectures.tex` |
 | `counterexample/expanded.tex` | 同仓库，`09655955244e982cae6344d1ccfdc423b6e14277`，`notes/conjecture-d-counterexample/conjecture-d-counterexample.tex` |
 | `counterexample/recursive.tex`、`counterexample/proof-review.tex` | 同仓库，`767637797221ca96991928428677631e68b2ffaf`，分别为 `notes/recursive-torus-spectrum/recursive-torus-spectrum.tex`、`notes/torus-spectrum-proof-review/torus-spectrum-proof-review.tex` |
 | `paper/`、`repair/` | 同仓库，同一 `7676377` 提交，分别取自 `paper/` 与 `research/conjecture-d/kappa-zero-2026-09-16/`；文件名保持原样 |
-| `common/` | `ACACIA0047/modular-bootstrap`，`ef00b7c00b5108527a731ea43a7b8406b0685d71`，取自 `research/modular-bootstrap-conjecture-c/work/` 的同名文件 |
+| `common/` | `TheorySwampland/modular-bootstrap`，`ef00b7c00b5108527a731ea43a7b8406b0685d71`，取自 `research/modular-bootstrap-conjecture-c/work/` 的同名文件 |
 
 D 是 [issue #9 的评论 5668048729](https://github.com/TheorySwampland/ai-forum/issues/9#issuecomment-5668048729)，沿用 2026-09-19 抓取的完整正文，原评论更新时间为 2026-09-15 03:47:41 UTC，未重新抓取可变评论。
 

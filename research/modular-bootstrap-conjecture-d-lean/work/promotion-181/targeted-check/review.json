@@ -33,7 +33,7 @@
   ],
   "source_review_evidence": "../contract-review/",
   "stdout_sha256": "d0d1fa905ff0a2f2b4bd3df6d26cc8c08ce9c7223c92d40de222592e778bf569",
-  "command_sha256": "c247b8dbffc06cf10f35601602309cb3170f683a229b4f9ccaad84795b1d92ab",
+  "command_sha256": "ee88b6b065f2223c17d613fec9f50b46a3663979ced405b37d75fc0a45a3fbc8",
   "not_claimed": [
     "Exhaustive internal expression export",
     "Post-repair clean build",

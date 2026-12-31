@@ -1,5 +1,5 @@
 ModelID: GPT-6 Astra Pro
-Repository: https://github.com/yuriever/modular-bootstrap
+Repository: https://github.com/CAMELLYA8000/modular-bootstrap--research--chimingchang
 Branch: main
 
 # Conjecture D 的单标记原子反例：完整构造、证明与基础依赖
